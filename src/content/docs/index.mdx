@@ -1,0 +1,70 @@
+---
+title: spechatch — Spec-Driven Development for Human + AI Agent Teams
+description: Spec-Driven Development (SDD) CLI, Native 15-Tool MCP Server & Multi-Project Incubator Server for human + AI agent teams.
+template: splash
+hero:
+  tagline: Spec-Driven Development CLI, Native 15-Tool MCP Server & Multi-Project Incubator Server for human + AI agent teams.
+  image:
+    file: ../../assets/spechatch-logo.svg
+    alt: spechatch — Spec-Driven Incubator
+  actions:
+    - text: Get Started
+      link: /guides/getting-started/
+      icon: right-arrow
+      variant: primary
+    - text: Why SDD?
+      link: /guides/methodology-and-philosophy/
+      icon: open-book
+      variant: secondary
+    - text: GitHub
+      link: https://github.com/ctasca/spechatch
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Install in Seconds
+
+<Tabs>
+  <TabItem label="uv (Recommended)">
+    ```bash
+    uv tool install "spechatch[incubator,mcp,mysql]"
+    ```
+  </TabItem>
+  <TabItem label="pipx">
+    ```bash
+    pipx install "spechatch[incubator,mcp,mysql]"
+    ```
+  </TabItem>
+  <TabItem label="pip">
+    ```bash
+    pip install "spechatch[incubator,mcp,mysql]"
+    # Or core standalone CLI only:
+    pip install spechatch
+    ```
+  </TabItem>
+</Tabs>
+
+## Built for Software Engineering Rigor + AI Speed
+
+<CardGrid stagger>
+  <Card title="Software Engineering First" icon="document">
+    Built on specdriven.ai, TDD, BDD (`GIVEN / WHEN / THEN` living docs), and DDD (Event Storming, Bounded Contexts, Aggregates). Every feature starts with architecture blueprints, clear intent, and testable contracts.
+  </Card>
+  <Card title="Always Human-in-the-Loop" icon="approve-check">
+    AI agents draft, plan, implement, and test — humans own checkpoints and approvals. Authenticated Incubator servers separate `human`, `agent`, and `ci` API keys and reject non-human approvals with `403`.
+  </Card>
+  <Card title="31 Agent Packs & 5 IDEs" icon="puzzle">
+    Sync 31 bundled skills & rule packs (localized in 5 languages) plus Tier 3 custom team packs across Antigravity, Cursor, Claude Code, Codex, and GitHub Copilot.
+  </Card>
+  <Card title="Native 15-Tool MCP Server" icon="rocket">
+    Connect `spechatch mcp` to let AI agents scaffold specs, verify drift, sync roadmaps, run tests, bump SemVer/CalVer versions, and coordinate via structured JSON.
+  </Card>
+  <Card title="No Rogue Agent Commands" icon="setting">
+    Declare your canonical `Makefile` or cross-platform `justfile` targets once in `spechatch.project.yml` so agents never invent raw shell commands or skip quality gates.
+  </Card>
+  <Card title="Multi-Project Incubator & Webhooks" icon="laptop">
+    Start 100% locally with zero server, then optionally deploy the stateless FastAPI Incubator (Neon Postgres, MySQL/MariaDB, or SQLite) for atomic IDs, soft TTL leases, JUnit regression attribution, and Slack / Discord / Teams cards.
+  </Card>
+</CardGrid>
