@@ -1,5 +1,4 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "spechatch-site",
   "compatibility_date": "2026-12-01",
   "assets": {
