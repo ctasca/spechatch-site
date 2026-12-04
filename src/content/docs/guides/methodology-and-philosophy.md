@@ -1,9 +1,10 @@
 ---
 title: "Methodology & Philosophy"
-description: "Why SDD solves team/agent sync, software engineering first, human-in-the-loop checkpoints, blueprinting, BDD GIVEN/WHEN/THEN living docs, and canonical command entrypoints."
+description: "Why Spec-Driven Development (specdriven.ai + TDD + BDD) keeps humans and AI coding agents synchronized."
 ---
-
 `spechatch` is not just a CLI or a database — it is an opinionated engineering workflow built on the Spec-Driven Development (SDD) methodology defined at **[specdriven.ai](https://specdriven.ai/)**, combined with **Test-Driven Development (TDD)** and **Behavior-Driven Development (BDD)** for modern human + AI agent teams.
+
+> **Step-by-step guides:** [Getting Started](/guides/getting-started/) · [AI Agents & Native MCP](/guides/ai-agents-and-mcp/) · [Incubator Server Setup](/guides/incubator-setup/) · [Webhooks & Notifications](/guides/webhooks-and-notifications/) · [CLI Reference](/guides/cli-reference/)
 
 ---
 

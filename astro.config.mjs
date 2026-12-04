@@ -7,7 +7,7 @@ export default defineConfig({
     starlight({
       title: 'spechatch',
       description:
-        'Spec-Driven Development (SDD) CLI, Native 15-Tool MCP Server & Multi-Project Incubator Server for human + AI agent teams.',
+        'Spec-Driven Development (SDD) CLI, Native 19-Tool MCP Server & Multi-Project Incubator Server for human + AI agent teams.',
       logo: {
         src: './src/assets/spechatch-logo.svg',
         replacesTitle: true,
@@ -39,6 +39,7 @@ export default defineConfig({
         {
           label: 'Reference',
           items: [
+            { label: 'spechatch.project.yml Reference', slug: 'guides/project-config-reference' },
             { label: 'Complete CLI Reference', slug: 'guides/cli-reference' },
             { label: 'PyPI Package', link: 'https://pypi.org/project/spechatch/' },
             { label: 'GitHub Repository', link: 'https://github.com/ctasca/spechatch' },

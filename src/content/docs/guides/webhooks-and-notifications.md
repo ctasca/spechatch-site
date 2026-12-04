@@ -1,9 +1,9 @@
 ---
 title: "Webhooks & Notifications"
-description: "Stream HMAC-SHA256 signed lifecycle, regression, and version-bump alerts to Slack, Discord, Microsoft Teams, or custom templates."
+description: "Stream HMAC-SHA256 signed lifecycle, regression, and version-bump alerts to Slack, Discord, Microsoft Teams, or custom endpoints."
 ---
-
 The Incubator dispatches **HMAC-SHA256 signed**, event-filtered webhooks asynchronously whenever key specification, test-health, or version events happen — with built-in rich cards for **Slack**, **Discord**, and **Microsoft Teams**, plus custom local JSON/Markdown templates.
+
 
 ---
 

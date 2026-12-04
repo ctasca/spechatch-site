@@ -2,8 +2,8 @@
 title: "Getting Started (Local SDD)"
 description: "Install spechatch, scan your repository, author & promote specs, sync ROADMAP.md, bump versions, and generate CHANGELOG.md."
 ---
-
 This step-by-step guide walks you through adopting **Spec-Driven Development (SDD)** in any repository using `spechatch` locally — no database or server required.
+
 
 ---
 
@@ -136,10 +136,11 @@ spechatch verify --staged
 
 ![Deterministic SPECS-ROADMAP grouped by Epics, Specs, Bugfixes, and Hotfixes](/images/roadmap-preview.png)
 
-Install the managed Git `pre-commit` hook so `spechatch verify --staged` runs automatically before every commit:
+Install the managed Git `pre-commit` hook so `spechatch verify --staged` runs automatically before every commit — and scaffold a GitHub Actions PR verification & commenting workflow in one command:
 
 ```bash
 spechatch install-hooks
+spechatch ci init
 ```
 
 ---
