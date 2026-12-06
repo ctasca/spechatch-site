@@ -106,7 +106,7 @@ spechatch admin transfer-superuser --from alice --to bob
 List, synchronize, or install bundled and marketplace SDD agent skills and rule packs across all targets configured in spechatch.project.yml (antigravity, cursor, claude, codex, copilot). Use `agents market` to discover, pre-install security-scan, install, and update skills from public GitHub repositories or open JSON marketplace indexes.
 
 ```bash
-spechatch agents <add|catalog|list|market|remove|sync>
+spechatch agents <add|catalog|check|import|list|market|pull|push|registry|remove|sync>
 ```
 
 ### `spechatch agents add`
@@ -133,6 +133,32 @@ spechatch agents catalog [--tier {core|methodology|tooling|custom}]
 | Argument / Option | Description |
 | :--- | :--- |
 | `--tier` `core`/`methodology`/`tooling`/`custom` | Optional tier filter (core, methodology, tooling, or custom). |
+
+### `spechatch agents check`
+
+Verify compiled agent target files match canonical sources (exit 1 on drift).
+
+```bash
+spechatch agents check [--targets TARGETS]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `--targets` `TARGETS` | Optional comma-separated IDE target override (e.g. cursor,claude,windsurf). |
+
+### `spechatch agents import`
+
+Import brownfield IDE rules and skills into agents.compiler.source_dir.
+
+```bash
+spechatch agents import [--from {auto|antigravity|cursor|claude|copilot|windsurf|cline|roo|continue}] [--dry-run] [--force]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `--from` `auto`/`antigravity`/`cursor`/`claude`/`copilot`/`windsurf`/`cline`/`roo`/`continue` | IDE source to import from (default: auto-detect all known IDEs). |
+| `--dry-run` | Preview planned canonical imports without writing any files. |
+| `--force` | Overwrite existing canonical files in agents.compiler.source_dir. |
 
 ### `spechatch agents list`
 
@@ -210,6 +236,48 @@ spechatch agents market update [skill_name] [--force] [--sync] [--json]
 | `--sync` | Immediately re-sync updated skills across configured IDE targets. |
 | `--json` | Emit JSON output. |
 
+### `spechatch agents pull`
+
+Pull a versioned org agent pack from the Incubator registry.
+
+```bash
+spechatch agents pull <name> [--version VERSION] [--dest DEST] [--sync]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `name` | Org pack name to pull. |
+| `--version` `VERSION` | Specific version to pull (default: latest published version). |
+| `--dest` `DEST` | Optional destination directory (default: .spechatch/packs/<name>). |
+| `--sync` | Immediately compile/sync agent targets after pulling. |
+
+### `spechatch agents push`
+
+Publish a versioned org agent pack to the Incubator registry (maintainer+).
+
+```bash
+spechatch agents push <name> [--version VERSION] [--dir PACK_DIR] [--description DESCRIPTION]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `name` | Pack name (matches ^[a-z0-9][a-z0-9_-]*$). |
+| `--version` `VERSION` | *(required)* SemVer version for the published pack (e.g. 1.0.0). |
+| `--dir` `PACK_DIR` | Source directory to package (default: .spechatch/packs/<name>). |
+| `--description` `DESCRIPTION` | Optional short description of the org pack. |
+
+### `spechatch agents registry`
+
+List org agent packs published on the Incubator registry.
+
+```bash
+spechatch agents registry [--all-versions]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `--all-versions` | Show all published versions instead of only the latest version per pack. |
+
 ### `spechatch agents remove`
 
 Disable one or more bundled skills and rules in spechatch.project.yml.
@@ -227,7 +295,7 @@ spechatch agents remove <NAME...>
 Render and sync configured skills and rules.
 
 ```bash
-spechatch agents sync [--dry-run] [--diff] [--force]
+spechatch agents sync [--dry-run] [--diff] [--force] [--targets TARGETS]
 ```
 
 | Argument / Option | Description |
@@ -235,6 +303,7 @@ spechatch agents sync [--dry-run] [--diff] [--force]
 | `--dry-run` | Show planned actions without modifying any files. |
 | `--diff` | Show unified diffs without modifying any files. |
 | `--force` | Overwrite existing unmanaged files. |
+| `--targets` `TARGETS` | Optional comma-separated IDE target override when agents.compiler.enabled is true (e.g. cursor,claude). |
 
 **Examples:**
 
@@ -1651,7 +1720,7 @@ spechatch rules remove <NAME...>
 Render and sync configured rules.
 
 ```bash
-spechatch rules sync [--dry-run] [--diff] [--force]
+spechatch rules sync [--dry-run] [--diff] [--force] [--targets TARGETS]
 ```
 
 | Argument / Option | Description |
@@ -1659,6 +1728,7 @@ spechatch rules sync [--dry-run] [--diff] [--force]
 | `--dry-run` | Show planned actions without modifying any files. |
 | `--diff` | Show unified diffs without modifying any files. |
 | `--force` | Overwrite existing unmanaged files. |
+| `--targets` `TARGETS` | Optional comma-separated IDE target override when agents.compiler.enabled is true (e.g. cursor,claude). |
 
 **Examples:**
 
@@ -1946,7 +2016,7 @@ spechatch skills remove <NAME...>
 Render and sync configured skills.
 
 ```bash
-spechatch skills sync [--dry-run] [--diff] [--force]
+spechatch skills sync [--dry-run] [--diff] [--force] [--targets TARGETS]
 ```
 
 | Argument / Option | Description |
@@ -1954,6 +2024,7 @@ spechatch skills sync [--dry-run] [--diff] [--force]
 | `--dry-run` | Show planned actions without modifying any files. |
 | `--diff` | Show unified diffs without modifying any files. |
 | `--force` | Overwrite existing unmanaged files. |
+| `--targets` `TARGETS` | Optional comma-separated IDE target override when agents.compiler.enabled is true (e.g. cursor,claude). |
 
 **Examples:**
 

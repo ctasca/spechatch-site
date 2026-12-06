@@ -217,6 +217,67 @@ In practice, your AI agent now executes the entire SDD loop end-to-end — verif
 
 ---
 
+## 6. Universal Agent Compiler (`agents.compiler`, Opt-In)
+
+*Think of it as USB-C for AI agent rules & skills — write once, compile deterministically to every IDE.*
+
+When you want a single canonical authoring directory (`.spechatch/agents/{rules,skills}`) compiled across up to **9 IDE targets** (`antigravity`, `cursor`, `claude`, `codex`, `copilot`, `windsurf`, `cline`, `roo`, `continue`), opt in via `agents.compiler` in `spechatch.project.yml`:
+
+```yaml
+agents:
+  targets: [antigravity, cursor, claude, codex, copilot, windsurf, cline, roo, continue]
+  compiler:
+    enabled: true                   # explicit opt-in (default: false)
+    source_dir: .spechatch/agents   # canonical {rules,skills} folder
+    gitignore_targets: false        # true = zero IDE clutter in Git (each dev sets SPECHATCH_AGENT_TARGETS)
+    security_gate: true             # Layer 1 secret / hidden-Unicode / prompt-injection gate
+```
+
+### Importing Existing Brownfield Rules (`spechatch agents import`)
+
+Migrating a repository that already has handwritten `.cursor/rules/*.mdc`, `.agents/rules/*.md`, `.claude/rules/*.md`, `.github/instructions/*.instructions.md`, or `.windsurf/rules/*.md` files takes one command. `spechatch agents import` automatically skips `<!-- managed-by: spechatch -->` files, deduplicates rules mirrored across IDEs, and runs the Layer 1 security gate before writing:
+
+```bash
+# Preview what will be skipped, deduplicated, and imported
+spechatch agents import --dry-run
+
+# Import into .spechatch/agents/{rules,skills}
+spechatch agents import
+
+# Compile deterministically to every configured IDE and verify zero drift
+spechatch agents sync
+spechatch agents check
+```
+
+![spechatch agents import --dry-run showing managed-file skipping, cross-IDE deduplication, and planned canonical imports](/images/agents-import-dry-run.png)
+
+### Sharing Packs Across Repositories (`spechatch agents push` / `pull` / `registry`)
+
+Teams running a shared Incubator server can publish versioned org-wide packs once (`maintainer+`/`superuser`) and pull them into any repository with SHA-256 checksum + Layer 1 security verification:
+
+```bash
+# Publish a canonical pack from .spechatch/packs/acme-security/ to the Incubator
+spechatch agents push acme-security --version 1.0.0 --description "Org security rules"
+
+# List org packs published on the Incubator
+spechatch agents registry
+
+# Pull into another repo and immediately compile to all configured IDEs
+spechatch agents pull acme-security --sync
+```
+
+### Searching Community Marketplaces (e.g. `sickn33/agentic-awesome-skills`)
+
+You can also search any public GitHub skills repository on demand via `--source` (without bloating your default search):
+
+```bash
+spechatch agents market search --source sickn33/agentic-awesome-skills fastapi
+```
+
+![spechatch agents market search against sickn33/agentic-awesome-skills](/images/agents-market-sickn33.png)
+
+---
+
 ## Next Steps
 
 - **[Incubator Server Setup](/guides/incubator-setup/)** — Deploy the shared multi-project Incubator server with RBAC and atomic IDs.
