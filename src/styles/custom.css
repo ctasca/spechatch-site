@@ -3,6 +3,7 @@
   --sl-color-accent-low: #1e1b4b;
   --sl-color-accent: #6366f1;
   --sl-color-accent-high: #c7d2fe;
+  --sl-nav-height: 4.5rem;
 }
 
 :root[data-theme='light'] {
@@ -11,11 +12,45 @@
   --sl-color-accent-high: #312e81;
 }
 
+.site-title img {
+  height: 3.1rem !important;
+  width: auto !important;
+  max-width: none !important;
+}
+
+.hero {
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
 .hero img {
-  max-width: 320px;
+  width: min(440px, 100%) !important;
+  max-width: 440px !important;
+  height: auto !important;
 }
 
 .sl-markdown-content img {
   border-radius: 8px;
   border: 1px solid var(--sl-color-hairline-shade);
+}
+
+.sl-markdown-content pre.mermaid {
+  background: transparent;
+  border: 1px solid var(--sl-color-hairline-shade);
+  border-radius: 8px;
+  padding: 1.25rem;
+  display: flex;
+  justify-content: center;
+  overflow-x: auto;
+}
+
+.sl-markdown-content pre.mermaid svg {
+  max-width: 100%;
+  height: auto;
 }

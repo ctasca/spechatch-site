@@ -49,6 +49,12 @@ const GUIDES = [
       'Browse and sync the 31-pack catalog across Antigravity, Cursor, Claude Code, Codex & Copilot, build custom packs, and connect the 19-tool MCP server.',
   },
   {
+    file: 'universal-agent-compiler.md',
+    title: 'Universal Agent Compiler',
+    description:
+      'USB-C for AI agent rules & skills: Canonical IR, 9-IDE compilation matrix, zero-clutter gitignore_targets, brownfield import, drift guard, and Incubator Org Pack Registry.',
+  },
+  {
     file: 'incubator-setup.md',
     title: 'Incubator Server Setup',
     description:
@@ -118,6 +124,17 @@ function transformForStarlight(rawMarkdown, { title, description }) {
 
   // Rewrite relative screenshot links `(images/foo.png)` -> `(/images/foo.png)`
   body = body.replace(/\]\(images\/([^)]+)\)/g, '](/images/$1)');
+
+  // Convert fenced ```mermaid code blocks into <pre class="mermaid"> so Starlight's
+  // client-side Mermaid loader renders them as interactive SVGs instead of raw code blocks.
+  body = body.replace(/```mermaid\n([\s\S]*?)```/g, (_m, diagram) => {
+    const escaped = diagram
+      .trimEnd()
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    return `<pre class="mermaid">\n${escaped}\n</pre>`;
+  });
 
   const frontmatter = [
     '---',

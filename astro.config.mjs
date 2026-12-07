@@ -5,7 +5,7 @@ export default defineConfig({
   site: 'https://spechatch.dev',
   integrations: [
     starlight({
-      title: 'spechatch',
+      title: 'SpecHatch',
       description:
         'Spec-Driven Development (SDD) CLI, Native 19-Tool MCP Server & Multi-Project Incubator Server for human + AI agent teams.',
       logo: {
@@ -16,10 +16,42 @@ export default defineConfig({
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/ctasca/spechatch' },
       ],
-      editLink: {
-        baseUrl: 'https://github.com/ctasca/spechatch/blob/main/',
-      },
       customCss: ['./src/styles/custom.css'],
+      head: [
+        {
+          tag: 'script',
+          attrs: { type: 'module' },
+          content: `
+const initMermaid = async () => {
+  const nodes = [...document.querySelectorAll('pre.mermaid')];
+  if (!nodes.length) return;
+  const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+  for (const el of nodes) {
+    if (!el.dataset.mermaidSrc) el.dataset.mermaidSrc = el.textContent ?? '';
+  }
+  const renderAll = async () => {
+    const theme = document.documentElement.dataset.theme === 'light' ? 'default' : 'dark';
+    mermaid.initialize({ startOnLoad: false, theme, securityLevel: 'loose' });
+    for (const el of nodes) {
+      el.removeAttribute('data-processed');
+      el.textContent = el.dataset.mermaidSrc || '';
+    }
+    await mermaid.run({ nodes });
+  };
+  await renderAll();
+  new MutationObserver(() => { renderAll(); }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
+};
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initMermaid);
+} else {
+  initMermaid();
+}
+          `.trim(),
+        },
+      ],
       sidebar: [
         {
           label: 'Start Here',
@@ -32,6 +64,7 @@ export default defineConfig({
           label: 'AI Agents & Teams',
           items: [
             { label: 'AI Agents & Native MCP', slug: 'guides/ai-agents-and-mcp' },
+            { label: 'Universal Agent Compiler', slug: 'guides/universal-agent-compiler' },
             { label: 'Incubator Server Setup', slug: 'guides/incubator-setup' },
             { label: 'Webhooks & Notifications', slug: 'guides/webhooks-and-notifications' },
           ],
