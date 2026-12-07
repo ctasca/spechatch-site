@@ -67,6 +67,7 @@ if (document.readyState === 'loading') {
             { label: 'AI Agents & Native MCP', slug: 'guides/ai-agents-and-mcp' },
             { label: 'Universal Agent Compiler', slug: 'guides/universal-agent-compiler' },
             { label: 'Incubator Server Setup', slug: 'guides/incubator-setup' },
+            { label: 'Cloud Deployment Guide', slug: 'guides/cloud-deployment-guide' },
             { label: 'Webhooks & Notifications', slug: 'guides/webhooks-and-notifications' },
           ],
         },

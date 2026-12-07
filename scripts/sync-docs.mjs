@@ -67,6 +67,12 @@ const GUIDES = [
       'Deploy the multi-project FastAPI Incubator with PostgreSQL/Neon, MySQL/MariaDB, SQLite, or Docker and bootstrap RBAC.',
   },
   {
+    file: 'cloud-deployment-guide.md',
+    title: 'Cloud Deployment Guide',
+    description:
+      'Step-by-step guide for deploying the stateless Incubator container to Google Cloud Run + Neon (with Secret Manager & scale-to-zero), plus Cloudflare Containers and Fly.io recipes.',
+  },
+  {
     file: 'webhooks-and-notifications.md',
     title: 'Webhooks & Notifications',
     description:
