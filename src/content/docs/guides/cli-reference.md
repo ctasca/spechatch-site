@@ -22,7 +22,7 @@ spechatch [--version] [--config PATH] [--lang LOCALE] <command> [options]
 
 ## Commands Index
 
-- **Local SDD Commands:** [`agents`](#spechatch-agents) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`doctor`](#spechatch-doctor) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`skills`](#spechatch-skills) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
+- **Local SDD Commands:** [`agents`](#spechatch-agents) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`doctor`](#spechatch-doctor) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`skills`](#spechatch-skills) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
 - **Incubator & Team Commands (optional):** [`admin`](#spechatch-admin) · [`approve`](#spechatch-approve) · [`bootstrap`](#spechatch-bootstrap) · [`claim`](#spechatch-claim) · [`context`](#spechatch-context) · [`epic`](#spechatch-epic) · [`healthcheck`](#spechatch-healthcheck) · [`incubator`](#spechatch-incubator) · [`ping`](#spechatch-ping) · [`revise`](#spechatch-revise) · [`serve`](#spechatch-serve) · [`sync`](#spechatch-sync) · [`webhook`](#spechatch-webhook)
 
 ---
@@ -340,12 +340,12 @@ spechatch agents market install anthropics/skills pdf --sync
 Record an immutable human checkpoint approval for a specification phase (specify, clarify, plan, tasks, or implement) on the Incubator server. Approvals are cryptographically bound to the spec's current content_hash and constitution_hash, and require a human API key when SPECHATCH_AUTH_ENABLED=true.
 
 ```bash
-spechatch approve <spec_id> [--phase {specify|clarify|plan|tasks|implement}] [--comment COMMENT]
+spechatch approve <SPEC_ID...> [--phase {specify|clarify|plan|tasks|implement}] [--comment COMMENT]
 ```
 
 | Argument / Option | Description |
 | :--- | :--- |
-| `spec_id` | Spec ID to approve. |
+| `SPEC_ID` | One or more spec IDs to approve (space- or comma-separated). |
 | `--phase` `specify`/`clarify`/`plan`/`tasks`/`implement` | *(required)* SDD lifecycle phase being approved. |
 | `--comment` `COMMENT` | Optional reviewer note. |
 
@@ -510,12 +510,12 @@ spechatch ci summary --json
 Acquire, renew, or release a soft advisory TTL lease on a specification in the Incubator so parallel developers or AI agents do not pick up the same spec simultaneously. Expired leases release automatically.
 
 ```bash
-spechatch claim <spec_id> [--ttl TTL] [--force] [--release]
+spechatch claim <SPEC_ID...> [--ttl TTL] [--force] [--release]
 ```
 
 | Argument / Option | Description |
 | :--- | :--- |
-| `spec_id` | Spec ID to claim or release. |
+| `SPEC_ID` | One or more spec IDs to claim or release (space- or comma-separated). |
 | `--ttl` `TTL` | Lease TTL in seconds (default 1800). |
 | `--force` | Override an existing active lease. |
 | `--release` | Release the active lease on this spec. |
@@ -541,12 +541,12 @@ spechatch claim 000015 --release
 Audit a specification for ambiguities (SDD Clarify phase — eliminate the Ambiguity Tax): finds numbered [NEEDS CLARIFICATION] markers, TBD/TODO placeholders, missing or vague GIVEN/WHEN/THEN Acceptance Criteria, and missing Out of Scope sections. Supports interactive (--interactive) or scripted (--answer N=TEXT) resolution with a dated ## Clarifications Q&A log and gated transition to status: clarified (--mark-clarified).
 
 ```bash
-spechatch clarify <SPEC_ID> [--interactive] [--answer N=TEXT] [--mark-clarified] [--remote] [--local] [--json]
+spechatch clarify <SPEC_ID...> [--interactive] [--answer N=TEXT] [--mark-clarified] [--remote] [--local] [--json]
 ```
 
 | Argument / Option | Description |
 | :--- | :--- |
-| `SPEC_ID` | Target specification ID (e.g. 000052, BUG-0001). |
+| `SPEC_ID` | One or more target specification IDs (space- or comma-separated, e.g. 000052 BUG-0001). |
 | `--interactive` | Prompt interactively to resolve each [NEEDS CLARIFICATION] marker. |
 | `--answer` `N=TEXT` | Resolve marker #N non-interactively (repeatable, e.g. --answer 1='30m TTL'). |
 | `--mark-clarified` | Transition frontmatter status to 'clarified' and sync ROADMAP.md once 0 blocking ambiguities remain. |
@@ -620,6 +620,145 @@ spechatch completion fish --install
 **Exit Codes:** `0` Completion script printed or installed successfully. · `1` Unsupported shell or filesystem write error during --install.
 
 **See also:** [`spechatch man`](#spechatch-man), [`spechatch create`](#spechatch-create)
+
+---
+
+## `spechatch config`
+
+Inspect, validate, and edit spechatch.project.yml safely from the CLI without hand-editing YAML. Supports dot-path queries (show, get, path), schema-validated mutations (set, add, remove, unset) with --dry-run and --json, and strict unknown-key detection (validate).
+
+```bash
+spechatch config <add|get|path|remove|set|show|unset|validate>
+```
+
+### `spechatch config add`
+
+Idempotently append unique values to a list-typed key in spechatch.project.yml.
+
+```bash
+spechatch config add <key> <values...> [--dry-run] [--json]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `key` | List-typed dot-path key (e.g. agents.targets). |
+| `values` | One or more values to append. |
+| `--dry-run` | Validate without writing to disk. |
+| `--json` | Emit JSON output. |
+
+### `spechatch config get`
+
+Read a single dot-path value from spechatch.project.yml.
+
+```bash
+spechatch config get <key> [--json]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `key` | Dot-path key (e.g. locale, agents.compiler.enabled). |
+| `--json` | Emit JSON output. |
+
+### `spechatch config path`
+
+Print the resolved path to spechatch.project.yml.
+
+```bash
+spechatch config path
+```
+
+### `spechatch config remove`
+
+Remove values from a list-typed key in spechatch.project.yml.
+
+```bash
+spechatch config remove <key> <values...> [--dry-run] [--json]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `key` | List-typed dot-path key (e.g. agents.targets). |
+| `values` | One or more values to remove. |
+| `--dry-run` | Validate without writing to disk. |
+| `--json` | Emit JSON output. |
+
+### `spechatch config set`
+
+Validate and set a dot-path key in spechatch.project.yml.
+
+```bash
+spechatch config set <key> <value> [--dry-run] [--json]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `key` | Dot-path key (e.g. agents.compiler.enabled, mode). |
+| `value` | New value (YAML/JSON coercion applied by schema type). |
+| `--dry-run` | Validate without writing to disk. |
+| `--json` | Emit JSON output. |
+
+### `spechatch config show`
+
+Display the validated spechatch.project.yml configuration (or a subtree).
+
+```bash
+spechatch config show [--section PATH] [--json]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `--section` `PATH` | Optional dot-path subtree to display (e.g. agents.compiler, tests). |
+| `--json` | Emit JSON output. |
+
+### `spechatch config unset`
+
+Remove a dynamic map entry or reset an optional field to its schema default.
+
+```bash
+spechatch config unset <key> [--dry-run] [--json]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `key` | Dot-path key (e.g. tests.runners.pytest, secret_prefix). |
+| `--dry-run` | Validate without writing to disk. |
+| `--json` | Emit JSON output. |
+
+### `spechatch config validate`
+
+Validate spechatch.project.yml against the ProjectConfig schema and flag unknown keys.
+
+```bash
+spechatch config validate [--json]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `--json` | Emit JSON output. |
+
+**Examples:**
+
+```bash
+# Display only the agents.compiler configuration subtree as YAML.
+spechatch config show --section agents.compiler
+
+# Enable the Universal Agent Compiler and validate spechatch.project.yml before writing.
+spechatch config set agents.compiler.enabled true
+
+# Idempotently append new IDE targets to agents.targets.
+spechatch config add agents.targets windsurf cline
+
+# Validate spechatch.project.yml against ProjectConfig and flag any unknown/typo keys.
+spechatch config validate
+```
+
+**Relevant Files:**
+
+- `spechatch.project.yml` — Project configuration manifest (override via --config or SPECHATCH_CONFIG).
+
+**Exit Codes:** `0` Command succeeded. · `1` Configuration error, validation failure, or runtime error.
+
+**See also:** [`spechatch init`](#spechatch-init), [`spechatch doctor`](#spechatch-doctor), [`spechatch secret`](#spechatch-secret)
 
 ---
 
@@ -1267,12 +1406,12 @@ spechatch init --project acme-api --lang it-IT
 Inspect one or all specifications for structural conformance against their configured templates (honoring custom overrides in paths.templates_dir first, then built-in localized templates). Verifies required sibling artifacts, frontmatter keys, H2 section headings (normalizing optional numbering), and unfilled template boilerplate.
 
 ```bash
-spechatch inspect [spec_id] [--kind KIND] [--active-only] [--strict] [--lang LANG] [--json]
+spechatch inspect [SPEC_ID] [--kind KIND] [--active-only] [--strict] [--lang LANG] [--json]
 ```
 
 | Argument / Option | Description |
 | :--- | :--- |
-| `spec_id` | Optional single spec ID to inspect (e.g. 000055, BUG-0008). Inspects all when omitted. |
+| `SPEC_ID` | Optional spec ID(s) to inspect (space- or comma-separated). Inspects all when omitted. |
 | `--kind` `KIND` | Filter inspection to a specific spec kind (e.g. spec, bugfix, hotfix, epic). |
 | `--active-only` | Skip terminal/closed specs (done, archived, rejected, deprecated). |
 | `--strict` | Treat warnings (such as unfilled template placeholders) as failures. |
@@ -1929,10 +2068,10 @@ spechatch security scan --scanner pip-audit --json
 
 ## `spechatch serve`
 
-Start the stateless FastAPI + SQLModel Incubator server (requires the optional [incubator] extra). Runs Alembic migrations automatically on startup against PostgreSQL/Neon, MySQL/MariaDB, or local SQLite. Refuses non-loopback binding in open mode (SPECHATCH_AUTH_ENABLED=false) unless --allow-insecure-open-mode is set.
+Start the stateless FastAPI + SQLModel Incubator server (requires the optional [incubator] extra). Runs Alembic migrations automatically on startup against PostgreSQL/Neon, MySQL/MariaDB, or local SQLite. Pass --auth to enforce Bearer API-key authentication and RBAC (equivalent to SPECHATCH_AUTH_ENABLED=true). Refuses non-loopback binding in open mode (SPECHATCH_AUTH_ENABLED=false) unless --allow-insecure-open-mode is set.
 
 ```bash
-spechatch serve [--host HOST] [--port PORT] [--reload] [--allow-insecure-open-mode]
+spechatch serve [--host HOST] [--port PORT] [--reload] [--auth] [--allow-insecure-open-mode]
 ```
 
 | Argument / Option | Description |
@@ -1940,16 +2079,17 @@ spechatch serve [--host HOST] [--port PORT] [--reload] [--allow-insecure-open-mo
 | `--host` `HOST` | Bind host (default 127.0.0.1). |
 | `--port` `PORT` | Bind port (default 8787). |
 | `--reload` | Enable auto-reload for dev. |
+| `--auth` | Enable Bearer API-key authentication and RBAC (sets SPECHATCH_AUTH_ENABLED=true). |
 | `--allow-insecure-open-mode` | Explicitly allow binding a non-loopback host with SPECHATCH_AUTH_ENABLED=false. |
 
 **Examples:**
 
 ```bash
 # Start the authenticated Incubator server on 127.0.0.1:8787.
-SPECHATCH_AUTH_ENABLED=true spechatch serve
+spechatch serve --auth
 
 # Bind on all interfaces for Docker or shared network access with auth enforced.
-SPECHATCH_AUTH_ENABLED=true spechatch serve --host 0.0.0.0 --port 8787
+spechatch serve --auth --host 0.0.0.0 --port 8787
 ```
 
 **Exit Codes:** `0` Server shut down cleanly. · `1` Missing [incubator] extra, insecure non-loopback bind refused, or startup error.
@@ -2049,15 +2189,15 @@ spechatch skills sync --diff
 
 ## `spechatch step`
 
-Inspect tasks.md checkbox progress (completed vs. total tasks) for a specific spec ID and optionally push the updated progress counters to the Incubator with --remote.
+Inspect tasks.md checkbox progress (completed vs. total tasks) for one or more chained spec IDs (space- or comma-separated) and optionally push the updated progress counters to the Incubator with --remote.
 
 ```bash
-spechatch step <spec_id> [--remote] [--local]
+spechatch step <SPEC_ID...> [--remote] [--local]
 ```
 
 | Argument / Option | Description |
 | :--- | :--- |
-| `spec_id` | Spec ID to inspect/sync. |
+| `SPEC_ID` | One or more spec IDs to inspect/sync (space- or comma-separated). |
 | `--remote` | Upsert updated task counts to the incubator ledger. |
 | `--local` | Skip remote upsert even when SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
 
@@ -2066,6 +2206,9 @@ spechatch step <spec_id> [--remote] [--local]
 ```bash
 # Display local tasks.md completion progress for spec 000018.
 spechatch step 000018
+
+# Report progress for multiple chained spec IDs in one pass.
+spechatch step 000018 000019 BUG-0001
 
 # Report progress and upsert tasks_done/tasks_total to the Incubator.
 spechatch step 000018 --remote

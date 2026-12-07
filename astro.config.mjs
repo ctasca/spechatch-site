@@ -58,6 +58,7 @@ if (document.readyState === 'loading') {
           items: [
             { label: 'Methodology & Philosophy', slug: 'guides/methodology-and-philosophy' },
             { label: 'Getting Started (Local SDD)', slug: 'guides/getting-started' },
+            { label: 'Complete Step-by-Step Guide', slug: 'guides/step-by-step-guide' },
           ],
         },
         {

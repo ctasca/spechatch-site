@@ -37,6 +37,12 @@ const GUIDES = [
       'Install spechatch, scan your repository, author & promote specs, sync ROADMAP.md, bump versions, and generate CHANGELOG.md.',
   },
   {
+    file: 'step-by-step-guide.md',
+    title: 'Complete Step-by-Step Guide',
+    description:
+      'Linear 8-stage walkthrough from fresh install, shell autocompletion (macOS/Linux/Windows), blueprints, spechatch config, core skills/rules & MCP setup to a verified, shipped feature.',
+  },
+  {
     file: 'project-config-reference.md',
     title: 'spechatch.project.yml Reference',
     description:
