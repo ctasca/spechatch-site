@@ -1,0 +1,119 @@
+---
+title: Incubatore per Spec-Driven Development (SDD)
+description: CLI per Spec-Driven Development (SDD), server MCP nativo a 19 tool e server Incubator multi-progetto per team composti da umani e agenti AI.
+template: splash
+head:
+  - tag: title
+    content: 'SpecHatch | Incubatore per Spec-Driven Development (SDD)'
+  - tag: meta
+    attrs:
+      property: og:title
+      content: 'SpecHatch | Incubatore per Spec-Driven Development (SDD)'
+hero:
+  title: 'Incubatore per Spec-Driven Development (SDD)'
+  tagline: Una CLI per Spec-Driven Development, un server MCP nativo a 19 tool, un compilatore di agenti per 9 IDE e un Incubator FastAPI opzionale per team di umani e agenti AI.
+  image:
+    file: ../../../assets/spechatch-logo.svg
+    alt: SpecHatch — Incubatore Spec-Driven
+  actions:
+    - text: Inizia subito
+      link: /it/guides/getting-started/
+      icon: right-arrow
+      variant: primary
+    - text: Perché SDD?
+      link: /it/guides/methodology-and-philosophy/
+      icon: open-book
+      variant: secondary
+    - text: GitHub
+      link: https://github.com/ctasca/spechatch
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
+
+## Installazione in pochi secondi
+
+<Tabs>
+  <TabItem label="uv (Consigliato)">
+    ```bash
+    uv tool install "spechatch[incubator,mcp,mysql]"
+    ```
+  </TabItem>
+  <TabItem label="pipx">
+    ```bash
+    pipx install "spechatch[incubator,mcp,mysql]"
+    ```
+  </TabItem>
+  <TabItem label="pip">
+    ```bash
+    pip install "spechatch[incubator,mcp,mysql]"
+    # Oppure solo la CLI standalone di base:
+    pip install spechatch
+    ```
+  </TabItem>
+</Tabs>
+
+## Guardalo in azione
+
+<Tabs>
+  <TabItem label="Da zero al rilascio">
+    Guarda l'intero ciclo in 8 fasi di SpecHatch: da `spechatch init --scan` e sincronizzazione delle regole multi-IDE fino alla chiarificazione delle spec, verifica zero-drift e riepilogo istantaneo per gli stakeholder:
+    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
+      <source src="/clips/step-by-step-walkthrough.mp4" type="video/mp4" />
+    </video>
+  </TabItem>
+  <TabItem label="Compilatore 9-IDE">
+    Scrivi una regola di coding AI una sola volta in `.spechatch/agents/rules/`, compilala in modo deterministico su **9 IDE AI** e intercetta la deriva manuale prima del commit:
+    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
+      <source src="/clips/9-ide-compiler.mp4" type="video/mp4" />
+    </video>
+  </TabItem>
+  <TabItem label="Protezione Drift SDD">
+    Intercetta i marker `[NEEDS CLARIFICATION]` prima di iniziare a scrivere codice, risolvili in modo pulito e blocca la deriva silenziosa del codice sulle spec completate:
+    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
+      <source src="/clips/sdd-drift-guard.mp4" type="video/mp4" />
+    </video>
+  </TabItem>
+  <TabItem label="Incubator e Sync MCP">
+    Coordina sviluppatori e agenti AI in parallelo con ID atomici cross-branch, lease TTL consultivi e stato di avanzamento degli epic in tempo reale:
+    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
+      <source src="/clips/incubator-team-sync.mp4" type="video/mp4" />
+    </video>
+  </TabItem>
+  <TabItem label="Security Gate">
+    Blocca prompt injection e segreti esposti all'interno delle regole condivise degli agenti AI prima che un singolo file venga scritto su disco:
+    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
+      <source src="/clips/security-gate.mp4" type="video/mp4" />
+    </video>
+  </TabItem>
+  <TabItem label="Importazione Brownfield">
+    Migra `.cursor/rules/`, `CLAUDE.md` e `.github/copilot-instructions.md` sparsi nel repository in un'unica sorgente canonica deduplicata:
+    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
+      <source src="/clips/brownfield-import.mp4" type="video/mp4" />
+    </video>
+  </TabItem>
+</Tabs>
+
+## Progettato per il rigore dell'ingegneria del software e la velocità dell'AI
+
+<CardGrid stagger>
+  <Card title="Prima l'ingegneria del software" icon="document">
+    Basato su specdriven.ai, TDD, BDD (documentazione vivente `GIVEN / WHEN / THEN`) e DDD (Event Storming, Bounded Context, Aggregate). Ogni funzionalità nasce da blueprint architetturali, intenti chiari e contratti testabili.
+  </Card>
+  <Card title="Sempre Human-in-the-Loop" icon="approve-check">
+    Gli agenti AI redigono bozze, pianificano, implementano e testano — gli umani mantengono il controllo di checkpoint e approvazioni. I server Incubator autenticati separano le API key `human`, `agent` e `ci`, rifiutando con `403` le approvazioni non umane.
+  </Card>
+  <Card title="Compilatore universale di agenti per 9 IDE" icon="puzzle">
+    Scrivi regole e skill multi-file una sola volta e compilale in modo deterministico per Antigravity, Cursor, Claude Code, Codex, Copilot, Windsurf, Cline, Roo Code e Continue — con 31 pack inclusi e un registro opzionale di Org Pack sull'Incubator.
+  </Card>
+  <Card title="Server MCP nativo a 19 tool" icon="rocket">
+    Collega `spechatch mcp` per consentire agli agenti AI di generare spec, chiarire ambiguità, ispezionare template, eseguire audit di sicurezza e scansioni SARIF, verificare la deriva, sincronizzare roadmap ed eseguire test tramite JSON strutturato.
+  </Card>
+  <Card title="Nessun comando agente fuori controllo" icon="setting">
+    Dichiara una sola volta i target canonici `Makefile` o `justfile` multipiattaforma in `spechatch.project.yml`, così gli agenti non inventano mai comandi shell grezzi né saltano i quality gate.
+  </Card>
+  <Card title="Incubator multi-progetto e Webhook" icon="laptop">
+    Inizia al 100% in locale senza alcun server, poi distribuisci facoltativamente l'Incubator FastAPI stateless (Neon Postgres, MySQL/MariaDB o SQLite) per ID atomici, lease TTL soft, attribuzione delle regressioni JUnit e schede Slack / Discord / Teams.
+  </Card>
+</CardGrid>

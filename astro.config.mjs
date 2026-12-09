@@ -8,6 +8,13 @@ export default defineConfig({
       title: 'SpecHatch',
       description:
         'Spec-Driven Development (SDD) CLI, Native 19-Tool MCP Server & Multi-Project Incubator Server for human + AI agent teams.',
+      defaultLocale: 'root',
+      locales: {
+        root: { label: 'English', lang: 'en' },
+        it: { label: 'Italiano', lang: 'it' },
+        es: { label: 'Español', lang: 'es' },
+        fr: { label: 'Français', lang: 'fr' },
+      },
       logo: {
         src: './src/assets/spechatch-logo.svg',
         replacesTitle: true,
@@ -55,29 +62,140 @@ if (document.readyState === 'loading') {
       sidebar: [
         {
           label: 'Start Here',
+          translations: {
+            it: 'Inizia qui',
+            es: 'Empieza aquí',
+            fr: 'Commencer ici',
+          },
           items: [
-            { label: 'Methodology & Philosophy', slug: 'guides/methodology-and-philosophy' },
-            { label: 'Getting Started (Local SDD)', slug: 'guides/getting-started' },
-            { label: 'Complete Step-by-Step Guide', slug: 'guides/step-by-step-guide' },
+            {
+              label: 'Methodology & Philosophy',
+              translations: {
+                it: 'Metodologia e Filosofia',
+                es: 'Metodología y Filosofía',
+                fr: 'Méthodologie et Philosophie',
+              },
+              slug: 'guides/methodology-and-philosophy',
+            },
+            {
+              label: 'Getting Started (Local SDD)',
+              translations: {
+                it: 'Guida introduttiva (SDD locale)',
+                es: 'Primeros pasos (SDD local)',
+                fr: 'Démarrage rapide (SDD local)',
+              },
+              slug: 'guides/getting-started',
+            },
+            {
+              label: 'Complete Step-by-Step Guide',
+              translations: {
+                it: 'Guida completa passo-passo',
+                es: 'Guía completa paso a paso',
+                fr: 'Guide complet étape par étape',
+              },
+              slug: 'guides/step-by-step-guide',
+            },
           ],
         },
         {
           label: 'AI Agents & Teams',
+          translations: {
+            it: 'Agenti AI e Team',
+            es: 'Agentes de IA y Equipos',
+            fr: 'Agents IA et Équipes',
+          },
           items: [
-            { label: 'AI Agents & Native MCP', slug: 'guides/ai-agents-and-mcp' },
-            { label: 'Universal Agent Compiler', slug: 'guides/universal-agent-compiler' },
-            { label: 'Incubator Server Setup', slug: 'guides/incubator-setup' },
-            { label: 'Cloud Deployment Guide', slug: 'guides/cloud-deployment-guide' },
-            { label: 'Webhooks & Notifications', slug: 'guides/webhooks-and-notifications' },
+            {
+              label: 'AI Agents & Native MCP',
+              translations: {
+                it: 'Agenti AI e MCP nativo',
+                es: 'Agentes de IA y MCP nativo',
+                fr: 'Agents IA et MCP natif',
+              },
+              slug: 'guides/ai-agents-and-mcp',
+            },
+            {
+              label: 'Universal Agent Compiler',
+              translations: {
+                it: 'Compilatore Universale di Agenti',
+                es: 'Compilador Universal de Agentes',
+                fr: "Compilateur Universel d'Agents",
+              },
+              slug: 'guides/universal-agent-compiler',
+            },
+            {
+              label: 'Incubator Server Setup',
+              translations: {
+                it: 'Configurazione Server Incubator',
+                es: 'Configuración del Servidor Incubator',
+                fr: 'Configuration du Serveur Incubator',
+              },
+              slug: 'guides/incubator-setup',
+            },
+            {
+              label: 'Cloud Deployment Guide',
+              translations: {
+                it: 'Guida al Deploy su Cloud',
+                es: 'Guía de Despliegue en la Nube',
+                fr: 'Guide de Déploiement Cloud',
+              },
+              slug: 'guides/cloud-deployment-guide',
+            },
+            {
+              label: 'Webhooks & Notifications',
+              translations: {
+                it: 'Webhook e Notifiche',
+                es: 'Webhooks y Notificaciones',
+                fr: 'Webhooks et Notifications',
+              },
+              slug: 'guides/webhooks-and-notifications',
+            },
           ],
         },
         {
           label: 'Reference',
+          translations: {
+            it: 'Riferimento',
+            es: 'Referencia',
+            fr: 'Référence',
+          },
           items: [
-            { label: 'spechatch.project.yml Reference', slug: 'guides/project-config-reference' },
-            { label: 'Complete CLI Reference', slug: 'guides/cli-reference' },
-            { label: 'PyPI Package', link: 'https://pypi.org/project/spechatch/' },
-            { label: 'GitHub Repository', link: 'https://github.com/ctasca/spechatch' },
+            {
+              label: 'spechatch.project.yml Reference',
+              translations: {
+                it: 'Riferimento spechatch.project.yml',
+                es: 'Referencia de spechatch.project.yml',
+                fr: 'Référence spechatch.project.yml',
+              },
+              slug: 'guides/project-config-reference',
+            },
+            {
+              label: 'Complete CLI Reference',
+              translations: {
+                it: 'Riferimento completo CLI',
+                es: 'Referencia completa de CLI',
+                fr: 'Référence complète de la CLI',
+              },
+              slug: 'guides/cli-reference',
+            },
+            {
+              label: 'PyPI Package',
+              translations: {
+                it: 'Pacchetto PyPI',
+                es: 'Paquete PyPI',
+                fr: 'Paquet PyPI',
+              },
+              link: 'https://pypi.org/project/spechatch/',
+            },
+            {
+              label: 'GitHub Repository',
+              translations: {
+                it: 'Repository GitHub',
+                es: 'Repositorio GitHub',
+                fr: 'Dépôt GitHub',
+              },
+              link: 'https://github.com/ctasca/spechatch',
+            },
           ],
         },
       ],

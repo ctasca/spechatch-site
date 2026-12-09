@@ -1,0 +1,176 @@
+---
+title: "Configuración del servidor Incubator"
+description: "Despliega el Incubator FastAPI multiproyecto con PostgreSQL/Neon, MySQL/MariaDB, SQLite o Docker e inicializa RBAC."
+---
+El **Incubator** es un servidor opcional y sin estado basado en FastAPI + SQLModel + Alembic que coordina a múltiples desarrolladores, repositorios y agentes de IA en torno a una única base de datos autoritativa (**Neon PostgreSQL**, **MySQL 8+ / MariaDB 10.6+** o **SQLite**).
+
+
+---
+
+## 1. Elige y configura tu base de datos (solo servidor / operador)
+
+> **Nota de seguridad — Secreto exclusivo del servidor y del operador superusuario:** `SPECHATCH_DATABASE_URL` es un **secreto del lado del servidor** del propio servicio Incubator (configurado en el gestor de secretos de tu plataforma de alojamiento o en el entorno de ejecución del contenedor). Solo el **operador / superusuario del Incubator** necesita acceso local temporal a `SPECHATCH_DATABASE_URL` al ejecutar la inicialización directa en base de datos por única vez (`spechatch admin init`) o comandos de recuperación de emergencia (`spechatch admin ...`). **Los desarrolladores habituales y los agentes de IA NUNCA deben configurar `SPECHATCH_DATABASE_URL`**: solo almacenan `SPECHATCH_URL` y su `SPECHATCH_API_KEY` personal (`shk_*`) y se comunican con el Incubator estrictamente por HTTPS.
+
+`spechatch` normaliza automáticamente las URLs de base de datos (`postgres://` / `postgresql://` → `postgresql+psycopg://`; `mysql://` / `mariadb://` → `mysql+pymysql://` con el extra `[mysql]`) y añade el prefijo `SPECHATCH_TABLE_PREFIX` a cada tabla (por defecto `spechatch_`).
+
+```bash
+# En el servidor Incubator (o en la máquina del operador solo para el `spechatch admin init` inicial):
+# Guárdalo en el gestor de secretos de tu servidor o en local en ~/.config/spechatch/.env (permisos 0600)
+spechatch secret put DATABASE_URL --shared
+
+# Verifica la conectividad con la BD (y despierta instancias Neon con escalado a cero)
+spechatch ping --db
+```
+
+En el primer arranque, Alembic ejecuta automáticamente todas las migraciones incluidas (`0001`–`0008`), creando las 15 tablas `spechatch_*`:
+
+![Las 15 tablas spechatch_* creadas automáticamente en Neon PostgreSQL](/images/incubator-db-tables.png)
+
+---
+
+## 2. Inicializa tu primer superusuario (modo producción / autenticado)
+
+Para despliegues compartidos en equipo, habilita siempre la autenticación (`SPECHATCH_AUTH_ENABLED=true`). Ejecuta una sola vez el comando de inicialización directa en base de datos para crear el `superuser` inicial y emitir tu primera clave API humana `shk_*`:
+
+```bash
+spechatch admin init --username admin --full-name "Platform Admin"
+```
+
+Guarda en local la clave `shk_*` mostrada una única vez y la URL del servidor:
+
+```bash
+spechatch secret put URL https://incubator.example.com --shared
+spechatch secret put API_KEY --shared
+```
+
+> **Recuperación de emergencia:** Si un superusuario pierde su clave o abandona el equipo, los operadores con acceso directo a la BD pueden ejecutar `spechatch admin reset-password <user> --rotate-key` o `spechatch admin transfer-superuser --from <old> --to <new>`.
+
+---
+
+## 3. Ejecuta el servidor (proceso local o Docker)
+
+### Opción A — Proceso local (`spechatch serve`)
+
+```bash
+# Desarrollo local (127.0.0.1:8787)
+spechatch serve
+
+# Enlace en producción (requiere SPECHATCH_AUTH_ENABLED=true)
+SPECHATCH_AUTH_ENABLED=true spechatch serve --host 0.0.0.0 --port 8787
+```
+
+### Opción B — Contenedor Docker sin estado (`spechatch incubator init`)
+
+En cualquier directorio o repositorio de despliegue, genera un `Dockerfile` basado en PyPI listo para construir (usuario no root `USER spechatch`, controladores `[incubator,mysql]`, `HEALTHCHECK` en `/api/spechatch/v1/health`) y un `.dockerignore`:
+
+```bash
+spechatch incubator init
+
+# Construye en local
+docker build --load -t spechatch-incubator .
+
+# Ejecuta usando tu ~/.config/spechatch/.env guardado (o flags -e explícitos)
+docker run --rm -p 8787:8787 \
+  --env-file ~/.config/spechatch/.env \
+  -e SPECHATCH_AUTH_ENABLED=true \
+  spechatch-incubator
+```
+
+Verifica el servidor en ejecución:
+
+```bash
+spechatch healthcheck
+```
+
+---
+
+## 4. Gestiona proyectos, usuarios, roles y claves API desde la CLI
+
+Todo se puede administrar directamente mediante `spechatch incubator` (todos los subcomandos soportan `--json` y aceptan tanto un ID `usr_*` como un nombre de usuario):
+
+```bash
+# 1. Crea un proyecto (solo superusuario)
+spechatch incubator project create my-app --name "My App" --description "Core platform"
+
+# 2. Crea una cuenta de compañero (solo superusuario; solicita la contraseña de forma segura)
+spechatch incubator user create alice --full-name "Alice Dev" --role member
+
+# 3. Asigna un rol en el proyecto (owner | maintainer | developer | viewer)
+spechatch incubator member add my-app alice --role developer
+
+# 4. Emite una clave API personal (actor_type: human | agent | ci)
+spechatch incubator key create alice --name alice-laptop --actor-type human
+spechatch incubator key create alice --name alice-agent --actor-type agent
+```
+
+En su estación de trabajo, Alice **solo** configura la URL del Incubator y su clave API personal (nunca `DATABASE_URL`):
+
+```bash
+spechatch secret put URL https://incubator.example.com
+spechatch secret put API_KEY   # pega shk_... cuando se solicite
+```
+
+### Administración diaria (Día 2)
+
+```bash
+# Listar e inspeccionar
+spechatch incubator user list
+spechatch incubator project list
+spechatch incubator project show my-app
+spechatch incubator member list my-app
+spechatch incubator key list alice
+
+# Actualizar, desactivar o reactivar usuarios y proyectos (el último superusuario activo está protegido con 409)
+spechatch incubator user update alice --role superuser
+spechatch incubator user deactivate bob
+spechatch incubator project deactivate legacy-app
+spechatch incubator project activate legacy-app
+
+# Revocar una clave comprometida o inspeccionar el registro de auditoría inmutable
+spechatch incubator key revoke key_01abc...
+spechatch incubator audit --limit 50
+```
+
+### Referencia rápida de RBAC
+
+| Acción | Roles permitidos |
+| :--- | :--- |
+| Crear / listar / actualizar / desactivar usuarios, ver `/audit` | Solo `superuser` |
+| Crear proyectos | Solo `superuser` |
+| Actualizar / desactivar / reactivar un proyecto, actualizar ajustes del proyecto | `owner` del proyecto o `superuser` |
+| Añadir / eliminar miembros del proyecto, inicializar proyecto, gestionar webhooks | `maintainer+` del proyecto o `superuser` |
+| Asignar IDs, actualizar roadmap, reclamar/revisar especificaciones, ingerir pruebas, incrementar versión | `developer+` del proyecto o `superuser` |
+| Aprobar puntos de control humanos (`spechatch approve`) | `maintainer+` del proyecto **con clave `actor_type=human`** |
+| Leer roadmap, contexto, épicas, estado de salud, versión | `viewer+` del proyecto o `superuser` |
+
+---
+
+## 5. Inicializa especificaciones existentes y sincroniza el estado de pruebas
+
+Dentro de tu repositorio (con `spechatch.project.yml` configurado):
+
+```bash
+# Inicializa contadores monotónicos (mayor + 1) e importa las especificaciones existentes al registro
+spechatch bootstrap
+
+# Ejecuta los ejecutores de pruebas configurados e ingiere el estado por especificación en el Incubator
+spechatch test run --remote
+
+# Incrementa de forma atómica la versión del proyecto en el Incubator + manifiestos locales
+spechatch version bump minor --remote
+```
+
+El `status`, `version`, `owner`, `content_hash` y `health` (`healthy` / `regressed`) de cada especificación se rastrean en vivo en `spechatch_spec_ledger`:
+
+![Filas en vivo de spechatch_spec_ledger en Neon PostgreSQL](/images/incubator-spec-ledger.png)
+
+Y ejecutar `spechatch test run --remote` atribuye los resultados de JUnit directamente a cada especificación mientras transmite actualizaciones `200 OK` al Incubator:
+
+![Terminal dividida mostrando spechatch test run --remote junto a los registros en vivo de FastAPI Incubator](/images/incubator-test-ingest.png)
+
+---
+
+## Próximos pasos
+
+- **[Webhooks y notificaciones](/es/guides/webhooks-and-notifications/)** — Recibe tarjetas enriquecidas en Slack, Discord o Microsoft Teams cuando las especificaciones cambien de estado, presenten regresiones o incrementen versión.
+- **[Agentes de IA y MCP nativo](/es/guides/ai-agents-and-mcp/)** — Habilita `SPECHATCH_INCUBATOR_AUTO_SYNC=true` para que los agentes de IA se sincronicen sin fricciones con tu Incubator.

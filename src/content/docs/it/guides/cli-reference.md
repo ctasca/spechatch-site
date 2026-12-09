@@ -1,0 +1,2521 @@
+---
+title: "Riferimento CLI completo"
+description: "Riferimento esaustivo di ogni comando CLI di spechatch, sottocomando annidato, flag, esempio, file e codice di uscita (generato da spechatch man --markdown)."
+---
+Riferimento completo di ogni comando `spechatch`, sottocomando annidato, flag, opzione, esempio, file e codice di uscita — generato direttamente dal parser CLI live (`spechatch man --markdown`).
+
+---
+
+## Opzioni globali
+
+```bash
+spechatch [--version] [--config PATH] [--lang LOCALE] <command> [options]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--version` | mostra il numero di versione del programma ed esce |
+| `--config` `CONFIG` | Percorso di spechatch.project.yml (sovrascrive SPECHATCH_CONFIG). |
+| `--lang` `LANG` | Locale per i template e la roadmap generati (en-US, es-ES, it-IT, fr-FR, de-DE; sovrascrive SPECHATCH_LOCALE e spechatch.project.yml). |
+
+---
+
+## Indice dei comandi
+
+- **Comandi SDD locali:** [`agents`](#spechatch-agents) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`doctor`](#spechatch-doctor) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`skills`](#spechatch-skills) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
+- **Comandi Incubator e Team (opzionali):** [`admin`](#spechatch-admin) · [`approve`](#spechatch-approve) · [`bootstrap`](#spechatch-bootstrap) · [`claim`](#spechatch-claim) · [`context`](#spechatch-context) · [`epic`](#spechatch-epic) · [`healthcheck`](#spechatch-healthcheck) · [`incubator`](#spechatch-incubator) · [`ping`](#spechatch-ping) · [`revise`](#spechatch-revise) · [`serve`](#spechatch-serve) · [`sync`](#spechatch-sync) · [`webhook`](#spechatch-webhook)
+
+---
+
+## `spechatch admin`
+
+Comandi di bootstrap operatore e ripristino di emergenza (break-glass) diretti sul database tramite SPECHATCH_DATABASE_URL (richiede l'extra opzionale [incubator]). Tutte le azioni privilegiate vengono registrate nella tabella auth_audit_events.
+
+```bash
+spechatch admin <init|reset-password|transfer-superuser>
+```
+
+### `spechatch admin init`
+
+Creazione interattiva una tantum del superuser iniziale e della API key umana.
+
+```bash
+spechatch admin init [--username USERNAME] [--full-name FULL_NAME] [--key-name KEY_NAME]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--username` `USERNAME` | Username del superuser (prompt predefinito). |
+| `--full-name` `FULL_NAME` | Nome completo del superuser. |
+| `--key-name` `KEY_NAME` | Etichetta per la API key umana iniziale. |
+
+### `spechatch admin reset-password`
+
+Reimposta la password di un utente direttamente nel DB e facoltativamente ruota le sue API key.
+
+```bash
+spechatch admin reset-password <username> [--rotate-key] [--key-name KEY_NAME]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `username` | Username da reimpostare. |
+| `--rotate-key` | Revoca tutte le API key esistenti per questo utente e genera una nuova chiave una tantum. |
+| `--key-name` `KEY_NAME` | Etichetta per la nuova API key ruotata. |
+
+### `spechatch admin transfer-superuser`
+
+Disattiva un superuser uscente (revocandone tutte le chiavi) e promuove/crea un sostituto.
+
+```bash
+spechatch admin transfer-superuser [--from FROM_USER] [--to TO_USER] [--full-name FULL_NAME] [--key-name KEY_NAME]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--from` `FROM_USER` | *(obbligatorio)* Username del superuser uscente. |
+| `--to` `TO_USER` | *(obbligatorio)* Username del superuser sostituto. |
+| `--full-name` `FULL_NAME` | Nome completo nel caso si crei un nuovo utente sostituto. |
+| `--key-name` `KEY_NAME` | Etichetta per la nuova API key del superuser sostituto. |
+
+**Esempi:**
+
+```bash
+# Crea interattivamente il superuser iniziale e stampa una API key umana una tantum shk_*.
+spechatch admin init
+
+# Reimposta la password Argon2id di alice, revoca le API key precedenti e genera una nuova chiave shk_*.
+spechatch admin reset-password alice --rotate-key
+
+# Retrocede e disattiva alice (revocando le chiavi) e promuove bob a superuser.
+spechatch admin transfer-superuser --from alice --to bob
+```
+
+**File rilevanti:**
+
+- `~/.config/spechatch/.env` — Archivio segreti globale contenente SPECHATCH_DATABASE_URL.
+
+**Codici di uscita:** `0` Operazione amministrativa riuscita. · `1` Extra [incubator] mancante, conflitto di lock superuser o errore del database.
+
+**Vedi anche:** [`spechatch serve`](#spechatch-serve), [`spechatch healthcheck`](#spechatch-healthcheck), [`spechatch secret`](#spechatch-secret)
+
+---
+
+## `spechatch agents`
+
+Elenca, sincronizza o installa skill e rule pack SDD inclusi o da marketplace su tutti i target configurati in spechatch.project.yml (antigravity, cursor, claude, codex, copilot). Usa `agents market` per scoprire, scansionare per sicurezza prima dell'installazione, installare e aggiornare skill da repository GitHub pubblici o indici marketplace JSON aperti.
+
+```bash
+spechatch agents <add|catalog|check|import|list|market|pull|push|registry|remove|sync>
+```
+
+### `spechatch agents add`
+
+Abilita una o più skill e regole incluse in spechatch.project.yml.
+
+```bash
+spechatch agents add <NAME...> [--sync]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `NAME` | Nome/i di skill o rule pack da abilitare. |
+| `--sync` | Renderizza e sincronizza immediatamente i file appena abilitati. |
+
+### `spechatch agents catalog`
+
+Esplora le skill e le regole incluse disponibili per tier.
+
+```bash
+spechatch agents catalog [--tier {core|methodology|tooling|custom}]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--tier` `core`/`methodology`/`tooling`/`custom` | Filtro tier opzionale (core, methodology, tooling o custom). |
+
+### `spechatch agents check`
+
+Verifica che i file target compilati degli agenti corrispondano alle sorgenti canoniche (esce con 1 in caso di deriva).
+
+```bash
+spechatch agents check [--targets TARGETS]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--targets` `TARGETS` | Override opzionale separato da virgole dei target IDE (es. cursor,claude,windsurf). |
+
+### `spechatch agents import`
+
+Importa regole e skill IDE brownfield in agents.compiler.source_dir.
+
+```bash
+spechatch agents import [--from {auto|antigravity|cursor|claude|copilot|windsurf|cline|roo|continue}] [--dry-run] [--force]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--from` `auto`/`antigravity`/`cursor`/`claude`/`copilot`/`windsurf`/`cline`/`roo`/`continue` | Sorgente IDE da cui importare (predefinito: rilevamento automatico di tutti gli IDE noti). |
+| `--dry-run` | Mostra l'anteprima delle importazioni canoniche pianificate senza scrivere alcun file. |
+| `--force` | Sovrascrive i file canonici esistenti in agents.compiler.source_dir. |
+
+### `spechatch agents list`
+
+Mostra lo stato di sincronizzazione delle skill e delle regole configurate.
+
+```bash
+spechatch agents list
+```
+
+### `spechatch agents market`
+
+Scopri, scansiona per sicurezza, installa e aggiorna skill da repo GitHub pubblici o indici JSON.
+
+```bash
+spechatch agents market <install|list|search|update>
+```
+
+#### `spechatch agents market install`
+
+Scansiona per sicurezza e installa una skill in .spechatch/packs/skills/<name>/.
+
+```bash
+spechatch agents market install <source> [skill_name] [--ref REF] [--force] [--sync] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `source` | Repo GitHub ('owner/repo' o 'owner/repo@ref') o URL di indice JSON. |
+| `skill_name` | Nome della skill da installare (opzionale quando il repo contiene una sola skill). |
+| `--ref` `REF` | Override di branch, tag o SHA di commit. |
+| `--force` | Ignora i blocchi della scansione di sicurezza pre-installazione. |
+| `--sync` | Sincronizza immediatamente la skill installata su tutti i target IDE configurati. |
+| `--json` | Emette output JSON. |
+
+#### `spechatch agents market list`
+
+Elenca le skill disponibili in un repo GitHub pubblico ('owner/repo') o in un URL di indice JSON.
+
+```bash
+spechatch agents market list <source> [--ref REF] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `source` | Repo GitHub ('owner/repo' o 'owner/repo@ref') o URL di indice JSON. |
+| `--ref` `REF` | Override di branch, tag o SHA di commit. |
+| `--json` | Emette output JSON. |
+
+#### `spechatch agents market search`
+
+Cerca per parola chiave nei marketplace configurati in agents.marketplaces (o nei repo --source).
+
+```bash
+spechatch agents market search <query> [--source SOURCE] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `query` | Parola chiave da cercare nei nomi e nelle descrizioni delle skill. |
+| `--source` `SOURCE` | Sovrascrive o specifica le sorgenti marketplace in cui cercare (ripetibile). |
+| `--json` | Emette output JSON. |
+
+#### `spechatch agents market update`
+
+Riscarica e riscansiona le skill di marketplace installate dalle rispettive sorgenti registrate.
+
+```bash
+spechatch agents market update [skill_name] [--force] [--sync] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `skill_name` | Nome opzionale di una singola skill installata da aggiornare (aggiorna tutte se omesso). |
+| `--force` | Ignora i blocchi della scansione di sicurezza pre-installazione. |
+| `--sync` | Risincronizza immediatamente le skill aggiornate su tutti i target IDE configurati. |
+| `--json` | Emette output JSON. |
+
+### `spechatch agents pull`
+
+Scarica un org agent pack versionato dal registro dell'Incubator.
+
+```bash
+spechatch agents pull <name> [--version VERSION] [--dest DEST] [--sync]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `name` | Nome dell'org pack da scaricare. |
+| `--version` `VERSION` | Versione specifica da scaricare (predefinito: ultima versione pubblicata). |
+| `--dest` `DEST` | Directory di destinazione opzionale (predefinito: .spechatch/packs/<name>). |
+| `--sync` | Compila/sincronizza immediatamente i target degli agenti dopo il download. |
+
+### `spechatch agents push`
+
+Pubblica un org agent pack versionato nel registro dell'Incubator (maintainer+).
+
+```bash
+spechatch agents push <name> [--version VERSION] [--dir PACK_DIR] [--description DESCRIPTION]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `name` | Nome del pack (rispetta ^[a-z0-9][a-z0-9_-]*$). |
+| `--version` `VERSION` | *(obbligatorio)* Versione SemVer per il pack pubblicato (es. 1.0.0). |
+| `--dir` `PACK_DIR` | Directory sorgente da impacchettare (predefinito: .spechatch/packs/<name>). |
+| `--description` `DESCRIPTION` | Breve descrizione opzionale dell'org pack. |
+
+### `spechatch agents registry`
+
+Elenca gli org agent pack pubblicati sul registro dell'Incubator.
+
+```bash
+spechatch agents registry [--all-versions]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--all-versions` | Mostra tutte le versioni pubblicate anziché solo l'ultima versione per pack. |
+
+### `spechatch agents remove`
+
+Disabilita una o più skill e regole incluse in spechatch.project.yml.
+
+```bash
+spechatch agents remove <NAME...>
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `NAME` | Nome/i di skill o rule pack da disabilitare. |
+
+### `spechatch agents sync`
+
+Renderizza e sincronizza le skill e le regole configurate.
+
+```bash
+spechatch agents sync [--dry-run] [--diff] [--force] [--targets TARGETS]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--dry-run` | Mostra le azioni pianificate senza modificare alcun file. |
+| `--diff` | Mostra i diff unificati senza modificare alcun file. |
+| `--force` | Sovrascrive i file non gestiti esistenti. |
+| `--targets` `TARGETS` | Override opzionale separato da virgole dei target IDE quando agents.compiler.enabled è true (es. cursor,claude). |
+
+**Esempi:**
+
+```bash
+# Ispeziona lo stato di sincronizzazione (synced, drifted, missing, unmanaged) per tutte le skill e regole configurate.
+spechatch agents list
+
+# Anteprima dei diff unificati per .agents/, .cursor/, .claude/, CLAUDE.md e AGENTS.md senza scrivere.
+spechatch agents sync --diff
+
+# Elenca tutte le Agent Skill (SKILL.md) pubblicate in un repository GitHub pubblico.
+spechatch agents market list anthropics/skills
+
+# Scansiona per sicurezza, installa una skill in .spechatch/packs/skills/ e sincronizza tutti gli IDE.
+spechatch agents market install anthropics/skills pdf --sync
+```
+
+**File rilevanti:**
+
+- `spechatch.project.yml` — Definisce agents.targets, agents.skills, agents.rule_packs e agents.marketplaces.
+- `.spechatch/packs/skills/` — Skill di marketplace di terze parti installate e manifest di provenienza.
+- `.agents/skills/` — Directory delle skill SDD di Antigravity.
+- `.cursor/rules/` — Mirror delle regole .mdc di Cursor.
+- `CLAUDE.md / AGENTS.md` — Istruzioni gestite consolidate per Claude Code e Codex.
+
+**Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
+
+**Vedi anche:** [`spechatch skills`](#spechatch-skills), [`spechatch rules`](#spechatch-rules), [`spechatch security`](#spechatch-security), [`spechatch mcp`](#spechatch-mcp)
+
+---
+
+## `spechatch approve`
+
+Registra un'approvazione immutabile di checkpoint umano per una fase della specifica (specify, clarify, plan, tasks o implement) sul server Incubator. Le approvazioni sono legate crittograficamente ai correnti content_hash e constitution_hash della spec e richiedono una API key umana quando SPECHATCH_AUTH_ENABLED=true.
+
+```bash
+spechatch approve <SPEC_ID...> [--phase {specify|clarify|plan|tasks|implement}] [--comment COMMENT]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `SPEC_ID` | Uno o più ID spec da approvare (separati da spazi o virgole). |
+| `--phase` `specify`/`clarify`/`plan`/`tasks`/`implement` | *(obbligatorio)* Fase del ciclo di vita SDD oggetto di approvazione. |
+| `--comment` `COMMENT` | Nota opzionale del revisore. |
+
+**Esempi:**
+
+```bash
+# Approva il piano tecnico per la spec 000012 sull'Incubator.
+spechatch approve 000012 --phase plan
+
+# Registra l'approvazione finale dell'implementazione con un commento di audit.
+spechatch approve 000012 --phase implement --comment "Verified tests and migrations"
+```
+
+**Codici di uscita:** `0` Checkpoint di approvazione registrato. · `1` Spec non trovata, Incubator non raggiungibile o 403 Forbidden (API key non umana).
+
+**Vedi anche:** [`spechatch revise`](#spechatch-revise), [`spechatch context`](#spechatch-context), [`spechatch verify`](#spechatch-verify)
+
+---
+
+## `spechatch bootstrap`
+
+Inizializza in modo idempotente i contatori monotonici degli ID del server Incubator (ID locale più alto + 1) e fa upsert di tutte le spec locali esistenti nel ledger live della roadmap di progetto. Eseguilo una volta quando colleghi un repository locale esistente a un server Incubator o dopo la creazione di ID locali offline.
+
+```bash
+spechatch bootstrap
+```
+
+**Esempi:**
+
+```bash
+# Inizializza i contatori e importa tutte le spec locali nel progetto Incubator corrispondente a spechatch.project.yml.
+spechatch bootstrap
+
+# Esegui il bootstrap usando un file di configurazione di progetto esplicito.
+spechatch --config custom.project.yml bootstrap
+```
+
+**File rilevanti:**
+
+- `spechatch.project.yml` — Slug del progetto e definizioni dei contatori.
+
+**Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
+
+**Vedi anche:** [`spechatch serve`](#spechatch-serve), [`spechatch roadmap`](#spechatch-roadmap), [`spechatch sync`](#spechatch-sync)
+
+---
+
+## `spechatch changelog`
+
+Genera un documento Markdown deterministico in formato Keep a Changelog (o JSON strutturato) direttamente dalle specifiche completate e versionate su disco. Le release sono ordinate per SemVer decrescente e raggruppate in Features (spec, epic), Bug Fixes (bugfix, hotfix) e Other.
+
+```bash
+spechatch changelog [--version VER] [--output PATH] [--include-unreleased] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--version` `VER` | Renderizza le note di rilascio per una singola versione SemVer (es. 0.39.0). |
+| `-o`, `--output` `PATH` | Scrive il Markdown renderizzato in PATH invece di stdout (es. CHANGELOG.md). |
+| `--include-unreleased` | Include le spec attive non completate in una sezione [Unreleased]. |
+| `--json` | Emette JSON strutturato anziché Markdown. |
+
+**Esempi:**
+
+```bash
+# Renderizza su stdout il changelog completo di tutte le versioni completate.
+spechatch changelog
+
+# Scrive il changelog deterministico in CHANGELOG.md usando fine riga UTF-8 LF.
+spechatch changelog -o CHANGELOG.md
+
+# Renderizza le note di rilascio per una singola versione SemVer (utile per GitHub Releases).
+spechatch changelog --version 0.39.0
+
+# Emette JSON strutturato includendo le spec attive non completate sotto unreleased.
+spechatch changelog --include-unreleased --json
+```
+
+**File rilevanti:**
+
+- `spechatch.project.yml` — Percorsi del progetto e definizioni degli stati.
+- `CHANGELOG.md` — Target tipico quando si passa -o / --output.
+
+**Codici di uscita:** `0` Changelog generato con successo. · `1` Errore di configurazione o la --version richiesta non ha spec completate.
+
+**Vedi anche:** [`spechatch roadmap`](#spechatch-roadmap), [`spechatch verify`](#spechatch-verify), [`spechatch new`](#spechatch-new)
+
+---
+
+## `spechatch ci`
+
+Genera un workflow GitHub Actions pronto all'uso (.github/workflows/spechatch-verify.yml) e produce report riepilogativi idempotenti in Markdown o JSON per le PR che mostrano spec toccate, avanzamento degli Acceptance Criteria (AC) e risultati di verifica/deriva.
+
+```bash
+spechatch ci <init|summary>
+```
+
+### `spechatch ci init`
+
+Genera .github/workflows/spechatch-verify.yml per la verifica e il commento delle PR.
+
+```bash
+spechatch ci init [--provider {github}] [--path PATH] [--branches CSV] [--python-version VER] [--no-remote] [--no-pr-comment] [--force] [--dry-run]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--provider` `github` | Template del provider CI (predefinito: github). |
+| `--path` `PATH` | Percorso del workflow di output (predefinito: .github/workflows/spechatch-verify.yml). |
+| `--branches` `CSV` | Branch trigger separati da virgole (predefinito: main,develop). |
+| `--python-version` `VER` | Versione di Python per setup-uv (predefinito: 3.11). |
+| `--no-remote` | Omette il collegamento opzionale --remote per il caricamento della salute dei test sull'Incubator. |
+| `--no-pr-comment` | Omette il passaggio di commento riepilogativo idempotente sulla PR e il permesso pull-requests: write. |
+| `--force` | Sovrascrive un file di workflow esistente. |
+| `--dry-run` | Stampa il workflow renderizzato su stdout senza scrivere su disco. |
+
+### `spechatch ci summary`
+
+Verifica le spec ed emette un riepilogo PR in Markdown o JSON (spec toccate, avanzamento AC, segnalazioni).
+
+```bash
+spechatch ci summary [--base REF] [--no-roadmap] [--markdown] [--json] [--output PATH]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--base` `REF` | Riferimento Git di base rispetto al quale calcolare i file modificati (es. origin/main). |
+| `--no-roadmap` | Salta la verifica di deriva di specs/ROADMAP.md. |
+| `--markdown` | Emette GitHub-Flavored Markdown con marker idempotente per commento PR (predefinito). |
+| `--json` | Emette JSON strutturato anziché Markdown. |
+| `-o`, `--output` `PATH` | Scrive il riepilogo renderizzato in PATH in aggiunta/invece di stdout. |
+
+**Esempi:**
+
+```bash
+# Genera .github/workflows/spechatch-verify.yml con commento PR e sincronizzazione Incubator opzionale.
+spechatch ci init
+
+# Anteprima di un workflow GitHub Actions standalone senza scrivere su disco.
+spechatch ci init --branches main --no-remote --dry-run
+
+# Verifica le spec rispetto a origin/main e scrive un commento riepilogativo PR idempotente.
+spechatch ci summary --base origin/main --markdown -o spechatch-pr-summary.md
+
+# Emette JSON strutturato con spec toccate, conteggi AC e segnalazioni di verifica.
+spechatch ci summary --json
+```
+
+**File rilevanti:**
+
+- `.github/workflows/spechatch-verify.yml` — Workflow GitHub Actions generato per impostazione predefinita.
+- `spechatch.project.yml` — Percorsi del progetto, test runner e modalità di verifica.
+
+**Codici di uscita:** `0` Workflow generato o riepilogo di verifica CI superato. · `1` Il workflow esiste già (senza --force) oppure verifica strict fallita.
+
+**Vedi anche:** [`spechatch verify`](#spechatch-verify), [`spechatch test`](#spechatch-test), [`spechatch install-hooks`](#spechatch-install-hooks), [`spechatch doctor`](#spechatch-doctor)
+
+---
+
+## `spechatch claim`
+
+Acquisisce, rinnova o rilascia un lease TTL consultivo soft su una specifica nell'Incubator affinché sviluppatori o agenti AI in parallelo non prendano in carico contemporaneamente la stessa spec. I lease scaduti si rilasciano automaticamente.
+
+```bash
+spechatch claim <SPEC_ID...> [--ttl TTL] [--force] [--release]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `SPEC_ID` | Uno o più ID spec su cui fare claim o release (separati da spazi o virgole). |
+| `--ttl` `TTL` | TTL del lease in secondi (predefinito 1800). |
+| `--force` | Sovrascrive un lease attivo esistente. |
+| `--release` | Rilascia il lease attivo su questa spec. |
+
+**Esempi:**
+
+```bash
+# Acquisisce o rinnova un lease consultivo di 60 minuti sulla spec 000015.
+spechatch claim 000015 --ttl 3600
+
+# Rilascia esplicitamente il tuo lease attivo sulla spec 000015.
+spechatch claim 000015 --release
+```
+
+**Codici di uscita:** `0` Lease acquisito, rinnovato o rilasciato. · `1` Spec già in lease da un altro attore (usa --force per subentrare) oppure Incubator non raggiungibile.
+
+**Vedi anche:** [`spechatch context`](#spechatch-context), [`spechatch epic`](#spechatch-epic), [`spechatch step`](#spechatch-step)
+
+---
+
+## `spechatch clarify`
+
+Analizza una specifica alla ricerca di ambiguità (fase SDD Clarify — elimina la tassa di ambiguità): individua marker numerati [NEEDS CLARIFICATION], segnaposto TBD/TODO, Acceptance Criteria GIVEN/WHEN/THEN mancanti o vaghi e sezioni Out of Scope mancanti. Supporta la risoluzione interattiva (--interactive) o scriptata (--answer N=TEXT) con registro Q&A datato ## Clarifications e transizione protetta a status: clarified (--mark-clarified).
+
+```bash
+spechatch clarify <SPEC_ID...> [--interactive] [--answer N=TEXT] [--mark-clarified] [--remote] [--local] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `SPEC_ID` | Uno o più ID di specifica target (separati da spazi o virgole, es. 000052 BUG-0001). |
+| `--interactive` | Chiede interattivamente di risolvere ciascun marker [NEEDS CLARIFICATION]. |
+| `--answer` `N=TEXT` | Risolve il marker #N in modo non interattivo (ripetibile, es. --answer 1='30m TTL'). |
+| `--mark-clarified` | Imposta lo status del frontmatter su 'clarified' e sincronizza ROADMAP.md quando restano 0 ambiguità bloccanti. |
+| `--remote` | Fa upsert della spec chiarita sul ledger dell'Incubator. |
+| `--local` | Mantiene locale la transizione di stato anche quando SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
+| `--json` | Emette il report clarify in JSON leggibile da macchina. |
+
+**Esempi:**
+
+```bash
+# Analizza la spec 000052 per ambiguità irrisolte, AC vaghi e sezioni mancanti.
+spechatch clarify 000052
+
+# Risolve interattivamente ogni marker [NEEDS CLARIFICATION] e promuove a clarified.
+spechatch clarify 000052 --interactive --mark-clarified
+
+# Risolve il marker #1 in modo non interattivo, registra Q&A, passa a clarified e sincronizza la roadmap.
+spechatch clarify 000052 --answer 1='Use 30m TTL' --mark-clarified
+
+# Emette l'output JSON strutturato dell'audit clarify per CI o agenti AI.
+spechatch clarify 000052 --json
+```
+
+**File rilevanti:**
+
+- `specs/<id>-<slug>/specification.md` — Specifica principale analizzata e aggiornata.
+- `specs/ROADMAP.md` — Sincronizzata quando --mark-clarified aggiorna lo stato.
+
+**Codici di uscita:** `0` La specifica ha 0 ambiguità bloccanti ed è pronta per clarified. · `1` Restano ambiguità bloccanti, ID spec/marker non valido o errore di configurazione.
+
+**Vedi anche:** [`spechatch new`](#spechatch-new), [`spechatch test`](#spechatch-test), [`spechatch verify`](#spechatch-verify), [`spechatch approve`](#spechatch-approve)
+
+---
+
+## `spechatch completion`
+
+Genera o installa script nativi di completamento automatico della shell a zero dipendenze per zsh, bash o fish, derivati direttamente dal parser CLI live. Gli script completano tutti i comandi principali, i sottocomandi annidati, i flag di opzione, le scelte di valori (--lang, --phase, --transport, man <command>, new <kind>), i percorsi file/directory e gli ID attivi di spec/epic da specs/ con risposta istantanea al Tab.
+
+```bash
+spechatch completion <shell> [--install] [--dir PATH]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `shell` (`zsh`, `bash`, `fish`, `powershell`) | Shell target (zsh, bash o fish). |
+| `--install` | Installa lo script di completamento nella directory di completamento utente della shell. |
+| `--dir` `PATH` | Directory di destinazione personalizzata per --install. |
+
+**Esempi:**
+
+```bash
+# Attiva dinamicamente i completamenti zsh nella shell corrente (aggiungi a ~/.zshrc).
+eval "$(spechatch completion zsh)"
+
+# Installa _spechatch in ~/.zsh/completions/ per il caricamento automatico tramite fpath.
+spechatch completion zsh --install
+
+# Installa i completamenti bash in ~/.local/share/bash-completion/completions/spechatch.
+spechatch completion bash --install
+
+# Installa i completamenti fish in ~/.config/fish/completions/spechatch.fish.
+spechatch completion fish --install
+```
+
+**File rilevanti:**
+
+- `~/.zsh/completions/_spechatch` — Destinazione predefinita di installazione del completamento zsh.
+- `~/.local/share/bash-completion/completions/spechatch` — Destinazione predefinita di installazione del completamento bash.
+- `~/.config/fish/completions/spechatch.fish` — Destinazione predefinita di installazione del completamento fish.
+
+**Codici di uscita:** `0` Script di completamento stampato o installato con successo. · `1` Shell non supportata o errore di scrittura su filesystem durante --install.
+
+**Vedi anche:** [`spechatch man`](#spechatch-man), [`spechatch create`](#spechatch-create)
+
+---
+
+## `spechatch config`
+
+Ispeziona, valida e modifica spechatch.project.yml in sicurezza dalla CLI senza modificare YAML a mano. Supporta query con dot-path (show, get, path), modifiche validate dallo schema (set, add, remove, unset) con --dry-run e --json e rilevamento rigoroso di chiavi sconosciute (validate).
+
+```bash
+spechatch config <add|get|path|remove|set|show|unset|validate>
+```
+
+### `spechatch config add`
+
+Aggiunge in modo idempotente valori univoci a una chiave di tipo lista in spechatch.project.yml.
+
+```bash
+spechatch config add <key> <values...> [--dry-run] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `key` | Chiave dot-path di tipo lista (es. agents.targets). |
+| `values` | Uno o più valori da aggiungere. |
+| `--dry-run` | Valida senza scrivere su disco. |
+| `--json` | Emette output JSON. |
+
+### `spechatch config get`
+
+Legge un singolo valore dot-path da spechatch.project.yml.
+
+```bash
+spechatch config get <key> [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `key` | Chiave dot-path (es. locale, agents.compiler.enabled). |
+| `--json` | Emette output JSON. |
+
+### `spechatch config path`
+
+Stampa il percorso risolto di spechatch.project.yml.
+
+```bash
+spechatch config path
+```
+
+### `spechatch config remove`
+
+Rimuove valori da una chiave di tipo lista in spechatch.project.yml.
+
+```bash
+spechatch config remove <key> <values...> [--dry-run] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `key` | Chiave dot-path di tipo lista (es. agents.targets). |
+| `values` | Uno o più valori da rimuovere. |
+| `--dry-run` | Valida senza scrivere su disco. |
+| `--json` | Emette output JSON. |
+
+### `spechatch config set`
+
+Valida e imposta una chiave dot-path in spechatch.project.yml.
+
+```bash
+spechatch config set <key> <value> [--dry-run] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `key` | Chiave dot-path (es. agents.compiler.enabled, mode). |
+| `value` | Nuovo valore (coercizione YAML/JSON applicata in base al tipo di schema). |
+| `--dry-run` | Valida senza scrivere su disco. |
+| `--json` | Emette output JSON. |
+
+### `spechatch config show`
+
+Visualizza la configurazione validata di spechatch.project.yml (o un sottoalbero).
+
+```bash
+spechatch config show [--section PATH] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--section` `PATH` | Sottoalbero dot-path opzionale da visualizzare (es. agents.compiler, tests). |
+| `--json` | Emette output JSON. |
+
+### `spechatch config unset`
+
+Rimuove una voce di mappa dinamica o ripristina un campo opzionale al suo valore predefinito nello schema.
+
+```bash
+spechatch config unset <key> [--dry-run] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `key` | Chiave dot-path (es. tests.runners.pytest, secret_prefix). |
+| `--dry-run` | Valida senza scrivere su disco. |
+| `--json` | Emette output JSON. |
+
+### `spechatch config validate`
+
+Valida spechatch.project.yml rispetto allo schema ProjectConfig e segnala chiavi sconosciute.
+
+```bash
+spechatch config validate [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--json` | Emette output JSON. |
+
+**Esempi:**
+
+```bash
+# Mostra solo il sottoalbero di configurazione agents.compiler come YAML.
+spechatch config show --section agents.compiler
+
+# Abilita il Compilatore universale di agenti e valida spechatch.project.yml prima di scrivere.
+spechatch config set agents.compiler.enabled true
+
+# Aggiunge in modo idempotente nuovi target IDE a agents.targets.
+spechatch config add agents.targets windsurf cline
+
+# Valida spechatch.project.yml rispetto a ProjectConfig e segnala eventuali chiavi sconosciute o refusi.
+spechatch config validate
+```
+
+**File rilevanti:**
+
+- `spechatch.project.yml` — Manifest di configurazione del progetto (sovrascrivibile tramite --config o SPECHATCH_CONFIG).
+
+**Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
+
+**Vedi anche:** [`spechatch init`](#spechatch-init), [`spechatch doctor`](#spechatch-doctor), [`spechatch secret`](#spechatch-secret)
+
+---
+
+## `spechatch constitute`
+
+Genera un file constitution.md iniziale di Fase 0 in paths.constitution_file (predefinito specs/constitution.md) basato su spechatch.project.yml, su una scansione opzionale del repository e sul locale BCP 47 attivo. Risolve i template nell'ordine: --template > .spechatch/templates/constitution.md > renderer localizzato integrato.
+
+```bash
+spechatch constitute [--scan] [--template TEMPLATE] [--force]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--scan` | Scansiona il repository per pre-popolare i dettagli dello stack tecnologico in constitution.md. |
+| `--template` `TEMPLATE` | Percorso opzionale di un file template Markdown personalizzato per la constitution. |
+| `--force` | Sovrascrive un file constitution esistente. |
+
+**Esempi:**
+
+```bash
+# Scansiona linguaggi, framework e package manager del repo e scrive specs/constitution.md.
+spechatch constitute --scan
+
+# Rigenera specs/constitution.md usando il template iniziale italiano (it-IT).
+spechatch --lang it-IT constitute --force
+
+# Renderizza constitution.md da un template Markdown personalizzato con token {{project}}.
+spechatch constitute --template templates/custom-constitution.md --force
+```
+
+**File rilevanti:**
+
+- `specs/constitution.md` — Output predefinito della constitution ingegneristica di Fase 0.
+- `.spechatch/templates/constitution.md` — Override opzionale della constitution locale al progetto.
+
+**Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
+
+**Vedi anche:** [`spechatch init`](#spechatch-init), [`spechatch new`](#spechatch-new), [`spechatch create`](#spechatch-create)
+
+---
+
+## `spechatch context`
+
+Recupera il contesto strutturato di orientamento del progetto dal server Incubator, incluse spec attive, lease TTL attivi, spec in regressione, avanzamento dell'epic padre, spec upstream depends_on, spec sorelle attive e hash SHA-256 del file locale constitution.md.
+
+```bash
+spechatch context [--spec SPEC_ID] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--spec` `SPEC_ID` | ID opzionale della spec su cui focalizzarsi. |
+| `--json` | Emette output JSON. |
+
+**Esempi:**
+
+```bash
+# Mostra spec attive di progetto, lease attivi ed eventuali spec in regressione.
+spechatch context
+
+# Emette contesto di orientamento leggibile da macchina focalizzato sulla spec 000018.
+spechatch context --spec 000018 --json
+```
+
+**Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
+
+**Vedi anche:** [`spechatch epic`](#spechatch-epic), [`spechatch claim`](#spechatch-claim), [`spechatch mcp`](#spechatch-mcp)
+
+---
+
+## `spechatch create`
+
+Genera documenti di progetto di alto livello e strumenti per sviluppatori al di fuori delle singole spec, inclusi blueprint architetturali ('create blueprint') e blocchi di scorciatoie Makefile sh-* privi di collisioni ('create makefile'). Funziona anche prima di 'spechatch init'.
+
+```bash
+spechatch create <blueprint|justfile|makefile>
+```
+
+### `spechatch create blueprint`
+
+Crea un file Markdown di blueprint da un template integrato o personalizzato.
+
+```bash
+spechatch create blueprint [--name NAME] [--template TEMPLATE] [--output OUTPUT] [--force]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--name` `NAME` | *(obbligatorio)* Titolo/nome del blueprint. |
+| `--template` `TEMPLATE` | Percorso opzionale di un file template Markdown personalizzato. |
+| `--output` `OUTPUT` | Percorso opzionale del file di output (predefinito <slug>-blueprint.md). |
+| `--force` | Sovrascrive un file blueprint esistente. |
+
+### `spechatch create justfile`
+
+Genera o accoda un justfile multipiattaforma con ricette spechatch sh-*.
+
+```bash
+spechatch create justfile [--dir PATH] [--output PATH] [--runner CMD] [--local-only] [--append] [--force] [--dry-run]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--dir` `PATH` | Directory di destinazione in cui creare il justfile (predefinito: root del progetto). |
+| `--output` `PATH` | Nome o percorso del file di output (predefinito: justfile dentro --dir). |
+| `--runner` `CMD` | Sovrascrive il prefisso del comando spechatch (rileva automaticamente 'uv run spechatch' o 'spechatch'). |
+| `--local-only` | Include solo le ricette Local SDD standalone (omette le ricette Incubator). |
+| `--append` | Accoda o aggiorna in modo non distruttivo il blocco gestito spechatch in un justfile esistente. |
+| `--force` | Sovrascrive completamente un justfile esistente. |
+| `--dry-run` | Anteprima del justfile renderizzato senza scrivere su disco. |
+
+### `spechatch create makefile`
+
+Genera o accoda un Makefile con scorciatoie rapide spechatch sh-*.
+
+```bash
+spechatch create makefile [--dir PATH] [--output PATH] [--runner CMD] [--local-only] [--append] [--force]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--dir` `PATH` | Directory di destinazione in cui creare il Makefile (predefinito: root del progetto). |
+| `--output` `PATH` | Nome o percorso del file di output (predefinito: Makefile dentro --dir). |
+| `--runner` `CMD` | Sovrascrive il prefisso del comando spechatch (rileva automaticamente 'uv run spechatch' o 'spechatch'). |
+| `--local-only` | Include solo le scorciatoie Local SDD standalone (omette i target Incubator). |
+| `--append` | Accoda o aggiorna in modo non distruttivo il blocco gestito spechatch in un Makefile esistente. |
+| `--force` | Sovrascrive completamente un Makefile esistente. |
+
+**Esempi:**
+
+```bash
+# Genera payments-platform-blueprint.md nel locale attivo.
+spechatch create blueprint --name "Payments Platform"
+
+# Accoda o aggiorna in modo idempotente le scorciatoie gestite sh-* di spechatch nel Makefile esistente.
+spechatch create makefile --append
+
+# Crea makefiles/Makefile solo con le scorciatoie Local SDD standalone.
+spechatch create makefile --dir makefiles --local-only
+```
+
+**File rilevanti:**
+
+- `.spechatch/templates/blueprint.md` — Override opzionale del template blueprint locale al progetto.
+- `Makefile` — Target predefinito per 'spechatch create makefile'.
+
+**Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
+
+**Vedi anche:** [`spechatch init`](#spechatch-init), [`spechatch constitute`](#spechatch-constitute), [`spechatch new`](#spechatch-new)
+
+---
+
+## `spechatch doctor`
+
+Esegue un audit diagnostico di sola lettura con un solo comando su questo workspace spechatch. Controlla la validità di spechatch.project.yml, la presenza di constitution.md, la verifica di spec e roadmap, lo stato dell'hook git pre-commit gestito, la deriva di sincronizzazione di skill/regole degli agenti, i permessi dei file segreti (0600) e il riepilogo d'ambiente (senza mai stampare i valori dei segreti), i completamenti shell e le pagine man installate, nonché la salute HTTP/DB live dell'Incubator.
+
+```bash
+spechatch doctor [--skip-remote] [--timeout TIMEOUT] [--strict] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--skip-remote` | Salta il controllo HTTP/DB dell'Incubator (per workspace offline). |
+| `--timeout` `TIMEOUT` | Timeout HTTP in secondi per il controllo dell'Incubator (predefinito: 5.0). |
+| `--strict` | Tratta i warning come errori (codice di uscita 1). |
+| `--json` | Stampa il report diagnostico come JSON leggibile da macchina. |
+
+**Esempi:**
+
+```bash
+# Esegue tutti gli 8 controlli diagnostici del workspace e stampa suggerimenti operativi per eventuali warning.
+spechatch doctor
+
+# Esegue diagnostica locale offline ed emette un report JSON leggibile da macchina.
+spechatch doctor --skip-remote --json
+
+# Fallisce con codice di uscita 1 su qualsiasi warning oltre che sugli errori (ideale per controlli CI).
+spechatch doctor --strict
+```
+
+**Codici di uscita:** `0` Nessun errore rilevato (e nessun warning quando --strict è impostato). · `1` Uno o più errori rilevati (o warning quando --strict è impostato).
+
+**Vedi anche:** [`spechatch verify`](#spechatch-verify), [`spechatch healthcheck`](#spechatch-healthcheck), [`spechatch agents`](#spechatch-agents), [`spechatch install-hooks`](#spechatch-install-hooks)
+
+---
+
+## `spechatch epic`
+
+Ispeziona iniziative Epic multi-spec tracciate nell'Incubator. Mostra l'avanzamento aggregato calcolato dinamicamente (done/total, active, ready, blocked, derived_status) ed elenca le spec figlie sbloccate e senza lease pronte per l'assegnazione in parallelo.
+
+```bash
+spechatch epic <next|status>
+```
+
+### `spechatch epic next`
+
+Elenca le spec figlie sbloccate e senza lease pronte per il prossimo passo.
+
+```bash
+spechatch epic next <epic_id>
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `epic_id` | ID dell'epic (es. E-0001). |
+
+### `spechatch epic status`
+
+Mostra il riepilogo dinamico dell'avanzamento per un epic.
+
+```bash
+spechatch epic status <epic_id>
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `epic_id` | ID dell'epic (es. E-0001). |
+
+**Esempi:**
+
+```bash
+# Mostra l'avanzamento aggregato e lo stato derivato per l'epic E-0001.
+spechatch epic status E-0001
+
+# Elenca le spec figlie le cui dipendenze upstream depends_on sono completate e senza lease attivo.
+spechatch epic next E-0001
+```
+
+**Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
+
+**Vedi anche:** [`spechatch context`](#spechatch-context), [`spechatch claim`](#spechatch-claim), [`spechatch new`](#spechatch-new)
+
+---
+
+## `spechatch healthcheck`
+
+Verifica disponibilità del server Incubator, versione, modalità di autenticazione e latenza live del database (eseguendo SELECT 1 tramite GET /api/spechatch/v1/health). Funziona con 'spechatch serve' locale, container Docker e deployment remoti. Passa --db per fare ping diretto su SPECHATCH_DATABASE_URL senza un server in esecuzione (ideale per risvegliare database Neon in scale-to-zero).
+
+```bash
+spechatch healthcheck [--db] [--timeout TIMEOUT] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--db` | Esegue un ping diretto su SPECHATCH_DATABASE_URL (SELECT 1) senza richiedere un server in esecuzione. |
+| `--timeout` `TIMEOUT` | Timeout della richiesta HTTP in secondi (predefinito: 15.0 per risvegli DB scale-to-zero). |
+| `--json` | Stampa i risultati dell'healthcheck come JSON leggibile da macchina. |
+
+**Esempi:**
+
+```bash
+# Verifica il server Incubator in esecuzione e il relativo database su SPECHATCH_URL.
+spechatch healthcheck
+
+# Esegue ping diretto su SPECHATCH_DATABASE_URL (SELECT 1) ed emette metriche di latenza in JSON.
+spechatch healthcheck --db --json
+
+# Consente fino a 30 secondi per il risveglio di un database serverless in sospensione.
+spechatch healthcheck --timeout 30
+```
+
+**Codici di uscita:** `0` Server e database (o ping diretto del database) hanno risposto in stato healthy. · `1` Server non raggiungibile, database degradato (HTTP 503) o extra [incubator] mancante per --db.
+
+**Vedi anche:** [`spechatch ping`](#spechatch-ping), [`spechatch serve`](#spechatch-serve), [`spechatch admin`](#spechatch-admin)
+
+---
+
+## `spechatch incubator`
+
+Genera file di deployment Docker basati su PyPI (init) e gestisce utenti Incubator, API key, progetti, appartenenze RBAC per progetto e log di audit via HTTP (user, key, project, member, audit).
+
+```bash
+spechatch incubator <audit|init|key|member|project|user>
+```
+
+### `spechatch incubator audit`
+
+Visualizza gli eventi recenti di audit autenticazione e amministrazione dell'Incubator (superuser).
+
+```bash
+spechatch incubator audit [--limit LIMIT] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--limit` `LIMIT` | Numero massimo di eventi di audit da recuperare (predefinito: 50). |
+| `--json` | Emette output JSON. |
+
+### `spechatch incubator init`
+
+Genera un Dockerfile basato su PyPI e un .dockerignore per l'auto-hosting dell'Incubator.
+
+```bash
+spechatch incubator init [--path DIR] [--filename NAME] [--version VER] [--force]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--path` `DIR` | Directory di destinazione per i file Docker generati (predefinito: directory di lavoro corrente). |
+| `--filename` `NAME` | Nome del Dockerfile da creare (predefinito: Dockerfile; es. Dockerfile.spechatch). |
+| `--version` `VER` | Fissa la versione PyPI di spechatch nel Dockerfile (predefinito: versione installata; oppure 'latest'). |
+| `--force` | Sovrascrive Dockerfile e .dockerignore esistenti se presenti. |
+
+### `spechatch incubator key`
+
+Gestisce le API key dell'Incubator (shk_*).
+
+```bash
+spechatch incubator key <create|list|revoke>
+```
+
+#### `spechatch incubator key create`
+
+Genera una nuova API key (mostrata una sola volta).
+
+```bash
+spechatch incubator key create <user> [--name NAME] [--actor-type {human|agent|ci}] [--scopes SCOPES] [--expires-days EXPIRES_DAYS] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `user` | ID utente (usr_*) o username. |
+| `--name` `NAME` | *(obbligatorio)* Etichetta descrittiva per la API key. |
+| `--actor-type` `human`/`agent`/`ci` | Tipo di attore (predefinito: human; le approvazioni richiedono human). |
+| `--scopes` `SCOPES` | Sottoinsieme opzionale di scope separati da virgole (es. projects:create). |
+| `--expires-days` `EXPIRES_DAYS` | Scadenza opzionale della chiave in giorni (1-365). |
+| `--json` | Emette output JSON. |
+
+#### `spechatch incubator key list`
+
+Elenca le API key di un utente.
+
+```bash
+spechatch incubator key list <user> [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `user` | ID utente (usr_*) o username. |
+| `--json` | Emette output JSON. |
+
+#### `spechatch incubator key revoke`
+
+Revoca immediatamente una API key.
+
+```bash
+spechatch incubator key revoke <key_id>
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `key_id` | ID della API key (key_*). |
+
+### `spechatch incubator member`
+
+Gestisce le appartenenze RBAC per progetto (maintainer+/owner/superuser).
+
+```bash
+spechatch incubator member <add|list|remove>
+```
+
+#### `spechatch incubator member add`
+
+Assegna o aggiorna il ruolo di un utente su un progetto.
+
+```bash
+spechatch incubator member add <project> <user> [--role {owner|maintainer|developer|viewer}] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `project` | Slug del progetto. |
+| `user` | ID utente (usr_*) o username. |
+| `--role` `owner`/`maintainer`/`developer`/`viewer` | *(obbligatorio)* Ruolo a livello di progetto da concedere. |
+| `--json` | Emette output JSON. |
+
+#### `spechatch incubator member list`
+
+Elenca i membri di un progetto.
+
+```bash
+spechatch incubator member list <project> [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `project` | Slug del progetto. |
+| `--json` | Emette output JSON. |
+
+#### `spechatch incubator member remove`
+
+Rimuove un utente da un progetto.
+
+```bash
+spechatch incubator member remove <project> <user>
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `project` | Slug del progetto. |
+| `user` | ID utente (usr_*) o username. |
+
+### `spechatch incubator project`
+
+Gestisce i progetti dell'Incubator.
+
+```bash
+spechatch incubator project <activate|create|deactivate|list|show|update>
+```
+
+#### `spechatch incubator project activate`
+
+Riattiva un progetto archiviato (owner/superuser).
+
+```bash
+spechatch incubator project activate <slug> [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `slug` | Slug del progetto. |
+| `--json` | Emette output JSON. |
+
+#### `spechatch incubator project create`
+
+Crea un nuovo progetto (superuser).
+
+```bash
+spechatch incubator project create <slug> [--name NAME] [--description DESCRIPTION] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `slug` | Slug univoco minuscolo del progetto (es. my-app). |
+| `--name` `NAME` | Nome visualizzato (predefinito: slug). |
+| `--description` `DESCRIPTION` | Descrizione opzionale del progetto. |
+| `--json` | Emette output JSON. |
+
+#### `spechatch incubator project deactivate`
+
+Disattiva/archivia un progetto (owner/superuser).
+
+```bash
+spechatch incubator project deactivate <slug> [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `slug` | Slug del progetto. |
+| `--json` | Emette output JSON. |
+
+#### `spechatch incubator project list`
+
+Elenca i progetti accessibili.
+
+```bash
+spechatch incubator project list [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--json` | Emette output JSON. |
+
+#### `spechatch incubator project show`
+
+Mostra i dettagli di un progetto.
+
+```bash
+spechatch incubator project show <slug> [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `slug` | Slug del progetto. |
+| `--json` | Emette output JSON. |
+
+#### `spechatch incubator project update`
+
+Aggiorna nome, descrizione o stato di un progetto (owner/superuser).
+
+```bash
+spechatch incubator project update <slug> [--name NAME] [--description DESCRIPTION] [--active] [--inactive] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `slug` | Slug del progetto. |
+| `--name` `NAME` | Nome visualizzato aggiornato. |
+| `--description` `DESCRIPTION` | Descrizione aggiornata. |
+| `--active` | Contrassegna il progetto come attivo. |
+| `--inactive` | Contrassegna il progetto come inattivo. |
+| `--json` | Emette output JSON. |
+
+### `spechatch incubator user`
+
+Gestisce gli account utente dell'Incubator (superuser).
+
+```bash
+spechatch incubator user <activate|create|deactivate|list|update>
+```
+
+#### `spechatch incubator user activate`
+
+Attiva un account utente disattivato.
+
+```bash
+spechatch incubator user activate <user> [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `user` | ID utente (usr_*) o username. |
+| `--json` | Emette output JSON. |
+
+#### `spechatch incubator user create`
+
+Crea un nuovo account utente.
+
+```bash
+spechatch incubator user create <username> [--full-name FULL_NAME] [--role {member|superuser}] [--password PASSWORD] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `username` | Username univoco. |
+| `--full-name` `FULL_NAME` | Nome visualizzato opzionale. |
+| `--role` `member`/`superuser` | Ruolo utente globale (predefinito: member). |
+| `--password` `PASSWORD` | Password iniziale (richiesta in modo sicuro tramite getpass se omessa). |
+| `--json` | Emette output JSON. |
+
+#### `spechatch incubator user deactivate`
+
+Disattiva un account utente (blocca la disattivazione dell'ultimo superuser attivo).
+
+```bash
+spechatch incubator user deactivate <user> [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `user` | ID utente (usr_*) o username. |
+| `--json` | Emette output JSON. |
+
+#### `spechatch incubator user list`
+
+Elenca tutti gli account utente.
+
+```bash
+spechatch incubator user list [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--json` | Emette output JSON. |
+
+#### `spechatch incubator user update`
+
+Aggiorna profilo, ruolo o stato di un utente.
+
+```bash
+spechatch incubator user update <user> [--full-name FULL_NAME] [--role {member|superuser}] [--active] [--inactive] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `user` | ID utente (usr_*) o username. |
+| `--full-name` `FULL_NAME` | Nome visualizzato aggiornato. |
+| `--role` `member`/`superuser` | Ruolo globale aggiornato. |
+| `--active` | Contrassegna l'utente come attivo. |
+| `--inactive` | Contrassegna l'utente come inattivo. |
+| `--json` | Emette output JSON. |
+
+**Esempi:**
+
+```bash
+# Genera Dockerfile.spechatch accanto a un Dockerfile di progetto esistente.
+spechatch incubator init --filename Dockerfile.spechatch
+
+# Crea un nuovo account utente Incubator (solo superuser).
+spechatch incubator user create alice --role member
+
+# Genera una API key una tantum shk_* per alice.
+spechatch incubator key create alice --name laptop --actor-type human
+
+# Crea un nuovo progetto sull'Incubator (solo superuser).
+spechatch incubator project create billing --name 'Billing API'
+
+# Assegna ad alice il ruolo developer sul progetto billing.
+spechatch incubator member add billing alice --role developer
+
+# Ispeziona i 25 eventi più recenti di audit auth/admin (solo superuser).
+spechatch incubator audit --limit 25
+```
+
+**File rilevanti:**
+
+- `Dockerfile` — Immagine container non-root basata su PyPI generata da `incubator init`.
+- `.dockerignore` — Esclude VCS, virtualenv e segreti locali .env dalle build.
+
+**Codici di uscita:** `0` Operazione riuscita. · `1` Permesso negato (403), conflitto (409), argomenti non validi o server non raggiungibile.
+
+**Vedi anche:** [`spechatch serve`](#spechatch-serve), [`spechatch admin`](#spechatch-admin), [`spechatch healthcheck`](#spechatch-healthcheck)
+
+---
+
+## `spechatch init`
+
+Genera spechatch.project.yml nella root del repository con percorsi, tipi di spec, contatori monotonici, locale BCP 47 predefinito, stati, target agenti e, facoltativamente, test runner ed entrypoint Makefile rilevati automaticamente.
+
+```bash
+spechatch init [--scan] [--force] [--project PROJECT] [--lang INIT_LANG] [--auto-packs] [--packs NAMES]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--scan` | Scansiona il repository per pre-popolare metadati di progetto, runner ed entrypoint. |
+| `--force` | Sovrascrive uno spechatch.project.yml esistente. |
+| `--project` `PROJECT` | Slug esplicito del progetto (predefinito: nome rilevato o nome directory). |
+| `--lang` `INIT_LANG` | Locale predefinito del progetto scritto in spechatch.project.yml (en-US, es-ES, it-IT, fr-FR, de-DE). |
+| `--auto-packs` | Abilita automaticamente i rule pack Tier 2 rilevati dallo stack (da usare con --scan). |
+| `--packs` `NAMES` | Skill o rule pack inclusi, separati da virgole, da abilitare in spechatch.project.yml. |
+
+**Esempi:**
+
+```bash
+# Scansiona il repository per linguaggi, target Makefile e test runner per pre-popolare la configurazione.
+spechatch init --scan
+
+# Crea spechatch.project.yml con slug 'acme-api' e template in italiano (it-IT).
+spechatch init --project acme-api --lang it-IT
+```
+
+**File rilevanti:**
+
+- `spechatch.project.yml` — File principale di configurazione del repository.
+
+**Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
+
+**Vedi anche:** [`spechatch constitute`](#spechatch-constitute), [`spechatch agents`](#spechatch-agents), [`spechatch create`](#spechatch-create)
+
+---
+
+## `spechatch inspect`
+
+Ispeziona una o tutte le specifiche per verificare la conformità strutturale rispetto ai template configurati (rispettando prima gli override personalizzati in paths.templates_dir, poi i template localizzati integrati). Verifica gli artefatti fratelli richiesti, le chiavi del frontmatter, i titoli delle sezioni H2 (normalizzando la numerazione opzionale) e il testo boilerplate del template non compilato.
+
+```bash
+spechatch inspect [SPEC_ID] [--kind KIND] [--active-only] [--strict] [--lang LANG] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `SPEC_ID` | ID spec opzionale/i da ispezionare (separati da spazi o virgole). Ispeziona tutto se omesso. |
+| `--kind` `KIND` | Filtra l'ispezione a un tipo specifico di spec (es. spec, bugfix, hotfix, epic). |
+| `--active-only` | Salta le spec terminali/chiuse (done, archived, rejected, deprecated). |
+| `--strict` | Tratta i warning (come segnaposto del template non compilati) come errori. |
+| `--lang` `LANG` | Sovrascrive il locale del template per l'ispezione (es. en-US, it-IT, es-ES, fr-FR, de-DE). |
+| `--json` | Emette il report di conformità del template in JSON leggibile da macchina. |
+
+**Esempi:**
+
+```bash
+# Ispeziona la spec 000055 rispetto al suo template configurato.
+spechatch inspect 000055
+
+# Ispeziona tutte le spec non chiuse e fallisce su warning come segnaposto non compilati.
+spechatch inspect --active-only --strict
+
+# Ispeziona tutte le spec bugfix ed emette output JSON strutturato di conformità.
+spechatch inspect --kind bugfix --json
+```
+
+**File rilevanti:**
+
+- `.spechatch/templates/` — Override opzionali dei template di progetto verificati prima di quelli integrati.
+- `specs/` — File di specifica controllati per la conformità al template.
+
+**Codici di uscita:** `0` Tutte le spec ispezionate sono conformi ai rispettivi template configurati. · `1` Una o più spec presentano errori di conformità al template, oppure ID spec sconosciuto.
+
+**Vedi anche:** [`spechatch clarify`](#spechatch-clarify), [`spechatch verify`](#spechatch-verify), [`spechatch new`](#spechatch-new), [`spechatch doctor`](#spechatch-doctor)
+
+---
+
+## `spechatch install-hooks`
+
+Installa o disinstalla uno shim gestito .git/hooks/pre-commit (supporta sia repository standard sia git worktree) che esegue 'spechatch verify --staged' prima di ogni commit.
+
+```bash
+spechatch install-hooks [--force] [--uninstall]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--force` | Sovrascrive un hook pre-commit non gestito esistente. |
+| `--uninstall` | Rimuove l'hook pre-commit gestito. |
+
+**Esempi:**
+
+```bash
+# Installa l'hook pre-commit di verifica gestito.
+spechatch install-hooks
+
+# Rimuove in modo pulito l'hook pre-commit gestito.
+spechatch install-hooks --uninstall
+```
+
+**File rilevanti:**
+
+- `.git/hooks/pre-commit` — Script hook pre-commit gestito.
+
+**Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
+
+**Vedi anche:** [`spechatch verify`](#spechatch-verify), [`spechatch test`](#spechatch-test)
+
+---
+
+## `spechatch man`
+
+Renderizza, visualizza, installa o esporta dinamicamente pagine di manuale Unix roff/troff (spechatch(1) e spechatch-<command>(1)) o GitHub-Flavored Markdown (--markdown) derivati direttamente dal parser CLI live e da SpechatchSettings affinché la documentazione non si disallinei mai rispetto alla versione installata.
+
+```bash
+spechatch man [COMMAND] [--raw] [--install] [--markdown] [--dir PATH] [--output PATH]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `COMMAND` | Nome opzionale del sottocomando (es. new, roadmap, secret). Ometti per spechatch(1). |
+| `--raw` | Stampa il sorgente roff/troff grezzo della pagina man su stdout invece di aprire il pager. |
+| `--install` | Installa localmente spechatch.1 e tutte le pagine man spechatch-<command>.1. |
+| `--markdown` | Esporta il riferimento GitHub-Flavored Markdown (intera CLI o singolo COMMAND) su stdout o -o PATH. |
+| `--dir` `PATH` | Directory di destinazione per --install (predefinito ~/.local/share/man/man1). |
+| `-o`, `--output` `PATH` | Scrive l'output --markdown in PATH invece di stdout (es. docs/cli-reference.md). |
+
+**Esempi:**
+
+```bash
+# Apre la pagina di manuale principale spechatch(1) nel pager man di sistema.
+spechatch man
+# Apre la pagina di manuale dedicata a 'spechatch new'.
+spechatch man new
+
+# Installa spechatch.1 e tutte le pagine spechatch-<cmd>.1 in ~/.local/share/man/man1.
+spechatch man --install
+
+# Esporta il riferimento CLI completo come GitHub-Flavored Markdown deterministico.
+spechatch man --markdown -o docs/cli-reference.md
+
+# Stampa su stdout il riferimento Markdown per un singolo comando ('spechatch ci').
+spechatch man ci --markdown
+```
+
+**File rilevanti:**
+
+- `~/.local/share/man/man1/` — Directory predefinita di installazione locale delle pagine man.
+- `docs/cli-reference.md` — Target tipico quando si passa --markdown -o.
+
+**Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
+
+**Vedi anche:** [`spechatch init`](#spechatch-init), [`spechatch mcp`](#spechatch-mcp), [`spechatch ci`](#spechatch-ci)
+
+---
+
+## `spechatch mcp`
+
+Avvia il server nativo Model Context Protocol (MCP) per agenti di coding AI (Antigravity, Cursor, Claude Code). Espone le risorse spechatch://constitution, spechatch://roadmap e spechatch://config più tool strutturati local-first e per Incubator. Richiede l'extra opzionale [mcp].
+
+```bash
+spechatch mcp [--transport {stdio|streamable-http}] [--host HOST] [--port PORT]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--transport` `stdio`/`streamable-http` | Modalità di trasporto MCP (predefinito: stdio). |
+| `--host` `HOST` | Host di bind quando si usa --transport streamable-http (predefinito: 127.0.0.1). |
+| `--port` `PORT` | Porta di bind quando si usa --transport streamable-http (predefinito: 8788). |
+
+**Esempi:**
+
+```bash
+# Avvia il server MCP su stdio (modalità standard per mcp_config.json dell'editor).
+spechatch mcp
+
+# Avvia il server MCP su Streamable HTTP su localhost:8788.
+spechatch mcp --transport streamable-http --host 127.0.0.1 --port 8788
+```
+
+**File rilevanti:**
+
+- `~/.gemini/config/mcp_config.json` — Configurazione globale del server MCP di Antigravity.
+
+**Codici di uscita:** `0` Server MCP terminato in modo pulito. · `1` Extra opzionale [mcp] non installato o configurazione fallita.
+
+**Vedi anche:** [`spechatch agents`](#spechatch-agents), [`spechatch context`](#spechatch-context), [`spechatch healthcheck`](#spechatch-healthcheck)
+
+---
+
+## `spechatch new`
+
+Genera una nuova specifica (spec, epic, bugfix, hotfix, brainstorm, nice-to-have o code-review) usando i contatori configurati, il locale BCP 47 attivo, eventuali override in .spechatch/templates/ e l'handle predefinito SPECHATCH_AUTHOR. Alloca ID sequenziali in locale per impostazione predefinita, atomicamente tramite l'Incubator con --remote, oppure ID DRAFT-* privi di collisioni con --offline.
+
+```bash
+spechatch new <kind> <title> [--epic EPIC] [--depends-on DEPENDS_ON] [--version SPEC_VERSION] [--author AUTHOR] [--offline] [--remote] [--local] [--id ID] [--no-hooks]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `kind` | Tipo di spec (es. spec, epic, bugfix, hotfix, brainstorm). |
+| `title` | Titolo leggibile della spec. |
+| `--epic` `EPIC` | ID dell'epic di appartenenza (es. E-0001). |
+| `--depends-on` `DEPENDS_ON` | ID delle spec upstream separati da virgole. |
+| `--version` `SPEC_VERSION` | Versione SemVer target o rilasciata (es. 0.4.1). |
+| `--author` `AUTHOR` | Handle dell'autore (predefinito: SPECHATCH_AUTHOR se impostato). |
+| `--offline` | Alloca un ID non collidente DRAFT-YYYYMMDD-<slug> senza avanzare i contatori. |
+| `--remote` | Alloca l'ID spec atomicamente dal server incubator configurato. |
+| `--local` | Forza la creazione solo locale anche quando SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
+| `--id` `ID` | Override esplicito dell'ID spec. |
+| `--no-hooks` | Salta gli hook before-spec e after-spec configurati. |
+
+**Esempi:**
+
+```bash
+# Genera una spec multi-file (specification.md, plan.md, tasks.md) con il prossimo ID locale.
+spechatch new spec "OAuth2 PKCE Login"
+
+# Alloca un ID sequenziale atomico BUG-* dall'Incubator e fa upsert immediatamente.
+spechatch new bugfix "Fix null pointer in parser" --remote
+
+# Crea una spec offline in spagnolo DRAFT-* da riconciliare in seguito con 'spechatch sync'.
+spechatch --lang es-ES new spec "Pagos con Tarjeta" --offline
+```
+
+**File rilevanti:**
+
+- `specs/` — Directory predefinita per le spec generate.
+- `.spechatch/templates/` — Override opzionali dei template Markdown locali al progetto.
+
+**Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
+
+**Vedi anche:** [`spechatch sync`](#spechatch-sync), [`spechatch roadmap`](#spechatch-roadmap), [`spechatch verify`](#spechatch-verify), [`spechatch test`](#spechatch-test)
+
+---
+
+## `spechatch ping`
+
+Alias conciso per 'spechatch healthcheck'. Verifica il server Incubator in esecuzione e il relativo database (SELECT 1) su SPECHATCH_URL, oppure esegue ping diretto su SPECHATCH_DATABASE_URL quando viene passato --db.
+
+```bash
+spechatch ping [--db] [--timeout TIMEOUT] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--db` | Esegue un ping diretto su SPECHATCH_DATABASE_URL (SELECT 1) senza richiedere un server in esecuzione. |
+| `--timeout` `TIMEOUT` | Timeout della richiesta HTTP in secondi (predefinito: 15.0 per risvegli DB scale-to-zero). |
+| `--json` | Stampa i risultati dell'healthcheck come JSON leggibile da macchina. |
+
+**Esempi:**
+
+```bash
+# Controlla la salute HTTP + database dell'Incubator e mostra la latenza di round-trip.
+spechatch ping
+
+# Risveglia e verifica direttamente un database scale-to-zero (es. Neon) senza server.
+spechatch ping --db
+```
+
+**Codici di uscita:** `0` Il target ha risposto in stato healthy. · `1` Target non raggiungibile, degradato o extra [incubator] mancante per --db.
+
+**Vedi anche:** [`spechatch healthcheck`](#spechatch-healthcheck), [`spechatch serve`](#spechatch-serve)
+
+---
+
+## `spechatch promote`
+
+Promuove una spec di ideazione ('brainstorm' BS-* o 'nice-to-have' NTH-*) in una 'spec' o 'epic' completa ed eseguibile preservando il documento sorgente e l'intera traccia di audit. Aggiunge collegamenti incrociati promoted_from/promoted_to, accoda un riferimento Origin alla nuova spec, contrassegna la spec sorgente come completata e sincronizza specs/ROADMAP.md (più allocazione ID e upsert opzionali sull'Incubator con --remote).
+
+```bash
+spechatch promote <spec_id> [--to {spec|epic}] [--title TITLE] [--epic EPIC] [--depends-on DEPENDS_ON] [--version SPEC_VERSION] [--author AUTHOR] [--remote] [--local] [--id ID] [--force] [--no-hooks]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `spec_id` | ID della spec sorgente brainstorm o nice-to-have (es. BS-0001, NTH-0001). |
+| `--to` `spec`/`epic` | Tipo di spec di destinazione: spec (predefinito) o epic. |
+| `--title` `TITLE` | Override opzionale del titolo per la spec promossa (predefinito: titolo sorgente). |
+| `--epic` `EPIC` | ID dell'epic di appartenenza (es. E-0001). |
+| `--depends-on` `DEPENDS_ON` | ID delle spec upstream separati da virgole. |
+| `--version` `SPEC_VERSION` | Versione SemVer target (es. 0.27.0). |
+| `--author` `AUTHOR` | Handle dell'autore (predefinito: SPECHATCH_AUTHOR o autori della sorgente). |
+| `--remote` | Alloca atomicamente l'ID di destinazione dall'incubator e fa upsert di entrambe le spec. |
+| `--local` | Forza la promozione solo locale anche quando SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
+| `--id` `ID` | Override esplicito dell'ID della spec di destinazione. |
+| `--force` | Consente di ripromuovere una spec che ha già promoted_to impostato. |
+| `--no-hooks` | Salta gli hook after-spec configurati. |
+
+**Esempi:**
+
+```bash
+# Promuove il brainstorm BS-0001 a una spec multi-artefatto completa e sincronizza ROADMAP.md.
+spechatch promote BS-0001 --version 0.27.0
+
+# Promuove il nice-to-have NTH-0002 a un epic con allocazione remota atomica dell'ID.
+spechatch promote NTH-0002 --to epic --remote
+
+# Ripromuove BS-0001 con un titolo personalizzato anche se già promosso in precedenza.
+spechatch promote BS-0001 --title "Optional Agent Packs Phase A" --force
+```
+
+**Codici di uscita:** `0` Spec sorgente promossa e ROADMAP.md sincronizzata. · `1` Spec non trovata, tipo non promovibile, già promossa senza --force o errore remoto.
+
+**Vedi anche:** [`spechatch new`](#spechatch-new), [`spechatch roadmap`](#spechatch-roadmap), [`spechatch verify`](#spechatch-verify)
+
+---
+
+## `spechatch resolve`
+
+Risolve in modo deterministico i conflitti SDD post-merge in repository standalone o multi-branch: rinumera gli ID spec duplicati (mantenendo la spec più vecchia o quella indicata con --keep), rigenera specs/ROADMAP.md in conflitto e segnala eventuali file spec che contengono marker di conflitto Git irrisolti nel testo senza modificarli.
+
+```bash
+spechatch resolve [--dry-run] [--keep PATH] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--dry-run` | Anteprima della rinumerazione pianificata e della rigenerazione della roadmap senza scrivere file. |
+| `--keep` `PATH` | Percorso della spec che deve mantenere il proprio ID originale nella risoluzione di un duplicato (ripetibile). |
+| `--json` | Emette il report di risoluzione in JSON leggibile da macchina. |
+
+**Esempi:**
+
+```bash
+# Anteprima della rinumerazione degli ID duplicati e della rigenerazione della roadmap pianificate.
+spechatch resolve --dry-run
+
+# Risolve l'ID duplicato 000005 mantenendo specs/000005-search su 000005.
+spechatch resolve --keep specs/000005-search
+```
+
+**File rilevanti:**
+
+- `specs/ROADMAP.md` — Rigenerata in modo pulito quando in conflitto o in deriva.
+
+**Codici di uscita:** `0` Repository pulito oppure tutti i conflitti di ID duplicati e roadmap sono stati risolti. · `1` Restano marker di conflitto Git irrisolti nel testo dei file spec, oppure errore di configurazione.
+
+**Vedi anche:** [`spechatch roadmap`](#spechatch-roadmap), [`spechatch verify`](#spechatch-verify), [`spechatch sync`](#spechatch-sync)
+
+---
+
+## `spechatch revise`
+
+Apre una nuova revisione vivente della specifica (rev + 1) con un Change Delta strutturato (Added / Modified / Removed) sull'Incubator, accoda la sezione Change Delta al file Markdown locale della spec (salvo --no-local-delta) e riapre una spec 'done' riportandola a 'in_progress'.
+
+```bash
+spechatch revise <spec_id> [--summary SUMMARY] [--added ADDED] [--modified MODIFIED] [--removed REMOVED] [--no-local-delta]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `spec_id` | ID della spec da revisionare. |
+| `--summary` `SUMMARY` | *(obbligatorio)* Riepilogo della revisione. |
+| `--added` `ADDED` | Requisito aggiunto. |
+| `--modified` `MODIFIED` | Requisito modificato. |
+| `--removed` `REMOVED` | Requisito rimosso. |
+| `--no-local-delta` | Non accoda la sezione Change Delta al file markdown locale. |
+
+**Esempi:**
+
+```bash
+# Registra il delta di revisione sull'Incubator e lo accoda alla spec 000012.
+spechatch revise 000012 --summary "Add rate limiting" --added "100 req/min limit"
+
+# Registra la revisione sull'Incubator senza modificare il Markdown locale.
+spechatch revise 000012 --summary "Clarify retry policy" --modified "Exponential backoff" --no-local-delta
+```
+
+**Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
+
+**Vedi anche:** [`spechatch approve`](#spechatch-approve), [`spechatch verify`](#spechatch-verify), [`spechatch roadmap`](#spechatch-roadmap)
+
+---
+
+## `spechatch roadmap`
+
+Renderizza o confronta in modo deterministico paths.roadmap_file (predefinito specs/ROADMAP.md) raggruppato per tipo di spec (Epics, Specs, Bugfixes, Hotfixes, ecc.) nel locale BCP 47 attivo. Passa --remote su 'roadmap sync' per fare anche upsert di tutte le spec locali nel database dell'Incubator, e combinalo con --prune (maintainer+) per rimuovere le righe orfane del ledger remoto e riconciliare con Git i contatori per tipo dell'Incubator.
+
+```bash
+spechatch roadmap <diff|sync>
+```
+
+### `spechatch roadmap diff`
+
+Controlla la deriva tra le spec su disco e il file roadmap.
+
+```bash
+spechatch roadmap diff
+```
+
+### `spechatch roadmap sync`
+
+Scrive il file roadmap deterministico.
+
+```bash
+spechatch roadmap sync [--dry-run] [--remote] [--local] [--prune]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--dry-run` | Anteprima del diff della roadmap senza scrivere su disco. |
+| `--remote` | Fa anche upsert di tutte le spec locali nel ledger del database incubator. |
+| `--local` | Aggiorna solo il ROADMAP.md locale, anche quando SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
+| `--prune` | Elimina le righe spec orfane dell'Incubator e riconcilia gli SpecCounter per allinearli a Git (richiede --remote o auto-sync). |
+
+**Esempi:**
+
+```bash
+# Aggiorna in modo deterministico specs/ROADMAP.md da tutte le spec su disco.
+spechatch roadmap sync
+
+# Aggiorna specs/ROADMAP.md e fa upsert dei metadati di ogni spec nell'Incubator.
+spechatch roadmap sync --remote
+
+# Anteprima delle righe orfane del ledger Incubator e dei reset dei contatori senza modificare lo stato remoto.
+spechatch roadmap sync --remote --prune --dry-run
+
+# Fa upsert delle spec locali, elimina le righe orfane del ledger remoto e riconcilia i contatori dell'Incubator.
+spechatch roadmap sync --remote --prune
+
+# Esce con 0 se specs/ROADMAP.md corrisponde al disco, altrimenti stampa un diff unificato ed esce con 1.
+spechatch roadmap diff
+```
+
+**File rilevanti:**
+
+- `specs/ROADMAP.md` — Tabella roadmap generata in modo deterministico.
+
+**Codici di uscita:** `0` Roadmap sincronizzata o già aggiornata. · `1` Rilevata deriva nella roadmap ('diff') oppure sincronizzazione Incubator fallita.
+
+**Vedi anche:** [`spechatch new`](#spechatch-new), [`spechatch verify`](#spechatch-verify), [`spechatch bootstrap`](#spechatch-bootstrap)
+
+---
+
+## `spechatch rules`
+
+Elenca o sincronizza i rule pack SDD inclusi (spechatch-core, gitflow, quality-gate, release), le regole degli entrypoint di comando canonici, i mirror Cursor .cursor/rules/*.mdc, CLAUDE.md di Claude Code e AGENTS.md di Codex.
+
+```bash
+spechatch rules <add|catalog|list|remove|sync>
+```
+
+### `spechatch rules add`
+
+Abilita una o più regole incluse in spechatch.project.yml.
+
+```bash
+spechatch rules add <NAME...> [--sync]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `NAME` | Nome/i di skill o rule pack da abilitare. |
+| `--sync` | Renderizza e sincronizza immediatamente i file appena abilitati. |
+
+### `spechatch rules catalog`
+
+Esplora le regole incluse disponibili per tier.
+
+```bash
+spechatch rules catalog [--tier {core|methodology|tooling|custom}]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--tier` `core`/`methodology`/`tooling`/`custom` | Filtro tier opzionale (core, methodology, tooling o custom). |
+
+### `spechatch rules list`
+
+Mostra lo stato di sincronizzazione delle regole configurate.
+
+```bash
+spechatch rules list
+```
+
+### `spechatch rules remove`
+
+Disabilita una o più regole incluse in spechatch.project.yml.
+
+```bash
+spechatch rules remove <NAME...>
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `NAME` | Nome/i di skill o rule pack da disabilitare. |
+
+### `spechatch rules sync`
+
+Renderizza e sincronizza le regole configurate.
+
+```bash
+spechatch rules sync [--dry-run] [--diff] [--force] [--targets TARGETS]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--dry-run` | Mostra le azioni pianificate senza modificare alcun file. |
+| `--diff` | Mostra i diff unificati senza modificare alcun file. |
+| `--force` | Sovrascrive i file non gestiti esistenti. |
+| `--targets` `TARGETS` | Override opzionale separato da virgole dei target IDE quando agents.compiler.enabled è true (es. cursor,claude). |
+
+**Esempi:**
+
+```bash
+# Mostra lo stato di sincronizzazione per tutti i target di regole configurati.
+spechatch rules list
+
+# Anteprima delle creazioni, aggiornamenti e cancellazioni Cursor pianificate per le regole senza scrivere.
+spechatch rules sync --dry-run
+```
+
+**File rilevanti:**
+
+- `.agents/rules/` — File delle regole Antigravity.
+- `.cursor/rules/` — Regole .mdc replicate per Cursor.
+
+**Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
+
+**Vedi anche:** [`spechatch skills`](#spechatch-skills), [`spechatch agents`](#spechatch-agents)
+
+---
+
+## `spechatch secret`
+
+Gestisce la configurazione e i segreti SPECHATCH_* locali (.spechatch/.env) e globali utente (~/.config/spechatch/.env) con permessi chmod 0600, protezioni automatiche .gitignore, isolamento per progetto tramite secret_prefix e rimozione automatica degli spazi esterni in scrittura.
+
+```bash
+spechatch secret <delete|edit|get|list|put>
+```
+
+### `spechatch secret delete`
+
+Rimuove una chiave segreta dallo store.
+
+```bash
+spechatch secret delete <key> [--local] [--shared]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `key` | Nome della chiave segreta da eliminare. |
+| `--local` | Elimina da .spechatch/.env locale al repo invece che da ~/.config/spechatch/.env. |
+| `--shared` | Elimina SPECHATCH_<KEY> condiviso senza prefisso anziché usare secret_prefix. |
+
+### `spechatch secret edit`
+
+Aggiorna una chiave segreta esistente (fallisce se mancante).
+
+```bash
+spechatch secret edit <key> [value] [--local] [--shared]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `key` | Nome della chiave segreta (es. API_KEY o SPECHATCH_API_KEY). |
+| `value` | Valore del segreto (ometti per prompt). |
+| `--local` | Salva in .spechatch/.env locale al repo invece che in ~/.config/spechatch/.env. |
+| `--shared` | Salva come SPECHATCH_<KEY> condiviso senza prefisso anziché usare secret_prefix. |
+
+### `spechatch secret get`
+
+Visualizza un segreto salvato (mascherato per impostazione predefinita).
+
+```bash
+spechatch secret get <key> [--local] [--global] [--shared] [--reveal]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `key` | Nome della chiave segreta. |
+| `--local` | Legge solo lo store locale al repo. |
+| `--global` | Legge solo lo store globale utente. |
+| `--shared` | Legge SPECHATCH_<KEY> condiviso senza prefisso anziché usare secret_prefix. |
+| `--reveal` | Stampa il valore in chiaro. |
+
+### `spechatch secret list`
+
+Elenca i segreti salvati (mascherati per impostazione predefinita).
+
+```bash
+spechatch secret list [--local] [--global] [--reveal]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--local` | Elenca solo lo store locale al repo. |
+| `--global` | Elenca solo lo store globale utente. |
+| `--reveal` | Stampa i valori in chiaro. |
+
+### `spechatch secret put`
+
+Crea o aggiorna una chiave segreta (richiede il valore in modo sicuro se omesso).
+
+```bash
+spechatch secret put <key> [value] [--local] [--shared]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `key` | Nome della chiave segreta (es. API_KEY o SPECHATCH_API_KEY). |
+| `value` | Valore del segreto (ometti per prompt). |
+| `--local` | Salva in .spechatch/.env locale al repo invece che in ~/.config/spechatch/.env. |
+| `--shared` | Salva come SPECHATCH_<KEY> condiviso senza prefisso anziché usare secret_prefix. |
+
+**Esempi:**
+
+```bash
+# Richiede in modo sicuro (mascherato) e salva SPECHATCH_<PREFIX>_API_KEY in ~/.config/spechatch/.env.
+spechatch secret put API_KEY
+
+# Salva SPECHATCH_INCUBATOR_AUTO_SYNC=true locale al repo in .spechatch/.env.
+spechatch secret put INCUBATOR_AUTO_SYNC true --local
+
+# Mostra tutti i segreti globali e locali salvati con valori mascherati (passa --reveal per il testo in chiaro).
+spechatch secret list
+```
+
+**File rilevanti:**
+
+- `~/.config/spechatch/.env` — Store segreti globale utente (chmod 0600).
+- `.spechatch/.env` — Store segreti locale al repo (auto-gitignored, chmod 0600).
+
+**Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
+
+**Vedi anche:** [`spechatch admin`](#spechatch-admin), [`spechatch serve`](#spechatch-serve), [`spechatch healthcheck`](#spechatch-healthcheck)
+
+---
+
+## `spechatch security`
+
+Esegue gli audit di sicurezza integrati Layer 1 per SDD e agenti AI (`security audit`) e gli scanner di sicurezza esterni configurati nel progetto Layer 2 (`security scan`) dichiarati sotto `security.scanners` in spechatch.project.yml. Supporta l'esportazione unificata in JSON e SARIF 2.1.0 per GitHub Code Scanning.
+
+```bash
+spechatch security <audit|scan>
+```
+
+### `spechatch security audit`
+
+Scansiona spec, regole AI, configurazione del workspace e workflow CI alla ricerca di rischi di sicurezza.
+
+```bash
+spechatch security audit [--category {all|secrets|ai-rules|workspace|ci}] [--fail-on {critical|high|medium|low}] [--json] [--sarif] [--output PATH]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--category` `all`/`secrets`/`ai-rules`/`workspace`/`ci` | Categoria di audit da eseguire (predefinito: all). |
+| `--fail-on` `critical`/`high`/`medium`/`low` | Severità minima che provoca un codice di uscita diverso da zero (predefinito: high). |
+| `--json` | Emette il report dell'audit di sicurezza in JSON leggibile da macchina. |
+| `--sarif` | Emette un report SARIF 2.1.0 per GitHub Code Scanning. |
+| `-o`, `--output` `PATH` | Scrive l'output JSON o SARIF in PATH invece di stdout. |
+
+### `spechatch security scan`
+
+Esegue gli scanner di sicurezza esterni configurati in spechatch.project.yml.
+
+```bash
+spechatch security scan [--scanner NAME] [--include-audit] [--fail-on {critical|high|medium|low}] [--allow-missing] [--json] [--sarif] [--output PATH]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--scanner` `NAME` | Esegue solo gli scanner configurati indicati (ripetibile). |
+| `--include-audit` | Unisce nel report di scansione i risultati dell'audit integrato Layer 1 `security audit`. |
+| `--fail-on` `critical`/`high`/`medium`/`low` | Sovrascrive la soglia di severità `security.fail_on` (predefinito: valore in config o high). |
+| `--allow-missing` | Non fa fallire l'esecuzione se il binario di uno scanner configurato non è installato. |
+| `--json` | Emette il report della scansione di sicurezza in JSON leggibile da macchina. |
+| `--sarif` | Emette un report SARIF 2.1.0 per GitHub Code Scanning. |
+| `-o`, `--output` `PATH` | Scrive l'output JSON o SARIF in PATH invece di stdout. |
+
+**Esempi:**
+
+```bash
+# Esegue tutte e quattro le categorie integrate di audit di sicurezza e fallisce su risultati high o critical.
+spechatch security audit
+
+# Controlla .agents/, .cursor/, CLAUDE.md, AGENTS.md e specs/ per Unicode nascosti o curl|sh.
+spechatch security audit --category ai-rules --fail-on medium
+
+# Esegue gli scanner esterni configurati + audit Layer 1 ed esporta un report SARIF 2.1.0.
+spechatch security scan --include-audit --sarif -o security.sarif
+
+# Esegue un singolo scanner configurato ed emette risultati normalizzati in JSON.
+spechatch security scan --scanner pip-audit --json
+```
+
+**File rilevanti:**
+
+- `spechatch.project.yml` — Verificato per segreti in chiaro e contiene la configurazione `security.scanners`.
+- `.github/workflows/*.yml` — Verificati per action non fissate a SHA e permessi write-all.
+- `.agents/, .cursor/, specs/` — Verificati per Unicode nascosti e pipe shell non sicure.
+
+**Codici di uscita:** `0` Nessun risultato pari o superiore alla soglia di severità --fail-on configurata. · `1` Risultati pari o superiori a --fail-on, binario scanner mancante o errore di configurazione.
+
+**Vedi anche:** [`spechatch secret`](#spechatch-secret), [`spechatch verify`](#spechatch-verify), [`spechatch doctor`](#spechatch-doctor), [`spechatch ci`](#spechatch-ci)
+
+---
+
+## `spechatch serve`
+
+Avvia il server Incubator stateless FastAPI + SQLModel (richiede l'extra opzionale [incubator]). Esegue automaticamente le migrazioni Alembic all'avvio su PostgreSQL/Neon, MySQL/MariaDB o SQLite locale. Passa --auth per attivare l'autenticazione Bearer API-key e l'RBAC (equivalente a SPECHATCH_AUTH_ENABLED=true). Rifiuta il bind non-loopback in modalità aperta (SPECHATCH_AUTH_ENABLED=false) a meno che non sia impostato --allow-insecure-open-mode.
+
+```bash
+spechatch serve [--host HOST] [--port PORT] [--reload] [--auth] [--allow-insecure-open-mode]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--host` `HOST` | Host di bind (predefinito 127.0.0.1). |
+| `--port` `PORT` | Porta di bind (predefinito 8787). |
+| `--reload` | Abilita il ricaricamento automatico per sviluppo. |
+| `--auth` | Abilita l'autenticazione Bearer API-key e l'RBAC (imposta SPECHATCH_AUTH_ENABLED=true). |
+| `--allow-insecure-open-mode` | Consente esplicitamente il bind su un host non-loopback con SPECHATCH_AUTH_ENABLED=false. |
+
+**Esempi:**
+
+```bash
+# Avvia il server Incubator autenticato su 127.0.0.1:8787.
+spechatch serve --auth
+
+# Effettua il bind su tutte le interfacce per Docker o accesso in rete condivisa con autenticazione attiva.
+spechatch serve --auth --host 0.0.0.0 --port 8787
+```
+
+**Codici di uscita:** `0` Server arrestato in modo pulito. · `1` Extra [incubator] mancante, bind non-loopback insicuro rifiutato o errore di avvio.
+
+**Vedi anche:** [`spechatch admin`](#spechatch-admin), [`spechatch healthcheck`](#spechatch-healthcheck), [`spechatch bootstrap`](#spechatch-bootstrap)
+
+---
+
+## `spechatch skills`
+
+Elenca o sincronizza le skill SDD incluse per gli agenti (spechatch-driven-development, spechatch-context, spechatch-sync-cursor) in .agents/skills/ (Antigravity) e .claude/skills/ (quando 'claude' è abilitato in agents.targets).
+
+```bash
+spechatch skills <add|catalog|list|remove|sync>
+```
+
+### `spechatch skills add`
+
+Abilita una o più skill incluse in spechatch.project.yml.
+
+```bash
+spechatch skills add <NAME...> [--sync]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `NAME` | Nome/i di skill o rule pack da abilitare. |
+| `--sync` | Renderizza e sincronizza immediatamente i file appena abilitati. |
+
+### `spechatch skills catalog`
+
+Esplora le skill incluse disponibili per tier.
+
+```bash
+spechatch skills catalog [--tier {core|methodology|tooling|custom}]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--tier` `core`/`methodology`/`tooling`/`custom` | Filtro tier opzionale (core, methodology, tooling o custom). |
+
+### `spechatch skills list`
+
+Mostra lo stato di sincronizzazione delle skill configurate.
+
+```bash
+spechatch skills list
+```
+
+### `spechatch skills remove`
+
+Disabilita una o più skill incluse in spechatch.project.yml.
+
+```bash
+spechatch skills remove <NAME...>
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `NAME` | Nome/i di skill o rule pack da disabilitare. |
+
+### `spechatch skills sync`
+
+Renderizza e sincronizza le skill configurate.
+
+```bash
+spechatch skills sync [--dry-run] [--diff] [--force] [--targets TARGETS]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--dry-run` | Mostra le azioni pianificate senza modificare alcun file. |
+| `--diff` | Mostra i diff unificati senza modificare alcun file. |
+| `--force` | Sovrascrive i file non gestiti esistenti. |
+| `--targets` `TARGETS` | Override opzionale separato da virgole dei target IDE quando agents.compiler.enabled è true (es. cursor,claude). |
+
+**Esempi:**
+
+```bash
+# Mostra lo stato di sincronizzazione delle skill SDD configurate.
+spechatch skills list
+
+# Mostra i diff unificati per gli aggiornamenti delle skill senza modificare i file.
+spechatch skills sync --diff
+```
+
+**File rilevanti:**
+
+- `.agents/skills/` — Directory delle skill SDD di Antigravity.
+- `.claude/skills/` — Directory delle skill SDD di Claude Code (quando il target 'claude' è abilitato).
+
+**Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
+
+**Vedi anche:** [`spechatch rules`](#spechatch-rules), [`spechatch agents`](#spechatch-agents)
+
+---
+
+## `spechatch step`
+
+Ispeziona l'avanzamento delle checkbox di tasks.md (task completati rispetto al totale) per uno o più ID spec concatenati (separati da spazi o virgole) e facoltativamente invia i contatori di avanzamento aggiornati all'Incubator con --remote.
+
+```bash
+spechatch step <SPEC_ID...> [--remote] [--local]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `SPEC_ID` | Uno o più ID spec da ispezionare/sincronizzare (separati da spazi o virgole). |
+| `--remote` | Fa upsert dei conteggi task aggiornati nel ledger dell'incubator. |
+| `--local` | Salta l'upsert remoto anche quando SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
+
+**Esempi:**
+
+```bash
+# Mostra l'avanzamento locale di completamento di tasks.md per la spec 000018.
+spechatch step 000018
+
+# Riporta l'avanzamento per più ID spec concatenati in un solo passaggio.
+spechatch step 000018 000019 BUG-0001
+
+# Riporta l'avanzamento e fa upsert di tasks_done/tasks_total sull'Incubator.
+spechatch step 000018 --remote
+```
+
+**Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
+
+**Vedi anche:** [`spechatch roadmap`](#spechatch-roadmap), [`spechatch verify`](#spechatch-verify), [`spechatch claim`](#spechatch-claim)
+
+---
+
+## `spechatch sync`
+
+Riconcilia le spec offline DRAFT-* con il server Incubator: alloca atomicamente ID sequenziali tramite Idempotency-Key deterministiche, rinomina cartelle/file bozza, riscrive id/titoli nel frontmatter e riferimenti incrociati (epic_id / depends_on), fa upsert su /roadmap e sincronizza specs/ROADMAP.md.
+
+```bash
+spechatch sync
+```
+
+**Esempi:**
+
+```bash
+# Anteprima di quali spec locali DRAFT-* verrebbero riconciliate senza modificare file.
+spechatch sync --dry-run
+
+# Promuove tutte le spec offline DRAFT-* a ID sequenziali dell'Incubator e sincronizza la roadmap.
+spechatch sync
+```
+
+**Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
+
+**Vedi anche:** [`spechatch new`](#spechatch-new), [`spechatch bootstrap`](#spechatch-bootstrap), [`spechatch roadmap`](#spechatch-roadmap)
+
+---
+
+## `spechatch test`
+
+Valida il frontmatter delle spec, gli artefatti richiesti, i marker di ambiguità Clarify e i percorsi di test collegati non validi; esegue i test runner configurati indipendenti dal linguaggio producendo JUnit XML ('test run'); oppure importa report JUnit XML esistenti ('test ingest') per aggiornare lo stato di salute live delle spec (healthy / regressed) sull'Incubator.
+
+```bash
+spechatch test [spec_id] [--run-linked] [--junit JUNIT] [--commit COMMIT] [--branch BRANCH] [--runner RUNNER] [--remote] [--local]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `spec_id` | ID opzionale della spec da validare (predefinito: tutte le spec). |
+| `--run-linked` | Esegue anche i comandi di test collegati dichiarati nel frontmatter della spec. |
+| `--junit` `JUNIT` | Percorso file o glob JUnit XML da importare (da usare con 'spechatch test ingest'). |
+| `--commit` `COMMIT` | SHA del commit Git per l'ingest JUnit. |
+| `--branch` `BRANCH` | Nome del branch Git per l'ingest JUnit. |
+| `--runner` `RUNNER` | Nome opzionale di un test runner configurato da eseguire (da usare con 'spechatch test run'). |
+| `--remote` | Invia i risultati di attribuzione JUnit al server incubator. |
+| `--local` | Salta l'ingest remoto dei test anche quando SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
+
+**Esempi:**
+
+```bash
+# Valida tutte le spec in paths.specs_dir secondo la modalità di applicazione configurata.
+spechatch test
+
+# Esegue i tests.runners configurati, attribuisce i risultati JUnit e invia lo stato di salute su Neon.
+spechatch test run --remote
+
+# Importa un report CI JUnit XML esistente e attribuisce le regressioni alle spec.
+spechatch test ingest --junit report.xml --commit abc1234 --branch main --remote
+```
+
+**Codici di uscita:** `0` Tutte le spec validate e tutti i test eseguiti/importati superati. · `1` Validazione fallita, errore/regressione nei test o errore di ingest sull'Incubator.
+
+**Vedi anche:** [`spechatch verify`](#spechatch-verify), [`spechatch roadmap`](#spechatch-roadmap), [`spechatch install-hooks`](#spechatch-install-hooks)
+
+---
+
+## `spechatch verify`
+
+Esegue il gate completo di verifica pre-commit / CI: valida tutte le spec, controlla la deriva di specs/ROADMAP.md (salvo --no-roadmap), esegue facoltativamente i test collegati (--run-linked) e, quando viene passato --staged, rileva la deriva tra spec e implementazione (modifiche al codice in file di proprietà di spec completate senza una revisione della spec).
+
+```bash
+spechatch verify [--staged] [--run-linked] [--no-roadmap] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--staged` | Ispeziona i file Git in staging alla ricerca di deriva tra spec e implementazione. |
+| `--run-linked` | Esegue i comandi di test collegati dichiarati nel frontmatter della spec. |
+| `--no-roadmap` | Salta la verifica di deriva della roadmap. |
+| `--json` | Emette il report di verifica in JSON leggibile da macchina. |
+
+**Esempi:**
+
+```bash
+# Valida tutte le spec e verifica che specs/ROADMAP.md sia aggiornata.
+spechatch verify
+
+# Esegue il rilevamento della deriva sui file Git in staging ed emette un VerifyReport JSON strutturato.
+spechatch verify --staged --json
+```
+
+**Codici di uscita:** `0` Verifica superata (o mode=advisory ha emesso solo warning). · `1` Una o più segnalazioni di errore in mode=strict.
+
+**Vedi anche:** [`spechatch test`](#spechatch-test), [`spechatch install-hooks`](#spechatch-install-hooks), [`spechatch revise`](#spechatch-revise), [`spechatch roadmap`](#spechatch-roadmap)
+
+---
+
+## `spechatch version`
+
+Ispeziona o aggiorna la versione del progetto in tutti i manifest rilevati (pyproject.toml + uv.lock, package.json + package-lock.json, Cargo.toml, VERSION e badge di versione Shields.io in README.md). Supporta Semantic Versioning (--semver, predefinito) con tag di pre-release opzionali (--pre) e Calendar Versioning (--calver, YYYY.MM.MICRO).
+
+```bash
+spechatch version [--file PATH] [--remote] [--local] [--json] <bump|show>
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--file` `PATH` | Percorso esplicito del manifest da ispezionare/aggiornare (ripetibile; sovrascrive il rilevamento automatico). |
+| `--remote` | Interroga o alloca atomicamente la versione del progetto sul server Incubator. |
+| `--local` | Forza l'operazione solo locale anche quando SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
+| `--json` | Emette output JSON leggibile da macchina. |
+
+### `spechatch version bump`
+
+Aggiorna e sincronizza la versione nei manifest del progetto (pyproject.toml, package.json, Cargo.toml, VERSION, README.md).
+
+```bash
+spechatch version bump [target] [--semver] [--calver] [--pre LABEL] [--file PATH] [--remote] [--local] [--dry-run] [--no-lock] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `target` | Parte SemVer ('patch', 'minor', 'major') o versione esplicita (es. '1.2.3'). Predefinito: 'patch'. |
+| `--semver` | Usa Semantic Versioning (X.Y.Z; predefinito). |
+| `--calver` | Usa Calendar Versioning (YYYY.MM.MICRO). |
+| `--pre` `LABEL` | Crea o incrementa un tag di pre-release SemVer (es. 'rc', 'alpha', 'beta'). |
+| `--file` `PATH` | Percorso esplicito del manifest da aggiornare (ripetibile; sovrascrive il rilevamento automatico). |
+| `--remote` | Alloca atomicamente la prossima versione monotonica sull'Incubator prima di aggiornare i manifest locali. |
+| `--local` | Aggiorna solo localmente anche quando SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
+| `--dry-run` | Anteprima dell'aggiornamento di versione e dei file interessati senza modificare il disco. |
+| `--no-lock` | Salta l'aggiornamento di uv.lock dopo aver modificato pyproject.toml. |
+| `--json` | Emette il report dell'aggiornamento in JSON leggibile da macchina. |
+
+### `spechatch version show`
+
+Stampa la versione corrente del progetto.
+
+```bash
+spechatch version show [--file PATH] [--remote] [--local] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--file` `PATH` | Percorso esplicito del manifest da ispezionare (ripetibile). |
+| `--remote` | Recupera anche la versione tracciata dall'Incubator e segnala eventuali derive locali. |
+| `--local` | Salta il controllo sull'Incubator anche quando SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
+| `--json` | Emette output JSON leggibile da macchina. |
+
+**Esempi:**
+
+```bash
+# Mostra la versione corrente del progetto rilevata dai manifest.
+spechatch version show
+
+# Incrementa la versione SemVer minor in tutti i manifest rilevati e aggiorna uv.lock.
+spechatch version bump minor
+
+# Anteprima di un bump SemVer release-candidate senza scrivere file.
+spechatch version bump patch --pre rc --dry-run
+
+# Aggiorna usando Calendar Versioning (YYYY.MM.MICRO).
+spechatch version bump --calver
+```
+
+**File rilevanti:**
+
+- `pyproject.toml / uv.lock` — Versione del pacchetto Python e lockfile.
+- `package.json / package-lock.json` — Versione del pacchetto Node/TypeScript.
+- `Cargo.toml` — Versione del crate Rust.
+- `VERSION / README.md` — File di versione semplice e badge di versione Shields.io.
+
+**Codici di uscita:** `0` Versione ispezionata o aggiornata con successo. · `1` Nessun manifest supportato trovato, target di versione non valido o errore file.
+
+**Vedi anche:** [`spechatch changelog`](#spechatch-changelog), [`spechatch roadmap`](#spechatch-roadmap), [`spechatch verify`](#spechatch-verify)
+
+---
+
+## `spechatch webhook`
+
+Gestisce webhook operativi a livello di progetto sul server Incubator: registra endpoint con filtri per eventi e preset di formato payload (json, slack, discord, teams), elenca webhook, attiva/disattiva lo stato, invia una consegna di test webhook.ping firmata, ispeziona i log recenti delle consegne o elimina webhook.
+
+```bash
+spechatch webhook <add|delete|deliveries|list|test|toggle|update>
+```
+
+### `spechatch webhook add`
+
+Registra un nuovo webhook di progetto.
+
+```bash
+spechatch webhook add <url> [--events EVENTS] [--format {json|slack|discord|teams}] [--template PATH] [--secret SECRET] [--project PROJECT]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `url` | URL HTTP(S) target del webhook. |
+| `--events` `EVENTS` | Filtro eventi separati da virgole (es. spec.regressed,spec.approved; vuoto = tutti). |
+| `--format` `json`/`slack`/`discord`/`teams` | Preset del formato payload (predefinito: json). |
+| `--template` `PATH` | File template locale opzionale di payload JSON o testo/Markdown (segnaposto {{token}}). |
+| `--secret` `SECRET` | Segreto opzionale di firma HMAC-SHA256. |
+| `--project` `PROJECT` | Sovrascrive lo slug del progetto. |
+
+### `spechatch webhook delete`
+
+Elimina un webhook registrato.
+
+```bash
+spechatch webhook delete <webhook_id> [--project PROJECT]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `webhook_id` | ID del webhook (es. whk_...). |
+| `--project` `PROJECT` | Sovrascrive lo slug del progetto. |
+
+### `spechatch webhook deliveries`
+
+Elenca i log recenti delle consegne del webhook.
+
+```bash
+spechatch webhook deliveries <webhook_id> [--limit LIMIT] [--project PROJECT] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `webhook_id` | ID del webhook (es. whk_...). |
+| `--limit` `LIMIT` | Numero massimo di consegne da mostrare (1-50). |
+| `--project` `PROJECT` | Sovrascrive lo slug del progetto. |
+| `--json` | Emette output JSON. |
+
+### `spechatch webhook list`
+
+Elenca i webhook registrati per il progetto.
+
+```bash
+spechatch webhook list [--project PROJECT] [--json]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--project` `PROJECT` | Sovrascrive lo slug del progetto. |
+| `--json` | Emette output JSON. |
+
+### `spechatch webhook test`
+
+Invia una consegna di test webhook.ping firmata.
+
+```bash
+spechatch webhook test <webhook_id> [--project PROJECT]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `webhook_id` | ID del webhook (es. whk_...). |
+| `--project` `PROJECT` | Sovrascrive lo slug del progetto. |
+
+### `spechatch webhook toggle`
+
+Abilita o disabilita un webhook.
+
+```bash
+spechatch webhook toggle <webhook_id> [--enable] [--disable] [--project PROJECT]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `webhook_id` | ID del webhook (es. whk_...). |
+| `--enable` | Abilita il webhook. |
+| `--disable` | Disabilita il webhook. |
+| `--project` `PROJECT` | Sovrascrive lo slug del progetto. |
+
+### `spechatch webhook update`
+
+Aggiorna eventi, formato o template di payload personalizzato di un webhook.
+
+```bash
+spechatch webhook update <webhook_id> [--events EVENTS] [--format {json|slack|discord|teams}] [--template PATH] [--clear-template] [--project PROJECT]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `webhook_id` | ID del webhook (es. whk_...). |
+| `--events` `EVENTS` | Filtro eventi separati da virgole (stringa vuota azzera il filtro su tutti gli eventi). |
+| `--format` `json`/`slack`/`discord`/`teams` | Cambia il preset del formato payload. |
+| `--template` `PATH` | Carica un file template locale di payload JSON o testo/Markdown. |
+| `--clear-template` | Rimuove il template personalizzato e ripristina il preset integrato. |
+| `--project` `PROJECT` | Sovrascrive lo slug del progetto. |
+
+**Esempi:**
+
+```bash
+# Registra un webhook Slack per gli avvisi di regressione e approvazione.
+spechatch webhook add https://hooks.slack.com/services/... --events spec.regressed,spec.approved --format slack
+
+# Invia una consegna firmata webhook.ping e stampa stato HTTP e latenza.
+spechatch webhook test whk_0123456789abcdef
+
+# Ispeziona i tentativi di consegna più recenti salvati nel DB dell'Incubator.
+spechatch webhook deliveries whk_0123456789abcdef
+```
+
+**Codici di uscita:** `0` Operazione webhook riuscita. · `1` Incubator non raggiungibile, autenticazione fallita o webhook non trovato.
+
+**Vedi anche:** [`spechatch serve`](#spechatch-serve), [`spechatch test`](#spechatch-test), [`spechatch approve`](#spechatch-approve), [`spechatch claim`](#spechatch-claim)
