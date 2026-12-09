@@ -10,6 +10,10 @@ description: "Linear 8-stage walkthrough from fresh install, shell autocompletio
 
 ## The 8-Stage Loop at a Glance
 
+<video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+  <source src="/clips/step-by-step-walkthrough.mp4" type="video/mp4" />
+</video>
+
 Throughout this guide we will take one realistic feature — **Add API Rate Limiting** — all the way from an empty setup to a verified, versioned release. Every stage builds directly on the previous one, and **no database or server is required** (Stages 1–8 work 100% locally in Git; team Incubator scaling is an optional drop-in at the end).
 
 <pre class="mermaid">
