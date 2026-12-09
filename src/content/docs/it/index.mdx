@@ -104,6 +104,12 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 ## Progettato per il rigore dell'ingegneria del software e la velocità dell'AI
 
 <CardGrid stagger>
+  <Card title="Memoria delle decisioni architetturali" icon="open-book">
+    Registra *perché* hai scelto X e scartato Y direttamente nel frontmatter delle spec (`spechatch decisions`). `spechatch_context` (MCP) inietta solo le decisioni **`active`** in ogni nuova sessione AI — impedendo agli agenti di annullare scelte deliberate senza inquinare i prompt con storia obsoleta.
+  </Card>
+  <Card title="Report Roadmap per pubblico" icon="list-format">
+    Trasforma le spec verificate in Git in sprint review o riepiloghi esecutivi istantanei con `spechatch roadmap summarize` (`--audience engineering|stakeholders`, 5 formati incluso HTML autonomo e filtri per data).
+  </Card>
   <Card title="Prima l'ingegneria del software" icon="document">
     Basato su specdriven.ai, TDD, BDD (documentazione vivente `GIVEN / WHEN / THEN`) e DDD (Event Storming, Bounded Context, Aggregate). Ogni funzionalità nasce da blueprint architetturali, intenti chiari e contratti testabili.
   </Card>

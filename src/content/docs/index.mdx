@@ -104,6 +104,12 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
 ## Built for Software Engineering Rigor + AI Speed
 
 <CardGrid stagger>
+  <Card title="Architectural Decision Memory" icon="open-book">
+    Record *why* you chose X and explicitly rejected Y right in spec frontmatter (`spechatch decisions`). `spechatch_context` (MCP) injects only **`active`** decisions into every fresh AI agent session — stopping agents from reverting deliberate architecture while keeping stale superseded history out of prompts.
+  </Card>
+  <Card title="Audience-Aware Roadmap Reports" icon="list-format">
+    Turn verified Git specs into instant sprint reviews, release digests, or executive updates with `spechatch roadmap summarize` (`--audience engineering|stakeholders`, 5 formats including self-contained HTML, and date ranges).
+  </Card>
   <Card title="Software Engineering First" icon="document">
     Built on specdriven.ai, TDD, BDD (`GIVEN / WHEN / THEN` living docs), and DDD (Event Storming, Bounded Contexts, Aggregates). Every feature starts with architecture blueprints, clear intent, and testable contracts.
   </Card>
