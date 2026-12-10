@@ -140,14 +140,16 @@ Exemple de fichier personnalisé `.spechatch/templates/bugfix.md` :
 
 Le serveur MCP natif permet aux agents de générer des spécifications, vérifier les dérives, synchroniser la feuille de route, exécuter les tests, incrémenter les versions et se coordonner avec l'Incubator via du JSON structuré — sans analyse fragile de sorties shell.
 
-### Ressources (3) et Outils (16)
+### Ressources (3) et Outils (19)
 
 - **Ressources :** `spechatch://constitution`, `spechatch://roadmap`, `spechatch://config`
 - **Outils :** `spechatch_context`, `spechatch_list_specs`, `spechatch_new_spec`, `spechatch_clarify`, `spechatch_inspect`, `spechatch_security_audit`, `spechatch_security_scan`, `spechatch_promote`, `spechatch_step`, `spechatch_verify`, `spechatch_doctor`, `spechatch_version`, `spechatch_roadmap_sync`, `spechatch_claim`, `spechatch_revise`, `spechatch_epic_status`, `spechatch_epic_next`, `spechatch_healthcheck`, `spechatch_test_run`
 
-![Tous les 15 outils MCP spechatch activés dans le gestionnaire de serveurs MCP de l'IDE](/images/mcp-server-tools.png)
+![Tous les 19 outils MCP spechatch activés dans le gestionnaire de serveurs MCP de l'IDE](/images/mcp-server-tools.png)
 
 ### Exemples de configuration client
+
+Installez une seule fois la CLI globale avec l'extra MCP via `uv tool install "spechatch[mcp]"` (afin que le binaire `spechatch` soit dans votre `PATH`), puis configurez votre IDE pour lancer `spechatch mcp` directement :
 
 #### Local au projet — Cursor (`.cursor/mcp.json`) & Claude Code (`.mcp.json`)
 
@@ -155,8 +157,8 @@ Le serveur MCP natif permet aux agents de générer des spécifications, vérifi
 {
   "mcpServers": {
     "spechatch": {
-      "command": "uv",
-      "args": ["run", "--extra", "mcp", "spechatch", "mcp"]
+      "command": "spechatch",
+      "args": ["mcp"]
     }
   }
 }
@@ -169,8 +171,8 @@ Le serveur MCP natif permet aux agents de générer des spécifications, vérifi
   "servers": {
     "spechatch": {
       "type": "stdio",
-      "command": "uv",
-      "args": ["run", "--directory", "${workspaceFolder}", "--extra", "mcp", "spechatch", "mcp"]
+      "command": "spechatch",
+      "args": ["mcp"]
     }
   }
 }
@@ -184,8 +186,8 @@ Créez `plugin.json` (`{"name": "spechatch"}`) et `mcp_config.json` :
 {
   "mcpServers": {
     "spechatch": {
-      "command": "/Users/<you>/.local/bin/uv",
-      "args": ["run", "--extra", "mcp", "spechatch", "mcp"]
+      "command": "spechatch",
+      "args": ["mcp"]
     }
   }
 }
@@ -195,11 +197,11 @@ Créez `plugin.json` (`{"name": "spechatch"}`) et `mcp_config.json` :
 
 ```toml
 [mcp_servers.spechatch]
-command = "uv"
-args = ["run", "--extra", "mcp", "spechatch", "mcp"]
+command = "spechatch"
+args = ["mcp"]
 ```
 
-> **Astuce (macOS / IDE graphiques) :** Les applications de bureau n'héritent souvent pas de votre `PATH` shell. Utilisez le chemin absolu renvoyé par `which uv` (ou un binaire `spechatch` installé globalement) dans les configurations MCP globales.
+> **Astuce (macOS / IDE graphiques) :** Les applications de bureau n'héritent souvent pas de votre `PATH` shell. Utilisez le chemin absolu renvoyé par `which spechatch` (ex. `/Users/<you>/.local/bin/spechatch`) dans les configurations MCP globales. Si vous développez dans un virtualenv local sans installation globale, vous pouvez alternativement utiliser `"command": "uv"` avec `"args": ["run", "--extra", "mcp", "spechatch", "mcp"]`.
 
 ---
 
