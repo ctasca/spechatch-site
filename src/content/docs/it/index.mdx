@@ -101,6 +101,29 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
   </TabItem>
 </Tabs>
 
+## Cockpit di Stato Mattutino (`spechatch status`)
+
+Ottieni una panoramica istantanea a latenza zero dell'intero repository direttamente da terminale — local-first da Git, con stato live dell'Incubator, claim attivi e regressioni CI opzionali (`--remote`):
+
+<Tabs>
+  <TabItem label="Cockpit Mattutino">
+    Barra di completamento complessiva, salute di roadmap e compilatore, spec attive con barre dei task, decisioni architetturali attive e ultimi rilasci (`spechatch status --remote`):
+    <img src="/images/status-cockpit.png" alt="Cockpit mattutino spechatch status --remote con stato Incubator, barre di avanzamento e rilasci recenti" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
+  </TabItem>
+  <TabItem label="Bacheca Kanban (--board)">
+    Bacheca Kanban a tre colonne su terminale (`OPEN | IN PROGRESS | DONE · RECENT`) con avanzamento dei task per spec (`spechatch status --board`):
+    <img src="/images/status-board.png" alt="Bacheca Kanban a 3 colonne spechatch status --board" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
+  </TabItem>
+  <TabItem label="Grafo Dipendenze (--graph)">
+    Albero di epic e dipendenze `depends_on` con badge `[done]`, `[ready]`, `[blocked]`, `[draft]` e `[deferred]` (`spechatch status --graph`):
+    <img src="/images/status-graph.png" alt="Albero epic e dipendenze spechatch status --graph" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
+  </TabItem>
+  <TabItem label="Rilasci Recenti (--recent 10)">
+    Espandi la cronologia agli ultimi `N` rilasci ordinati per SemVer (`spechatch status --recent 10`):
+    <img src="/images/status-recent.png" alt="spechatch status --recent 10 con gli ultimi 10 rilasci completati" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
+  </TabItem>
+</Tabs>
+
 ## Progettato per il rigore dell'ingegneria del software e la velocità dell'AI
 
 <CardGrid stagger>

@@ -22,7 +22,7 @@ spechatch [--version] [--config PATH] [--lang LOCALE] <command> [options]
 
 ## Index des commandes
 
-- **Commandes SDD locales :** [`agents`](#spechatch-agents) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`doctor`](#spechatch-doctor) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`skills`](#spechatch-skills) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
+- **Commandes SDD locales :** [`agents`](#spechatch-agents) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`doctor`](#spechatch-doctor) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
 - **Commandes Incubator & Équipe (optionnelles) :** [`admin`](#spechatch-admin) · [`approve`](#spechatch-approve) · [`bootstrap`](#spechatch-bootstrap) · [`claim`](#spechatch-claim) · [`context`](#spechatch-context) · [`epic`](#spechatch-epic) · [`healthcheck`](#spechatch-healthcheck) · [`incubator`](#spechatch-incubator) · [`ping`](#spechatch-ping) · [`revise`](#spechatch-revise) · [`serve`](#spechatch-serve) · [`sync`](#spechatch-sync) · [`webhook`](#spechatch-webhook)
 
 ---
@@ -2184,6 +2184,55 @@ spechatch skills sync --diff
 **Codes de sortie :** `0` Commande réussie. · `1` Erreur de configuration, échec de validation ou erreur d'exécution.
 
 **Voir aussi :** [`spechatch rules`](#spechatch-rules), [`spechatch agents`](#spechatch-agents)
+
+---
+
+## `spechatch status`
+
+Affiche un cockpit matinal local-first pour votre dépôt : version du projet, branche Git, mode d'application, barre d'avancement globale des specs, santé de la feuille de route et du compilateur d'agents, specs actives/ouvertes avec barres de progression des tâches, décisions d'architecture actives et specs livrées récemment. Passez `--board` pour un tableau Kanban à 3 colonnes dans le terminal, `--graph` pour une arborescence d'épiques et de dépendances `depends_on`, `--json` pour une sortie structurée, ou `--remote` pour enrichir avec les réservations actives et régressions de l'Incubator.
+
+```bash
+spechatch status [--board] [--graph] [--epic EPIC_ID] [--recent N] [--remote] [--local] [--no-color] [--json]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `--board` | Affiche un tableau Kanban à 3 colonnes dans le terminal (`OPEN \| IN PROGRESS \| DONE`). |
+| `--graph` | Affiche l'arborescence d'épiques et de dépendances `depends_on` avec badges `ready`/`blocked`/`draft`/`deferred`. |
+| `--epic` `EPIC_ID` | Filtre la vue sur une seule épique et ses specs enfants. |
+| `--recent` `N` | Nombre de specs récemment livrées à afficher (par défaut : `5`). |
+| `--remote` | Enrichit l'état avec les réservations actives et les régressions depuis l'Incubator. |
+| `--local` | Utilise uniquement l'état Git local, même lorsque `SPECHATCH_INCUBATOR_AUTO_SYNC=true`. |
+| `--no-color` | Désactive les couleurs ANSI (également désactivées automatiquement hors TTY ou si `NO_COLOR` est défini). |
+| `--json` | Exporte le `StatusSnapshot` structuré au format JSON. |
+
+**Exemples :**
+
+```bash
+# Afficher le cockpit matinal local-first par défaut.
+spechatch status
+
+# Afficher le tableau Kanban à 3 colonnes (OPEN | IN PROGRESS | DONE · RECENT).
+spechatch status --board --recent 5
+
+# Afficher l'arborescence d'épiques et de dépendances depends_on.
+spechatch status --graph --epic E-0006
+
+# Enrichir le cockpit avec les réservations actives et la santé des tests Incubator.
+spechatch status --remote
+
+# Exporter le StatusSnapshot complet en JSON.
+spechatch status --json
+```
+
+![Cockpit matinal spechatch status --remote](/images/status-cockpit.png)
+
+**Fichiers concernés :**
+
+- `spechatch.project.yml` — Configuration du projet, statuts et paramètres du compilateur.
+- `specs/` — Specs détectées, tâches et décisions d'architecture actives.
+
+**Codes de sortie :** `0` État affiché avec succès. · `1` Configuration invalide ou échec de la requête explicite `--remote` vers l'Incubator.
 
 ---
 

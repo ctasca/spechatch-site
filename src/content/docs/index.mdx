@@ -101,6 +101,29 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
   </TabItem>
 </Tabs>
 
+## Morning Status Cockpit (`spechatch status`)
+
+Get an instant, zero-latency pulse of your entire repository straight from the terminal — local-first from Git, with optional live Incubator claims and CI test health (`--remote`):
+
+<Tabs>
+  <TabItem label="Morning Cockpit">
+    Overall completion bar, roadmap &amp; compiler drift health, active specs with task progress bars, active architectural decisions, and recently shipped releases (`spechatch status --remote`):
+    <img src="/images/status-cockpit.png" alt="spechatch status --remote morning cockpit with Incubator status, progress bars, and recent releases" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
+  </TabItem>
+  <TabItem label="Kanban Board (--board)">
+    Three-column terminal Kanban board (`OPEN | IN PROGRESS | DONE · RECENT`) with per-spec task progress bars (`spechatch status --board`):
+    <img src="/images/status-board.png" alt="spechatch status --board 3-column terminal Kanban board" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
+  </TabItem>
+  <TabItem label="Dependency Graph (--graph)">
+    Epic &amp; `depends_on` dependency tree with `[done]`, `[ready]`, `[blocked]`, `[draft]`, and `[deferred]` badges (`spechatch status --graph`):
+    <img src="/images/status-graph.png" alt="spechatch status --graph epic and dependency tree" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
+  </TabItem>
+  <TabItem label="Recent Releases (--recent 10)">
+    Expand the shipped history to the last `N` SemVer-sorted releases (`spechatch status --recent 10`):
+    <img src="/images/status-recent.png" alt="spechatch status --recent 10 showing last 10 shipped specs" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
+  </TabItem>
+</Tabs>
+
 ## Built for Software Engineering Rigor + AI Speed
 
 <CardGrid stagger>

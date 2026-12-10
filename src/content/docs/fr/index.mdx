@@ -101,6 +101,29 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
   </TabItem>
 </Tabs>
 
+## Cockpit d'État Matinal (`spechatch status`)
+
+Obtenez un aperçu instantané et sans latence de tout votre dépôt directement depuis le terminal — local-first depuis Git, avec statut Incubator en direct, réservations actives et santé des tests CI en option (`--remote`) :
+
+<Tabs>
+  <TabItem label="Cockpit Matinal">
+    Barre d'avancement globale, santé de la feuille de route et du compilateur, specs actives avec barres de tâches, décisions d'architecture actives et dernières versions (`spechatch status --remote`) :
+    <img src="/images/status-cockpit.png" alt="Cockpit matinal spechatch status --remote avec statut Incubator, barres d'avancement et versions récentes" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
+  </TabItem>
+  <TabItem label="Tableau Kanban (--board)">
+    Tableau Kanban à trois colonnes dans le terminal (`OPEN | IN PROGRESS | DONE · RECENT`) avec avancement des tâches par spec (`spechatch status --board`) :
+    <img src="/images/status-board.png" alt="Tableau Kanban 3 colonnes spechatch status --board" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
+  </TabItem>
+  <TabItem label="Graphe de Dépendances (--graph)">
+    Arborescence d'épiques et de dépendances `depends_on` avec badges `[done]`, `[ready]`, `[blocked]`, `[draft]` et `[deferred]` (`spechatch status --graph`) :
+    <img src="/images/status-graph.png" alt="Arborescence d'épiques et de dépendances spechatch status --graph" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
+  </TabItem>
+  <TabItem label="Versions Récentes (--recent 10)">
+    Étendez l'historique aux `N` dernières versions triées par SemVer (`spechatch status --recent 10`) :
+    <img src="/images/status-recent.png" alt="spechatch status --recent 10 affichant les 10 dernières versions livrées" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
+  </TabItem>
+</Tabs>
+
 ## Conçu pour la rigueur de l'ingénierie logicielle + la vitesse de l'IA
 
 <CardGrid stagger>

@@ -101,6 +101,29 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
   </TabItem>
 </Tabs>
 
+## Panel de Estado Matutino (`spechatch status`)
+
+Obtén una vista instantánea y sin latencia de todo tu repositorio directamente desde la terminal — local-first desde Git, con estado en vivo del Incubator, reservas activas y salud de pruebas CI opcionales (`--remote`):
+
+<Tabs>
+  <TabItem label="Panel Matutino">
+    Barra de progreso global, salud de roadmap y compilador, specs activas con progreso de tareas, decisiones arquitectónicas activas y últimos lanzamientos (`spechatch status --remote`):
+    <img src="/images/status-cockpit.png" alt="Panel matutino spechatch status --remote con estado de Incubator, barras de progreso y lanzamientos recientes" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
+  </TabItem>
+  <TabItem label="Tablero Kanban (--board)">
+    Tablero Kanban de tres columnas en terminal (`OPEN | IN PROGRESS | DONE · RECENT`) con barras de progreso por spec (`spechatch status --board`):
+    <img src="/images/status-board.png" alt="Tablero Kanban de 3 columnas spechatch status --board" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
+  </TabItem>
+  <TabItem label="Grafo de Dependencias (--graph)">
+    Árbol de épicas y dependencias `depends_on` con etiquetas `[done]`, `[ready]`, `[blocked]`, `[draft]` y `[deferred]` (`spechatch status --graph`):
+    <img src="/images/status-graph.png" alt="Árbol de épicas y dependencias spechatch status --graph" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
+  </TabItem>
+  <TabItem label="Lanzamientos Recientes (--recent 10)">
+    Amplía el historial a los últimos `N` lanzamientos ordenados por SemVer (`spechatch status --recent 10`):
+    <img src="/images/status-recent.png" alt="spechatch status --recent 10 mostrando los últimos 10 lanzamientos" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
+  </TabItem>
+</Tabs>
+
 ## Diseñado para el rigor de la ingeniería de software + la velocidad de la IA
 
 <CardGrid stagger>
