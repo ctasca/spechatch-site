@@ -115,6 +115,15 @@ if (document.readyState === 'loading') {
               slug: 'guides/ai-agents-and-mcp',
             },
             {
+              label: 'Architectural Decisions',
+              translations: {
+                it: 'Decisioni Architetturali',
+                es: 'Decisiones Arquitectónicas',
+                fr: "Décisions d'Architecture",
+              },
+              slug: 'guides/architectural-decisions',
+            },
+            {
               label: 'Universal Agent Compiler',
               translations: {
                 it: 'Compilatore Universale di Agenti',
