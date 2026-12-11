@@ -127,8 +127,8 @@ Ottieni una panoramica istantanea a latenza zero dell'intero repository direttam
 ## Progettato per il rigore dell'ingegneria del software e la velocità dell'AI
 
 <CardGrid stagger>
-  <Card title="Memoria delle decisioni architetturali" icon="open-book">
-    Registra *perché* hai scelto X e scartato Y direttamente nel frontmatter delle spec (`spechatch decisions`). `spechatch_context` (MCP) inietta solo le decisioni **`active`** in ogni nuova sessione AI — impedendo agli agenti di annullare scelte deliberate senza inquinare i prompt con storia obsoleta.
+  <Card title="Registro delle decisioni architetturali" icon="open-book">
+    Registra *perché* hai scelto X e scartato Y in file Markdown dedicati (`specs/decisions/DEC-0001-*.md`, wizard interattivo `spechatch decisions add -i` con ricerca `?keyword`, template in 5 lingue, registro automatico in `ROADMAP.md` e contatori atomici + webhook `decision.*` sull'Incubator). `spechatch_context` (MCP) inietta solo le decisioni **`active`** in ogni sessione AI, mentre `verify --staged` e `doctor` segnalano modifiche coperte e scope obsoleti.
   </Card>
   <Card title="Report Roadmap per pubblico" icon="list-format">
     Trasforma le spec verificate in Git in sprint review o riepiloghi esecutivi istantanei con `spechatch roadmap summarize` (`--audience engineering|stakeholders`, 5 formati incluso HTML autonomo e filtri per data).

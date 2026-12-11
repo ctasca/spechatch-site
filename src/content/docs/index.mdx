@@ -127,8 +127,8 @@ Get an instant, zero-latency pulse of your entire repository straight from the t
 ## Built for Software Engineering Rigor + AI Speed
 
 <CardGrid stagger>
-  <Card title="Architectural Decision Memory" icon="open-book">
-    Record *why* you chose X and explicitly rejected Y right in spec frontmatter (`spechatch decisions`). `spechatch_context` (MCP) injects only **`active`** decisions into every fresh AI agent session — stopping agents from reverting deliberate architecture while keeping stale superseded history out of prompts.
+  <Card title="Architectural Decision Registry" icon="open-book">
+    Record *why* you chose X and explicitly rejected Y in standalone Markdown files (`specs/decisions/DEC-0001-*.md`, interactive `spechatch decisions add -i` wizard with `?keyword` scope picker, 5-locale templates, auto-synced `ROADMAP.md` ledger, and optional Incubator atomic counters + `decision.*` webhooks). `spechatch_context` (MCP) injects only **`active`** decisions into every fresh AI session, while `verify --staged` &amp; `doctor` catch governed diffs and 0-match stale scopes.
   </Card>
   <Card title="Audience-Aware Roadmap Reports" icon="list-format">
     Turn verified Git specs into instant sprint reviews, release digests, or executive updates with `spechatch roadmap summarize` (`--audience engineering|stakeholders`, 5 formats including self-contained HTML, and date ranges).

@@ -63,6 +63,7 @@ Controla dónde lee y escribe `spechatch` las especificaciones, la constitución
 | Clave | Tipo | Valor predeterminado | Descripción |
 | :--- | :--- | :--- | :--- |
 | `paths.specs_dir` | `str` | `"specs"` | Directorio raíz donde viven todas las especificaciones. |
+| `paths.decisions_dir` | `str \| null` | `"specs/decisions"` | Directorio donde viven los documentos standalone de decisiones arquitectónicas (`DEC-0001-<slug>.md`; por defecto `<paths.specs_dir>/decisions`). |
 | `paths.constitution_file` | `str` | `"specs/constitution.md"` | Ruta a la constitución del proyecto generada por `spechatch constitute` y expuesta mediante `spechatch://constitution`. |
 | `paths.roadmap_file` | `str` | `"specs/ROADMAP.md"` | Ruta al roadmap determinista escrito por `spechatch roadmap sync`. |
 | `paths.templates_dir` | `str` | `".spechatch/templates"` | Directorio opcional de sobrescrituras de plantillas Markdown personalizadas (consultado antes que las plantillas localizadas integradas tanto por `spechatch new` como por `spechatch inspect`). |

@@ -22,7 +22,7 @@ spechatch [--version] [--config PATH] [--lang LOCALE] <command> [options]
 
 ## Indice dei comandi
 
-- **Comandi SDD locali:** [`agents`](#spechatch-agents) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`doctor`](#spechatch-doctor) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
+- **Comandi SDD locali:** [`agents`](#spechatch-agents) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`decisions`](#spechatch-decisions) · [`doctor`](#spechatch-doctor) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
 - **Comandi Incubator e Team (opzionali):** [`admin`](#spechatch-admin) · [`approve`](#spechatch-approve) · [`bootstrap`](#spechatch-bootstrap) · [`claim`](#spechatch-claim) · [`context`](#spechatch-context) · [`epic`](#spechatch-epic) · [`healthcheck`](#spechatch-healthcheck) · [`incubator`](#spechatch-incubator) · [`ping`](#spechatch-ping) · [`revise`](#spechatch-revise) · [`serve`](#spechatch-serve) · [`sync`](#spechatch-sync) · [`webhook`](#spechatch-webhook)
 
 ---
@@ -908,6 +908,36 @@ spechatch create makefile --dir makefiles --local-only
 **Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
 
 **Vedi anche:** [`spechatch init`](#spechatch-init), [`spechatch constitute`](#spechatch-constitute), [`spechatch new`](#spechatch-new)
+
+---
+
+## `spechatch decisions`
+
+Gestisci il Registro delle Decisioni Architetturali su file Markdown dedicati (`paths.decisions_dir`, predefinito `specs/decisions/DEC-0001-<slug>.md`) e sul frontmatter YAML inline delle spec (`--inline`). Include wizard interattivo `-i` con ricerca `?keyword` e anteprima glob live, template in 5 lingue (override `.spechatch/templates/decision.md`), validazione rigorosa di `counters.decision`, avvisi anti-rot su scope a 0 file in `verify` e `doctor`, sezione automatica in `ROADMAP.md` e contatori atomici + webhook `decision.*` sull'Incubator.
+
+```bash
+spechatch decisions <list|show|add|supersede|deprecate> [opzioni]
+```
+
+**Esempi:**
+
+```bash
+# Avvia il wizard interattivo con ricerca ?keyword e anteprima glob live
+spechatch decisions add -i
+
+# Crea una decisione standalone collegata alle spec
+spechatch decisions add --choice "Use pydantic-settings" --rejected "os.getenv" --reason "Typed config" --scope "src/spechatch/**" --specs 000070,000073
+
+# Mostra motivazione completa, spec coinvolte e file corrispondenti allo scope
+spechatch decisions show DEC-0001
+
+# Elenca le decisioni attive (filtrabili per file o spec)
+spechatch decisions list --file src/spechatch/settings.py
+
+# Ritira in modo pulito una decisione obsoleta
+spechatch decisions supersede DEC-0001 --by DEC-0002
+spechatch decisions deprecate DEC-0003 --reason "Adapter legacy rimosso"
+```
 
 ---
 

@@ -63,6 +63,7 @@ Contrôle où `spechatch` lit et écrit les spécifications, la constitution, la
 | Clé | Type | Défaut | Description |
 | :--- | :--- | :--- | :--- |
 | `paths.specs_dir` | `str` | `"specs"` | Répertoire racine contenant toutes les spécifications. |
+| `paths.decisions_dir` | `str \| null` | `"specs/decisions"` | Répertoire contenant les documents autonomes de décisions d'architecture (`DEC-0001-<slug>.md` ; par défaut `<paths.specs_dir>/decisions`). |
 | `paths.constitution_file` | `str` | `"specs/constitution.md"` | Chemin vers la constitution du projet générée par `spechatch constitute` et exposée via `spechatch://constitution`. |
 | `paths.roadmap_file` | `str` | `"specs/ROADMAP.md"` | Chemin vers la feuille de route déterministe écrite par `spechatch roadmap sync`. |
 | `paths.templates_dir` | `str` | `".spechatch/templates"` | Répertoire optionnel des surcharges de modèles Markdown personnalisés (vérifié avant les modèles localisés intégrés par `spechatch new` et `spechatch inspect`). |

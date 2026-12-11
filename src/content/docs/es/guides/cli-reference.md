@@ -22,7 +22,7 @@ spechatch [--version] [--config PATH] [--lang LOCALE] <command> [options]
 
 ## Índice de comandos
 
-- **Comandos SDD locales:** [`agents`](#spechatch-agents) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`doctor`](#spechatch-doctor) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
+- **Comandos SDD locales:** [`agents`](#spechatch-agents) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`decisions`](#spechatch-decisions) · [`doctor`](#spechatch-doctor) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
 - **Comandos de Incubator y equipo (opcionales):** [`admin`](#spechatch-admin) · [`approve`](#spechatch-approve) · [`bootstrap`](#spechatch-bootstrap) · [`claim`](#spechatch-claim) · [`context`](#spechatch-context) · [`epic`](#spechatch-epic) · [`healthcheck`](#spechatch-healthcheck) · [`incubator`](#spechatch-incubator) · [`ping`](#spechatch-ping) · [`revise`](#spechatch-revise) · [`serve`](#spechatch-serve) · [`sync`](#spechatch-sync) · [`webhook`](#spechatch-webhook)
 
 ---
@@ -908,6 +908,36 @@ spechatch create makefile --dir makefiles --local-only
 **Códigos de salida:** `0` Comando completado correctamente. · `1` Error de configuración, fallo de validación o error en tiempo de ejecución.
 
 **Véase también:** [`spechatch init`](#spechatch-init), [`spechatch constitute`](#spechatch-constitute), [`spechatch new`](#spechatch-new)
+
+---
+
+## `spechatch decisions`
+
+Gestiona el Registro de Decisiones Arquitectónicas en archivos Markdown dedicados (`paths.decisions_dir`, por defecto `specs/decisions/DEC-0001-<slug>.md`) y en el frontmatter YAML inline de las specs (`--inline`). Incluye asistente interactivo `-i` con búsqueda `?keyword` y vista previa de globs en vivo, plantillas en 5 idiomas (override `.spechatch/templates/decision.md`), validación estricta de `counters.decision`, avisos anti-rot de scopes sin coincidencias en `verify` y `doctor`, sección automática en `ROADMAP.md` y contadores atómicos + webhooks `decision.*` en Incubator.
+
+```bash
+spechatch decisions <list|show|add|supersede|deprecate> [opciones]
+```
+
+**Ejemplos:**
+
+```bash
+# Lanzar el asistente interactivo con búsqueda ?keyword y vista previa en vivo
+spechatch decisions add -i
+
+# Crear una decisión standalone vinculada a specs
+spechatch decisions add --choice "Use pydantic-settings" --rejected "os.getenv" --reason "Typed config" --scope "src/spechatch/**" --specs 000070,000073
+
+# Mostrar justificación completa, specs afectadas y archivos coincidentes en el repo
+spechatch decisions show DEC-0001
+
+# Listar decisiones activas (filtrables por archivo o spec)
+spechatch decisions list --file src/spechatch/settings.py
+
+# Retirar una decisión obsoleta de forma limpia
+spechatch decisions supersede DEC-0001 --by DEC-0002
+spechatch decisions deprecate DEC-0003 --reason "Adaptador legado eliminado"
+```
 
 ---
 
