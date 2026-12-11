@@ -79,6 +79,12 @@ const GUIDES = [
       'Stream HMAC-SHA256 signed lifecycle, regression, and version-bump alerts to Slack, Discord, Microsoft Teams, or custom endpoints.',
   },
   {
+    file: 'architectural-decisions.md',
+    title: 'Architectural Decision Registry',
+    description:
+      'Git-first Architectural Decision Memory (DEC-0001): standalone records, interactive wizard, Incubator sync, ROADMAP.md table, and anti-rot verification.',
+  },
+  {
     file: 'cli-reference.md',
     title: 'Complete CLI Reference',
     description:

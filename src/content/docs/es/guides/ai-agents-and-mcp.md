@@ -140,10 +140,12 @@ Ejemplo personalizado de `.spechatch/templates/bugfix.md`:
 
 El servidor MCP nativo permite a los agentes generar especificaciones, verificar derivas, sincronizar roadmaps, ejecutar pruebas, incrementar versiones y coordinarse con el Incubator mediante JSON estructurado, sin análisis frágil de salida de shell.
 
-### Recursos (3) y herramientas (19)
+### Recursos (3) y herramientas (19 en `full` / 5 en `core`)
 
 - **Recursos:** `spechatch://constitution`, `spechatch://roadmap`, `spechatch://config`
-- **Herramientas:** `spechatch_context`, `spechatch_list_specs`, `spechatch_new_spec`, `spechatch_clarify`, `spechatch_inspect`, `spechatch_security_audit`, `spechatch_security_scan`, `spechatch_promote`, `spechatch_step`, `spechatch_verify`, `spechatch_doctor`, `spechatch_version`, `spechatch_roadmap_sync`, `spechatch_claim`, `spechatch_revise`, `spechatch_epic_status`, `spechatch_epic_next`, `spechatch_healthcheck`, `spechatch_test_run`
+- **Perfil `full` (predeterminado, 19 herramientas):** `spechatch_context` *(admite priorización por archivos `touched_files`)*, `spechatch_list_specs`, `spechatch_new_spec`, `spechatch_clarify`, `spechatch_inspect`, `spechatch_security_audit`, `spechatch_security_scan`, `spechatch_promote`, `spechatch_step`, `spechatch_verify`, `spechatch_doctor`, `spechatch_version`, `spechatch_roadmap_sync`, `spechatch_claim`, `spechatch_revise`, `spechatch_epic_status`, `spechatch_epic_next`, `spechatch_healthcheck`, `spechatch_test_run`
+- **Perfil `core` opcional (`--profile core` o `SPECHATCH_MCP_PROFILE=core`, 5 herramientas):** Expone solo las 5 herramientas SDD esenciales (`spechatch_context`, `spechatch_new_spec`, `spechatch_clarify`, `spechatch_verify`, `spechatch_roadmap_sync`) más los 3 recursos para reducir el consumo de tokens de esquema en modelos más pequeños o rápidos. Pasa `"args": ["mcp", "--profile", "core"]` en la configuración MCP de tu IDE para activarlo.
+- **Priorización de decisiones por archivo (`touched_files`):** Los agentes pueden pasar `touched_files: ["src/billing/invoice.py"]` a `spechatch_context` (con o sin `spec_id`) para que las decisiones arquitectónicas activas coincidentes se anoten con `matches_spec_scope: true` y aparezcan primero.
 
 ![Las 19 herramientas MCP de spechatch habilitadas dentro del gestor de servidores MCP del IDE](/images/mcp-server-tools.png)
 

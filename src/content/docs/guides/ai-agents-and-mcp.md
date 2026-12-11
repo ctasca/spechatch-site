@@ -140,10 +140,12 @@ Example custom `.spechatch/templates/bugfix.md`:
 
 The native MCP server lets agents scaffold specs, verify drift, sync roadmaps, run tests, bump versions, and coordinate with the Incubator via structured JSON — without brittle shell parsing.
 
-### Resources (3) & Tools (19)
+### Resources (3) & Tools (19 in `full` / 5 in `core`)
 
 - **Resources:** `spechatch://constitution`, `spechatch://roadmap`, `spechatch://config`
-- **Tools:** `spechatch_context`, `spechatch_list_specs`, `spechatch_new_spec`, `spechatch_clarify`, `spechatch_inspect`, `spechatch_security_audit`, `spechatch_security_scan`, `spechatch_promote`, `spechatch_step`, `spechatch_verify`, `spechatch_doctor`, `spechatch_version`, `spechatch_roadmap_sync`, `spechatch_claim`, `spechatch_revise`, `spechatch_epic_status`, `spechatch_epic_next`, `spechatch_healthcheck`, `spechatch_test_run`
+- **Full profile (default, 19 tools):** `spechatch_context` *(supports `touched_files` scope prioritization)*, `spechatch_list_specs`, `spechatch_new_spec`, `spechatch_clarify`, `spechatch_inspect`, `spechatch_security_audit`, `spechatch_security_scan`, `spechatch_promote`, `spechatch_step`, `spechatch_verify`, `spechatch_doctor`, `spechatch_version`, `spechatch_roadmap_sync`, `spechatch_claim`, `spechatch_revise`, `spechatch_epic_status`, `spechatch_epic_next`, `spechatch_healthcheck`, `spechatch_test_run`
+- **Opt-in Core profile (`--profile core` or `SPECHATCH_MCP_PROFILE=core`, 5 tools):** Exposes only the 5 essential day-one SDD lifecycle tools (`spechatch_context`, `spechatch_new_spec`, `spechatch_clarify`, `spechatch_verify`, `spechatch_roadmap_sync`) plus all 3 resources to reduce tool-schema token footprint on smaller or faster models. Pass `"args": ["mcp", "--profile", "core"]` in your IDE's MCP config to opt in.
+- **File-scoped decision prioritization (`touched_files`):** Agents can pass `touched_files: ["src/billing/invoice.py"]` to `spechatch_context` (with or without `spec_id`) so active architectural decisions matching those paths are annotated with `matches_spec_scope: true` and sorted first.
 
 ![All 19 spechatch MCP tools enabled inside the IDE MCP server manager](/images/mcp-server-tools.png)
 

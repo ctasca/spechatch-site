@@ -1556,7 +1556,7 @@ spechatch man ci --markdown
 Avvia il server nativo Model Context Protocol (MCP) per agenti di coding AI (Antigravity, Cursor, Claude Code). Espone le risorse spechatch://constitution, spechatch://roadmap e spechatch://config più tool strutturati local-first e per Incubator. Richiede l'extra opzionale [mcp].
 
 ```bash
-spechatch mcp [--transport {stdio|streamable-http}] [--host HOST] [--port PORT]
+spechatch mcp [--transport {stdio|streamable-http}] [--host HOST] [--port PORT] [--profile {full|core}]
 ```
 
 | Argomento / Opzione | Descrizione |
@@ -1564,12 +1564,16 @@ spechatch mcp [--transport {stdio|streamable-http}] [--host HOST] [--port PORT]
 | `--transport` `stdio`/`streamable-http` | Modalità di trasporto MCP (predefinito: stdio). |
 | `--host` `HOST` | Host di bind quando si usa --transport streamable-http (predefinito: 127.0.0.1). |
 | `--port` `PORT` | Porta di bind quando si usa --transport streamable-http (predefinito: 8788). |
+| `--profile` `full`/`core` | Profilo di esposizione dei tool MCP: `full` (predefinito, tutti i 19 tool) o `core` (5 tool essenziali: context, new_spec, clarify, verify, roadmap_sync). Sovrascrive `SPECHATCH_MCP_PROFILE`. |
 
 **Esempi:**
 
 ```bash
 # Avvia il server MCP su stdio (modalità standard per mcp_config.json dell'editor).
 spechatch mcp
+
+# Avvia il server MCP esponendo solo i 5 tool SDD essenziali.
+spechatch mcp --profile core
 
 # Avvia il server MCP su Streamable HTTP su localhost:8788.
 spechatch mcp --transport streamable-http --host 127.0.0.1 --port 8788
