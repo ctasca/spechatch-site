@@ -248,6 +248,49 @@ fly secrets set \
 fly deploy
 ```
 
+### Option D — Dockhold (Postgres managé)
+
+> Recette maintenue par la communauté. Dernier test effectué le 2026-12-13 avec `spechatch` 0.72.5.
+
+Utilise la base Postgres managée de Dockhold, sans aucune base de données externe nécessaire. Cette base étant privée à l'application, le superutilisateur est créé au premier démarrage via les variables de bootstrap headless au lieu de [`spechatch admin init`](/fr/guides/cli-reference/#spechatch-admin-init).
+
+```bash
+cd ~/spechatch-incubator-deploy
+spechatch incubator init
+
+# Dockhold définit PORT au runtime : écoutez sur ce port plutôt que le port fixe 8787
+sed -i.bak 's|^CMD \["spechatch", "serve".*|CMD exec spechatch serve --host 0.0.0.0 --port ${PORT:-8787}|' Dockerfile && rm Dockerfile.bak
+
+# Déployer le dossier avec une base Postgres managée (injectée dans DATABASE_URL)
+npx dockhold login
+npx dockhold deploy --name spechatch-incubator --db
+
+# Générer la première clé API shk_* du superutilisateur
+python3 -c "import secrets; print('shk_' + secrets.token_urlsafe(32))"
+```
+
+Ouvrez ensuite la page **Variables** de l'application dans le [tableau de bord Dockhold](https://app.dockhold.eu), ajoutez ces valeurs et cliquez sur **Save & restart** :
+
+| Nom | Type | Valeur |
+| :--- | :--- | :--- |
+| `SPECHATCH_DATABASE_URL` | variable | `$(DATABASE_URL)` (référence l'URL injectée de la base managée sans jamais copier la chaîne de connexion) |
+| `SPECHATCH_AUTH_ENABLED` | variable | `true` |
+| `SPECHATCH_ADMIN_USERNAME` | secret | `admin` |
+| `SPECHATCH_ADMIN_PASSWORD` | secret | un mot de passe robuste |
+| `SPECHATCH_BOOTSTRAP_API_KEY` | secret | la clé `shk_*` générée ci-dessus |
+
+Vous préférez utiliser une base Neon existante ? Omettez `--db` et ajoutez `SPECHATCH_DATABASE_URL` comme secret avec l'URL Neon.
+
+Vérifiez et enregistrez l'URL comme à l'Étape 6 :
+
+```bash
+spechatch secret put API_KEY --shared   # collez la même clé shk_*
+SPECHATCH_URL="https://spechatch-incubator-<id>.dockhold.app" spechatch healthcheck
+spechatch secret put URL https://spechatch-incubator-<id>.dockhold.app --shared
+```
+
+Une fois que tout fonctionne, retirez `SPECHATCH_ADMIN_PASSWORD` et `SPECHATCH_BOOTSTRAP_API_KEY` de la page **Variables** de l'application et supprimez-les dans **Secrets**. Le superutilisateur et sa clé sont déjà enregistrés en base de données et seront conservés au prochain redémarrage.
+
 ---
 
 ## Mises à jour et dépannage
