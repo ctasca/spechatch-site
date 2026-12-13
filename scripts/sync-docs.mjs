@@ -149,6 +149,13 @@ function transformForStarlight(rawMarkdown, { title, description }) {
   // Rewrite relative screenshot links `(images/foo.png)` -> `(/images/foo.png)`
   body = body.replace(/\]\(images\/([^)]+)\)/g, '](/images/$1)');
 
+  // Rewrite relative VHS clip GIF links `![...](../media/clips/<dir>/clip<N>-<slug>.gif)` -> HTML5 <video>
+  body = body.replace(
+    /!\[[^\]]*\]\(\.\.\/media\/clips\/([^/]+)\/clip\d+-[^)]+\.gif\)/g,
+    (_m, slug) =>
+      `<video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin: 1rem 0;">\n  <source src="/clips/${slug}.mp4" type="video/mp4" />\n</video>`,
+  );
+
   // Convert fenced ```mermaid code blocks into <pre class="mermaid"> so Starlight's
   // client-side Mermaid loader renders them as interactive SVGs instead of raw code blocks.
   body = body.replace(/```mermaid\n([\s\S]*?)```/g, (_m, diagram) => {

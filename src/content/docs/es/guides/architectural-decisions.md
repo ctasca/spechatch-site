@@ -5,6 +5,10 @@ description: "Mantén vivas las decisiones arquitectónicas entre sesiones de IA
 
 > *Las specs dicen a los agentes de IA **qué** construir. Las decisiones explican **por qué** — y qué se rechazó explícitamente, para que sesiones nuevas o tras compactación nunca vuelvan a proponer un callejón sin salida.*
 
+<video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+  <source src="/clips/architectural-decisions.mp4" type="video/mp4" />
+</video>
+
 ---
 
 ## 1. ¿Por qué Memoria de Decisiones Arquitectónicas?

@@ -5,6 +5,10 @@ description: "Mantieni vive le decisioni architetturali tra sessioni AI con file
 
 > *Le spec dicono agli agenti AI **cosa** costruire. Le decisioni spiegano **perché** — e cosa è stato scartato esplicitamente, evitando che nuove sessioni o sessioni post-compattazione ripropongano vicoli ciechi.*
 
+<video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+  <source src="/clips/architectural-decisions.mp4" type="video/mp4" />
+</video>
+
 ---
 
 ## 1. Perché la Memoria delle Decisioni Architetturali?
