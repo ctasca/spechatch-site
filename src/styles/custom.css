@@ -54,3 +54,52 @@
   max-width: 100%;
   height: auto;
 }
+
+/*
+ * Starlight hides .right-group (GitHub link, theme switcher, language selector)
+ * below 50rem because guide pages move them into the mobile sidebar drawer.
+ * Splash pages (homepage) have no sidebar drawer, so keep .right-group visible
+ * and compact in the top header on mobile viewports.
+ */
+@media (max-width: 49.999rem) {
+  :root:not([data-has-sidebar]) header.header .header {
+    gap: 0.5rem;
+  }
+
+  :root:not([data-has-sidebar]) .site-title img {
+    height: 2.1rem !important;
+  }
+
+  :root:not([data-has-sidebar]) header.header .right-group {
+    display: flex !important;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  :root:not([data-has-sidebar]) header.header .social-icons {
+    gap: 0.5rem;
+  }
+
+  :root:not([data-has-sidebar]) header.header .social-icons::after {
+    display: none;
+  }
+
+  :root:not([data-has-sidebar]) header.header starlight-theme-select select,
+  :root:not([data-has-sidebar]) header.header starlight-lang-select select {
+    font-size: var(--sl-text-xs);
+  }
+
+  :root:not([data-has-sidebar]) header.header starlight-theme-select label {
+    --sl-select-width: 2.25rem !important;
+    --sl-inline-padding: 0.25rem;
+  }
+
+  :root:not([data-has-sidebar]) header.header starlight-theme-select select {
+    color: transparent;
+  }
+
+  :root:not([data-has-sidebar]) header.header starlight-lang-select label {
+    --sl-select-width: 5.5rem !important;
+    --sl-inline-padding: 0.25rem;
+  }
+}
