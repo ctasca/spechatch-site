@@ -914,31 +914,131 @@ spechatch create makefile --dir makefiles --local-only
 
 ## `spechatch decisions`
 
-Gestiona el Registro de Decisiones Arquitectónicas en archivos Markdown dedicados (`paths.decisions_dir`, por defecto `specs/decisions/DEC-0001-<slug>.md`) y en el frontmatter YAML inline de las specs (`--inline`). Incluye asistente interactivo `-i` con búsqueda `?keyword` y vista previa de globs en vivo, plantillas en 5 idiomas (override `.spechatch/templates/decision.md`), validación estricta de `counters.decision`, avisos anti-rot de scopes sin coincidencias en `verify` y `doctor`, sección automática en `ROADMAP.md` y contadores atómicos + webhooks `decision.*` en Incubator.
+Gestiona la memoria de primera clase de decisiones arquitectónicas en archivos Markdown dedicados (`paths.decisions_dir`, por defecto `specs/decisions/DEC-0001-<slug>.md`) y en el frontmatter YAML inline de las specs (`decisions:`). Registra por qué se eligió un enfoque, qué alternativas fueron descartadas, qué specs afecta y qué globs de archivos gobierna. Solo las decisiones `active` son devueltas automáticamente por `spechatch_context` (MCP) para que las nuevas sesiones de agentes de IA nunca reviertan decisiones deliberadas sin contaminar los prompts con historial sustituido o obsoleto.
 
 ```bash
-spechatch decisions <list|show|add|supersede|deprecate> [opciones]
+spechatch decisions <add|deprecate|list|show|supersede>
 ```
+
+### `spechatch decisions add`
+
+Registra una nueva decisión arquitectónica activa (archivo standalone por defecto, o `--inline`).
+
+```bash
+spechatch decisions add [SPEC_ID] [--interactive] [--choice CHOICE] [--reason REASON] [--rejected ALT] [--scope GLOB] [--specs SPEC_IDS] [--id DEC_ID] [--inline] [--version VERSION] [--author HANDLE] [--json] [--remote] [--local]
+```
+
+| Argumento / Opción | Descripción |
+| :--- | :--- |
+| `SPEC_ID` | ID opcional de la spec objetivo (vincula la decisión standalone, o escribe inline con `--inline`). |
+| `-i`, `--interactive` | Lanza el asistente interactivo con selector `?keyword` y vista previa de globs en vivo. |
+| `--choice` `CHOICE` | La decisión arquitectónica tomada. |
+| `--reason` `REASON` | Por qué se eligió esta opción frente a las alternativas. |
+| `--rejected` `ALT` | Alternativa descartada (repetible). |
+| `--scope` `GLOB` | Ruta relativa al repo o patrón glob gobernado por esta decisión (repetible). |
+| `--specs` `SPEC_IDS` | ID(s) de specs afectadas, separados por coma o repetibles (p. ej. `--specs 000070,000072`). |
+| `--id` `DEC_ID` | ID explícito acorde a `counters.decision` (asigna `DEC-0001` automáticamente si se omite). |
+| `--inline` | Escribe en el frontmatter YAML de `SPEC_ID` en lugar de crear un archivo standalone. |
+| `--version` `VERSION` | Sobrescribe la versión de proyecto registrada (detectada automáticamente si se omite). |
+| `--author` `HANDLE` | Sobrescribe el identificador del autor de la decisión. |
+| `--json` | Imprime la decisión creada en formato JSON. |
+| `--remote` | Asigna el ID de forma atómica y sincroniza con el servidor Incubator. |
+| `--local` | Fuerza modo estrictamente local incluso cuando `SPECHATCH_INCUBATOR_AUTO_SYNC=true`. |
+
+### `spechatch decisions deprecate`
+
+Marca una decisión existente como obsoleta (`deprecated`) sin una decisión sustitutiva.
+
+```bash
+spechatch decisions deprecate <DEC_ID> [--reason REASON] [--json] [--remote] [--local]
+```
+
+| Argumento / Opción | Descripción |
+| :--- | :--- |
+| `DEC_ID` | ID de la decisión a marcar como obsoleta. |
+| `--reason` `REASON` | Motivo opcional que explica por qué se retira la decisión. |
+| `--json` | Imprime la decisión actualizada en formato JSON. |
+| `--remote` | Sincroniza el estado actualizado con el servidor Incubator. |
+| `--local` | Fuerza modo estrictamente local incluso cuando `SPECHATCH_INCUBATOR_AUTO_SYNC=true`. |
+
+### `spechatch decisions list`
+
+Lista las decisiones arquitectónicas del repositorio (por defecto solo las activas).
+
+```bash
+spechatch decisions list [--status {active|superseded|deprecated|all}] [--file PATH] [--spec SPEC_ID] [--json]
+```
+
+| Argumento / Opción | Descripción |
+| :--- | :--- |
+| `--status` `active`/`superseded`/`deprecated`/`all` | Filtra por estado de decisión (por defecto: `active`). |
+| `--file` `PATH` | Muestra decisiones cuyo scope coincide con `PATH` (incluidas decisiones globales del proyecto). |
+| `--spec` `SPEC_ID` | Filtra decisiones vinculadas a un ID de spec específico. |
+| `--json` | Imprime las decisiones coincidentes en formato JSON. |
+
+### `spechatch decisions show`
+
+Muestra todos los detalles, la justificación y los archivos coincidentes en vivo para una decisión.
+
+```bash
+spechatch decisions show <DEC_ID> [--json]
+```
+
+| Argumento / Opción | Descripción |
+| :--- | :--- |
+| `DEC_ID` | ID de la decisión (p. ej. `DEC-0001`). |
+| `--json` | Imprime los detalles de la decisión y archivos coincidentes en formato JSON. |
+
+### `spechatch decisions supersede`
+
+Marca una decisión existente como sustituida (`superseded`) por un nuevo ID de decisión.
+
+```bash
+spechatch decisions supersede <DEC_ID> [--by NEW_DEC_ID] [--json] [--remote] [--local]
+```
+
+| Argumento / Opción | Descripción |
+| :--- | :--- |
+| `DEC_ID` | ID de la decisión a sustituir. |
+| `--by` `NEW_DEC_ID` | *(obligatorio)* ID de la decisión sustitutiva. |
+| `--json` | Imprime la decisión actualizada en formato JSON. |
+| `--remote` | Sincroniza el estado actualizado con el servidor Incubator. |
+| `--local` | Fuerza modo estrictamente local incluso cuando `SPECHATCH_INCUBATOR_AUTO_SYNC=true`. |
 
 **Ejemplos:**
 
 ```bash
-# Lanzar el asistente interactivo con búsqueda ?keyword y vista previa en vivo
-spechatch decisions add -i
+# Listar todas las decisiones arquitectónicas activas en archivos standalone y specs.
+spechatch decisions list
 
-# Crear una decisión standalone vinculada a specs
-spechatch decisions add --choice "Use pydantic-settings" --rejected "os.getenv" --reason "Typed config" --scope "src/spechatch/**" --specs 000070,000073
-
-# Mostrar justificación completa, specs afectadas y archivos coincidentes en el repo
+# Mostrar justificación completa, specs afectadas y archivos coincidentes para DEC-0001.
 spechatch decisions show DEC-0001
 
-# Listar decisiones activas (filtrables por archivo o spec)
-spechatch decisions list --file src/spechatch/settings.py
+# Lanzar el asistente interactivo con búsqueda ?keyword y vista previa de globs en vivo.
+spechatch decisions add -i
 
-# Retirar una decisión obsoleta de forma limpia
+# Crear un archivo de decisión standalone con ID DEC-0001 asignado automáticamente.
+spechatch decisions add --choice "Use pydantic-settings" --rejected "Direct os.getenv()" --reason "Typed validation and test isolation" --scope "src/spechatch/**" --specs 000070,000073
+
+# Registrar una decisión inline dentro del frontmatter YAML de una spec.
+spechatch decisions add 000070 --inline --choice "Use pydantic-settings" --reason "Inline legacy mode"
+
+# Marcar DEC-0001 como sustituida por DEC-0002 para que nuevas sesiones dejen de seguir la opción obsoleta.
 spechatch decisions supersede DEC-0001 --by DEC-0002
-spechatch decisions deprecate DEC-0003 --reason "Adaptador legado eliminado"
+
+# Marcar DEC-0001 como obsoleta sin decisión sustitutiva.
+spechatch decisions deprecate DEC-0001 --reason "Adaptador legado eliminado"
 ```
+
+**Archivos relevantes:**
+
+- `specs/decisions/DEC-*.md` — Documentos standalone de decisiones arquitectónicas (por defecto).
+- `.spechatch/templates/decision.md` — Plantilla Markdown opcional específica del proyecto.
+- `specs/**/specification.md` — Lista `decisions:` inline legada en el frontmatter YAML.
+
+**Códigos de salida:** `0` Comando completado correctamente. · `1` ID de spec/decisión desconocido, formato de contador inválido, ID duplicado o error de validación.
+
+**Véase también:** [`spechatch context`](#spechatch-context), [`spechatch status`](#spechatch-status), [`spechatch verify`](#spechatch-verify), [`spechatch doctor`](#spechatch-doctor), [`spechatch roadmap`](#spechatch-roadmap)
 
 ---
 
