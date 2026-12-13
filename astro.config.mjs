@@ -26,6 +26,18 @@ export default defineConfig({
       customCss: ['./src/styles/custom.css'],
       head: [
         {
+          tag: 'link',
+          attrs: { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
+        },
+        {
+          tag: 'link',
+          attrs: { rel: 'icon', type: 'image/png', sizes: '48x48', href: '/favicon-48x48.png' },
+        },
+        {
+          tag: 'link',
+          attrs: { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+        },
+        {
           tag: 'script',
           attrs: { type: 'module' },
           content: `
