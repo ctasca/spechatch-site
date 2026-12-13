@@ -17,6 +17,7 @@ spechatch [--version] [--config PATH] [--lang LOCALE] <command> [options]
 | `--version` | show program's version number and exit |
 | `--config` `CONFIG` | Path to spechatch.project.yml (overrides SPECHATCH_CONFIG). |
 | `--lang` `LANG` | Locale for generated templates and roadmap (en-US, es-ES, it-IT, fr-FR, de-DE; overrides SPECHATCH_LOCALE and spechatch.project.yml). |
+| `--timeout` `SECONDS` | HTTP timeout in seconds for Incubator requests (overrides SPECHATCH_TIMEOUT; default: 30). |
 
 ---
 
@@ -913,31 +914,131 @@ spechatch create makefile --dir makefiles --local-only
 
 ## `spechatch decisions`
 
-Manage the first-class Architectural Decision Registry across standalone Markdown files (`paths.decisions_dir`, default `specs/decisions/DEC-0001-<slug>.md`) and legacy inline spec YAML frontmatter (`--inline`). Supports an interactive `-i` wizard with `?keyword` repo file search and live glob preview, 5-locale built-in templates (`.spechatch/templates/decision.md` override), strict `counters.decision` validation, anti-rot 0-match stale-scope warnings in `verify` & `doctor`, `ROADMAP.md` ledger rendering, and optional Incubator atomic counters + `decision.*` webhooks.
+Manage first-class architectural decision memory across standalone Markdown files (paths.decisions_dir, default specs/decisions/DEC-0001-<slug>.md) and legacy inline spec YAML frontmatter ('decisions:'). Record why an approach was chosen, which alternatives were rejected, which specs it affects, and which file globs it governs. Only 'active' decisions are surfaced automatically by 'spechatch_context' (MCP) so fresh AI agent sessions never revert deliberate engineering choices without polluting prompts with superseded or deprecated history.
 
 ```bash
-spechatch decisions <list|show|add|supersede|deprecate> [options]
+spechatch decisions <add|deprecate|list|show|supersede>
 ```
+
+### `spechatch decisions add`
+
+Record a new active architectural decision (standalone file by default, or --inline).
+
+```bash
+spechatch decisions add [SPEC_ID] [--interactive] [--choice CHOICE] [--reason REASON] [--rejected ALT] [--scope GLOB] [--specs SPEC_IDS] [--id DEC_ID] [--inline] [--version VERSION] [--author HANDLE] [--json] [--remote] [--local]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `SPEC_ID` | Optional target spec ID (links to standalone decision, or writes inline with --inline). |
+| `-i`, `--interactive` | Launch interactive decision wizard with ?keyword scope file picker and live match preview. |
+| `--choice` `CHOICE` | The architectural choice made. |
+| `--reason` `REASON` | Why this choice was made over alternatives. |
+| `--rejected` `ALT` | Rejected alternative (repeatable). |
+| `--scope` `GLOB` | Repo-relative path or glob governed by this decision (repeatable). |
+| `--specs` `SPEC_IDS` | Affected spec ID(s), comma-separated or repeatable (e.g. --specs 000070,000072). |
+| `--id` `DEC_ID` | Explicit decision ID matching counters.decision (auto-allocates DEC-0001 when omitted). |
+| `--inline` | Write into the positional SPEC_ID's YAML frontmatter instead of a standalone file. |
+| `--version` `VERSION` | Override recorded project version (auto-detected when omitted). |
+| `--author` `HANDLE` | Override decision author handle. |
+| `--json` | Output created decision as JSON. |
+| `--remote` | Allocate decision ID atomically and sync to the Incubator server. |
+| `--local` | Force strictly local mode even when SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
+
+### `spechatch decisions deprecate`
+
+Mark an existing decision as deprecated without a replacement decision.
+
+```bash
+spechatch decisions deprecate <DEC_ID> [--reason REASON] [--json] [--remote] [--local]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `DEC_ID` | Decision ID to deprecate. |
+| `--reason` `REASON` | Optional reason explaining why the decision is being deprecated. |
+| `--json` | Output updated decision as JSON. |
+| `--remote` | Sync updated decision status to the Incubator server. |
+| `--local` | Force strictly local mode even when SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
+
+### `spechatch decisions list`
+
+List architectural decisions across specs (defaults to active only).
+
+```bash
+spechatch decisions list [--status {active|superseded|deprecated|all}] [--file PATH] [--spec SPEC_ID] [--json]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `--status` `active`/`superseded`/`deprecated`/`all` | Filter by decision status (default: active). |
+| `--file` `PATH` | Show decisions whose scope matches PATH (including project-wide decisions). |
+| `--spec` `SPEC_ID` | Filter decisions belonging to a specific spec ID. |
+| `--json` | Output matching decisions as JSON. |
+
+### `spechatch decisions show`
+
+Display full details, rationale, and live matched repo files for a decision.
+
+```bash
+spechatch decisions show <DEC_ID> [--json]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `DEC_ID` | Decision ID (e.g. DEC-0001). |
+| `--json` | Output decision details and matched files as JSON. |
+
+### `spechatch decisions supersede`
+
+Mark an existing decision as superseded by a newer decision ID.
+
+```bash
+spechatch decisions supersede <DEC_ID> [--by NEW_DEC_ID] [--json] [--remote] [--local]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `DEC_ID` | Decision ID to supersede. |
+| `--by` `NEW_DEC_ID` | *(required)* Replacement decision ID. |
+| `--json` | Output updated decision as JSON. |
+| `--remote` | Sync updated decision status to the Incubator server. |
+| `--local` | Force strictly local mode even when SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
 
 **Examples:**
 
 ```bash
-# Launch the interactive decision wizard with ?keyword scope file picker & live glob preview
-spechatch decisions add -i
+# List all active architectural decisions across standalone files and specs.
+spechatch decisions list
 
-# Record a standalone decision linked to specs (allocates DEC-0001 atomically via Incubator when auto-sync is on)
-spechatch decisions add --choice "Use pydantic-settings" --rejected "os.getenv" --reason "Typed config" --scope "src/spechatch/**" --specs 000070,000073
-
-# Inspect full rationale, affected specs, and live matched repo files
+# Inspect full rationale, affected specs, and live matched repo files for DEC-0001.
 spechatch decisions show DEC-0001
 
-# List active decisions (optionally filtered by file or spec)
-spechatch decisions list --file src/spechatch/settings.py
+# Launch the interactive decision wizard with ?keyword scope file picker and live glob match preview.
+spechatch decisions add -i
 
-# Retire an obsolete decision cleanly
+# Create a standalone decision file with an auto-allocated DEC-0001 ID.
+spechatch decisions add --choice "Use pydantic-settings" --rejected "Direct os.getenv()" --reason "Typed validation and test isolation" --scope "src/spechatch/**" --specs 000070,000073
+
+# Record a decision inline inside a spec's YAML frontmatter.
+spechatch decisions add 000070 --inline --choice "Use pydantic-settings" --reason "Inline legacy mode"
+
+# Mark DEC-0001 as superseded by DEC-0002 so fresh agent sessions stop obeying the obsolete choice.
 spechatch decisions supersede DEC-0001 --by DEC-0002
-spechatch decisions deprecate DEC-0003 --reason "Legacy adapter removed"
+
+# Mark DEC-0001 as deprecated without a replacement decision.
+spechatch decisions deprecate DEC-0001 --reason "Legacy adapter removed"
 ```
+
+**Relevant Files:**
+
+- `specs/decisions/DEC-*.md` — Standalone architectural decision documents (default).
+- `.spechatch/templates/decision.md` — Optional project-specific decision Markdown template.
+- `specs/**/specification.md` — Legacy inline YAML frontmatter 'decisions:' list.
+
+**Exit Codes:** `0` Decision command succeeded. · `1` Unknown spec/decision ID, malformed counter ID, duplicate ID, or validation error.
+
+**See also:** [`spechatch context`](#spechatch-context), [`spechatch status`](#spechatch-status), [`spechatch verify`](#spechatch-verify), [`spechatch doctor`](#spechatch-doctor), [`spechatch roadmap`](#spechatch-roadmap)
 
 ---
 
@@ -1565,7 +1666,7 @@ spechatch mcp [--transport {stdio|streamable-http}] [--host HOST] [--port PORT] 
 | `--transport` `stdio`/`streamable-http` | MCP transport mode (default: stdio). |
 | `--host` `HOST` | Bind host when using --transport streamable-http (default: 127.0.0.1). |
 | `--port` `PORT` | Bind port when using --transport streamable-http (default: 8788). |
-| `--profile` `full`/`core` | MCP tool exposure profile: `full` (default, all 19 tools) or `core` (5 essential lifecycle tools: context, new_spec, clarify, verify, roadmap_sync). Overrides `SPECHATCH_MCP_PROFILE`. |
+| `--profile` `full`/`core` | MCP tool exposure profile: 'full' (default, all 19 tools) or 'core' (5 essential lifecycle tools: context, new_spec, clarify, verify, roadmap_sync). Overrides SPECHATCH_MCP_PROFILE. |
 
 **Examples:**
 
@@ -1780,7 +1881,7 @@ spechatch revise 000012 --summary "Clarify retry policy" --modified "Exponential
 Deterministically render or diff paths.roadmap_file (default specs/ROADMAP.md) grouped by spec kind (Epics, Specs, Bugfixes, Hotfixes, etc.) in the active BCP 47 locale. Pass --remote on 'roadmap sync' to also upsert all local specs into the Incubator database, and combine with --prune (maintainer+) to remove orphaned remote ledger rows and reconcile per-kind Incubator counters with Git.
 
 ```bash
-spechatch roadmap <diff|sync>
+spechatch roadmap <diff|summarize|sync>
 ```
 
 ### `spechatch roadmap diff`
@@ -1790,6 +1891,24 @@ Check for drift between disk specs and roadmap file.
 ```bash
 spechatch roadmap diff
 ```
+
+### `spechatch roadmap summarize`
+
+Generate an audience-aware summary report of implemented and active specs.
+
+```bash
+spechatch roadmap summarize [--audience {engineering|stakeholders}] [--format {markdown|html|json|text|csv}] [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--status STATUS] [--epic EPIC_ID] [--output PATH]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `--audience` `engineering`/`stakeholders` | Target audience: 'engineering' (default) or 'stakeholders'. |
+| `--format` `markdown`/`html`/`json`/`text`/`csv` | Output format: markdown (default), html, json, text, or csv. |
+| `--from` `YYYY-MM-DD` | Inclusive start date (YYYY-MM-DD) matched against spec updated/created date. |
+| `--to` `YYYY-MM-DD` | Inclusive end date (YYYY-MM-DD) matched against spec updated/created date. |
+| `--status` `STATUS` | Filter by status (repeatable or comma-separated, e.g. --status done). |
+| `--epic` `EPIC_ID` | Filter report to a specific epic and its child specs (e.g. E-0003). |
+| `-o`, `--output` `PATH` | Write rendered summary report to PATH instead of stdout. |
 
 ### `spechatch roadmap sync`
 
@@ -1823,6 +1942,12 @@ spechatch roadmap sync --remote --prune
 
 # Exit 0 if specs/ROADMAP.md matches disk, or print a unified diff and exit 1.
 spechatch roadmap diff
+
+# Generate a self-contained stakeholder HTML summary report for specs updated since 2026-12-01.
+spechatch roadmap summarize --audience stakeholders --format html --from 2026-12-01 -o report.html
+
+# Generate an engineering Markdown report with IDs, versions, tasks, and file/test counts.
+spechatch roadmap summarize --audience engineering --format markdown --from 2026-12-01 --to 2026-12-31
 ```
 
 **Relevant Files:**
@@ -2223,7 +2348,7 @@ spechatch skills sync --diff
 
 ## `spechatch status`
 
-Display a local-first morning status cockpit for your repository: project version, Git branch, enforcement mode, overall spec completion bar, roadmap & agent-compiler drift health, active/open specs with task progress bars, active architectural decisions, and recently shipped specs. Pass `--board` for a 3-column terminal Kanban board, `--graph` for an epic & `depends_on` dependency tree, `--json` for machine-readable output, or `--remote` to enrich with live Incubator claims and test regressions.
+Display a local-first morning status cockpit for your repository: project version, Git branch, enforcement mode, overall spec completion bar, roadmap & agent-compiler drift health, active/open specs with task progress bars, active architectural decisions, and recently shipped specs. Pass --board for a 3-column terminal Kanban board, --graph for an epic & depends_on dependency tree, --json for machine-readable output, or --remote to enrich with live Incubator claims and test regressions.
 
 ```bash
 spechatch status [--board] [--graph] [--epic EPIC_ID] [--recent N] [--remote] [--local] [--no-color] [--json]
@@ -2231,14 +2356,14 @@ spechatch status [--board] [--graph] [--epic EPIC_ID] [--recent N] [--remote] [-
 
 | Argument / Option | Description |
 | :--- | :--- |
-| `--board` | Render a 3-column terminal Kanban board (`OPEN \| IN PROGRESS \| DONE`). |
-| `--graph` | Render an epic and `depends_on` dependency tree with ready/blocked/draft/deferred badges. |
+| `--board` | Render a 3-column terminal Kanban board (OPEN \| IN PROGRESS \| DONE). |
+| `--graph` | Render an epic and depends_on dependency tree with ready/blocked badges. |
 | `--epic` `EPIC_ID` | Filter status view to a single epic and its child specs. |
-| `--recent` `N` | Number of recently shipped specs to display (default: `5`). |
+| `--recent` `N` | Number of recently shipped specs to display (default: 5). |
 | `--remote` | Enrich status with live Incubator claims and regression health. |
-| `--local` | Use local Git state only, even when `SPECHATCH_INCUBATOR_AUTO_SYNC=true`. |
-| `--no-color` | Disable ANSI colors (also disabled automatically when stdout is not a TTY or `NO_COLOR` is set). |
-| `--json` | Output the structured `StatusSnapshot` as JSON. |
+| `--local` | Use local Git state only, even when SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
+| `--no-color` | Disable ANSI colors (also disabled automatically when stdout is not a TTY or NO_COLOR is set). |
+| `--json` | Output the structured StatusSnapshot as JSON. |
 
 **Examples:**
 
@@ -2259,14 +2384,14 @@ spechatch status --remote
 spechatch status --json
 ```
 
-![spechatch status --remote morning cockpit](/images/status-cockpit.png)
-
 **Relevant Files:**
 
 - `spechatch.project.yml` — Project configuration, statuses, and compiler settings.
 - `specs/` — Discovered specs, tasks, and active architectural decisions.
 
-**Exit Codes:** `0` Status snapshot rendered successfully. · `1` Invalid configuration or explicit `--remote` Incubator request failed.
+**Exit Codes:** `0` Status snapshot rendered successfully. · `1` Invalid configuration or explicit --remote Incubator request failed.
+
+**See also:** [`spechatch decisions`](#spechatch-decisions), [`spechatch roadmap`](#spechatch-roadmap), [`spechatch verify`](#spechatch-verify), [`spechatch epic`](#spechatch-epic)
 
 ---
 
@@ -2332,7 +2457,7 @@ spechatch sync
 Validate spec frontmatter, required artifacts, Clarify ambiguity markers, and dead linked test paths; run configured language-agnostic test runners into JUnit XML ('test run'); or ingest existing JUnit XML reports ('test ingest') to update live spec health (healthy / regressed) on the Incubator.
 
 ```bash
-spechatch test [spec_id] [--run-linked] [--junit JUNIT] [--commit COMMIT] [--branch BRANCH] [--runner RUNNER] [--remote] [--local]
+spechatch test [spec_id] [--run-linked] [--junit JUNIT] [--commit COMMIT] [--branch BRANCH] [--runner RUNNER] [--remote] [--local] [--timeout SECONDS]
 ```
 
 | Argument / Option | Description |
@@ -2345,6 +2470,7 @@ spechatch test [spec_id] [--run-linked] [--junit JUNIT] [--commit COMMIT] [--bra
 | `--runner` `RUNNER` | Optional configured test runner name to execute (use with 'spechatch test run'). |
 | `--remote` | Push JUnit attribution results to the incubator server. |
 | `--local` | Skip remote test ingest even when SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
+| `--timeout` `SECONDS` | HTTP timeout in seconds for remote test ingest (overrides SPECHATCH_TIMEOUT; default: 30). |
 
 **Examples:**
 

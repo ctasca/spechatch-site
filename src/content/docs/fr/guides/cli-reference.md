@@ -17,6 +17,7 @@ spechatch [--version] [--config PATH] [--lang LOCALE] <command> [options]
 | `--version` | Affiche le numéro de version du programme et quitte. |
 | `--config` `CONFIG` | Chemin vers `spechatch.project.yml` (surcharge `SPECHATCH_CONFIG`). |
 | `--lang` `LANG` | Locale pour les modèles générés et la feuille de route (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE` ; surcharge `SPECHATCH_LOCALE` et `spechatch.project.yml`). |
+| `--timeout` `SECONDS` | Délai d'expiration HTTP en secondes pour les requêtes vers l'Incubator (surcharge `SPECHATCH_TIMEOUT` ; défaut : 30). |
 
 ---
 
@@ -2332,7 +2333,7 @@ spechatch sync
 Valide le frontmatter des spécifications, les artefacts requis, les marqueurs d'ambiguïté Clarify et les chemins de tests liés cassés ; exécute les exécuteurs de tests agnostiques au langage configurés en JUnit XML (`test run`) ; ou ingère des rapports JUnit XML existants (`test ingest`) pour mettre à jour la santé en direct des spécifications (`healthy` / `regressed`) sur l'Incubator.
 
 ```bash
-spechatch test [spec_id] [--run-linked] [--junit JUNIT] [--commit COMMIT] [--branch BRANCH] [--runner RUNNER] [--remote] [--local]
+spechatch test [spec_id] [--run-linked] [--junit JUNIT] [--commit COMMIT] [--branch BRANCH] [--runner RUNNER] [--remote] [--local] [--timeout SECONDS]
 ```
 
 | Argument / Option | Description |
@@ -2345,6 +2346,7 @@ spechatch test [spec_id] [--run-linked] [--junit JUNIT] [--commit COMMIT] [--bra
 | `--runner` `RUNNER` | Nom optionnel d'exécuteur de tests configuré à lancer (à utiliser avec `spechatch test run`). |
 | `--remote` | Envoie les résultats d'attribution JUnit au serveur Incubator. |
 | `--local` | Ignore l'ingestion distante des tests même lorsque `SPECHATCH_INCUBATOR_AUTO_SYNC=true`. |
+| `--timeout` `SECONDS` | Délai d'expiration HTTP en secondes pour l'ingestion distante des tests (surcharge `SPECHATCH_TIMEOUT` ; défaut : 30). |
 
 **Exemples :**
 

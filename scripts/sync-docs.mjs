@@ -2,11 +2,17 @@
 /**
  * Sync documentation guides and screenshots from ../spechatch/docs/ into Starlight.
  *
+ * Usage:
+ *   npm run sync-docs                         # Sync all English guides + images
+ *   npm run sync-docs -- --dry-run            # Preview changes without writing files
+ *   npm run sync-docs -- --only cli-reference # Sync only specific guide slug(s)
+ *   npm run sync-docs -- --skip-images        # Skip syncing public/images/
+ *
+ * Notes:
  * - Generates cli-reference.md directly via `spechatch man --markdown` (falls back to
  *   ../spechatch/docs/cli-reference.md if uv/spechatch is unavailable).
- * - Copies narrative guides & images from ../spechatch/docs/.
- * - Prepends Starlight frontmatter, strips duplicate H1 + "Other guides" banners,
- *   and rewrites relative ./<slug>.md and images/ links for Starlight routing.
+ * - Copies narrative guides & images from ../spechatch/docs/ into English `guides/`.
+ * - Never touches translated locales (`it/`, `es/`, `fr/`); prints a reminder when English changes.
  */
 
 import { execFileSync } from 'node:child_process';
@@ -165,35 +171,115 @@ function transformForStarlight(rawMarkdown, { title, description }) {
   return `${frontmatter}${body.trimEnd()}\n`;
 }
 
+const rawArgs = process.argv.slice(2);
+const dryRun = rawArgs.includes('--dry-run');
+const skipImages = rawArgs.includes('--skip-images');
+let onlySlugs = null;
+for (let i = 0; i < rawArgs.length; i++) {
+  if (rawArgs[i] === '--only' && rawArgs[i + 1]) {
+    onlySlugs = new Set(
+      rawArgs[i + 1]
+        .split(',')
+        .map((s) => s.trim().replace(/\.md$/, ''))
+        .filter(Boolean),
+    );
+    i++;
+  } else if (rawArgs[i].startsWith('--only=')) {
+    onlySlugs = new Set(
+      rawArgs[i]
+        .slice('--only='.length)
+        .split(',')
+        .map((s) => s.trim().replace(/\.md$/, ''))
+        .filter(Boolean),
+    );
+  }
+}
+
 if (!fs.existsSync(SOURCE_DOCS)) {
   console.error(`Error: source docs directory not found at ${SOURCE_DOCS}`);
   process.exit(1);
 }
 
-fs.mkdirSync(TARGET_GUIDES, { recursive: true });
-fs.mkdirSync(TARGET_IMAGES, { recursive: true });
+const selectedGuides = onlySlugs
+  ? GUIDES.filter((g) => onlySlugs.has(g.file.replace(/\.md$/, '')))
+  : GUIDES;
 
-// Sync guides
-for (const guide of GUIDES) {
-  const raw = guide.generatedFromMan
-    ? loadCliReferenceMarkdown()
-    : fs.readFileSync(path.join(SOURCE_DOCS, guide.file), 'utf8');
-  const transformed = transformForStarlight(raw, guide);
-  const dest = path.join(TARGET_GUIDES, guide.file);
-  fs.writeFileSync(dest, transformed, 'utf8');
-  console.log(`Synced ${path.relative(SITE_ROOT, dest)}`);
+if (onlySlugs && selectedGuides.length === 0) {
+  const valid = GUIDES.map((g) => g.file.replace(/\.md$/, '')).join(', ');
+  console.error(`Error: --only matched no guides. Valid slugs: ${valid}`);
+  process.exit(1);
 }
 
-// Sync images
+if (!dryRun) {
+  fs.mkdirSync(TARGET_GUIDES, { recursive: true });
+  if (!skipImages && !onlySlugs) {
+    fs.mkdirSync(TARGET_IMAGES, { recursive: true });
+  }
+}
+
+// Sync guides
+const changedGuides = [];
+let unchangedGuides = 0;
+for (const guide of selectedGuides) {
+  const srcPath = path.join(SOURCE_DOCS, guide.file);
+  if (!guide.generatedFromMan && !fs.existsSync(srcPath)) {
+    console.warn(`Skipped ${guide.file} (not found in ${SOURCE_DOCS})`);
+    continue;
+  }
+  const raw = guide.generatedFromMan
+    ? loadCliReferenceMarkdown()
+    : fs.readFileSync(srcPath, 'utf8');
+  const transformed = transformForStarlight(raw, guide);
+  const dest = path.join(TARGET_GUIDES, guide.file);
+  const relDest = path.relative(SITE_ROOT, dest);
+  const existing = fs.existsSync(dest) ? fs.readFileSync(dest, 'utf8') : null;
+  if (existing === transformed) {
+    unchangedGuides++;
+    continue;
+  }
+  const action = existing === null ? 'create' : 'update';
+  changedGuides.push(relDest);
+  if (dryRun) {
+    console.log(`[dry-run] Would ${action} ${relDest}`);
+  } else {
+    fs.writeFileSync(dest, transformed, 'utf8');
+    console.log(`${action === 'create' ? 'Created' : 'Updated'} ${relDest}`);
+  }
+}
+
+console.log(
+  `Guides: ${changedGuides.length} ${dryRun ? 'would change' : 'updated'}, ${unchangedGuides} unchanged.`,
+);
+
+if (changedGuides.length > 0) {
+  console.log(
+    'Note: sync-docs only updates English guides (src/content/docs/guides/). ' +
+      'Review it/, es/, and fr/ translations if needed.',
+  );
+}
+
+// Sync images (skipped when --skip-images or --only is used)
 const sourceImages = path.join(SOURCE_DOCS, 'images');
-if (fs.existsSync(sourceImages)) {
-  let imgCount = 0;
+if (!skipImages && !onlySlugs && fs.existsSync(sourceImages)) {
+  let updatedImgs = 0;
+  let unchangedImgs = 0;
   for (const name of fs.readdirSync(sourceImages)) {
     const src = path.join(sourceImages, name);
-    if (fs.statSync(src).isFile()) {
-      fs.copyFileSync(src, path.join(TARGET_IMAGES, name));
-      imgCount++;
+    if (!fs.statSync(src).isFile()) continue;
+    const dest = path.join(TARGET_IMAGES, name);
+    const srcBuf = fs.readFileSync(src);
+    if (fs.existsSync(dest) && Buffer.compare(fs.readFileSync(dest), srcBuf) === 0) {
+      unchangedImgs++;
+      continue;
+    }
+    updatedImgs++;
+    if (dryRun) {
+      console.log(`[dry-run] Would sync public/images/${name}`);
+    } else {
+      fs.copyFileSync(src, dest);
     }
   }
-  console.log(`Synced ${imgCount} image(s) to public/images/`);
+  console.log(
+    `Images: ${updatedImgs} ${dryRun ? 'would sync' : 'synced'}, ${unchangedImgs} unchanged.`,
+  );
 }
