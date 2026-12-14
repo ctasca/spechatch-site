@@ -178,6 +178,25 @@ spechatch doctor --skip-remote
 
 ---
 
+## Intégration d'une base de code existante (Brownfield) avec `spechatch hatch`
+
+Vous adoptez SpecHatch sur un dépôt existant sans aucune spécification ? Utilisez `spechatch hatch` pour découvrir de façon déterministe les routes HTTP, commandes CLI, modèles et tests associés en **Python, TypeScript/JavaScript, Go, Rust et PHP** — sans aucun appel LLM :
+
+```bash
+# Prévisualiser les modules candidats (lecture seule)
+spechatch hatch --dry-run
+
+# Choisir interactivement quels modules convertir en brouillons de spécifications
+spechatch hatch -i
+
+# Ou générer directement des brouillons pour un répertoire précis
+spechatch hatch src/payments --write
+```
+
+Chaque brouillon généré pré-lie `tests.paths` et insère des marqueurs `[NEEDS CLARIFICATION]` ciblés afin que vous puissiez l'affiner immédiatement avec `spechatch clarify <id>`.
+
+---
+
 ## Étapes suivantes
 
 - **[Agents IA & MCP natif](/fr/guides/ai-agents-and-mcp/)** — Synchronisez le catalogue de 29 packs sur Antigravity, Cursor, Claude Code, Codex et Copilot, et connectez le serveur MCP natif à 15 outils.

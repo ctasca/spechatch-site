@@ -178,6 +178,25 @@ spechatch doctor --skip-remote
 
 ---
 
+## Onboarding su codebase esistenti (Brownfield) con `spechatch hatch`
+
+Stai adottando SpecHatch su un repository esistente senza alcuna spec? Usa `spechatch hatch` per scoprire in modo deterministico rotte HTTP, comandi CLI, modelli e test collegati su **Python, TypeScript/JavaScript, Go, Rust e PHP** — senza chiamate LLM:
+
+```bash
+# Anteprima in sola lettura dei moduli candidati
+spechatch hatch --dry-run
+
+# Seleziona in modo interattivo quali moduli trasformare in bozze di spec
+spechatch hatch -i
+
+# Oppure genera bozze di spec per una cartella specifica
+spechatch hatch src/payments --write
+```
+
+Ogni bozza generata collega automaticamente `tests.paths` e inserisce marker mirati `[NEEDS CLARIFICATION]` così puoi rifinirla subito con `spechatch clarify <id>`.
+
+---
+
 ## Prossimi passi
 
 - **[Agenti AI e MCP nativo](/it/guides/ai-agents-and-mcp/)** — Sincronizza il catalogo da 29 pack su Antigravity, Cursor, Claude Code, Codex e Copilot, e collega il server MCP nativo a 15 tool.

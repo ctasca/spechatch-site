@@ -23,7 +23,7 @@ spechatch [--version] [--config PATH] [--lang LOCALE] <command> [options]
 
 ## Commands Index
 
-- **Local SDD Commands:** [`agents`](#spechatch-agents) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`decisions`](#spechatch-decisions) · [`doctor`](#spechatch-doctor) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`setup`](#spechatch-setup) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
+- **Local SDD Commands:** [`agents`](#spechatch-agents) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`decisions`](#spechatch-decisions) · [`doctor`](#spechatch-doctor) · [`hatch`](#spechatch-hatch) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`setup`](#spechatch-setup) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
 - **Incubator & Team Commands (optional):** [`admin`](#spechatch-admin) · [`approve`](#spechatch-approve) · [`bootstrap`](#spechatch-bootstrap) · [`claim`](#spechatch-claim) · [`context`](#spechatch-context) · [`epic`](#spechatch-epic) · [`healthcheck`](#spechatch-healthcheck) · [`incubator`](#spechatch-incubator) · [`ping`](#spechatch-ping) · [`revise`](#spechatch-revise) · [`serve`](#spechatch-serve) · [`sync`](#spechatch-sync) · [`webhook`](#spechatch-webhook)
 
 ---
@@ -1121,6 +1121,50 @@ spechatch epic next E-0001
 **Exit Codes:** `0` Command succeeded. · `1` Configuration error, validation failure, or runtime error.
 
 **See also:** [`spechatch context`](#spechatch-context), [`spechatch claim`](#spechatch-claim), [`spechatch new`](#spechatch-new)
+
+---
+
+## `spechatch hatch`
+
+Deterministic, zero-LLM brownfield surface discovery and starter draft spec scaffolding for existing codebases. Inspects Python (stdlib AST), TypeScript/JavaScript, Go, Rust, and PHP modules for HTTP routes, CLI commands, data models, public symbols, and correlated test files. Runs read-only by default; pass --write, --all, or -i to scaffold draft specs with pre-linked tests.paths and targeted [NEEDS CLARIFICATION] markers.
+
+```bash
+spechatch hatch [paths] [--write] [--all] [--interactive] [--dry-run] [--force] [--epic EPIC_ID] [--lang LANG] [--json] [--limit LIMIT] [--lang-filter LANG_FILTER]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `paths` | Optional file or directory paths within the repository to inspect. |
+| `--write` | Scaffold draft specs on disk for discovered candidates. |
+| `--all` | Scaffold draft specs for all discovered candidates (respects --limit and --dry-run). |
+| `-i`, `--interactive` | Interactively choose which discovered candidates to hatch into draft specs. |
+| `--dry-run` | Preview discovered candidates or planned spec creations without writing files. |
+| `--force` | Re-hatch candidates even if an existing spec already records them in hatched_from. |
+| `--epic` `EPIC_ID` | Optional parent epic ID (e.g. E-0001) to attach hatched specs under. |
+| `--lang` `LANG` | Optional BCP 47 locale override for hatched specs. |
+| `--json` | Emit machine-readable JSON discovery or hatch summary report. |
+| `--limit` `LIMIT` | Maximum number of ranked candidates to return or hatch. |
+| `--lang-filter` `LANG_FILTER` | Filter discovery to a single language (python, typescript, go, rust, php). |
+
+**Examples:**
+
+```bash
+# Preview ranked starter-spec candidates across the current repository.
+spechatch hatch --dry-run
+
+# Scaffold draft specs for discovered modules under src/payments and sync ROADMAP.md.
+spechatch hatch src/payments --write
+
+# Interactively select from the top 10 discovered candidates to hatch into draft specs.
+spechatch hatch -i --limit 10
+
+# Preview all PHP (Laravel/Symfony) draft specs that would be created without writing.
+spechatch hatch --lang-filter php --all --dry-run
+```
+
+**Exit Codes:** `0` Discovery or scaffolding completed cleanly. · `1` Invalid target path, uninitialized repo in write mode, or invalid flag value.
+
+**See also:** [`spechatch setup`](#spechatch-setup), [`spechatch new`](#spechatch-new), [`spechatch clarify`](#spechatch-clarify), [`spechatch inspect`](#spechatch-inspect)
 
 ---
 
