@@ -23,7 +23,7 @@ spechatch [--version] [--config PATH] [--lang LOCALE] <command> [options]
 
 ## Commands Index
 
-- **Local SDD Commands:** [`agents`](#spechatch-agents) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`decisions`](#spechatch-decisions) · [`doctor`](#spechatch-doctor) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
+- **Local SDD Commands:** [`agents`](#spechatch-agents) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`decisions`](#spechatch-decisions) · [`doctor`](#spechatch-doctor) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`setup`](#spechatch-setup) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
 - **Incubator & Team Commands (optional):** [`admin`](#spechatch-admin) · [`approve`](#spechatch-approve) · [`bootstrap`](#spechatch-bootstrap) · [`claim`](#spechatch-claim) · [`context`](#spechatch-context) · [`epic`](#spechatch-epic) · [`healthcheck`](#spechatch-healthcheck) · [`incubator`](#spechatch-incubator) · [`ping`](#spechatch-ping) · [`revise`](#spechatch-revise) · [`serve`](#spechatch-serve) · [`sync`](#spechatch-sync) · [`webhook`](#spechatch-webhook)
 
 ---
@@ -2254,6 +2254,92 @@ spechatch serve --auth --host 0.0.0.0 --port 8787
 **Exit Codes:** `0` Server shut down cleanly. · `1` Missing [incubator] extra, insecure non-loopback bind refused, or startup error.
 
 **See also:** [`spechatch admin`](#spechatch-admin), [`spechatch healthcheck`](#spechatch-healthcheck), [`spechatch bootstrap`](#spechatch-bootstrap)
+
+---
+
+## `spechatch setup`
+
+Guided 0-to-hero repository onboarding and setup command group. Running bare `spechatch setup` or `spechatch setup wizard` orchestrates repository scanning, `spechatch.project.yml`, `specs/constitution.md`, optional Architecture Blueprint, AI IDE target sync / Universal Agent Compiler, optional skill/rule packs, managed Git pre-commit hooks, copy-paste MCP config, optional Incubator URL/database secrets & superuser bootstrap, and a final local `spechatch doctor` health summary.
+
+```bash
+spechatch setup [--defaults] [--dry-run] <self-update|summarize|wizard>
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `-y`, `--yes`, `--defaults` | Run non-interactively using detected repository defaults. |
+| `--dry-run` | Preview planned setup actions without creating or modifying any files. |
+
+### `spechatch setup self-update`
+
+Check PyPI for a newer spechatch release and safely upgrade the installed CLI.
+
+```bash
+spechatch setup self-update [--dry-run] [--yes] [--check] [--json]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `--dry-run` | Show detected install method and upgrade command without executing it. |
+| `-y`, `--yes` | Execute the upgrade command without prompting for confirmation. |
+| `--check` | Check if a newer release is available (exit 0 if up to date, 2 if update available). |
+| `--json` | Emit machine-readable JSON output. |
+
+### `spechatch setup summarize`
+
+Print a read-only, secret-free onboarding summary of the repository's SpecHatch setup.
+
+```bash
+spechatch setup summarize [--format {text|markdown|json}] [--output PATH] [--profile {full|core}]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `--format` `text`/`markdown`/`json` | Output format (default: text). |
+| `-o`, `--output` `PATH` | Write the rendered summary to PATH instead of stdout. |
+| `--profile` `full`/`core` | MCP tool profile to show in the embedded config snippet (default: full). |
+
+### `spechatch setup wizard`
+
+Run the interactive 7-step setup wizard (default when running 'spechatch setup').
+
+```bash
+spechatch setup wizard [--defaults] [--dry-run]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `-y`, `--yes`, `--defaults` | Run non-interactively using detected repository defaults. |
+| `--dry-run` | Preview planned setup actions without creating or modifying any files. |
+
+**Examples:**
+
+```bash
+# Launch the interactive 7-step setup wizard in the current repository.
+spechatch setup
+
+# Run non-interactively using detected repository defaults.
+spechatch setup wizard --yes
+
+# Preview all planned setup actions without creating or modifying files.
+spechatch setup wizard --dry-run --yes
+
+# Export a secret-free Markdown onboarding summary of the repository setup.
+spechatch setup summarize --format markdown -o ONBOARDING.md
+
+# Check PyPI for a newer spechatch release and preview the upgrade command safely.
+spechatch setup self-update --dry-run
+```
+
+**Relevant Files:**
+
+- `spechatch.project.yml` — Created or updated from repository scan and wizard answers.
+- `specs/constitution.md` — Generated from repository scan when selected.
+- `.spechatch/.env` — Optional Incubator secrets stored with mode 0600.
+
+**Exit Codes:** `0` Setup wizard completed cleanly (or dry-run preview succeeded). · `1` Non-interactive stdin without --yes, invalid locale, or setup error. · `130` Interactive setup cancelled by user (Ctrl+C).
+
+**See also:** [`spechatch init`](#spechatch-init), [`spechatch constitute`](#spechatch-constitute), [`spechatch agents`](#spechatch-agents), [`spechatch doctor`](#spechatch-doctor)
 
 ---
 

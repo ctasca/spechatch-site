@@ -4,6 +4,9 @@ description: "Instala spechatch, escanea tu repositorio, redacta y promueve espe
 ---
 Esta guía paso a paso te enseña a adoptar el **Desarrollo Guiado por Especificaciones (SDD)** en cualquier repositorio usando `spechatch` en local, sin necesidad de base de datos ni servidor.
 
+<video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+  <source src="/clips/setup-wizard.mp4" type="video/mp4" />
+</video>
 
 ---
 

@@ -4,6 +4,10 @@ description: "Install spechatch, scan your repository, author & promote specs, s
 ---
 This step-by-step guide walks you through adopting **Spec-Driven Development (SDD)** in any repository using `spechatch` locally — no database or server required.
 
+<video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+  <source src="/clips/setup-wizard.mp4" type="video/mp4" />
+</video>
+
 
 ---
 

@@ -4,6 +4,9 @@ description: "Installez spechatch, analysez votre dépôt, rédigez et promouvez
 ---
 Ce guide étape par étape vous accompagne dans l'adoption du **développement piloté par les spécifications (SDD)** dans n'importe quel dépôt en utilisant `spechatch` localement — aucune base de données ni aucun serveur requis.
 
+<video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+  <source src="/clips/setup-wizard.mp4" type="video/mp4" />
+</video>
 
 ---
 
