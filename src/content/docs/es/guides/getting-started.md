@@ -168,12 +168,13 @@ spechatch changelog -o CHANGELOG.md
 
 ---
 
-## 6. Audita tu espacio de trabajo en cualquier momento
+## 6. Audita tu espacio de trabajo y el presupuesto de tokens en cualquier momento
 
-Ejecuta `spechatch doctor` para comprobar la configuración, la constitución, las especificaciones, los hooks de git, los espejos de agentes, los secretos y el autocompletado de shell de una sola vez:
+Ejecuta `spechatch doctor` para comprobar la configuración, la constitución, las especificaciones, los hooks de git, los espejos de agentes, los secretos, el autocompletado de shell y la autenticación de la clave API del Incubator (`/auth/me`) de una sola vez. Añade `--tokens` (o `--token-budget N`) para medir la huella estática de tokens de contexto por sesión:
 
 ```bash
 spechatch doctor --skip-remote
+spechatch doctor --tokens --skip-remote
 ```
 
 ---
@@ -197,8 +198,25 @@ Cada borrador generado enlaza automáticamente `tests.paths` e inserta marcadore
 
 ---
 
+## Explica qué se implementó (`spechatch understand`)
+
+¿Necesitas explicar qué se implementó realmente para una especificación, épica (con agregado automático de specs hijas), bugfix o hotfix? Ejecuta `spechatch understand <ID>` — sin llamadas a LLMs:
+
+```bash
+# Resumen técnico (archivos, superficies de código, commits, pruebas vinculadas)
+spechatch understand 000092
+
+# Resumen claro en lenguaje sencillo para stakeholders o PMs
+spechatch understand E-0006 --audience non-technical
+
+# Bundle JSON estructurado (usado automáticamente por la habilidad core spechatch-understand)
+spechatch understand 000092 --format json
+```
+
+---
+
 ## Próximos pasos
 
-- **[Agentes de IA y MCP nativo](/es/guides/ai-agents-and-mcp/)** — Sincroniza el catálogo de 29 paquetes en Antigravity, Cursor, Claude Code, Codex y Copilot, y conecta el servidor MCP nativo de 15 herramientas.
+- **[Agentes de IA y MCP nativo](/es/guides/ai-agents-and-mcp/)** — Sincroniza el catálogo de 32 paquetes (incluida la habilidad core `spechatch-understand`) en Antigravity, Cursor, Claude Code, Codex y Copilot, y conecta el servidor MCP nativo de 19 herramientas.
 - **[Configuración del servidor Incubator](/es/guides/incubator-setup/)** — Ejecuta el Incubator FastAPI multiproyecto con Neon PostgreSQL / MySQL / SQLite para IDs atómicos, puntos de control humanos y coordinación de equipo.
 - **[Webhooks y notificaciones](/es/guides/webhooks-and-notifications/)** — Envía alertas en tiempo real del ciclo de vida de especificaciones y regresiones a Slack, Discord o Microsoft Teams.

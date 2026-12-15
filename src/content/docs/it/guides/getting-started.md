@@ -168,12 +168,13 @@ spechatch changelog -o CHANGELOG.md
 
 ---
 
-## 6. Verifica lo stato del workspace in qualsiasi momento
+## 6. Verifica lo stato del workspace e il budget di token in qualsiasi momento
 
-Esegui `spechatch doctor` per verificare configurazione, constitution, spec, git hook, mirror degli agenti, segreti e completamenti shell in un colpo solo:
+Esegui `spechatch doctor` per verificare configurazione, constitution, spec, git hook, mirror degli agenti, segreti, completamenti shell e autenticazione della chiave API Incubator (`/auth/me`) in un colpo solo. Aggiungi `--tokens` (o `--token-budget N`) per misurare l'impronta statica dei token di contesto per sessione:
 
 ```bash
 spechatch doctor --skip-remote
+spechatch doctor --tokens --skip-remote
 ```
 
 ---
@@ -197,8 +198,25 @@ Ogni bozza generata collega automaticamente `tests.paths` e inserisce marker mir
 
 ---
 
+## Spiega cosa è stato implementato (`spechatch understand`)
+
+Vuoi spiegare cosa è stato effettivamente rilasciato per una spec, un epic (con aggregazione automatica delle spec figlie), un bugfix o un hotfix? Esegui `spechatch understand <ID>` — senza chiamate LLM:
+
+```bash
+# Riepilogo tecnico (file, superfici di codice, commit, test collegati)
+spechatch understand 000092
+
+# Riepilogo chiaro in linguaggio naturale per stakeholder o PM
+spechatch understand E-0006 --audience non-technical
+
+# Bundle JSON strutturato (usato automaticamente dalla skill core spechatch-understand)
+spechatch understand 000092 --format json
+```
+
+---
+
 ## Prossimi passi
 
-- **[Agenti AI e MCP nativo](/it/guides/ai-agents-and-mcp/)** — Sincronizza il catalogo da 29 pack su Antigravity, Cursor, Claude Code, Codex e Copilot, e collega il server MCP nativo a 15 tool.
+- **[Agenti AI e MCP nativo](/it/guides/ai-agents-and-mcp/)** — Sincronizza il catalogo da 32 pack (inclusa la skill core `spechatch-understand`) su Antigravity, Cursor, Claude Code, Codex e Copilot, e collega il server MCP nativo a 19 tool.
 - **[Configurazione del server Incubator](/it/guides/incubator-setup/)** — Avvia l'Incubator FastAPI multi-progetto con Neon PostgreSQL / MySQL / SQLite per ID atomici, checkpoint umani e coordinamento del team.
 - **[Webhook e notifiche](/it/guides/webhooks-and-notifications/)** — Invia in tempo reale avvisi sul ciclo di vita delle spec e sulle regressioni verso Slack, Discord o Microsoft Teams.

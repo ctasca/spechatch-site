@@ -23,7 +23,7 @@ spechatch [--version] [--config PATH] [--lang LOCALE] <command> [options]
 
 ## Commands Index
 
-- **Local SDD Commands:** [`agents`](#spechatch-agents) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`decisions`](#spechatch-decisions) · [`doctor`](#spechatch-doctor) · [`hatch`](#spechatch-hatch) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`setup`](#spechatch-setup) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
+- **Local SDD Commands:** [`agents`](#spechatch-agents) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`decisions`](#spechatch-decisions) · [`doctor`](#spechatch-doctor) · [`hatch`](#spechatch-hatch) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`setup`](#spechatch-setup) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`understand`](#spechatch-understand) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
 - **Incubator & Team Commands (optional):** [`admin`](#spechatch-admin) · [`approve`](#spechatch-approve) · [`bootstrap`](#spechatch-bootstrap) · [`claim`](#spechatch-claim) · [`context`](#spechatch-context) · [`epic`](#spechatch-epic) · [`healthcheck`](#spechatch-healthcheck) · [`incubator`](#spechatch-incubator) · [`ping`](#spechatch-ping) · [`revise`](#spechatch-revise) · [`serve`](#spechatch-serve) · [`sync`](#spechatch-sync) · [`webhook`](#spechatch-webhook)
 
 ---
@@ -1047,7 +1047,7 @@ spechatch decisions deprecate DEC-0001 --reason "Legacy adapter removed"
 Run a read-only, single-command diagnostic audit of this spechatch workspace. Checks spechatch.project.yml validity, constitution.md presence, spec & roadmap verification, managed git pre-commit hook status, agent skills/rules sync drift, secret file permissions (0600) and environment summary (without ever printing secret values), installed shell completions and man pages, and live Incubator HTTP/DB health.
 
 ```bash
-spechatch doctor [--skip-remote] [--timeout TIMEOUT] [--strict] [--json]
+spechatch doctor [--skip-remote] [--timeout TIMEOUT] [--strict] [--tokens] [--token-budget N] [--json]
 ```
 
 | Argument / Option | Description |
@@ -1055,6 +1055,8 @@ spechatch doctor [--skip-remote] [--timeout TIMEOUT] [--strict] [--json]
 | `--skip-remote` | Skip the Incubator HTTP/DB health probe (for offline workspaces). |
 | `--timeout` `TIMEOUT` | HTTP timeout in seconds for the Incubator probe (default: 5.0). |
 | `--strict` | Treat warnings as failures (exit code 1). |
+| `--tokens` | Measure static per-session AI context token footprint (rules, skill frontmatter, global decisions, MCP schemas). |
+| `--token-budget` `N` | Warn when always-on workspace context exceeds N estimated tokens (implies --tokens; default: 4000). |
 | `--json` | Print diagnostic report as machine-readable JSON. |
 
 **Examples:**
@@ -1068,6 +1070,9 @@ spechatch doctor --skip-remote --json
 
 # Fail with exit code 1 on any warning as well as any error (ideal for CI checks).
 spechatch doctor --strict
+
+# Measure static per-session AI context token footprint (rules, skills, decisions, MCP schemas).
+spechatch doctor --tokens --skip-remote
 ```
 
 **Exit Codes:** `0` No errors detected (and no warnings when --strict is set). · `1` One or more errors detected (or warnings when --strict is set).
@@ -2618,6 +2623,43 @@ spechatch test ingest --junit report.xml --commit abc1234 --branch main --remote
 **Exit Codes:** `0` All specs validated and all executed/ingested tests passed. · `1` Validation failure, test failure/regression, or Incubator ingest error.
 
 **See also:** [`spechatch verify`](#spechatch-verify), [`spechatch roadmap`](#spechatch-roadmap), [`spechatch install-hooks`](#spechatch-install-hooks)
+
+---
+
+## `spechatch understand`
+
+Deterministic, zero-LLM comprehension report explaining what was actually implemented for a spec, epic (with automatic child-spec roll-up), bugfix, or hotfix. Combines spec artifacts, BDD Acceptance Criteria, Git commits and diff stats, extracted code surfaces (endpoints, CLI commands, models, public symbols), and linked test counts. Supports both engineering (`--audience technical`) and stakeholder (`--audience non-technical`) briefs in text, Markdown, or JSON.
+
+```bash
+spechatch understand <spec_id> [--audience {technical|non-technical}] [--format {text|markdown|json}] [--no-git]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `spec_id` | Spec, epic, bugfix, or hotfix ID to explain (e.g. 000090, E-0006, BUG-0015). |
+| `--audience` `technical`/`non-technical` | Target audience for the explanation (default: technical). |
+| `--format` `text`/`markdown`/`json` | Output format (default: text). |
+| `--no-git` | Skip Git commit history inspection. |
+
+**Examples:**
+
+```bash
+# Show a technical breakdown of what was implemented for BUG-0015.
+spechatch understand BUG-0015
+
+# Generate a plain-English stakeholder brief rolling up all child specs in E-0006.
+spechatch understand E-0006 --audience non-technical
+
+# Emit the full structured evidence bundle as JSON for AI agent consumption.
+spechatch understand 000090 --format json
+
+# Render a shareable Markdown summary without inspecting Git history.
+spechatch understand 000090 --format markdown --no-git
+```
+
+**Exit Codes:** `0` Comprehension report generated successfully. · `1` Spec ID not found or repository is not initialized.
+
+**See also:** [`spechatch inspect`](#spechatch-inspect), [`spechatch hatch`](#spechatch-hatch), [`spechatch roadmap`](#spechatch-roadmap), [`spechatch status`](#spechatch-status)
 
 ---
 
