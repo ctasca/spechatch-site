@@ -217,6 +217,6 @@ spechatch understand 000092 --format json
 
 ## Étapes suivantes
 
-- **[Agents IA & MCP natif](/fr/guides/ai-agents-and-mcp/)** — Synchronisez le catalogue de 32 packs (dont la compétence core `spechatch-understand`) sur Antigravity, Cursor, Claude Code, Codex et Copilot, et connectez le serveur MCP natif à 19 outils.
+- **[Agents IA & MCP natif](/fr/guides/ai-agents-and-mcp/)** — Synchronisez le catalogue de 32 packs (dont la compétence core `spechatch-understand`) sur Antigravity, Cursor, Claude Code, Codex et Copilot, et connectez le serveur MCP natif à 11 outils.
 - **[Configuration du serveur Incubator](/fr/guides/incubator-setup/)** — Déployez l'Incubator FastAPI multi-projets avec Neon PostgreSQL / MySQL / SQLite pour des identifiants atomiques, des jalons humains et la coordination d'équipe.
 - **[Webhooks & Notifications](/fr/guides/webhooks-and-notifications/)** — Recevez en temps réel les alertes de cycle de vie et de régression des spécifications dans Slack, Discord ou Microsoft Teams.

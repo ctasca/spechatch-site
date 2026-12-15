@@ -1,8 +1,8 @@
 ---
 title: "AI Agents & Native MCP"
-description: "Browse and sync the 31-pack catalog across Antigravity, Cursor, Claude Code, Codex & Copilot, build custom packs, and connect the 19-tool MCP server."
+description: "Browse and sync the 31-pack catalog across Antigravity, Cursor, Claude Code, Codex & Copilot, build custom packs, and connect the 11-tool MCP server."
 ---
-`spechatch` treats AI coding agents as first-class teammates by combining **versioned skills & rule packs** (synced across 5 IDEs) with a **native Model Context Protocol (MCP) server** exposing 19 SDD tools and 3 live resources.
+`spechatch` treats AI coding agents as first-class teammates by combining **versioned skills & rule packs** (synced across 5 IDEs) with a **native Model Context Protocol (MCP) server** exposing 11 SDD tools and 3 live resources.
 
 
 ---
@@ -143,11 +143,10 @@ The native MCP server lets agents scaffold specs, verify drift, sync roadmaps, r
 ### Resources (3) & Tools (19 in `full` / 5 in `core`)
 
 - **Resources:** `spechatch://constitution`, `spechatch://roadmap`, `spechatch://config`
-- **Full profile (default, 19 tools):** `spechatch_context` *(supports `touched_files` scope prioritization)*, `spechatch_list_specs`, `spechatch_new_spec`, `spechatch_clarify`, `spechatch_inspect`, `spechatch_security_audit`, `spechatch_security_scan`, `spechatch_promote`, `spechatch_step`, `spechatch_verify`, `spechatch_doctor`, `spechatch_version`, `spechatch_roadmap_sync`, `spechatch_claim`, `spechatch_revise`, `spechatch_epic_status`, `spechatch_epic_next`, `spechatch_healthcheck`, `spechatch_test_run`
+- **Full profile (default, 11 tools):** `spechatch_context` *(session context + `list_only` backlog & `touched_files` scope prioritization)*, `spechatch_new_spec`, `spechatch_clarify`, `spechatch_verify` *(`verify` / `inspect` / `all`)*, `spechatch_roadmap_sync`, `spechatch_spec_lifecycle` *(`step` / `claim` / `release` / `revise` / `promote`)*, `spechatch_epic` *(`status` / `next`)*, `spechatch_doctor` *(workspace audit + `remote_only` healthcheck)*, `spechatch_security` *(`audit` / `scan` / `all`)*, `spechatch_test_run`, `spechatch_version` *(`show` / `bump`)*
 - **Opt-in Core profile (`--profile core` or `SPECHATCH_MCP_PROFILE=core`, 5 tools):** Exposes only the 5 essential day-one SDD lifecycle tools (`spechatch_context`, `spechatch_new_spec`, `spechatch_clarify`, `spechatch_verify`, `spechatch_roadmap_sync`) plus all 3 resources to reduce tool-schema token footprint on smaller or faster models. Pass `"args": ["mcp", "--profile", "core"]` in your IDE's MCP config to opt in.
 - **File-scoped decision prioritization (`touched_files`):** Agents can pass `touched_files: ["src/billing/invoice.py"]` to `spechatch_context` (with or without `spec_id`) so active architectural decisions matching those paths are annotated with `matches_spec_scope: true` and sorted first.
 
-![All 19 spechatch MCP tools enabled inside the IDE MCP server manager](/images/mcp-server-tools.png)
 
 ### Client Configuration Examples
 

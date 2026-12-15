@@ -314,6 +314,6 @@ Cuando `agents.compiler.security_gate: true` (el valor predeterminado), **cada**
 
 ## Próximos pasos
 
-- **[Agentes de IA y MCP nativo](/es/guides/ai-agents-and-mcp/)** — Explora el catálogo de 31 paquetes, busca en marketplaces públicos y conecta el servidor MCP de 19 herramientas.
+- **[Agentes de IA y MCP nativo](/es/guides/ai-agents-and-mcp/)** — Explora el catálogo de 31 paquetes, busca en marketplaces públicos y conecta el servidor MCP de 11 herramientas.
 - **[Referencia de configuración `spechatch.project.yml`](/es/guides/project-config-reference/)** — Referencia completa del esquema para cada ajuste del proyecto.
 - **[Referencia completa de la CLI](/es/guides/cli-reference/)** — Referencia exhaustiva de flags para `spechatch agents {sync,check,import,push,pull,registry,market}`.

@@ -426,7 +426,7 @@ commands:
 
 ## 10. `security` — Escáneres externos de seguridad de Capa 2
 
-Configura escáneres de seguridad externos específicos del proyecto orquestados por `spechatch security scan` (y la herramienta MCP `spechatch_security_scan`), con exportación unificada a JSON y SARIF 2.1.0.
+Configura escáneres de seguridad externos específicos del proyecto orquestados por `spechatch security scan` (y la herramienta MCP `spechatch_security(mode="scan")`), con exportación unificada a JSON y SARIF 2.1.0.
 
 | Clave | Tipo | Valor predeterminado | Descripción |
 | :--- | :--- | :--- | :--- |

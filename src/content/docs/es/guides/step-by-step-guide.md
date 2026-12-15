@@ -33,7 +33,7 @@ flowchart LR
 
 ### 1.1. Instala `spechatch`
 
-`spechatch` requiere **Python 3.11+**. Instalarlo con `[mcp]` te ofrece la CLI independiente más el servidor MCP local de 19 herramientas (añade `incubator,mysql` si también planeas ejecutar el servidor FastAPI Incubator opcional más adelante):
+`spechatch` requiere **Python 3.11+**. Instalarlo con `[mcp]` te ofrece la CLI independiente más el servidor MCP local de 11 herramientas (añade `incubator,mysql` si también planeas ejecutar el servidor FastAPI Incubator opcional más adelante):
 
 ```bash
 # Recomendado: CLI global aislada mediante uv
@@ -226,10 +226,10 @@ spechatch agents sync
 
 *(Si prefieres el modo heredado sin compilador, `spechatch skills sync` y `spechatch rules sync` instalan las habilidades y reglas principales directamente.)*
 
-### 3.4. Conecta el servidor MCP nativo de 19 herramientas (`spechatch mcp`)
+### 3.4. Conecta el servidor MCP nativo de 11 herramientas (`spechatch mcp`)
 
 > **¿Necesito un servidor Incubator antes de configurar MCP?**
-> **No — configura `spechatch mcp` ahora mismo.** El servidor MCP funciona **100% de forma independiente por defecto**: se ejecuta localmente sobre `stdio` directamente contra tu repositorio Git sin necesidad de base de datos ni servidor. Todas las herramientas SDD locales (`spechatch_context`, `spechatch_new_spec`, `spechatch_clarify`, `spechatch_inspect`, `spechatch_step`, `spechatch_verify`, `spechatch_roadmap_sync`, `spechatch_promote`, `spechatch_doctor`, `spechatch_version`, `spechatch_security_*`, `spechatch_test_run`) funcionan de inmediato.
+> **No — configura `spechatch mcp` ahora mismo.** El servidor MCP funciona **100% de forma independiente por defecto**: se ejecuta localmente sobre `stdio` directamente contra tu repositorio Git sin necesidad de base de datos ni servidor. Todas las herramientas SDD locales (`spechatch_context`, `spechatch_new_spec`, `spechatch_clarify`, `spechatch_verify`, `spechatch_roadmap_sync`, `spechatch_spec_lifecycle`, `spechatch_doctor`, `spechatch_version`, `spechatch_security`, `spechatch_test_run`) funcionan de inmediato.
 > Si añades un Incubator de equipo más adelante (Etapa 8), **nunca tendrás que tocar la configuración MCP de tu IDE**: solo guarda `URL` y `API_KEY` con `spechatch secret put` y el mismo servidor MCP desbloquea automáticamente los IDs atómicos remotos, los arrendamientos y la ingesta de estado de pruebas.
 
 Añade `spechatch` a la configuración MCP de tu IDE (Cursor `.cursor/mcp.json`, Claude Code `.mcp.json`, Antigravity `mcp_config.json`, etc.):
@@ -245,7 +245,7 @@ Añade `spechatch` a la configuración MCP de tu IDE (Cursor `.cursor/mcp.json`,
 }
 ```
 
-Reinicia o recarga el panel MCP de tu IDE: deberías ver las **19 herramientas `spechatch_*`** con pistas explícitas de `ToolAnnotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
+Reinicia o recarga el panel MCP de tu IDE: deberías ver las **11 herramientas `spechatch_*`** con pistas explícitas de `ToolAnnotations` (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`).
 
 ---
 

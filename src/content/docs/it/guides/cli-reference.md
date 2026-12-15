@@ -1665,7 +1665,7 @@ spechatch mcp [--transport {stdio|streamable-http}] [--host HOST] [--port PORT] 
 | `--transport` `stdio`/`streamable-http` | Modalità di trasporto MCP (predefinito: stdio). |
 | `--host` `HOST` | Host di bind quando si usa --transport streamable-http (predefinito: 127.0.0.1). |
 | `--port` `PORT` | Porta di bind quando si usa --transport streamable-http (predefinito: 8788). |
-| `--profile` `full`/`core` | Profilo di esposizione dei tool MCP: `full` (predefinito, tutti i 19 tool) o `core` (5 tool essenziali: context, new_spec, clarify, verify, roadmap_sync). Sovrascrive `SPECHATCH_MCP_PROFILE`. |
+| `--profile` `full`/`core` | Profilo di esposizione dei tool MCP: `full` (predefinito, tutti i 11 tool) o `core` (5 tool essenziali: context, new_spec, clarify, verify, roadmap_sync). Sovrascrive `SPECHATCH_MCP_PROFILE`. |
 
 **Esempi:**
 
