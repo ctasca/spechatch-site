@@ -2,7 +2,7 @@
   "schema_version": 1,
   "locale": "en",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-17T10:00:48.530Z",
+  "generated_at": "2026-12-17T10:34:15.979Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
@@ -10,7 +10,7 @@
     "fr": "https://spechatch.dev/fr/guides/index.json"
   },
   "guide_count": 11,
-  "section_count": 266,
+  "section_count": 267,
   "guides": [
     {
       "slug": "methodology-and-philosophy",
@@ -348,7 +348,7 @@
       "slug": "ai-agents-and-mcp",
       "title": "AI Agents & Native MCP",
       "url": "https://spechatch.dev/guides/ai-agents-and-mcp/",
-      "summary": "Browse and sync the 35-pack catalog across Antigravity, Cursor, Claude Code, Codex & Copilot, build custom packs, configure IDE sandboxes, and connect the 11-tool MCP server.",
+      "summary": "Browse and sync the 36-pack catalog across Antigravity, Cursor, Claude Code, Codex & Copilot, build custom packs, configure IDE sandboxes, and connect the 11-tool MCP server.",
       "sections": [
         {
           "heading": "AI Agents & Native MCP",
@@ -362,7 +362,7 @@
           "level": 2,
           "anchor": "#1-browse-enable-the-3-tier-agent-catalog",
           "url": "https://spechatch.dev/guides/ai-agents-and-mcp/#1-browse-enable-the-3-tier-agent-catalog",
-          "content": "`spechatch` ships 35 bundled packs (16 skills + 19 rule packs) localized across 5 languages (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`):\n- Core: SDD workflow skills (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`) and guardrails (`spechatch-core`, `gitflow`, `quality-gate`, `release`).\n- Tier 1 — Methodology: `spechatch-code-review`, `spechatch-bug-triage`, `spechatch-safe-refactor`, `spechatch-security-review`, `spechatch-semver`, `spechatch-architecture-design`, `spechatch-accessibility-audit`, `spechatch-bdd-testing`, `spechatch-domain-driven-design`, `spechatch-hatch`, plus rule packs (`conventional-commits`, `tdd-first`, `security-hygiene`, `sql-migrations`, `docs-sync`, `always-bump-semver`, `acceptance-criteria`, `clean-code`, `design-patterns`, `accessibility`, `domain-driven-design`).\n- Tier 2 — Tooling: Stack-detected packs (`python-uv`, `typescript-strict`, `go-standard`, `rust-cargo`).\n- Tier 3 — Custom / Team: Repo-local `.spechatch/packs/` or shared team directories configured in `agents.pack_dirs`.\n# Browse the full catalog (or filter with --tier core|methodology|tooling|custom)\nspechatch agents catalog\n# Enable packs in spechatch.project.yml and sync immediately\nspechatch agents add spechatch-code-review acceptance-criteria clean-code python-uv --sync\n# Preview diffs before writing\nspechatch agents sync --diff"
+          "content": "`spechatch` ships 36 bundled packs (17 skills + 19 rule packs) localized across 5 languages (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`):\n- Core: SDD workflow skills (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, `spechatch-ask`) and guardrails (`spechatch-core`, `gitflow`, `quality-gate`, `release`).\n- Tier 1 — Methodology: `spechatch-code-review`, `spechatch-bug-triage`, `spechatch-safe-refactor`, `spechatch-security-review`, `spechatch-semver`, `spechatch-architecture-design`, `spechatch-accessibility-audit`, `spechatch-bdd-testing`, `spechatch-domain-driven-design`, `spechatch-hatch`, plus rule packs (`conventional-commits`, `tdd-first`, `security-hygiene`, `sql-migrations`, `docs-sync`, `always-bump-semver`, `acceptance-criteria`, `clean-code`, `design-patterns`, `accessibility`, `domain-driven-design`).\n- Tier 2 — Tooling: Stack-detected packs (`python-uv`, `typescript-strict`, `go-standard`, `rust-cargo`).\n- Tier 3 — Custom / Team: Repo-local `.spechatch/packs/` or shared team directories configured in `agents.pack_dirs`.\n# Browse the full catalog (or filter with --tier core|methodology|tooling|custom)\nspechatch agents catalog\n# Enable packs in spechatch.project.yml and sync immediately\nspechatch agents add spechatch-code-review acceptance-criteria clean-code python-uv --sync\n# Preview diffs before writing\nspechatch agents sync --diff"
         },
         {
           "heading": "Supported IDE / Agent Targets",
@@ -1118,7 +1118,7 @@
           "level": 2,
           "anchor": "#commands-index",
           "url": "https://spechatch.dev/guides/cli-reference/#commands-index",
-          "content": "- Local SDD Commands: `agents` · `changelog` · `ci` · `clarify` · `completion` · `config` · `constitute` · `create` · `decisions` · `doctor` · `hatch` · `init` · `inspect` · `install-hooks` · `man` · `mcp` · `new` · `promote` · `resolve` · `roadmap` · `rules` · `sandbox` · `secret` · `security` · `setup` · `skills` · `status` · `step` · `test` · `understand` · `verify` · `version`\n- Incubator & Team Commands (optional): `admin` · `approve` · `bootstrap` · `claim` · `context` · `epic` · `healthcheck` · `incubator` · `ping` · `revise` · `serve` · `sync` · `webhook`\n---"
+          "content": "- Local SDD Commands: `agents` · `ask` · `changelog` · `ci` · `clarify` · `completion` · `config` · `constitute` · `create` · `decisions` · `doctor` · `hatch` · `init` · `inspect` · `install-hooks` · `man` · `mcp` · `new` · `promote` · `resolve` · `roadmap` · `rules` · `sandbox` · `secret` · `security` · `setup` · `skills` · `status` · `step` · `test` · `understand` · `verify` · `version`\n- Incubator & Team Commands (optional): `admin` · `approve` · `bootstrap` · `claim` · `context` · `epic` · `healthcheck` · `incubator` · `ping` · `revise` · `serve` · `sync` · `webhook`\n---"
         },
         {
           "heading": "spechatch admin",
@@ -1238,6 +1238,13 @@
           "anchor": "#spechatch-approve",
           "url": "https://spechatch.dev/guides/cli-reference/#spechatch-approve",
           "content": "Record an immutable human checkpoint approval for a specification phase (specify, clarify, plan, tasks, or implement) on the Incubator server. Approvals are cryptographically bound to the spec's current content_hash and constitution_hash, and require a human API key when SPECHATCH_AUTH_ENABLED=true.\nspechatch approve   [--phase {specify|clarify|plan|tasks|implement}] [--comment COMMENT]\n| Argument / Option | Description |\n| `SPEC_ID` | One or more spec IDs to approve (space- or comma-separated). |\n| `--phase` `specify`/`clarify`/`plan`/`tasks`/`implement` | *(required)* SDD lifecycle phase being approved. |\n| `--comment` `COMMENT` | Optional reviewer note. |\nExamples:\n# Approve the technical plan for spec 000012 on the Incubator.\nspechatch approve 000012 --phase plan\n# Record final implementation sign-off with an audit comment.\nspechatch approve 000012 --phase implement --comment \"Verified tests and migrations\"\nExit Codes: `0` Approval checkpoint recorded. · `1` Spec not found, Incubator unreachable, or 403 Forbidden (non-human API key).\nSee also: `spechatch revise`, `spechatch context`, `spechatch verify`\n---"
+        },
+        {
+          "heading": "spechatch ask",
+          "level": 2,
+          "anchor": "#spechatch-ask",
+          "url": "https://spechatch.dev/guides/cli-reference/#spechatch-ask",
+          "content": "Deterministic, zero-LLM documentation Q&A against the official locale-aware guides index at https://spechatch.dev[/ ]/guides/index.json (supports en-US, it-IT, es-ES, fr-FR with automatic fallback to en-US). Caches the index locally with ETag validation and falls back cleanly to the built-in CLI reference when offline or when --offline is passed.\nspechatch ask   [--locale LOCALE] [--limit LIMIT] [--json] [--offline] [--no-cache]\n| Argument / Option | Description |\n| `question` | Question or keywords to search across spechatch.dev/guides. |\n| `--locale` `LOCALE` | Target locale for the answer (default: en-US; supports en-US, it-IT, es-ES, fr-FR). |\n| `--limit` `LIMIT` | Maximum number of ranked sections to return (1-20, default: 5). |\n| `--json` | Emit machine-readable JSON output. |\n| `--offline` | Skip network requests and search local cache or built-in manpage reference. |\n| `--no-cache` | Bypass the local guides index cache and fetch fresh from spechatch.dev. |\nExamples:\n# Search English guides (default en-US) and print ranked excerpts with links.\nspechatch ask \"how do I configure sandbox\"\n# Search the Italian guides index at https://spechatch.dev/it/guides/index.json.\nspechatch ask \"come configurare sandbox\" --locale it-IT\n# Emit structured JSON matches for AI agent consumption via the spechatch-ask skill.\nspechatch ask \"architectural decisions\" --json --limit 3\n# Search local cache or built-in CLI reference without network access.\nspechatch ask \"secret put\" --offline\nRelevant Files:\n- `~/.cache/spechatch/guides-index- .json` — Local TTL/ETag cache of the fetched spechatch.dev guides index.\nExit Codes: `0` Query completed (with zero or more ranked matches). · `1` Invalid query or out-of-range --limit.\nSee also: `spechatch man`, `spechatch understand`, `spechatch doctor`, `spechatch agents`\n---"
         },
         {
           "heading": "spechatch bootstrap",

@@ -1,6 +1,6 @@
 ---
 title: "AI Agents & Native MCP"
-description: "Browse and sync the 35-pack catalog across Antigravity, Cursor, Claude Code, Codex & Copilot, build custom packs, configure IDE sandboxes, and connect the 11-tool MCP server."
+description: "Browse and sync the 36-pack catalog across Antigravity, Cursor, Claude Code, Codex & Copilot, build custom packs, configure IDE sandboxes, and connect the 11-tool MCP server."
 ---
 `spechatch` treats AI coding agents as first-class teammates by combining **versioned skills & rule packs** (synced across 5 IDEs) with a **native Model Context Protocol (MCP) server** exposing 11 SDD tools and 3 live resources.
 
@@ -9,9 +9,9 @@ description: "Browse and sync the 35-pack catalog across Antigravity, Cursor, Cl
 
 ## 1. Browse & Enable the 3-Tier Agent Catalog
 
-`spechatch` ships **35 bundled packs** (16 skills + 19 rule packs) localized across 5 languages (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`):
+`spechatch` ships **36 bundled packs** (17 skills + 19 rule packs) localized across 5 languages (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`):
 
-- **Core:** SDD workflow skills (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`) and guardrails (`spechatch-core`, `gitflow`, `quality-gate`, `release`).
+- **Core:** SDD workflow skills (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, `spechatch-ask`) and guardrails (`spechatch-core`, `gitflow`, `quality-gate`, `release`).
 - **Tier 1 — Methodology:** `spechatch-code-review`, `spechatch-bug-triage`, `spechatch-safe-refactor`, `spechatch-security-review`, `spechatch-semver`, `spechatch-architecture-design`, `spechatch-accessibility-audit`, `spechatch-bdd-testing`, `spechatch-domain-driven-design`, `spechatch-hatch`, plus rule packs (`conventional-commits`, `tdd-first`, `security-hygiene`, `sql-migrations`, `docs-sync`, `always-bump-semver`, `acceptance-criteria`, `clean-code`, `design-patterns`, `accessibility`, `domain-driven-design`).
 - **Tier 2 — Tooling:** Stack-detected packs (`python-uv`, `typescript-strict`, `go-standard`, `rust-cargo`).
 - **Tier 3 — Custom / Team:** Repo-local `.spechatch/packs/` or shared team directories configured in `agents.pack_dirs`.

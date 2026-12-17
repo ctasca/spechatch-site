@@ -23,7 +23,7 @@ spechatch [--version] [--config PATH] [--lang LOCALE] <command> [options]
 
 ## Index des commandes
 
-- **Commandes SDD locales :** [`agents`](#spechatch-agents) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`decisions`](#spechatch-decisions) · [`doctor`](#spechatch-doctor) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`sandbox`](#spechatch-sandbox) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
+- **Commandes SDD locales :** [`agents`](#spechatch-agents) · [`ask`](#spechatch-ask) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`decisions`](#spechatch-decisions) · [`doctor`](#spechatch-doctor) · [`hatch`](#spechatch-hatch) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`sandbox`](#spechatch-sandbox) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`setup`](#spechatch-setup) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`understand`](#spechatch-understand) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
 - **Commandes Incubator & Équipe (optionnelles) :** [`admin`](#spechatch-admin) · [`approve`](#spechatch-approve) · [`bootstrap`](#spechatch-bootstrap) · [`claim`](#spechatch-claim) · [`context`](#spechatch-context) · [`epic`](#spechatch-epic) · [`healthcheck`](#spechatch-healthcheck) · [`incubator`](#spechatch-incubator) · [`ping`](#spechatch-ping) · [`revise`](#spechatch-revise) · [`serve`](#spechatch-serve) · [`sync`](#spechatch-sync) · [`webhook`](#spechatch-webhook)
 
 ---
@@ -363,6 +363,34 @@ spechatch approve 000012 --phase implement --comment "Verified tests and migrati
 **Codes de sortie :** `0` Jalon d'approbation enregistré. · `1` Spécification introuvable, Incubator injoignable ou `403 Forbidden` (clé API non humaine).
 
 **Voir aussi :** [`spechatch revise`](#spechatch-revise), [`spechatch context`](#spechatch-context), [`spechatch verify`](#spechatch-verify)
+
+---
+
+## `spechatch ask`
+
+Questions-réponses déterministes sans LLM sur la documentation officielle via l'index localisé `https://spechatch.dev[/<lang>]/guides/index.json` (prend en charge `en-US`, `it-IT`, `es-ES`, `fr-FR` avec repli automatique vers `en-US`). Met en cache l'index localement avec validation ETag et bascule sur le manuel intégré `spechatch man` hors ligne ou avec `--offline`.
+
+```bash
+spechatch ask <question...> [--locale LOCALE] [--limit LIMIT] [--json] [--offline] [--no-cache]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `question` | Question ou mots-clés à rechercher dans `spechatch.dev/guides`. |
+| `--locale` `LOCALE` | Locale cible pour la réponse (par défaut : `en-US` ; prend en charge `en-US`, `it-IT`, `es-ES`, `fr-FR`). |
+| `--limit` `LIMIT` | Nombre maximal de sections classées à retourner (`1`-`20`, par défaut : `5`). |
+| `--json` | Produit une sortie JSON structurée (utilisée par la compétence core `spechatch-ask`). |
+| `--offline` | Ignore le réseau et recherche dans le cache local ou le manuel intégré. |
+| `--no-cache` | Ignore le cache local et télécharge un nouvel index depuis `spechatch.dev`. |
+
+**Exemples :**
+
+```bash
+spechatch ask "how do I configure sandbox"
+spechatch ask "comment configurer sandbox" --locale fr-FR
+spechatch ask "architectural decisions" --json --limit 3
+spechatch ask "secret put" --offline
+```
 
 ---
 
@@ -1125,6 +1153,30 @@ spechatch epic next E-0001
 **Codes de sortie :** `0` Commande réussie. · `1` Erreur de configuration, échec de validation ou erreur d'exécution.
 
 **Voir aussi :** [`spechatch context`](#spechatch-context), [`spechatch claim`](#spechatch-claim), [`spechatch new`](#spechatch-new)
+
+---
+
+## `spechatch hatch`
+
+Découverte déterministe sans LLM de bases de code brownfield et génération de brouillons de spécifications (`draft`). Inspecte les modules Python (AST stdlib), TypeScript/JavaScript, Go, Rust et PHP pour les routes HTTP, commandes CLI, modèles, symboles publics et tests liés. S'exécute en lecture seule par défaut ; passez `--write`, `--all` ou `-i` pour créer des brouillons avec `tests.paths` et marqueurs `[NEEDS CLARIFICATION]`.
+
+```bash
+spechatch hatch [paths] [--write] [--all] [--interactive] [--dry-run] [--force] [--epic EPIC_ID] [--lang LANG] [--json] [--limit LIMIT] [--lang-filter LANG_FILTER]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `paths` | Fichiers ou répertoires optionnels du dépôt à inspecter. |
+| `--write` | Génère des specs `draft` sur disque pour les candidats découverts. |
+| `--all` | Génère des specs `draft` pour tous les candidats découverts. |
+| `-i`, `--interactive` | Sélectionne interactivement les candidats à transformer en specs `draft`. |
+| `--dry-run` | Prévisualise les candidats sans écrire de fichiers. |
+| `--force` | Régénère des candidats même s'ils figurent déjà dans `hatched_from`. |
+| `--epic` `EPIC_ID` | Rattache les specs générées à un epic parent (ex. `E-0001`). |
+| `--lang` `LANG` | Locale BCP 47 optionnelle pour les specs générées. |
+| `--json` | Produit un rapport JSON structuré. |
+| `--limit` `LIMIT` | Nombre maximal de candidats à retourner ou générer. |
+| `--lang-filter` `LANG_FILTER` | Restreint la découverte à un langage (`python`, `typescript`, `go`, `rust`, `php`). |
 
 ---
 
@@ -1896,6 +1948,24 @@ Vérifie la dérive entre les spécifications sur disque et le fichier de feuill
 spechatch roadmap diff
 ```
 
+### `spechatch roadmap summarize`
+
+Génère un rapport de synthèse adapté à l'audience des spécifications implémentées et actives.
+
+```bash
+spechatch roadmap summarize [--audience {engineering|stakeholders}] [--format {markdown|html|json|text|csv}] [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--status STATUS] [--epic EPIC_ID] [--output PATH]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `--audience` `engineering`/`stakeholders` | Audience cible : `engineering` (par défaut) ou `stakeholders`. |
+| `--format` `markdown`/`html`/`json`/`text`/`csv` | Format de sortie : `markdown` (par défaut), `html`, `json`, `text` ou `csv`. |
+| `--from` `YYYY-MM-DD` | Date de début inclusive (`YYYY-MM-DD`) sur la date de mise à jour/création. |
+| `--to` `YYYY-MM-DD` | Date de fin inclusive (`YYYY-MM-DD`) sur la date de mise à jour/création. |
+| `--status` `STATUS` | Filtre par statut (répétable ou séparé par virgules, ex. `--status done`). |
+| `--epic` `EPIC_ID` | Filtre le rapport sur un epic spécifique et ses specs enfants (ex. `E-0003`). |
+| `-o`, `--output` `PATH` | Écrit le rapport généré dans `PATH` au lieu de stdout. |
+
 ### `spechatch roadmap sync`
 
 Écrit le fichier de feuille de route déterministe.
@@ -2285,6 +2355,33 @@ spechatch serve --auth --host 0.0.0.0 --port 8787
 
 ---
 
+## `spechatch setup`
+
+Groupe de commandes d'intégration guidée 0-to-hero d'un dépôt. Exécuter `spechatch setup` ou `spechatch setup wizard` orchestre l'analyse du dépôt, `spechatch.project.yml`, `specs/constitution.md`, l'Architecture Blueprint optionnel, la synchronisation IDE / Universal Agent Compiler, les packs optionnels, les hooks Git, la configuration MCP, les secrets Incubator optionnels et le diagnostic `spechatch doctor`.
+
+```bash
+spechatch setup [--defaults] [--dry-run] <self-update|summarize|wizard>
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `-y`, `--yes`, `--defaults` | Exécute en mode non interactif avec les valeurs détectées. |
+| `--dry-run` | Prévisualise les actions sans créer ni modifier de fichiers. |
+
+### `spechatch setup self-update`
+
+Vérifie sur PyPI une nouvelle version de `spechatch` et met à jour la CLI installée en toute sécurité (`--dry-run`, `-y`/`--yes`, `--check`, `--json`).
+
+### `spechatch setup summarize`
+
+Affiche un résumé en lecture seule et sans secrets de la configuration SpecHatch (`--format text|markdown|json`, `-o`/`--output PATH`, `--profile full|core`).
+
+### `spechatch setup wizard`
+
+Lance l'assistant interactif en 7 étapes (par défaut lors de `spechatch setup`).
+
+---
+
 ## `spechatch skills`
 
 Liste ou synchronise les skills d'agents SDD intégrés (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`) dans `.agents/skills/` (Antigravity) et `.claude/skills/` (lorsque `claude` est activé dans `agents.targets`).
@@ -2516,6 +2613,23 @@ spechatch test ingest --junit report.xml --commit abc1234 --branch main --remote
 **Codes de sortie :** `0` Toutes les spécifications ont été validées et tous les tests exécutés/ingérés ont réussi. · `1` Échec de validation, échec/régression de test ou erreur d'ingestion Incubator.
 
 **Voir aussi :** [`spechatch verify`](#spechatch-verify), [`spechatch roadmap`](#spechatch-roadmap), [`spechatch install-hooks`](#spechatch-install-hooks)
+
+---
+
+## `spechatch understand`
+
+Rapport déterministe sans LLM expliquant ce qui a réellement été implémenté pour une spec, un epic (avec agrégation automatique des specs enfants), un bugfix ou un hotfix. Combine artefacts de spec, critères d'acceptation BDD, commits et diffs Git, surfaces de code extraites et compteurs de tests liés.
+
+```bash
+spechatch understand <spec_id> [--audience {technical|non-technical}] [--format {text|markdown|json}] [--no-git]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `spec_id` | ID de la spec, epic, bugfix ou hotfix à expliquer (ex. `000090`, `E-0006`, `BUG-0015`). |
+| `--audience` `technical`/`non-technical` | Audience cible pour l'explication (par défaut : `technical`). |
+| `--format` `text`/`markdown`/`json` | Format de sortie (par défaut : `text`). |
+| `--no-git` | Ignore l'inspection de l'historique Git. |
 
 ---
 

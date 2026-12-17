@@ -1,6 +1,6 @@
 ---
 title: "Agents IA & MCP natif"
-description: "Parcourez et synchronisez le catalogue de 35 packs sur Antigravity, Cursor, Claude Code, Codex et Copilot, créez des packs personnalisés, configurez des sandboxes IDE et connectez le serveur MCP à 11 outils."
+description: "Parcourez et synchronisez le catalogue de 36 packs sur Antigravity, Cursor, Claude Code, Codex et Copilot, créez des packs personnalisés, configurez des sandboxes IDE et connectez le serveur MCP à 11 outils."
 ---
 `spechatch` traite les agents de codage IA comme des coéquipiers à part entière en combinant des **skills et packs de règles versionnés** (synchronisés sur 5 IDE) avec un **serveur natif Model Context Protocol (MCP)** exposant 11 outils SDD et 3 ressources en direct.
 
@@ -9,9 +9,9 @@ description: "Parcourez et synchronisez le catalogue de 35 packs sur Antigravity
 
 ## 1. Parcourir et activer le catalogue d'agents à 3 niveaux
 
-`spechatch` embarque **35 packs intégrés** (16 skills + 19 packs de règles) localisés en 5 langues (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`) :
+`spechatch` embarque **36 packs intégrés** (17 skills + 19 packs de règles) localisés en 5 langues (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`) :
 
-- **Core :** Skills de workflow SDD (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`) et garde-fous (`spechatch-core`, `gitflow`, `quality-gate`, `release`).
+- **Core :** Skills de workflow SDD (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, `spechatch-ask`) et garde-fous (`spechatch-core`, `gitflow`, `quality-gate`, `release`).
 - **Niveau 1 — Méthodologie :** `spechatch-code-review`, `spechatch-bug-triage`, `spechatch-safe-refactor`, `spechatch-security-review`, `spechatch-semver`, `spechatch-architecture-design`, `spechatch-accessibility-audit`, `spechatch-bdd-testing`, `spechatch-domain-driven-design`, `spechatch-hatch`, ainsi que les packs de règles (`conventional-commits`, `tdd-first`, `security-hygiene`, `sql-migrations`, `docs-sync`, `always-bump-semver`, `acceptance-criteria`, `clean-code`, `design-patterns`, `accessibility`, `domain-driven-design`).
 - **Niveau 2 — Outillage :** Packs détectés selon la stack (`python-uv`, `typescript-strict`, `go-standard`, `rust-cargo`).
 - **Niveau 3 — Personnalisé / Équipe :** Dossier local `.spechatch/packs/` ou répertoires partagés d'équipe configurés dans `agents.pack_dirs`.

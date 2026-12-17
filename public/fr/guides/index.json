@@ -2,7 +2,7 @@
   "schema_version": 1,
   "locale": "fr",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-17T10:00:48.530Z",
+  "generated_at": "2026-12-17T10:34:15.979Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
@@ -10,7 +10,7 @@
     "fr": "https://spechatch.dev/fr/guides/index.json"
   },
   "guide_count": 11,
-  "section_count": 253,
+  "section_count": 261,
   "guides": [
     {
       "slug": "methodology-and-philosophy",
@@ -348,7 +348,7 @@
       "slug": "ai-agents-and-mcp",
       "title": "Agents IA & MCP natif",
       "url": "https://spechatch.dev/fr/guides/ai-agents-and-mcp/",
-      "summary": "Parcourez et synchronisez le catalogue de 35 packs sur Antigravity, Cursor, Claude Code, Codex et Copilot, créez des packs personnalisés, configurez des sandboxes IDE et connectez le serveur MCP à 11 outils.",
+      "summary": "Parcourez et synchronisez le catalogue de 36 packs sur Antigravity, Cursor, Claude Code, Codex et Copilot, créez des packs personnalisés, configurez des sandboxes IDE et connectez le serveur MCP à 11 outils.",
       "sections": [
         {
           "heading": "Agents IA & MCP natif",
@@ -362,7 +362,7 @@
           "level": 2,
           "anchor": "#1-parcourir-et-activer-le-catalogue-dagents-à-3-niveaux",
           "url": "https://spechatch.dev/fr/guides/ai-agents-and-mcp/#1-parcourir-et-activer-le-catalogue-dagents-à-3-niveaux",
-          "content": "`spechatch` embarque 35 packs intégrés (16 skills + 19 packs de règles) localisés en 5 langues (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`) :\n- Core : Skills de workflow SDD (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`) et garde-fous (`spechatch-core`, `gitflow`, `quality-gate`, `release`).\n- Niveau 1 — Méthodologie : `spechatch-code-review`, `spechatch-bug-triage`, `spechatch-safe-refactor`, `spechatch-security-review`, `spechatch-semver`, `spechatch-architecture-design`, `spechatch-accessibility-audit`, `spechatch-bdd-testing`, `spechatch-domain-driven-design`, `spechatch-hatch`, ainsi que les packs de règles (`conventional-commits`, `tdd-first`, `security-hygiene`, `sql-migrations`, `docs-sync`, `always-bump-semver`, `acceptance-criteria`, `clean-code`, `design-patterns`, `accessibility`, `domain-driven-design`).\n- Niveau 2 — Outillage : Packs détectés selon la stack (`python-uv`, `typescript-strict`, `go-standard`, `rust-cargo`).\n- Niveau 3 — Personnalisé / Équipe : Dossier local `.spechatch/packs/` ou répertoires partagés d'équipe configurés dans `agents.pack_dirs`.\n# Parcourir le catalogue complet (ou filtrer avec --tier core|methodology|tooling|custom)\nspechatch agents catalog\n# Activer des packs dans spechatch.project.yml et synchroniser immédiatement\nspechatch agents add spechatch-code-review acceptance-criteria clean-code python-uv --sync\n# Prévisualiser les diffs avant écriture\nspechatch agents sync --diff"
+          "content": "`spechatch` embarque 36 packs intégrés (17 skills + 19 packs de règles) localisés en 5 langues (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`) :\n- Core : Skills de workflow SDD (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, `spechatch-ask`) et garde-fous (`spechatch-core`, `gitflow`, `quality-gate`, `release`).\n- Niveau 1 — Méthodologie : `spechatch-code-review`, `spechatch-bug-triage`, `spechatch-safe-refactor`, `spechatch-security-review`, `spechatch-semver`, `spechatch-architecture-design`, `spechatch-accessibility-audit`, `spechatch-bdd-testing`, `spechatch-domain-driven-design`, `spechatch-hatch`, ainsi que les packs de règles (`conventional-commits`, `tdd-first`, `security-hygiene`, `sql-migrations`, `docs-sync`, `always-bump-semver`, `acceptance-criteria`, `clean-code`, `design-patterns`, `accessibility`, `domain-driven-design`).\n- Niveau 2 — Outillage : Packs détectés selon la stack (`python-uv`, `typescript-strict`, `go-standard`, `rust-cargo`).\n- Niveau 3 — Personnalisé / Équipe : Dossier local `.spechatch/packs/` ou répertoires partagés d'équipe configurés dans `agents.pack_dirs`.\n# Parcourir le catalogue complet (ou filtrer avec --tier core|methodology|tooling|custom)\nspechatch agents catalog\n# Activer des packs dans spechatch.project.yml et synchroniser immédiatement\nspechatch agents add spechatch-code-review acceptance-criteria clean-code python-uv --sync\n# Prévisualiser les diffs avant écriture\nspechatch agents sync --diff"
         },
         {
           "heading": "Cibles IDE / Agents prises en charge",
@@ -1076,7 +1076,7 @@
           "level": 2,
           "anchor": "#index-des-commandes",
           "url": "https://spechatch.dev/fr/guides/cli-reference/#index-des-commandes",
-          "content": "- Commandes SDD locales : `agents` · `changelog` · `ci` · `clarify` · `completion` · `config` · `constitute` · `create` · `decisions` · `doctor` · `init` · `inspect` · `install-hooks` · `man` · `mcp` · `new` · `promote` · `resolve` · `roadmap` · `rules` · `sandbox` · `secret` · `security` · `skills` · `status` · `step` · `test` · `verify` · `version`\n- Commandes Incubator & Équipe (optionnelles) : `admin` · `approve` · `bootstrap` · `claim` · `context` · `epic` · `healthcheck` · `incubator` · `ping` · `revise` · `serve` · `sync` · `webhook`\n---"
+          "content": "- Commandes SDD locales : `agents` · `ask` · `changelog` · `ci` · `clarify` · `completion` · `config` · `constitute` · `create` · `decisions` · `doctor` · `hatch` · `init` · `inspect` · `install-hooks` · `man` · `mcp` · `new` · `promote` · `resolve` · `roadmap` · `rules` · `sandbox` · `secret` · `security` · `setup` · `skills` · `status` · `step` · `test` · `understand` · `verify` · `version`\n- Commandes Incubator & Équipe (optionnelles) : `admin` · `approve` · `bootstrap` · `claim` · `context` · `epic` · `healthcheck` · `incubator` · `ping` · `revise` · `serve` · `sync` · `webhook`\n---"
         },
         {
           "heading": "spechatch admin",
@@ -1196,6 +1196,13 @@
           "anchor": "#spechatch-approve",
           "url": "https://spechatch.dev/fr/guides/cli-reference/#spechatch-approve",
           "content": "Enregistre une approbation humaine immuable d'un jalon pour une phase de spécification (`specify`, `clarify`, `plan`, `tasks` ou `implement`) sur le serveur Incubator. Les approbations sont liées cryptographiquement aux `content_hash` et `constitution_hash` actuels de la spécification, et requièrent une clé API humaine lorsque `SPECHATCH_AUTH_ENABLED=true`.\nspechatch approve   [--phase {specify|clarify|plan|tasks|implement}] [--comment COMMENT]\n| Argument / Option | Description |\n| `SPEC_ID` | Un ou plusieurs identifiants de spécification à approuver (séparés par des espaces ou des virgules). |\n| `--phase` `specify`/`clarify`/`plan`/`tasks`/`implement` | *(requis)* Phase du cycle de vie SDD approuvée. |\n| `--comment` `COMMENT` | Note de relecture optionnelle. |\nExemples :\n# Approuver le plan technique de la spec 000012 sur l'Incubator.\nspechatch approve 000012 --phase plan\n# Enregistrer la validation finale d'implémentation avec un commentaire d'audit.\nspechatch approve 000012 --phase implement --comment \"Verified tests and migrations\"\nCodes de sortie : `0` Jalon d'approbation enregistré. · `1` Spécification introuvable, Incubator injoignable ou `403 Forbidden` (clé API non humaine).\nVoir aussi : `spechatch revise`, `spechatch context`, `spechatch verify`\n---"
+        },
+        {
+          "heading": "spechatch ask",
+          "level": 2,
+          "anchor": "#spechatch-ask",
+          "url": "https://spechatch.dev/fr/guides/cli-reference/#spechatch-ask",
+          "content": "Questions-réponses déterministes sans LLM sur la documentation officielle via l'index localisé `https://spechatch.dev[/ ]/guides/index.json` (prend en charge `en-US`, `it-IT`, `es-ES`, `fr-FR` avec repli automatique vers `en-US`). Met en cache l'index localement avec validation ETag et bascule sur le manuel intégré `spechatch man` hors ligne ou avec `--offline`.\nspechatch ask   [--locale LOCALE] [--limit LIMIT] [--json] [--offline] [--no-cache]\n| Argument / Option | Description |\n| `question` | Question ou mots-clés à rechercher dans `spechatch.dev/guides`. |\n| `--locale` `LOCALE` | Locale cible pour la réponse (par défaut : `en-US` ; prend en charge `en-US`, `it-IT`, `es-ES`, `fr-FR`). |\n| `--limit` `LIMIT` | Nombre maximal de sections classées à retourner (`1`-`20`, par défaut : `5`). |\n| `--json` | Produit une sortie JSON structurée (utilisée par la compétence core `spechatch-ask`). |\n| `--offline` | Ignore le réseau et recherche dans le cache local ou le manuel intégré. |\n| `--no-cache` | Ignore le cache local et télécharge un nouvel index depuis `spechatch.dev`. |\nExemples :\nspechatch ask \"how do I configure sandbox\"\nspechatch ask \"comment configurer sandbox\" --locale fr-FR\nspechatch ask \"architectural decisions\" --json --limit 3\nspechatch ask \"secret put\" --offline\n---"
         },
         {
           "heading": "spechatch bootstrap",
@@ -1429,6 +1436,13 @@
           "content": "Affiche la synthèse dynamique de progression d'un epic.\nspechatch epic status   [--remote] [--local]\n| Argument / Option | Description |\n| `epic_id` | Identifiant de l'epic (par ex. `E-0001`). |\n| `--remote` | Interroge la progression en direct de l'epic depuis le serveur Incubator. |\n| `--local` | Calcule la progression de l'epic localement même si SPECHATCH_INCUBATOR_AUTO_SYNC=true. |\nExemples :\n# Afficher la progression agrégée et le statut dérivé de l'epic E-0001.\nspechatch epic status E-0001\n# Lister les specs enfants dont les dépendances amont depends_on sont terminées et qui n'ont aucun bail actif.\nspechatch epic next E-0001\nCodes de sortie : `0` Commande réussie. · `1` Erreur de configuration, échec de validation ou erreur d'exécution.\nVoir aussi : `spechatch context`, `spechatch claim`, `spechatch new`\n---"
         },
         {
+          "heading": "spechatch hatch",
+          "level": 2,
+          "anchor": "#spechatch-hatch",
+          "url": "https://spechatch.dev/fr/guides/cli-reference/#spechatch-hatch",
+          "content": "Découverte déterministe sans LLM de bases de code brownfield et génération de brouillons de spécifications (`draft`). Inspecte les modules Python (AST stdlib), TypeScript/JavaScript, Go, Rust et PHP pour les routes HTTP, commandes CLI, modèles, symboles publics et tests liés. S'exécute en lecture seule par défaut ; passez `--write`, `--all` ou `-i` pour créer des brouillons avec `tests.paths` et marqueurs `[NEEDS CLARIFICATION]`.\nspechatch hatch [paths] [--write] [--all] [--interactive] [--dry-run] [--force] [--epic EPIC_ID] [--lang LANG] [--json] [--limit LIMIT] [--lang-filter LANG_FILTER]\n| Argument / Option | Description |\n| `paths` | Fichiers ou répertoires optionnels du dépôt à inspecter. |\n| `--write` | Génère des specs `draft` sur disque pour les candidats découverts. |\n| `--all` | Génère des specs `draft` pour tous les candidats découverts. |\n| `-i`, `--interactive` | Sélectionne interactivement les candidats à transformer en specs `draft`. |\n| `--dry-run` | Prévisualise les candidats sans écrire de fichiers. |\n| `--force` | Régénère des candidats même s'ils figurent déjà dans `hatched_from`. |\n| `--epic` `EPIC_ID` | Rattache les specs générées à un epic parent (ex. `E-0001`). |\n| `--lang` `LANG` | Locale BCP 47 optionnelle pour les specs générées. |\n| `--json` | Produit un rapport JSON structuré. |\n| `--limit` `LIMIT` | Nombre maximal de candidats à retourner ou générer. |\n| `--lang-filter` `LANG_FILTER` | Restreint la découverte à un langage (`python`, `typescript`, `go`, `rust`, `php`). |\n---"
+        },
+        {
           "heading": "spechatch healthcheck",
           "level": 2,
           "anchor": "#spechatch-healthcheck",
@@ -1567,6 +1581,13 @@
           "anchor": "#spechatch-roadmap-diff",
           "url": "https://spechatch.dev/fr/guides/cli-reference/#spechatch-roadmap-diff",
           "content": "Vérifie la dérive entre les spécifications sur disque et le fichier de feuille de route.\nspechatch roadmap diff"
+        },
+        {
+          "heading": "spechatch roadmap summarize",
+          "level": 3,
+          "anchor": "#spechatch-roadmap-summarize",
+          "url": "https://spechatch.dev/fr/guides/cli-reference/#spechatch-roadmap-summarize",
+          "content": "Génère un rapport de synthèse adapté à l'audience des spécifications implémentées et actives.\nspechatch roadmap summarize [--audience {engineering|stakeholders}] [--format {markdown|html|json|text|csv}] [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--status STATUS] [--epic EPIC_ID] [--output PATH]\n| Argument / Option | Description |\n| `--audience` `engineering`/`stakeholders` | Audience cible : `engineering` (par défaut) ou `stakeholders`. |\n| `--format` `markdown`/`html`/`json`/`text`/`csv` | Format de sortie : `markdown` (par défaut), `html`, `json`, `text` ou `csv`. |\n| `--from` `YYYY-MM-DD` | Date de début inclusive (`YYYY-MM-DD`) sur la date de mise à jour/création. |\n| `--to` `YYYY-MM-DD` | Date de fin inclusive (`YYYY-MM-DD`) sur la date de mise à jour/création. |\n| `--status` `STATUS` | Filtre par statut (répétable ou séparé par virgules, ex. `--status done`). |\n| `--epic` `EPIC_ID` | Filtre le rapport sur un epic spécifique et ses specs enfants (ex. `E-0003`). |\n| `-o`, `--output` `PATH` | Écrit le rapport généré dans `PATH` au lieu de stdout. |"
         },
         {
           "heading": "spechatch roadmap sync",
@@ -1716,6 +1737,34 @@
           "content": "Démarre le serveur Incubator FastAPI + SQLModel sans état (nécessite l'extra optionnel `[incubator]`). Exécute automatiquement les migrations Alembic au démarrage sur PostgreSQL/Neon, MySQL/MariaDB ou SQLite local. Passez `--auth` pour activer l'authentification par clé API Bearer et le RBAC (équivalent à `SPECHATCH_AUTH_ENABLED=true`). Refuse la liaison sur une interface non-loopback en mode ouvert (`SPECHATCH_AUTH_ENABLED=false`) sauf si `--allow-insecure-open-mode` est activé.\nspechatch serve [--host HOST] [--port PORT] [--reload] [--auth] [--allow-insecure-open-mode]\n| Argument / Option | Description |\n| `--host` `HOST` | Hôte d'écoute (défaut : `127.0.0.1`). |\n| `--port` `PORT` | Port d'écoute (défaut : `8787`). |\n| `--reload` | Active le rechargement automatique pour le développement. |\n| `--auth` | Active l'authentification par clé API Bearer et le RBAC (définit `SPECHATCH_AUTH_ENABLED=true`). |\n| `--allow-insecure-open-mode` | Autorise explicitement l'écoute sur un hôte non-loopback avec `SPECHATCH_AUTH_ENABLED=false`. |\nExemples :\n# Démarrer le serveur Incubator authentifié sur 127.0.0.1:8787.\nspechatch serve --auth\n# Écouter sur toutes les interfaces pour Docker ou un accès réseau partagé avec authentification imposée.\nspechatch serve --auth --host 0.0.0.0 --port 8787\nCodes de sortie : `0` Le serveur s'est arrêté proprement. · `1` Extra `[incubator]` manquant, liaison non-loopback non sécurisée refusée ou erreur de démarrage.\nVoir aussi : `spechatch admin`, `spechatch healthcheck`, `spechatch bootstrap`\n---"
         },
         {
+          "heading": "spechatch setup",
+          "level": 2,
+          "anchor": "#spechatch-setup",
+          "url": "https://spechatch.dev/fr/guides/cli-reference/#spechatch-setup",
+          "content": "Groupe de commandes d'intégration guidée 0-to-hero d'un dépôt. Exécuter `spechatch setup` ou `spechatch setup wizard` orchestre l'analyse du dépôt, `spechatch.project.yml`, `specs/constitution.md`, l'Architecture Blueprint optionnel, la synchronisation IDE / Universal Agent Compiler, les packs optionnels, les hooks Git, la configuration MCP, les secrets Incubator optionnels et le diagnostic `spechatch doctor`.\nspechatch setup [--defaults] [--dry-run]\n| Argument / Option | Description |\n| `-y`, `--yes`, `--defaults` | Exécute en mode non interactif avec les valeurs détectées. |\n| `--dry-run` | Prévisualise les actions sans créer ni modifier de fichiers. |"
+        },
+        {
+          "heading": "spechatch setup self-update",
+          "level": 3,
+          "anchor": "#spechatch-setup-self-update",
+          "url": "https://spechatch.dev/fr/guides/cli-reference/#spechatch-setup-self-update",
+          "content": "Vérifie sur PyPI une nouvelle version de `spechatch` et met à jour la CLI installée en toute sécurité (`--dry-run`, `-y`/`--yes`, `--check`, `--json`)."
+        },
+        {
+          "heading": "spechatch setup summarize",
+          "level": 3,
+          "anchor": "#spechatch-setup-summarize",
+          "url": "https://spechatch.dev/fr/guides/cli-reference/#spechatch-setup-summarize",
+          "content": "Affiche un résumé en lecture seule et sans secrets de la configuration SpecHatch (`--format text|markdown|json`, `-o`/`--output PATH`, `--profile full|core`)."
+        },
+        {
+          "heading": "spechatch setup wizard",
+          "level": 3,
+          "anchor": "#spechatch-setup-wizard",
+          "url": "https://spechatch.dev/fr/guides/cli-reference/#spechatch-setup-wizard",
+          "content": "Lance l'assistant interactif en 7 étapes (par défaut lors de `spechatch setup`).\n---"
+        },
+        {
           "heading": "spechatch skills",
           "level": 2,
           "anchor": "#spechatch-skills",
@@ -1784,6 +1833,13 @@
           "anchor": "#spechatch-test",
           "url": "https://spechatch.dev/fr/guides/cli-reference/#spechatch-test",
           "content": "Valide le frontmatter des spécifications, les artefacts requis, les marqueurs d'ambiguïté Clarify et les chemins de tests liés cassés ; exécute les exécuteurs de tests agnostiques au langage configurés en JUnit XML (`test run`) ; ou ingère des rapports JUnit XML existants (`test ingest`) pour mettre à jour la santé en direct des spécifications (`healthy` / `regressed`) sur l'Incubator.\nspechatch test [spec_id] [--run-linked] [--junit JUNIT] [--commit COMMIT] [--branch BRANCH] [--runner RUNNER] [--remote] [--local] [--timeout SECONDS]\n| Argument / Option | Description |\n| `spec_id` | Identifiant de spécification optionnel à valider (valide toutes les specs par défaut). |\n| `--run-linked` | Exécute également les commandes de tests liées déclarées dans le frontmatter de la spécification. |\n| `--junit` `JUNIT` | Chemin ou motif glob de fichier JUnit XML à ingérer (à utiliser avec `spechatch test ingest`). |\n| `--commit` `COMMIT` | SHA de commit Git pour l'ingestion JUnit. |\n| `--branch` `BRANCH` | Nom de branche Git pour l'ingestion JUnit. |\n| `--runner` `RUNNER` | Nom optionnel d'exécuteur de tests configuré à lancer (à utiliser avec `spechatch test run`). |\n| `--remote` | Envoie les résultats d'attribution JUnit au serveur Incubator. |\n| `--local` | Ignore l'ingestion distante des tests même lorsque `SPECHATCH_INCUBATOR_AUTO_SYNC=true`. |\n| `--timeout` `SECONDS` | Délai d'expiration HTTP en secondes pour l'ingestion distante des tests (surcharge `SPECHATCH_TIMEOUT` ; défaut : 30). |\nExemples :\n# Valider toutes les specs sous paths.specs_dir dans le mode d'application configuré.\nspechatch test\n# Exécuter les tests.runners configurés, attribuer les résultats JUnit et ingérer la santé vers Neon.\nspechatch test run --remote\n# Ingérer un rapport JUnit XML CI existant et attribuer les régressions aux specs.\nspechatch test ingest --junit report.xml --commit abc1234 --branch main --remote\nCodes de sortie : `0` Toutes les spécifications ont été validées et tous les tests exécutés/ingérés ont réussi. · `1` Échec de validation, échec/régression de test ou erreur d'ingestion Incubator.\nVoir aussi : `spechatch verify`, `spechatch roadmap`, `spechatch install-hooks`\n---"
+        },
+        {
+          "heading": "spechatch understand",
+          "level": 2,
+          "anchor": "#spechatch-understand",
+          "url": "https://spechatch.dev/fr/guides/cli-reference/#spechatch-understand",
+          "content": "Rapport déterministe sans LLM expliquant ce qui a réellement été implémenté pour une spec, un epic (avec agrégation automatique des specs enfants), un bugfix ou un hotfix. Combine artefacts de spec, critères d'acceptation BDD, commits et diffs Git, surfaces de code extraites et compteurs de tests liés.\nspechatch understand   [--audience {technical|non-technical}] [--format {text|markdown|json}] [--no-git]\n| Argument / Option | Description |\n| `spec_id` | ID de la spec, epic, bugfix ou hotfix à expliquer (ex. `000090`, `E-0006`, `BUG-0015`). |\n| `--audience` `technical`/`non-technical` | Audience cible pour l'explication (par défaut : `technical`). |\n| `--format` `text`/`markdown`/`json` | Format de sortie (par défaut : `text`). |\n| `--no-git` | Ignore l'inspection de l'historique Git. |\n---"
         },
         {
           "heading": "spechatch verify",

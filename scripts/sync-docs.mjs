@@ -58,7 +58,7 @@ const GUIDES = [
     file: 'ai-agents-and-mcp.md',
     title: 'AI Agents & Native MCP',
     description:
-      'Browse and sync the 35-pack catalog across Antigravity, Cursor, Claude Code, Codex & Copilot, build custom packs, configure IDE sandboxes, and connect the 11-tool MCP server.',
+      'Browse and sync the 36-pack catalog across Antigravity, Cursor, Claude Code, Codex & Copilot, build custom packs, configure IDE sandboxes, and connect the 11-tool MCP server.',
   },
   {
     file: 'universal-agent-compiler.md',
