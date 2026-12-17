@@ -272,23 +272,46 @@ function main() {
       });
     }
 
-    const indexPayload = {
-      schema_version: 1,
-      locale: loc.code,
-      site: SITE_URL,
-      generated_at: generatedAt,
-      locales: localeIndexMap,
-      guide_count: guides.length,
-      section_count: totalSections,
-      guides,
-    };
-
     const outIndex = loc.prefix
       ? path.join(PUBLIC_DIR, loc.prefix, 'guides', 'index.json')
       : path.join(PUBLIC_DIR, 'guides', 'index.json');
     const outLlms = loc.prefix
       ? path.join(PUBLIC_DIR, loc.prefix, 'llms.txt')
       : path.join(PUBLIC_DIR, 'llms.txt');
+
+    let effectiveGeneratedAt = generatedAt;
+    if (fs.existsSync(outIndex)) {
+      try {
+        const prev = JSON.parse(fs.readFileSync(outIndex, 'utf8'));
+        const prevComparable = JSON.stringify({ ...prev, generated_at: '' });
+        const nextComparable = JSON.stringify({
+          schema_version: 1,
+          locale: loc.code,
+          site: SITE_URL,
+          generated_at: '',
+          locales: localeIndexMap,
+          guide_count: guides.length,
+          section_count: totalSections,
+          guides,
+        });
+        if (prevComparable === nextComparable && prev.generated_at) {
+          effectiveGeneratedAt = prev.generated_at;
+        }
+      } catch {
+        // Rewrite with fresh timestamp if existing file is invalid JSON
+      }
+    }
+
+    const indexPayload = {
+      schema_version: 1,
+      locale: loc.code,
+      site: SITE_URL,
+      generated_at: effectiveGeneratedAt,
+      locales: localeIndexMap,
+      guide_count: guides.length,
+      section_count: totalSections,
+      guides,
+    };
 
     fs.mkdirSync(path.dirname(outIndex), { recursive: true });
     fs.writeFileSync(outIndex, `${JSON.stringify(indexPayload, null, 2)}\n`, 'utf8');
