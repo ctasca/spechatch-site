@@ -20,6 +20,19 @@ const SITE_ROOT = path.resolve(__dirname, '..');
 const SITE_URL = 'https://spechatch.dev';
 const DOCS_ROOT = path.join(SITE_ROOT, 'src', 'content', 'docs');
 const PUBLIC_DIR = path.join(SITE_ROOT, 'public');
+const DOCS_VERSION_FILE = path.join(SITE_ROOT, 'docs-version.json');
+
+function readDocsVersion() {
+  if (!fs.existsSync(DOCS_VERSION_FILE)) return 'unknown';
+  try {
+    const data = JSON.parse(fs.readFileSync(DOCS_VERSION_FILE, 'utf8'));
+    return typeof data.spechatch_version === 'string' && data.spechatch_version.trim()
+      ? data.spechatch_version.trim()
+      : 'unknown';
+  } catch {
+    return 'unknown';
+  }
+}
 
 const LOCALES = [
   {
@@ -223,6 +236,7 @@ function llmsUrlFor(loc) {
 
 function main() {
   const generatedAt = new Date().toISOString();
+  const spechatchVersion = readDocsVersion();
   const localeIndexMap = Object.fromEntries(LOCALES.map((loc) => [loc.code, indexUrlFor(loc)]));
 
   for (const loc of LOCALES) {
@@ -286,6 +300,7 @@ function main() {
         const prevComparable = JSON.stringify({ ...prev, generated_at: '' });
         const nextComparable = JSON.stringify({
           schema_version: 1,
+          spechatch_version: spechatchVersion,
           locale: loc.code,
           site: SITE_URL,
           generated_at: '',
@@ -304,6 +319,7 @@ function main() {
 
     const indexPayload = {
       schema_version: 1,
+      spechatch_version: spechatchVersion,
       locale: loc.code,
       site: SITE_URL,
       generated_at: effectiveGeneratedAt,
@@ -322,6 +338,7 @@ function main() {
       '',
       `> ${loc.tagline}`,
       '',
+      `- SpecHatch Version: v${spechatchVersion}`,
       `- ${loc.indexLabel}: ${indexUrlFor(loc)}`,
       `- GitHub Repository: https://github.com/ctasca/spechatch`,
       `- PyPI Package: https://pypi.org/project/spechatch/`,

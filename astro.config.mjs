@@ -1,5 +1,9 @@
+import fs from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+
+const docsMeta = JSON.parse(fs.readFileSync(new URL('./docs-version.json', import.meta.url), 'utf8'));
+const SPECHATCH_VERSION = docsMeta.spechatch_version || '0.0.0';
 
 export default defineConfig({
   site: 'https://spechatch.dev',
@@ -25,6 +29,10 @@ export default defineConfig({
       ],
       customCss: ['./src/styles/custom.css'],
       head: [
+        {
+          tag: 'meta',
+          attrs: { name: 'spechatch-version', content: SPECHATCH_VERSION },
+        },
         {
           tag: 'link',
           attrs: { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
@@ -192,6 +200,7 @@ if (document.readyState === 'loading') {
             },
             {
               label: 'Complete CLI Reference',
+              badge: { text: `v${SPECHATCH_VERSION}`, variant: 'note' },
               translations: {
                 it: 'Riferimento completo CLI',
                 es: 'Referencia completa de CLI',

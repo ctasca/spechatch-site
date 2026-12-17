@@ -28,6 +28,25 @@ const SOURCE_REPO = process.env.SPECHATCH_REPO
 const SOURCE_DOCS = path.join(SOURCE_REPO, 'docs');
 const TARGET_GUIDES = path.join(SITE_ROOT, 'src', 'content', 'docs', 'guides');
 const TARGET_IMAGES = path.join(SITE_ROOT, 'public', 'images');
+const DOCS_VERSION_FILE = path.join(SITE_ROOT, 'docs-version.json');
+
+function readSpechatchVersion() {
+  const pyprojectPath = path.join(SOURCE_REPO, 'pyproject.toml');
+  if (!fs.existsSync(pyprojectPath)) return null;
+  const raw = fs.readFileSync(pyprojectPath, 'utf8');
+  const match = raw.match(/^version\s*=\s*"([^"]+)"/m);
+  return match ? match[1].trim() : null;
+}
+
+function readSiteDocsVersion() {
+  if (!fs.existsSync(DOCS_VERSION_FILE)) return null;
+  try {
+    const data = JSON.parse(fs.readFileSync(DOCS_VERSION_FILE, 'utf8'));
+    return typeof data.spechatch_version === 'string' ? data.spechatch_version.trim() : null;
+  } catch {
+    return null;
+  }
+}
 
 const GUIDES = [
   {
@@ -181,6 +200,28 @@ function transformForStarlight(rawMarkdown, { title, description }) {
 const rawArgs = process.argv.slice(2);
 const dryRun = rawArgs.includes('--dry-run');
 const skipImages = rawArgs.includes('--skip-images');
+const checkVersionOnly = rawArgs.includes('--check-version');
+
+if (checkVersionOnly) {
+  const siteVer = readSiteDocsVersion();
+  const repoVer = readSpechatchVersion();
+  if (!repoVer) {
+    console.error(`Error: could not read version from ${path.join(SOURCE_REPO, 'pyproject.toml')}`);
+    process.exit(1);
+  }
+  if (!siteVer) {
+    console.error(`Docs drift: docs-version.json is missing; spechatch repo is at v${repoVer}.`);
+    process.exit(1);
+  }
+  if (siteVer !== repoVer) {
+    console.error(
+      `Docs drift detected: spechatch-site is at v${siteVer}, spechatch repo is at v${repoVer}. Run \`npm run sync-docs\`.`,
+    );
+    process.exit(1);
+  }
+  console.log(`OK: spechatch-site docs are in sync with spechatch v${siteVer}.`);
+  process.exit(0);
+}
 let onlySlugs = null;
 for (let i = 0; i < rawArgs.length; i++) {
   if (rawArgs[i] === '--only' && rawArgs[i + 1]) {
@@ -289,4 +330,24 @@ if (!skipImages && !onlySlugs && fs.existsSync(sourceImages)) {
   console.log(
     `Images: ${updatedImgs} ${dryRun ? 'would sync' : 'synced'}, ${unchangedImgs} unchanged.`,
   );
+}
+
+// Update docs-version.json when syncing full docs
+const repoVersion = readSpechatchVersion();
+const currentSiteVersion = readSiteDocsVersion();
+if (repoVersion && !onlySlugs && repoVersion !== currentSiteVersion) {
+  if (dryRun) {
+    console.log(
+      `[dry-run] Would update docs-version.json: ${currentSiteVersion ?? 'none'} -> ${repoVersion}`,
+    );
+  } else {
+    const payload = {
+      spechatch_version: repoVersion,
+      synced_at: new Date().toISOString(),
+    };
+    fs.writeFileSync(DOCS_VERSION_FILE, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+    console.log(
+      `Updated docs-version.json: ${currentSiteVersion ?? 'none'} -> v${repoVersion}`,
+    );
+  }
 }
