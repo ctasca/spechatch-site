@@ -458,7 +458,43 @@ security:
 
 ---
 
-## 11. Exemple complet annoté
+## 11. `sandbox` — Politique Canonique de Sandbox IDE
+
+Définit une politique de sandbox optionnelle sans tokens, compilée par `spechatch sandbox compile` vers les fichiers natifs de sandbox et d'exclusion pour `claude-code`, `cursor`, `codex`, `jetbrains` et `vscode`.
+
+| Clé | Type | Défaut | Description |
+| :--- | :--- | :--- | :--- |
+| `sandbox.enabled` | `bool` | `false` | Interrupteur optionnel pour `spechatch sandbox compile`. |
+| `sandbox.fail_if_unavailable` | `bool` | `true` | Exige un échec strict si les primitives sandbox OS sont indisponibles (utilisé par Claude Code). |
+| `sandbox.writable_paths` | `list[str]` | `["."]` | Chemins accessibles en écriture dans la sandbox. |
+| `sandbox.deny_read` | `list[str]` | `["~/.config/spechatch/secrets.env", ".env", ".env.*", "~/.ssh", "~/.aws"]` | Chemins/globs interdits en lecture aux agents (compilés dans `.claude/settings.json` et `.aiignore`). |
+| `sandbox.deny_write` | `list[str]` | `[]` | Chemins/globs explicitement interdits en écriture. |
+| `sandbox.network.mode` | `"none" \| "allowlist" \| "full"` | `"none"` | Politique réseau sortante pour les commandes shell en sandbox. |
+| `sandbox.network.allowed_domains` | `list[str]` | `[]` | Domaines autorisés lorsque `sandbox.network.mode` vaut `"allowlist"`. |
+| `sandbox.deny_env_vars` | `list[str]` | `[]` | Variables d'environnement sensibles masquées dans les shells sandbox. |
+| `sandbox.allowed_executables` | `list[str]` | `[]` | Commandes pré-approuvées pour les listes blanches de terminal (VS Code et liste `--global` Junie). |
+| `sandbox.targets` | `list[str]` | `[]` | Cibles IDE activées : `claude-code`, `cursor`, `codex`, `jetbrains`, `vscode`. |
+
+```yaml
+sandbox:
+  enabled: true
+  fail_if_unavailable: true
+  writable_paths: ["."]
+  deny_read:
+    - "~/.config/spechatch/secrets.env"
+    - ".env"
+    - ".env.*"
+    - "~/.ssh"
+    - "~/.aws"
+  network:
+    mode: allowlist
+    allowed_domains: [pypi.org, github.com]
+  targets: [claude-code, cursor, codex, jetbrains, vscode]
+```
+
+---
+
+## 12. Exemple complet annoté
 
 ```yaml
 schema_version: 1

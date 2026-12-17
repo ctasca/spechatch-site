@@ -1,8 +1,7 @@
 ---
 title: "Architectural Decision Registry"
-description: "Keep architectural decisions alive across AI agent sessions with standalone DEC-0001-*.md files, interactive ?keyword scope picker, retirement without deletion, anti-rot guards, ROADMAP.md ledger, and Incubator sync."
+description: "Git-first Architectural Decision Memory (DEC-0001): standalone records, interactive wizard, Incubator sync, ROADMAP.md table, and anti-rot verification."
 ---
-
 > *Specs tell AI agents **what** to build. Decisions tell them **why** — and what was explicitly rejected so fresh or post-compaction sessions never cheerfully re-propose a dead end.*
 
 <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin: 1rem 0;">
@@ -73,7 +72,7 @@ superseded_by: null
 ...
 ```
 
-- **Localized Templates & Overrides:** Built-in decision templates are localized across all 5 supported locales (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`). Customize the body via `.spechatch/templates/decision.md`.
+- **Localized Templates & Overrides:** Built-in decision templates are localized across all 5 supported locales (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`). To customize the body for your team, create `.spechatch/templates/decision.md`.
 - **Legacy Inline Mode (`--inline`):** Decisions stored inline inside a spec's `specification.md` YAML frontmatter (`decisions:`) remain 100% supported and are unified transparently with standalone files across every command.
 
 ---
@@ -91,9 +90,9 @@ spechatch decisions add -i
 - **POSIX `readline` Tab-completion** for file paths at the `Scope>` prompt.
 - **Built-in `?keyword` search:** Type `?payments` or `?auth` to list numbered repository files and directories and pick `1,3`.
 - **Live glob preview:** Immediately prints `✓ Matches 4 file(s): ...` or `⚠ Matches 0 repository files — keep anyway? [y/N]` so typos are caught on the spot.
-- **CI-safe:** Calling `spechatch decisions add` without `--choice`/`--reason` in a non-TTY stream fails fast with exit `1`.
+- **CI-safe:** Calling `spechatch decisions add` without `--choice`/`--reason` in a non-TTY stream fails fast with exit `1` instead of hanging.
 
-### Non-Interactive CLI & Inspection
+### Non-Interactive CLI Flags
 
 ```bash
 # Create a standalone decision linked to one or more specs
@@ -104,14 +103,25 @@ spechatch decisions add \
   --scope "src/spechatch/**" \
   --specs 000070,000073
 
-# Inspect full rationale, affected specs, and live matched repo files
-spechatch decisions show DEC-0001
-
-# List active decisions (filter by --status, --file, --spec, --json)
-spechatch decisions list --file src/payments/idempotency.py
+# Legacy inline mode (writes into a single spec's YAML frontmatter)
+spechatch decisions add 000070 --inline \
+  --choice "Keep local CLI dependency-free" \
+  --reason "Fast startup without external brokers"
 ```
 
-Native shell autocompletion (`spechatch completion zsh|bash|fish|powershell --install`) completes live `DEC-*` IDs for `show`, `supersede`, `deprecate`, and `--by`, spec IDs for `--spec`/`--specs`, and repo paths for `--scope`/`--file`.
+### Querying & Inspecting
+
+```bash
+# List active decisions (filter by --status active|superseded|deprecated|all, --file, --spec, --json)
+spechatch decisions list
+spechatch decisions list --file src/payments/idempotency.py
+spechatch decisions list --spec 000070 --status all
+
+# Show full rationale, affected specs, and live matched repository files
+spechatch decisions show DEC-0001
+```
+
+Native shell autocompletion (`spechatch completion zsh|bash|fish|powershell --install`) automatically completes live `DEC-*` IDs for `show`, `supersede`, `deprecate`, and `--by`, spec IDs for `--spec`/`--specs`, and repo paths for `--scope`/`--file`.
 
 ---
 
@@ -146,7 +156,17 @@ spechatch decisions deprecate DEC-0003 --reason "Legacy XML webhook adapter remo
 
 ## 6. `ROADMAP.md` Ledger, Reports & Team Incubator Sync
 
-- **`spechatch roadmap sync`** deterministically appends a localized `## Architectural Decisions` table (`ID | Version | Date | Status | Choice | Rejected | Affected Specs | Scope`) with clickable relative links for active decisions + a collapsible `<details>` block for superseded and deprecated decisions (omitted cleanly when 0 decisions exist).
-- **`spechatch roadmap summarize`** includes in-window decisions across Markdown, HTML, JSON, and plain-text reports.
-- **`spechatch status`** surfaces active decision counts and governed scopes right inside the morning cockpit.
-- **Optional Incubator Sync & Webhooks:** When `SPECHATCH_INCUBATOR_AUTO_SYNC=true` (or `--remote`), `decisions add` allocates conflict-free cross-branch IDs via `spec_counters` (`counter_name="decision"`), syncs automatically during `decisions`, `sync`, and `roadmap sync` (0 new MCP tools), merges cross-branch active decisions in `spechatch_context`, and emits state-transition-only `decision.created`, `decision.superseded`, and `decision.deprecated` webhooks.
+### Automatic `ROADMAP.md` Ledger & Summary Reports
+
+- **`spechatch roadmap sync`** (and MCP `spechatch_roadmap_sync`) deterministically appends a localized `## Architectural Decisions` table (`ID | Version | Date | Status | Choice | Rejected | Affected Specs | Scope`) with clickable relative links for all active decisions, plus a collapsible `<details>` block for superseded and deprecated decisions (omitted cleanly when a repo has 0 decisions).
+- **`spechatch roadmap summarize`** surfaces decisions recorded inside the requested `--from`/`--to` date window or `--epic` across Markdown, HTML, JSON, and plain-text reports.
+- **`spechatch status`** displays active decision counts and governed scopes right inside the morning cockpit.
+
+### Optional Multi-Branch Incubator Sync & Webhooks
+
+When `SPECHATCH_INCUBATOR_AUTO_SYNC=true` (or `--remote` is passed):
+
+- **Atomic cross-branch IDs:** `spechatch decisions add` atomically allocates the next `DEC-0001` via the Incubator's `spec_counters` (`counter_name="decision"`), preventing merge-time ID collisions across parallel branches (with graceful local fallback + warning when offline, and strict `--local` opt-out).
+- **Piggybacked sync (0 new MCP tools):** Decisions sync automatically during `decisions add|supersede|deprecate`, `spechatch sync`, and `spechatch roadmap sync` (skipped on `--local` and `--dry-run`).
+- **Cross-branch MCP visibility:** `spechatch_context` merges remote-only active decisions from the Incubator so agents on one branch see newly recorded decisions from teammates immediately.
+- **State-transition-only webhooks:** Subscribing a project webhook to `decision.*` (or `decision.created`, `decision.superseded`, `decision.deprecated`) sends Slack, Discord, Microsoft Teams, or JSON notifications **only** when a decision is created or changes status — repeated syncs emit zero duplicate alerts.

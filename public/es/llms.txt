@@ -1,0 +1,27 @@
+# SpecHatch
+
+> CLI de Desarrollo Guiado por Especificaciones (SDD), Servidor MCP nativo de 11 herramientas y Servidor Incubator multiproyecto para equipos humanos y agentes de IA.
+
+- Índice estructurado de guías (JSON): https://spechatch.dev/es/guides/index.json
+- GitHub Repository: https://github.com/ctasca/spechatch
+- PyPI Package: https://pypi.org/project/spechatch/
+
+## Guías
+
+- [Metodología y filosofía](https://spechatch.dev/es/guides/methodology-and-philosophy/): Por qué el Desarrollo Guiado por Especificaciones (specdriven.ai + TDD + BDD) mantiene sincronizados a humanos y agentes de programación de IA.
+- [Primeros pasos (SDD local)](https://spechatch.dev/es/guides/getting-started/): Instala spechatch, escanea tu repositorio, redacta y promueve especificaciones, sincroniza ROADMAP.md, incrementa versiones y genera CHANGELOG.md.
+- [Guía completa paso a paso](https://spechatch.dev/es/guides/step-by-step-guide/): Recorrido lineal en 8 etapas desde la instalación inicial, autocompletado de shell (macOS/Linux/Windows), blueprints, spechatch config, habilidades/reglas principales y configuración de MCP hasta una funcionalidad verificada y publicada.
+- [Agentes de IA y MCP nativo](https://spechatch.dev/es/guides/ai-agents-and-mcp/): Explora y sincroniza el catálogo de 35 paquetes en Antigravity, Cursor, Claude Code, Codex y Copilot, crea paquetes personalizados, configura sandboxes de IDE y conecta el servidor MCP de 11 herramientas.
+- [Registro de Decisiones Arquitectónicas](https://spechatch.dev/es/guides/architectural-decisions/): Mantén vivas las decisiones arquitectónicas entre sesiones de IA con archivos standalone DEC-0001-*.md, asistente interactivo ?keyword, retiro sin borrado, guardrails anti-rot, tabla en ROADMAP.md y sincronización con Incubator.
+- [Compilador universal de agentes](https://spechatch.dev/es/guides/universal-agent-compiler/): USB-C para reglas y habilidades de agentes de IA: IR canónico, matriz de compilación para 9 IDEs, gitignore_targets sin desorden, importación brownfield, guardia de deriva y Registro de Paquetes Org en Incubator.
+- [Configuración del servidor Incubator](https://spechatch.dev/es/guides/incubator-setup/): Despliega el Incubator FastAPI multiproyecto con PostgreSQL/Neon, MySQL/MariaDB, SQLite o Docker e inicializa RBAC.
+- [Guía de despliegue en la nube](https://spechatch.dev/es/guides/cloud-deployment-guide/): Guía paso a paso para desplegar el contenedor sin estado del Incubator en Google Cloud Run + Neon (con Secret Manager y escalado a cero), además de recetas para Cloudflare Containers y Fly.io.
+- [Webhooks y notificaciones](https://spechatch.dev/es/guides/webhooks-and-notifications/): Envía alertas firmadas con HMAC-SHA256 sobre el ciclo de vida, regresiones e incrementos de versión a Slack, Discord, Microsoft Teams o endpoints personalizados.
+- [Referencia de spechatch.project.yml](https://spechatch.dev/es/guides/project-config-reference/): Referencia completa de cada opción de spechatch.project.yml: paths, counters, tests.runners multilenguaje (Python, JS, React, PHP, Rust), statuses, hooks, agents, commands y escáneres de seguridad.
+- [Referencia completa de la CLI](https://spechatch.dev/es/guides/cli-reference/): Referencia exhaustiva de cada comando, subcomando anidado, flag, ejemplo, archivo y código de salida de la CLI de spechatch (generada desde spechatch man --markdown).
+
+## Documentación en otros idiomas
+
+- [English](https://spechatch.dev/llms.txt) (JSON: https://spechatch.dev/guides/index.json)
+- [Italiano](https://spechatch.dev/it/llms.txt) (JSON: https://spechatch.dev/it/guides/index.json)
+- [Français](https://spechatch.dev/fr/llms.txt) (JSON: https://spechatch.dev/fr/guides/index.json)

@@ -458,7 +458,43 @@ security:
 
 ---
 
-## 11. Esempio completo annotato
+## 11. `sandbox` — Policy Canonica Sandbox IDE
+
+Definisce una policy di sandbox opt-in e zero-token compilata da `spechatch sandbox compile` in file nativi di sandbox e ignore per `claude-code`, `cursor`, `codex`, `jetbrains` e `vscode`.
+
+| Chiave | Tipo | Predefinito | Descrizione |
+| :--- | :--- | :--- | :--- |
+| `sandbox.enabled` | `bool` | `false` | Interruttore opt-in per `spechatch sandbox compile`. |
+| `sandbox.fail_if_unavailable` | `bool` | `true` | Richiede fallimento rigoroso se le primitive sandbox OS non sono disponibili (usato da Claude Code). |
+| `sandbox.writable_paths` | `list[str]` | `["."]` | Percorsi scrivibili all'interno della sandbox. |
+| `sandbox.deny_read` | `list[str]` | `["~/.config/spechatch/secrets.env", ".env", ".env.*", "~/.ssh", "~/.aws"]` | Percorsi/glob negati in lettura agli agenti (compilati in `.claude/settings.json` e `.aiignore`). |
+| `sandbox.deny_write` | `list[str]` | `[]` | Percorsi/glob negati esplicitamente in scrittura. |
+| `sandbox.network.mode` | `"none" \| "allowlist" \| "full"` | `"none"` | Policy di rete in uscita per i comandi shell in sandbox. |
+| `sandbox.network.allowed_domains` | `list[str]` | `[]` | Hostname consentiti quando `sandbox.network.mode` è `"allowlist"`. |
+| `sandbox.deny_env_vars` | `list[str]` | `[]` | Variabili d'ambiente sensibili oscurate nelle shell in sandbox. |
+| `sandbox.allowed_executables` | `list[str]` | `[]` | Comandi pre-approvati per le allowlist del terminale (VS Code e allowlist `--global` Junie). |
+| `sandbox.targets` | `list[str]` | `[]` | Target IDE abilitati: `claude-code`, `cursor`, `codex`, `jetbrains`, `vscode`. |
+
+```yaml
+sandbox:
+  enabled: true
+  fail_if_unavailable: true
+  writable_paths: ["."]
+  deny_read:
+    - "~/.config/spechatch/secrets.env"
+    - ".env"
+    - ".env.*"
+    - "~/.ssh"
+    - "~/.aws"
+  network:
+    mode: allowlist
+    allowed_domains: [pypi.org, github.com]
+  targets: [claude-code, cursor, codex, jetbrains, vscode]
+```
+
+---
+
+## 12. Esempio completo annotato
 
 ```yaml
 schema_version: 1

@@ -1,6 +1,6 @@
 ---
 title: "Agentes de IA y MCP nativo"
-description: "Explora y sincroniza el catálogo de 31 paquetes en Antigravity, Cursor, Claude Code, Codex y Copilot, crea paquetes personalizados y conecta el servidor MCP de 11 herramientas."
+description: "Explora y sincroniza el catálogo de 35 paquetes en Antigravity, Cursor, Claude Code, Codex y Copilot, crea paquetes personalizados, configura sandboxes de IDE y conecta el servidor MCP de 11 herramientas."
 ---
 `spechatch` trata a los agentes de programación de IA como compañeros de equipo de primera clase combinando **habilidades y paquetes de reglas versionados** (sincronizados en 5 IDEs) con un **servidor nativo de Model Context Protocol (MCP)** que expone 11 herramientas SDD y 3 recursos en vivo.
 
@@ -9,10 +9,10 @@ description: "Explora y sincroniza el catálogo de 31 paquetes en Antigravity, C
 
 ## 1. Explora y habilita el catálogo de agentes de 3 niveles
 
-`spechatch` incluye **31 paquetes integrados** (12 habilidades + 19 paquetes de reglas) localizados en 5 idiomas (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`):
+`spechatch` incluye **35 paquetes integrados** (16 habilidades + 19 paquetes de reglas) localizados en 5 idiomas (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`):
 
-- **Core:** Habilidades del flujo SDD (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`) y salvaguardas (`spechatch-core`, `gitflow`, `quality-gate`, `release`).
-- **Nivel 1 — Metodología:** `spechatch-code-review`, `spechatch-bug-triage`, `spechatch-safe-refactor`, `spechatch-security-review`, `spechatch-semver`, `spechatch-architecture-design`, `spechatch-accessibility-audit`, `spechatch-bdd-testing`, `spechatch-domain-driven-design`, además de paquetes de reglas (`conventional-commits`, `tdd-first`, `security-hygiene`, `sql-migrations`, `docs-sync`, `always-bump-semver`, `acceptance-criteria`, `clean-code`, `design-patterns`, `accessibility`, `domain-driven-design`).
+- **Core:** Habilidades del flujo SDD (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`) y salvaguardas (`spechatch-core`, `gitflow`, `quality-gate`, `release`).
+- **Nivel 1 — Metodología:** `spechatch-code-review`, `spechatch-bug-triage`, `spechatch-safe-refactor`, `spechatch-security-review`, `spechatch-semver`, `spechatch-architecture-design`, `spechatch-accessibility-audit`, `spechatch-bdd-testing`, `spechatch-domain-driven-design`, `spechatch-hatch`, además de paquetes de reglas (`conventional-commits`, `tdd-first`, `security-hygiene`, `sql-migrations`, `docs-sync`, `always-bump-semver`, `acceptance-criteria`, `clean-code`, `design-patterns`, `accessibility`, `domain-driven-design`).
 - **Nivel 2 — Herramientas:** Paquetes detectados según el stack (`python-uv`, `typescript-strict`, `go-standard`, `rust-cargo`).
 - **Nivel 3 — Personalizado / Equipo:** Directorio local `.spechatch/packs/` o directorios compartidos del equipo configurados en `agents.pack_dirs`.
 
@@ -140,10 +140,10 @@ Ejemplo personalizado de `.spechatch/templates/bugfix.md`:
 
 El servidor MCP nativo permite a los agentes generar especificaciones, verificar derivas, sincronizar roadmaps, ejecutar pruebas, incrementar versiones y coordinarse con el Incubator mediante JSON estructurado, sin análisis frágil de salida de shell.
 
-### Recursos (3) y herramientas (19 en `full` / 5 en `core`)
+### Recursos (3) y herramientas (11 en `full` / 5 en `core`)
 
 - **Recursos:** `spechatch://constitution`, `spechatch://roadmap`, `spechatch://config`
-- **Perfil `full` (predeterminado, 11 herramientas):** `spechatch_context` *(contexto + `list_only` y prioridad `touched_files`)*, `spechatch_new_spec`, `spechatch_clarify`, `spechatch_verify` *(`verify` / `inspect` / `all`)*, `spechatch_roadmap_sync`, `spechatch_spec_lifecycle` *(`step` / `claim` / `release` / `revise` / `promote`)*, `spechatch_epic` *(`status` / `next`)*, `spechatch_doctor` *(diagnóstico workspace + healthcheck `remote_only`)*, `spechatch_security` *(`audit` / `scan` / `all`)*, `spechatch_test_run`, `spechatch_version` *(`show` / `bump`)*
+- **Perfil `full` (predeterminado, 11 herramientas — todas funcionan localmente):** `spechatch_context` *(contexto + `list_only` y prioridad `touched_files`)*, `spechatch_new_spec`, `spechatch_clarify`, `spechatch_verify` *(`verify` / `inspect` / `all`)*, `spechatch_roadmap_sync`, `spechatch_spec_lifecycle` *(`step` / `claim` / `release` / `revise` / `promote`)*, `spechatch_epic` *(`status` / `next` — progreso local y disponibilidad `depends_on`; los bloqueos multiagente requieren Incubator)*, `spechatch_doctor` *(diagnóstico workspace + healthcheck `remote_only`)*, `spechatch_security` *(`audit` / `scan` / `all`)*, `spechatch_test_run`, `spechatch_version` *(`show` / `bump`)*
 - **Perfil `core` opcional (`--profile core` o `SPECHATCH_MCP_PROFILE=core`, 5 herramientas):** Expone solo las 5 herramientas SDD esenciales (`spechatch_context`, `spechatch_new_spec`, `spechatch_clarify`, `spechatch_verify`, `spechatch_roadmap_sync`) más los 3 recursos para reducir el consumo de tokens de esquema en modelos más pequeños o rápidos. Pasa `"args": ["mcp", "--profile", "core"]` en la configuración MCP de tu IDE para activarlo.
 - **Priorización de decisiones por archivo (`touched_files`):** Los agentes pueden pasar `touched_files: ["src/billing/invoice.py"]` a `spechatch_context` (con o sin `spec_id`) para que las decisiones arquitectónicas activas coincidentes se anoten con `matches_spec_scope: true` y aparezcan primero.
 
@@ -280,6 +280,32 @@ spechatch agents market search --source sickn33/agentic-awesome-skills fastapi
 ```
 
 ![spechatch agents market search contra sickn33/agentic-awesome-skills](/images/agents-market-sickn33.png)
+
+---
+
+## 6. Sandboxes de SO Sin Tokens y Puente MCP (`E-0007`)
+
+Las reglas en prompts como *"nunca leas `~/.ssh` ni `.env`"* consumen tokens de contexto en cada turno y solo se aplican de forma blanda. SpecHatch permite trasladar esos límites a **archivos de sandbox sin tokens aplicados por el SO y el IDE**, manteniendo `spechatch mcp` como puente en el host para la sincronización con Incubator:
+
+```bash
+# 1. Configura la política canónica de sandbox desde la CLI (con autocompletado de shell)
+spechatch config set sandbox.enabled true
+spechatch config add sandbox.targets claude-code cursor codex jetbrains vscode
+spechatch config set sandbox.network.mode allowlist
+spechatch config add sandbox.network.allowed_domains pypi.org github.com
+
+# 2. Previsualiza diffs y compila archivos nativos de sandbox/ignore para tus IDEs (cero tokens de prompt)
+spechatch sandbox compile --dry-run
+spechatch sandbox compile
+
+# 3. Verifica cero derivas, requisitos del SO y seguridad de la configuración sandbox
+spechatch sandbox compile --check
+spechatch security audit --category workspace
+spechatch doctor --skip-remote
+```
+
+- **Destinos locales del repositorio:** `.claude/settings.json` (`claude-code`), `.cursor/sandbox.json` (`cursor`), `.codex/config.toml` (`codex`), `.aiignore` (`jetbrains` — más `--global` opcional `~/.junie/allowlist.json`) y `.vscode/settings.json` (`vscode`).
+- **Google Antigravity:** Antigravity mantiene intencionalmente su sandbox de terminal fuera del repositorio para que repositorios no confiables no puedan debilitarla. Configúrala globalmente en `~/.gemini/antigravity-cli/settings.json` (`enableTerminalSandbox: true`) o por proyecto en la interfaz de Antigravity en **Settings > Projects**, y sigue usando `spechatch mcp` para que la sincronización con Incubator funcione incluso desde terminales sandbox sin red.
 
 ---
 

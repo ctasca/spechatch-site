@@ -1,0 +1,5 @@
+Contact: https://github.com/ctasca/spechatch/security/advisories/new
+Expires: 2027-12-16T23:59:59.000Z
+Preferred-Languages: en, it, es, fr
+Canonical: https://spechatch.dev/.well-known/security.txt
+Policy: https://github.com/ctasca/spechatch/blob/main/SECURITY.md

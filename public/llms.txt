@@ -1,0 +1,27 @@
+# SpecHatch
+
+> Spec-Driven Development (SDD) CLI, Native 11-Tool MCP Server & Multi-Project Incubator Server for human + AI agent teams.
+
+- Structured Guides Index (JSON): https://spechatch.dev/guides/index.json
+- GitHub Repository: https://github.com/ctasca/spechatch
+- PyPI Package: https://pypi.org/project/spechatch/
+
+## Guides
+
+- [Methodology & Philosophy](https://spechatch.dev/guides/methodology-and-philosophy/): Why Spec-Driven Development (specdriven.ai + TDD + BDD) keeps humans and AI coding agents synchronized.
+- [Getting Started (Local SDD)](https://spechatch.dev/guides/getting-started/): Install spechatch, scan your repository, author & promote specs, sync ROADMAP.md, bump versions, and generate CHANGELOG.md.
+- [Complete Step-by-Step Guide](https://spechatch.dev/guides/step-by-step-guide/): Linear 8-stage walkthrough from fresh install, shell autocompletion (macOS/Linux/Windows), blueprints, spechatch config, core skills/rules & MCP setup to a verified, shipped feature.
+- [AI Agents & Native MCP](https://spechatch.dev/guides/ai-agents-and-mcp/): Browse and sync the 35-pack catalog across Antigravity, Cursor, Claude Code, Codex & Copilot, build custom packs, configure IDE sandboxes, and connect the 11-tool MCP server.
+- [Architectural Decision Registry](https://spechatch.dev/guides/architectural-decisions/): Git-first Architectural Decision Memory (DEC-0001): standalone records, interactive wizard, Incubator sync, ROADMAP.md table, and anti-rot verification.
+- [Universal Agent Compiler](https://spechatch.dev/guides/universal-agent-compiler/): USB-C for AI agent rules & skills: Canonical IR, 9-IDE compilation matrix, zero-clutter gitignore_targets, brownfield import, drift guard, and Incubator Org Pack Registry.
+- [Incubator Server Setup](https://spechatch.dev/guides/incubator-setup/): Deploy the multi-project FastAPI Incubator with PostgreSQL/Neon, MySQL/MariaDB, SQLite, or Docker and bootstrap RBAC.
+- [Cloud Deployment Guide](https://spechatch.dev/guides/cloud-deployment-guide/): Step-by-step guide for deploying the stateless Incubator container to Google Cloud Run + Neon (with Secret Manager & scale-to-zero), plus Cloudflare Containers and Fly.io recipes.
+- [Webhooks & Notifications](https://spechatch.dev/guides/webhooks-and-notifications/): Stream HMAC-SHA256 signed lifecycle, regression, and version-bump alerts to Slack, Discord, Microsoft Teams, or custom endpoints.
+- [spechatch.project.yml Reference](https://spechatch.dev/guides/project-config-reference/): Complete reference for every spechatch.project.yml option: paths, counters, multi-language tests.runners (Python, JS, React, PHP, Rust), statuses, hooks, agents, commands, and security scanners.
+- [Complete CLI Reference](https://spechatch.dev/guides/cli-reference/): Exhaustive reference of every spechatch CLI command, nested subcommand, flag, example, file, and exit code (generated from spechatch man --markdown).
+
+## Localized Documentation
+
+- [Italiano](https://spechatch.dev/it/llms.txt) (JSON: https://spechatch.dev/it/guides/index.json)
+- [Español](https://spechatch.dev/es/llms.txt) (JSON: https://spechatch.dev/es/guides/index.json)
+- [Français](https://spechatch.dev/fr/llms.txt) (JSON: https://spechatch.dev/fr/guides/index.json)

@@ -23,7 +23,7 @@ spechatch [--version] [--config PATH] [--lang LOCALE] <command> [options]
 
 ## Index des commandes
 
-- **Commandes SDD locales :** [`agents`](#spechatch-agents) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`decisions`](#spechatch-decisions) · [`doctor`](#spechatch-doctor) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
+- **Commandes SDD locales :** [`agents`](#spechatch-agents) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`decisions`](#spechatch-decisions) · [`doctor`](#spechatch-doctor) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`sandbox`](#spechatch-sandbox) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
 - **Commandes Incubator & Équipe (optionnelles) :** [`admin`](#spechatch-admin) · [`approve`](#spechatch-approve) · [`bootstrap`](#spechatch-bootstrap) · [`claim`](#spechatch-claim) · [`context`](#spechatch-context) · [`epic`](#spechatch-epic) · [`healthcheck`](#spechatch-healthcheck) · [`incubator`](#spechatch-incubator) · [`ping`](#spechatch-ping) · [`revise`](#spechatch-revise) · [`serve`](#spechatch-serve) · [`sync`](#spechatch-sync) · [`webhook`](#spechatch-webhook)
 
 ---
@@ -1086,27 +1086,31 @@ spechatch epic <next|status>
 
 ### `spechatch epic next`
 
-Liste les spécifications enfants débloquées et sans bail prêtes à être prises en charge.
+Liste les spécifications enfants débloquées prêtes à être prises en charge.
 
 ```bash
-spechatch epic next <epic_id>
+spechatch epic next <epic_id> [--remote] [--local]
 ```
 
 | Argument / Option | Description |
 | :--- | :--- |
 | `epic_id` | Identifiant de l'epic (par ex. `E-0001`). |
+| `--remote` | Interroge les spécifications enfants débloquées et sans bail depuis le serveur Incubator. |
+| `--local` | Calcule les spécifications enfants prêtes localement même si SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
 
 ### `spechatch epic status`
 
 Affiche la synthèse dynamique de progression d'un epic.
 
 ```bash
-spechatch epic status <epic_id>
+spechatch epic status <epic_id> [--remote] [--local]
 ```
 
 | Argument / Option | Description |
 | :--- | :--- |
 | `epic_id` | Identifiant de l'epic (par ex. `E-0001`). |
+| `--remote` | Interroge la progression en direct de l'epic depuis le serveur Incubator. |
+| `--local` | Calcule la progression de l'epic localement même si SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
 
 **Exemples :**
 
@@ -2022,6 +2026,54 @@ spechatch rules sync --dry-run
 **Codes de sortie :** `0` Commande réussie. · `1` Erreur de configuration, échec de validation ou erreur d'exécution.
 
 **Voir aussi :** [`spechatch skills`](#spechatch-skills), [`spechatch agents`](#spechatch-agents)
+
+---
+
+## `spechatch sandbox`
+
+Compile la politique `sandbox:` canonique déclarée dans `spechatch.project.yml` en fichiers natifs déterministes et sans tokens de sandbox et d'exclusion pour Claude Code (`.claude/settings.json`), Cursor (`.cursor/sandbox.json`), OpenAI Codex CLI (`.codex/config.toml`), JetBrains / IntelliJ (`.aiignore` et `--global` optionnel `~/.junie/allowlist.json`) et VS Code (`.vscode/settings.json`). Prend en charge les aperçus `--dry-run`, la détection de dérive `--check` et `sandbox targets`.
+
+```bash
+spechatch sandbox <compile|sync|targets>
+```
+
+### `spechatch sandbox compile`
+
+Compile la politique `sandbox:` depuis `spechatch.project.yml` vers les configurations IDE.
+
+```bash
+spechatch sandbox compile [--target TARGET] [--dry-run] [--check] [--global] [--json]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `--target` `TARGET` | Cible(s) IDE à compiler (répétable : claude-code, cursor, codex, jetbrains, vscode). |
+| `--dry-run` | Prévisualise les diffs unifiés sans écrire de fichiers. |
+| `--check` | Quitte avec le code 1 si un fichier sandbox compilé a dérivé (aucune écriture). |
+| `--global` | Fusionne aussi les fichiers globaux optionnels (ex. `~/.junie/allowlist.json` pour jetbrains). |
+| `--json` | Produit une sortie JSON lisible par machine. |
+
+### `spechatch sandbox sync`
+
+Alias de `sandbox compile`.
+
+### `spechatch sandbox targets`
+
+Liste les cibles sandbox IDE prises en charge et leurs capacités.
+
+```bash
+spechatch sandbox targets [--json]
+```
+
+**Exemples :**
+
+```bash
+spechatch sandbox targets
+spechatch sandbox compile --dry-run
+spechatch sandbox compile
+spechatch sandbox compile --check
+spechatch sandbox compile --target jetbrains --global
+```
 
 ---
 
