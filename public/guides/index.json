@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "spechatch_version": "0.94.0",
+  "spechatch_version": "0.96.1",
   "locale": "en",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-17T11:39:32.700Z",
+  "generated_at": "2026-12-18T08:46:09.230Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
@@ -11,7 +11,7 @@
     "fr": "https://spechatch.dev/fr/guides/index.json"
   },
   "guide_count": 11,
-  "section_count": 267,
+  "section_count": 269,
   "guides": [
     {
       "slug": "methodology-and-philosophy",
@@ -94,7 +94,7 @@
           "level": 2,
           "anchor": "#ready-to-start",
           "url": "https://spechatch.dev/guides/methodology-and-philosophy/#ready-to-start",
-          "content": "- Getting Started (Local SDD) — Initialize your first repository in 5 minutes.\n- AI Agents & Native MCP — Sync the 29-pack catalog and connect the 15-tool MCP server."
+          "content": "- Getting Started (Local SDD) — Initialize your first repository in 5 minutes.\n- AI Agents & Native MCP — Sync the 36-pack catalog and connect the 11-tool MCP server."
         }
       ]
     },
@@ -186,7 +186,7 @@
           "level": 2,
           "anchor": "#6-audit-your-workspace-token-footprint-anytime",
           "url": "https://spechatch.dev/guides/getting-started/#6-audit-your-workspace-token-footprint-anytime",
-          "content": "Run `spechatch doctor` to verify config, constitution, specs, git hooks, agent mirrors, secrets, shell completions, and live Incubator API key authentication (`/auth/me`) in one shot. Pass `--tokens` (or `--token-budget N`) to inspect your static per-session AI context token footprint:\nspechatch doctor --skip-remote\nspechatch doctor --tokens --skip-remote\n---"
+          "content": "Run `spechatch doctor` to verify config, constitution, specs, git hooks, agent mirrors, IDE sandboxes, secrets, shell completions, and live Incubator API key authentication (`/auth/me`) in one shot. Pass `--tokens` (or `--token-budget N`) to inspect your static per-session AI context token footprint:\nspechatch doctor --skip-remote\nspechatch doctor --tokens --skip-remote\nTip: during `spechatch setup`, you can also opt into creating or safely `--append`ing managed `sh-*` shortcuts into an existing `Makefile` or `justfile` without overwriting your project's targets.\n---"
         },
         {
           "heading": "Brownfield Onboarding (spechatch hatch)",
@@ -196,18 +196,18 @@
           "content": "Adopting SpecHatch on an existing codebase with zero specs? Use `spechatch hatch` to deterministically discover HTTP routes, CLI commands, models, and linked test files across Python, TypeScript/JavaScript, Go, Rust, and PHP — with zero LLM calls:\n# Preview ranked starter-spec candidates (read-only)\nspechatch hatch --dry-run\n# Interactively choose which modules to hatch into draft specs\nspechatch hatch -i\n# Or scaffold draft specs for a specific directory directly\nspechatch hatch src/payments --write\nEach hatched `draft` spec pre-links discovered `tests.paths` and inserts targeted `[NEEDS CLARIFICATION]` markers so you can immediately refine it with `spechatch clarify  `.\n---"
         },
         {
-          "heading": "Explain What Shipped (spechatch understand)",
+          "heading": "Explain What Shipped (spechatch understand) & Docs Q&A (spechatch ask)",
           "level": 2,
-          "anchor": "#explain-what-shipped-spechatch-understand",
-          "url": "https://spechatch.dev/guides/getting-started/#explain-what-shipped-spechatch-understand",
-          "content": "Need to explain what was actually implemented for any spec, epic (with automatic child-spec roll-up), bugfix, or hotfix? Run `spechatch understand  ` — zero LLM calls required:\n# Technical breakdown (files, code surfaces, commits, linked tests)\nspechatch understand 000092\n# Plain-English brief for stakeholders or PMs\nspechatch understand E-0006 --audience non-technical\n# Structured JSON evidence bundle (used automatically by the core spechatch-understand skill)\nspechatch understand 000092 --format json\n---"
+          "anchor": "#explain-what-shipped-spechatch-understand-docs-qa-spechatch-ask",
+          "url": "https://spechatch.dev/guides/getting-started/#explain-what-shipped-spechatch-understand-docs-qa-spechatch-ask",
+          "content": "Need to explain what was actually implemented for any spec, epic (with automatic child-spec roll-up), bugfix, or hotfix — or look up verified CLI flags with zero LLM calls?\n# Technical breakdown (files, code surfaces, commits, linked tests)\nspechatch understand 000092\n# Plain-English brief for stakeholders or PMs\nspechatch understand E-0006 --audience non-technical\n# Deterministic, zero-LLM Q&A grounded in spechatch.dev/guides (with offline fallback)\nspechatch ask \"how do I send a roadmap summary to Teams?\"\n---"
         },
         {
           "heading": "Where to Go Next",
           "level": 2,
           "anchor": "#where-to-go-next",
           "url": "https://spechatch.dev/guides/getting-started/#where-to-go-next",
-          "content": "- AI Agents & Native MCP — Sync the 35-pack catalog (including core `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, and optional `spechatch-hatch`) across Antigravity, Cursor, Claude Code, Codex, and Copilot, configure zero-token IDE sandboxes, and connect the 11-tool native MCP server.\n- Incubator Server Setup — Run the multi-project FastAPI Incubator with Neon PostgreSQL / MySQL / SQLite for atomic IDs, human checkpoints, and team coordination.\n- Webhooks & Notifications — Stream real-time spec lifecycle and regression alerts to Slack, Discord, or Microsoft Teams."
+          "content": "- AI Agents & Native MCP — Sync the 36-pack catalog (including core `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, `spechatch-ask`, and optional `spechatch-hatch`) across Antigravity, Cursor, Claude Code, Codex, and Copilot, configure zero-token IDE sandboxes, and connect the 11-tool native MCP server.\n- Incubator Server Setup — Run the multi-project FastAPI Incubator with Neon PostgreSQL / MySQL / SQLite for atomic IDs, human checkpoints, and team coordination.\n- Webhooks & Notifications — Stream real-time spec lifecycle, regression digests, and `roadmap.summarized` cards to Slack, Discord, or Microsoft Teams."
         }
       ]
     },
@@ -921,7 +921,7 @@
           "level": 2,
           "anchor": "#1-supported-events",
           "url": "https://spechatch.dev/guides/webhooks-and-notifications/#1-supported-events",
-          "content": "| Event | Trigger |\n| `roadmap.upserted` | Spec created or changed status/version (metadata-only re-syncs are deduplicated). |\n| `spec.claimed` / `spec.released` | Developer or agent acquires or releases a soft advisory TTL lease. |\n| `spec.approved` | Human checkpoint approval recorded (`spechatch approve`). |\n| `spec.revised` | Living revision opened with a Change Delta (`spechatch revise`). |\n| `spec.regressed` / `spec.recovered` | CI/local JUnit ingestion detects a failing spec or a subsequent fix. |\n| `spec.abandoned` | Spec explicitly marked `abandoned`. |\n| `version.bumped` | Atomic project version bumped via `spechatch version bump --remote` or `spechatch_version`. |\n| `webhook.ping` | Manual connectivity test (`spechatch webhook test  `). |\n---"
+          "content": "| Event | Trigger |\n| `roadmap.upserted` | Spec created or changed status/version (metadata-only re-syncs are deduplicated). |\n| `roadmap.summarized` | On-demand or scheduled roadmap summary pushed via `spechatch roadmap summarize --notify` (or `--webhook-url`). |\n| `decision.created` / `decision.superseded` / `decision.deprecated` | Architectural Decision (`DEC-*`) recorded, superseded, or deprecated in the Incubator ledger. |\n| `spec.claimed` / `spec.released` | Developer or agent acquires or releases a soft advisory TTL lease. |\n| `spec.approved` | Human checkpoint approval recorded (`spechatch approve`). |\n| `spec.revised` | Living revision opened with a Change Delta (`spechatch revise`). |\n| `spec.regressed` / `spec.recovered` | CI/local JUnit ingestion detects a failing spec or a subsequent fix (batched when count ≥ `SPECHATCH_WEBHOOK_BATCH_THRESHOLD`). |\n| `spec.abandoned` | Spec explicitly marked `abandoned`. |\n| `version.bumped` | Atomic project version bumped via `spechatch version bump --remote` or `spechatch_version`. |\n| `webhook.ping` | Manual connectivity test (`spechatch webhook test  `). |\n---"
         },
         {
           "heading": "2. Register a Webhook (slack, discord, teams, or json)",
@@ -952,10 +952,24 @@
           "content": "Need custom Slack Block Kit layouts, Teams Adaptive Card buttons, or custom JSON for an internal automation? Pass `--template  ` on `add` or `update`.\nAvailable template placeholders:\n- `{{event}}`, `{{project}}`, `{{spec_id}}`, `{{title}}`, `{{kind}}`\n- `{{status}}`, `{{previous_status}}`, `{{status_transition}}`\n- `{{version}}`, `{{actor}}`, `{{next_action}}`, `{{timestamp}}`\nExample custom JSON template (`webhook-card.json`):\n{\n\"text\": \"[{{project}}] {{spec_id}} — {{title}} ({{status_transition}} @ v{{version}}) by {{actor}}\"\n}\nApply or clear a custom template anytime:\n# Attach custom template to an existing webhook\nspechatch webhook update whk_01abc... --template webhook-card.json\n# Revert to the built-in format preset\nspechatch webhook update whk_01abc... --clear-template\n---"
         },
         {
-          "heading": "5. Verifying HMAC-SHA256 Signatures (Custom Receivers)",
+          "heading": "6. Batched Test Regression & Recovery Digests",
           "level": 2,
-          "anchor": "#5-verifying-hmac-sha256-signatures-custom-receivers",
-          "url": "https://spechatch.dev/guides/webhooks-and-notifications/#5-verifying-hmac-sha256-signatures-custom-receivers",
+          "anchor": "#6-batched-test-regression-recovery-digests",
+          "url": "https://spechatch.dev/guides/webhooks-and-notifications/#6-batched-test-regression-recovery-digests",
+          "content": "When a single JUnit test run affects multiple specs at once, the Incubator automatically collapses individual `spec.regressed` or `spec.recovered` events into a single digest card once the count reaches `SPECHATCH_WEBHOOK_BATCH_THRESHOLD` (default `3`; set to `0` to disable batching). This prevents Slack, Discord, and Microsoft Teams channels from being flooded with 10–20 consecutive cards during a shared test failure.\n---"
+        },
+        {
+          "heading": "7. Roadmap Summary Webhooks (roadmap.summarized)",
+          "level": 2,
+          "anchor": "#7-roadmap-summary-webhooks-roadmapsummarized",
+          "url": "https://spechatch.dev/guides/webhooks-and-notifications/#7-roadmap-summary-webhooks-roadmapsummarized",
+          "content": "Push periodic or on-demand audience-aware roadmap digests (`engineering` or `stakeholders`) directly to Teams, Slack, Discord, or JSON — either through the Incubator or standalone from Git-only repos:\n# 1. Incubator fan-out: deliver to all project webhooks subscribed to roadmap.summarized (or '*')\nspechatch roadmap summarize --since 7d --audience stakeholders --notify\n# 2. Target a single registered webhook (bypasses '*' fan-out to engineering channels)\nspechatch roadmap summarize --since 7d --audience stakeholders --notify --webhook whk_01abc...\n# 3. Group card into \"Shipped Epics\" + \"Recent Highlights\" (default is --mode chronological)\nspechatch roadmap summarize --since 7d --audience stakeholders --mode grouped --sort newest --notify\n# 4. Standalone Git-only delivery (zero Incubator server required)\nspechatch roadmap summarize --since 7d --audience stakeholders \\\n--webhook-url \"https://prod-xx.westeurope.logic.azure.com/workflows/...\" \\\n--webhook-format teams \\\n--webhook-secret \"my-shared-hmac-secret\"\n- Relative or explicit windows: Use `--since 7d` (`2w`, `1m`) for weekly/sprint cron jobs or explicit `--from YYYY-MM-DD --to YYYY-MM-DD`.\n- Bounded cards: Chat cards cap highlights at 10 items with a `+ N more shipped item(s)` suffix so payloads stay scannable and within Teams/Slack/Discord size limits.\n- SSRF protection: Both Incubator and standalone `--webhook-url` delivery block non-HTTP(S) schemes, cloud metadata endpoints, and link-local IPs.\n---"
+        },
+        {
+          "heading": "8. Verifying HMAC-SHA256 Signatures (Custom Receivers)",
+          "level": 2,
+          "anchor": "#8-verifying-hmac-sha256-signatures-custom-receivers",
+          "url": "https://spechatch.dev/guides/webhooks-and-notifications/#8-verifying-hmac-sha256-signatures-custom-receivers",
           "content": "When a webhook is configured with `--secret`, `spechatch` signs the raw JSON request body and sends:\n- `X-Spechatch-Event`: event name (e.g. `spec.regressed`)\n- `X-Spechatch-Signature`: `sha256= `\nVerify signatures in Python:\nimport hashlib\nimport hmac\ndef verify_signature(raw_body: bytes, header_sig: str, secret: str) -> bool:\nexpected = \"sha256=\" + hmac.new(secret.encode(), raw_body, hashlib.sha256).hexdigest()\nreturn hmac.compare_digest(expected, header_sig)"
         }
       ]
@@ -1630,14 +1644,14 @@
           "level": 3,
           "anchor": "#spechatch-roadmap-summarize",
           "url": "https://spechatch.dev/guides/cli-reference/#spechatch-roadmap-summarize",
-          "content": "Generate an audience-aware summary report of implemented and active specs.\nspechatch roadmap summarize [--audience {engineering|stakeholders}] [--format {markdown|html|json|text|csv}] [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--status STATUS] [--epic EPIC_ID] [--output PATH]\n| Argument / Option | Description |\n| `--audience` `engineering`/`stakeholders` | Target audience: 'engineering' (default) or 'stakeholders'. |\n| `--format` `markdown`/`html`/`json`/`text`/`csv` | Output format: markdown (default), html, json, text, or csv. |\n| `--from` `YYYY-MM-DD` | Inclusive start date (YYYY-MM-DD) matched against spec updated/created date. |\n| `--to` `YYYY-MM-DD` | Inclusive end date (YYYY-MM-DD) matched against spec updated/created date. |\n| `--status` `STATUS` | Filter by status (repeatable or comma-separated, e.g. --status done). |\n| `--epic` `EPIC_ID` | Filter report to a specific epic and its child specs (e.g. E-0003). |\n| `-o`, `--output` `PATH` | Write rendered summary report to PATH instead of stdout. |"
+          "content": "Generate an audience-aware summary report of implemented and active specs.\nspechatch roadmap summarize [--audience {engineering|stakeholders}] [--format {markdown|html|json|text|csv}] [--from YYYY-MM-DD] [--since DURATION] [--to YYYY-MM-DD] [--status STATUS] [--epic EPIC_ID] [--sort {newest|oldest}] [--mode {chronological|grouped}] [--output PATH] [--notify] [--webhook WEBHOOK_ID] [--webhook-url URL] [--webhook-format {json|slack|discord|teams}] [--webhook-secret SECRET]\n| Argument / Option | Description |\n| `--audience` `engineering`/`stakeholders` | Target audience: 'engineering' (default) or 'stakeholders'. |\n| `--format` `markdown`/`html`/`json`/`text`/`csv` | Output format: markdown (default), html, json, text, or csv. |\n| `--from` `YYYY-MM-DD` | Inclusive start date (YYYY-MM-DD) matched against spec updated/created date. |\n| `--since` `DURATION` | Relative start window (e.g. 7d, 2w, 1m); mutually exclusive with --from. |\n| `--to` `YYYY-MM-DD` | Inclusive end date (YYYY-MM-DD) matched against spec updated/created date. |\n| `--status` `STATUS` | Filter by status (repeatable or comma-separated, e.g. --status done). |\n| `--epic` `EPIC_ID` | Filter report to a specific epic and its child specs (e.g. E-0003). |\n| `--sort` `newest`/`oldest` | Sort specs and webhook highlights by date/ID: 'newest' or 'oldest' (webhooks default to 'newest'). |\n| `--mode` `chronological`/`grouped` | Webhook highlight layout: 'chronological' (default, single date-ordered list) or 'grouped' (Shipped Epics + Recent Highlights). |\n| `-o`, `--output` `PATH` | Write rendered summary report to PATH instead of stdout. |\n| `--notify` | Dispatch a roadmap.summarized event to matching Incubator webhooks. |\n| `--webhook` `WEBHOOK_ID` | Target a single registered Incubator webhook ID (requires --notify; bypasses '*' fan-out). |\n| `--webhook-url` `URL` | Standalone Git-only delivery: POST the summary directly to a webhook URL (no Incubator required). |\n| `--webhook-format` `json`/`slack`/`discord`/`teams` | Payload format for standalone --webhook-url delivery (default: json). |\n| `--webhook-secret` `SECRET` | Optional HMAC-SHA256 signing secret (X-SpecHatch-Signature-256) for --webhook-url. |"
         },
         {
           "heading": "spechatch roadmap sync",
           "level": 3,
           "anchor": "#spechatch-roadmap-sync",
           "url": "https://spechatch.dev/guides/cli-reference/#spechatch-roadmap-sync",
-          "content": "Write deterministic roadmap file.\nspechatch roadmap sync [--dry-run] [--remote] [--local] [--prune]\n| Argument / Option | Description |\n| `--dry-run` | Preview roadmap diff without writing to disk. |\n| `--remote` | Also upsert all local specs to the incubator database ledger. |\n| `--local` | Update local ROADMAP.md only, even when SPECHATCH_INCUBATOR_AUTO_SYNC=true. |\n| `--prune` | Prune orphaned Incubator spec rows and reconcile SpecCounters to match Git (requires --remote or auto-sync). |\nExamples:\n# Deterministically update specs/ROADMAP.md from all specs on disk.\nspechatch roadmap sync\n# Update specs/ROADMAP.md and upsert every spec's metadata to the Incubator.\nspechatch roadmap sync --remote\n# Preview orphaned Incubator ledger rows and counter resets without modifying remote state.\nspechatch roadmap sync --remote --prune --dry-run\n# Upsert local specs, prune orphaned remote ledger rows, and reconcile Incubator counters.\nspechatch roadmap sync --remote --prune\n# Exit 0 if specs/ROADMAP.md matches disk, or print a unified diff and exit 1.\nspechatch roadmap diff\n# Generate a self-contained stakeholder HTML summary report for specs updated since 2026-12-01.\nspechatch roadmap summarize --audience stakeholders --format html --from 2026-12-01 -o report.html\n# Generate an engineering Markdown report with IDs, versions, tasks, and file/test counts.\nspechatch roadmap summarize --audience engineering --format markdown --from 2026-12-01 --to 2026-12-31\nRelevant Files:\n- `specs/ROADMAP.md` — Deterministically generated roadmap table.\nExit Codes: `0` Roadmap synced or already up to date. · `1` Roadmap drift detected ('diff') or Incubator sync failed.\nSee also: `spechatch new`, `spechatch verify`, `spechatch bootstrap`\n---"
+          "content": "Write deterministic roadmap file.\nspechatch roadmap sync [--dry-run] [--remote] [--local] [--prune]\n| Argument / Option | Description |\n| `--dry-run` | Preview roadmap diff without writing to disk. |\n| `--remote` | Also upsert all local specs to the incubator database ledger. |\n| `--local` | Update local ROADMAP.md only, even when SPECHATCH_INCUBATOR_AUTO_SYNC=true. |\n| `--prune` | Prune orphaned Incubator spec rows and reconcile SpecCounters to match Git (requires --remote or auto-sync). |\nExamples:\n# Deterministically update specs/ROADMAP.md from all specs on disk.\nspechatch roadmap sync\n# Update specs/ROADMAP.md and upsert every spec's metadata to the Incubator.\nspechatch roadmap sync --remote\n# Preview orphaned Incubator ledger rows and counter resets without modifying remote state.\nspechatch roadmap sync --remote --prune --dry-run\n# Upsert local specs, prune orphaned remote ledger rows, and reconcile Incubator counters.\nspechatch roadmap sync --remote --prune\n# Exit 0 if specs/ROADMAP.md matches disk, or print a unified diff and exit 1.\nspechatch roadmap diff\n# Generate a self-contained stakeholder HTML summary report for specs updated since 2026-12-01.\nspechatch roadmap summarize --audience stakeholders --format html --from 2026-12-01 -o report.html\n# Generate an engineering Markdown report with IDs, versions, tasks, and file/test counts.\nspechatch roadmap summarize --audience engineering --format markdown --from 2026-12-01 --to 2026-12-31\n# Dispatch a roadmap.summarized event to matching Incubator webhooks (or pass --webhook ID to target one).\nspechatch roadmap summarize --since 7d --audience stakeholders --notify\n# Standalone Git-only delivery: POST a Teams Adaptive Card summary directly without an Incubator server.\nspechatch roadmap summarize --since 7d --audience stakeholders --webhook-url https://hooks.example.com --webhook-format teams\nRelevant Files:\n- `specs/ROADMAP.md` — Deterministically generated roadmap table.\nExit Codes: `0` Roadmap synced or already up to date. · `1` Roadmap drift detected ('diff') or Incubator sync failed.\nSee also: `spechatch new`, `spechatch verify`, `spechatch bootstrap`\n---"
         },
         {
           "heading": "spechatch rules",

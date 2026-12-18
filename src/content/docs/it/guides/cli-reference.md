@@ -1952,7 +1952,7 @@ spechatch roadmap diff
 Genera un report riepilogativo orientato al pubblico delle specifiche implementate e attive.
 
 ```bash
-spechatch roadmap summarize [--audience {engineering|stakeholders}] [--format {markdown|html|json|text|csv}] [--from YYYY-MM-DD] [--to YYYY-MM-DD] [--status STATUS] [--epic EPIC_ID] [--output PATH]
+spechatch roadmap summarize [--audience {engineering|stakeholders}] [--format {markdown|html|json|text|csv}] [--from YYYY-MM-DD] [--since DURATION] [--to YYYY-MM-DD] [--status STATUS] [--epic EPIC_ID] [--sort {newest|oldest}] [--mode {chronological|grouped}] [--output PATH] [--notify] [--webhook WEBHOOK_ID] [--webhook-url URL] [--webhook-format {json|slack|discord|teams}] [--webhook-secret SECRET]
 ```
 
 | Argomento / Opzione | Descrizione |
@@ -1960,10 +1960,18 @@ spechatch roadmap summarize [--audience {engineering|stakeholders}] [--format {m
 | `--audience` `engineering`/`stakeholders` | Pubblico target: `engineering` (predefinito) o `stakeholders`. |
 | `--format` `markdown`/`html`/`json`/`text`/`csv` | Formato di output: `markdown` (predefinito), `html`, `json`, `text` o `csv`. |
 | `--from` `YYYY-MM-DD` | Data iniziale inclusiva (`YYYY-MM-DD`) sulla data di aggiornamento/creazione della spec. |
+| `--since` `DURATION` | Finestra iniziale relativa (es. `7d`, `2w`, `1m`); mutualmente esclusiva con `--from`. |
 | `--to` `YYYY-MM-DD` | Data finale inclusiva (`YYYY-MM-DD`) sulla data di aggiornamento/creazione della spec. |
 | `--status` `STATUS` | Filtra per stato (ripetibile o separato da virgola, es. `--status done`). |
 | `--epic` `EPIC_ID` | Filtra il report a un epic specifico e alle sue spec figlie (es. `E-0003`). |
+| `--sort` `newest`/`oldest` | Ordina specifiche ed evidenze webhook per data/ID: `newest` o `oldest` (i webhook usano `newest` come predefinito). |
+| `--mode` `chronological`/`grouped` | Layout delle evidenze webhook: `chronological` (predefinito, elenco unico ordinato per data) o `grouped` (Shipped Epics + Recent Highlights). |
 | `-o`, `--output` `PATH` | Scrive il report generato in `PATH` invece che su stdout. |
+| `--notify` | Invia un evento `roadmap.summarized` ai webhook dell'Incubator corrispondenti. |
+| `--webhook` `WEBHOOK_ID` | Invia a un singolo webhook registrato sull'Incubator (richiede `--notify`; evita il fan-out su `*`). |
+| `--webhook-url` `URL` | Invio standalone Git-only: esegue POST diretto della sintesi a un URL webhook (senza Incubator). |
+| `--webhook-format` `json`/`slack`/`discord`/`teams` | Formato payload per l'invio standalone `--webhook-url` (predefinito: `json`). |
+| `--webhook-secret` `SECRET` | Segreto opzionale per firma HMAC-SHA256 (`X-SpecHatch-Signature-256`) con `--webhook-url`. |
 
 ### `spechatch roadmap sync`
 
@@ -1997,6 +2005,12 @@ spechatch roadmap sync --remote --prune
 
 # Esce con 0 se specs/ROADMAP.md corrisponde al disco, altrimenti stampa un diff unificato ed esce con 1.
 spechatch roadmap diff
+
+# Invia un evento roadmap.summarized ai webhook dell'Incubator corrispondenti (oppure passa --webhook ID per un solo canale).
+spechatch roadmap summarize --since 7d --audience stakeholders --notify
+
+# Invio standalone Git-only: esegue POST diretto di una Adaptive Card Teams senza server Incubator.
+spechatch roadmap summarize --since 7d --audience stakeholders --webhook-url https://hooks.example.com --webhook-format teams
 ```
 
 **File rilevanti:**

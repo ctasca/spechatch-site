@@ -171,12 +171,14 @@ spechatch changelog -o CHANGELOG.md
 
 ## 6. Audit Your Workspace & Token Footprint Anytime
 
-Run `spechatch doctor` to verify config, constitution, specs, git hooks, agent mirrors, secrets, shell completions, and live Incubator API key authentication (`/auth/me`) in one shot. Pass `--tokens` (or `--token-budget N`) to inspect your static per-session AI context token footprint:
+Run `spechatch doctor` to verify config, constitution, specs, git hooks, agent mirrors, IDE sandboxes, secrets, shell completions, and live Incubator API key authentication (`/auth/me`) in one shot. Pass `--tokens` (or `--token-budget N`) to inspect your static per-session AI context token footprint:
 
 ```bash
 spechatch doctor --skip-remote
 spechatch doctor --tokens --skip-remote
 ```
+
+Tip: during `spechatch setup`, you can also opt into creating or safely `--append`ing managed `sh-*` shortcuts into an existing `Makefile` or `justfile` without overwriting your project's targets.
 
 ---
 
@@ -199,9 +201,9 @@ Each hatched `draft` spec pre-links discovered `tests.paths` and inserts targete
 
 ---
 
-## Explain What Shipped (`spechatch understand`)
+## Explain What Shipped (`spechatch understand`) & Docs Q&A (`spechatch ask`)
 
-Need to explain what was actually implemented for any spec, epic (with automatic child-spec roll-up), bugfix, or hotfix? Run `spechatch understand <ID>` — zero LLM calls required:
+Need to explain what was actually implemented for any spec, epic (with automatic child-spec roll-up), bugfix, or hotfix — or look up verified CLI flags with zero LLM calls?
 
 ```bash
 # Technical breakdown (files, code surfaces, commits, linked tests)
@@ -210,14 +212,14 @@ spechatch understand 000092
 # Plain-English brief for stakeholders or PMs
 spechatch understand E-0006 --audience non-technical
 
-# Structured JSON evidence bundle (used automatically by the core spechatch-understand skill)
-spechatch understand 000092 --format json
+# Deterministic, zero-LLM Q&A grounded in spechatch.dev/guides (with offline fallback)
+spechatch ask "how do I send a roadmap summary to Teams?"
 ```
 
 ---
 
 ## Where to Go Next
 
-- **[AI Agents & Native MCP](/guides/ai-agents-and-mcp/)** — Sync the 35-pack catalog (including core `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, and optional `spechatch-hatch`) across Antigravity, Cursor, Claude Code, Codex, and Copilot, configure zero-token IDE sandboxes, and connect the 11-tool native MCP server.
+- **[AI Agents & Native MCP](/guides/ai-agents-and-mcp/)** — Sync the 36-pack catalog (including core `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, `spechatch-ask`, and optional `spechatch-hatch`) across Antigravity, Cursor, Claude Code, Codex, and Copilot, configure zero-token IDE sandboxes, and connect the 11-tool native MCP server.
 - **[Incubator Server Setup](/guides/incubator-setup/)** — Run the multi-project FastAPI Incubator with Neon PostgreSQL / MySQL / SQLite for atomic IDs, human checkpoints, and team coordination.
-- **[Webhooks & Notifications](/guides/webhooks-and-notifications/)** — Stream real-time spec lifecycle and regression alerts to Slack, Discord, or Microsoft Teams.
+- **[Webhooks & Notifications](/guides/webhooks-and-notifications/)** — Stream real-time spec lifecycle, regression digests, and `roadmap.summarized` cards to Slack, Discord, or Microsoft Teams.

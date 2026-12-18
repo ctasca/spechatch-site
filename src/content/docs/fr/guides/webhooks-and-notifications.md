@@ -12,10 +12,12 @@ L'Incubator envoie de manière asynchrone des webhooks **signés HMAC-SHA256** e
 | Événement | Déclencheur |
 | :--- | :--- |
 | `roadmap.upserted` | Spécification créée ou changement de statut/version (les resynchronisations de métadonnées seules sont dédupliquées). |
+| `roadmap.summarized` | Synthèse de feuille de route envoyée à la demande ou planifiée via `spechatch roadmap summarize --notify` (ou `--webhook-url`). |
+| `decision.created` / `decision.superseded` / `decision.deprecated` | Décision d'architecture (`DEC-*`) enregistrée, remplacée ou dépréciée dans l'Incubator. |
 | `spec.claimed` / `spec.released` | Un développeur ou un agent acquiert ou libère un bail consultatif souple avec TTL. |
 | `spec.approved` | Approbation humaine d'un jalon enregistrée (`spechatch approve`). |
 | `spec.revised` | Révision vivante ouverte avec un delta de changement (`spechatch revise`). |
-| `spec.regressed` / `spec.recovered` | L'ingestion JUnit CI/locale détecte une spécification en échec ou un correctif ultérieur. |
+| `spec.regressed` / `spec.recovered` | L'ingestion JUnit CI/locale détecte une spécification en échec ou un correctif ultérieur (groupés dès ≥ `SPECHATCH_WEBHOOK_BATCH_THRESHOLD`). |
 | `spec.abandoned` | Spécification explicitement marquée `abandoned`. |
 | `version.bumped` | Version atomique du projet incrémentée via `spechatch version bump --remote` ou `spechatch_version`. |
 | `webhook.ping` | Test manuel de connectivité (`spechatch webhook test <id>`). |
@@ -109,7 +111,40 @@ spechatch webhook update whk_01abc... --clear-template
 
 ---
 
-## 5. Vérifier les signatures HMAC-SHA256 (récepteurs personnalisés)
+## 6. Synthèses groupées des régressions et rétablissements de tests
+
+Lorsqu'une seule exécution JUnit affecte plusieurs spécifications simultanément, l'Incubator regroupe automatiquement les événements `spec.regressed` ou `spec.recovered` en une seule carte dès que le seuil `SPECHATCH_WEBHOOK_BATCH_THRESHOLD` est atteint (par défaut `3` ; `0` pour désactiver le regroupement).
+
+---
+
+## 7. Webhooks de synthèse de feuille de route (`roadmap.summarized`)
+
+Envoyez des synthèses périodiques ou à la demande adaptées à l'audience (`engineering` ou `stakeholders`) directement vers Teams, Slack, Discord ou JSON — via l'Incubator ou en mode autonome depuis un dépôt Git-only :
+
+```bash
+# 1. Diffusion Incubator : envoie aux webhooks abonnés à roadmap.summarized (ou '*')
+spechatch roadmap summarize --since 7d --audience stakeholders --notify
+
+# 2. Cible un seul webhook enregistré (contourne la diffusion '*')
+spechatch roadmap summarize --since 7d --audience stakeholders --notify --webhook whk_01abc...
+
+# 3. Regroupe la carte en "Shipped Epics" + "Recent Highlights" (par défaut : --mode chronological)
+spechatch roadmap summarize --since 7d --audience stakeholders --mode grouped --sort newest --notify
+
+# 4. Envoi autonome Git-only (aucun serveur Incubator requis)
+spechatch roadmap summarize --since 7d --audience stakeholders \
+  --webhook-url "https://prod-xx.westeurope.logic.azure.com/workflows/..." \
+  --webhook-format teams \
+  --webhook-secret "my-shared-hmac-secret"
+```
+
+- **Fenêtres relatives ou explicites :** Utilisez `--since 7d` (`2w`, `1m`) pour les crons hebdomadaires ou `--from YYYY-MM-DD --to YYYY-MM-DD`.
+- **Cartes concises :** Les points forts sont plafonnés à 10 éléments avec un suffixe `+ N more shipped item(s)` pour rester lisibles sur Teams/Slack/Discord.
+- **Protection SSRF :** L'Incubator comme `--webhook-url` bloquent les schémas non HTTP(S), les endpoints de métadonnées cloud et les adresses link-local.
+
+---
+
+## 8. Vérifier les signatures HMAC-SHA256 (récepteurs personnalisés)
 
 Lorsqu'un webhook est configuré avec `--secret`, `spechatch` signe le corps brut de la requête JSON et envoie :
 
