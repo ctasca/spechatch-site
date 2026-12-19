@@ -11,7 +11,7 @@ description: "Esplora e sincronizza il catalogo da 36 pack su Antigravity, Curso
 
 `spechatch` include **36 pack integrati** (17 skill + 19 rule pack) localizzati in 5 lingue (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`):
 
-- **Core:** skill di workflow SDD (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, `spechatch-ask`) e guardrail (`spechatch-core`, `gitflow`, `quality-gate`, `release`).
+- **Core:** skill di workflow SDD (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, `spechatch-ask`, `spechatch-search`) e guardrail (`spechatch-core`, `gitflow`, `quality-gate`, `release`).
 - **Tier 1 — Metodologia:** `spechatch-code-review`, `spechatch-bug-triage`, `spechatch-safe-refactor`, `spechatch-security-review`, `spechatch-semver`, `spechatch-architecture-design`, `spechatch-accessibility-audit`, `spechatch-bdd-testing`, `spechatch-domain-driven-design`, `spechatch-hatch`, più i rule pack (`conventional-commits`, `tdd-first`, `security-hygiene`, `sql-migrations`, `docs-sync`, `always-bump-semver`, `acceptance-criteria`, `clean-code`, `design-patterns`, `accessibility`, `domain-driven-design`).
 - **Tier 2 — Tooling:** pack rilevati dallo stack (`python-uv`, `typescript-strict`, `go-standard`, `rust-cargo`).
 - **Tier 3 — Personalizzati / Team:** directory locale al repo `.spechatch/packs/` o directory condivise di team configurate in `agents.pack_dirs`.

@@ -557,6 +557,7 @@ statuses:
     done: { category: complete, requires_test: true, requires_human_approval: true }
     deferred: { category: closed }
     abandoned: { category: closed }
+    wont_fix: { category: closed }
 
 hooks:
   after-spec:
@@ -588,3 +589,39 @@ security:
       severity: medium
       timeout_seconds: 120
 ```
+
+---
+
+## Variables de entorno (`SPECHATCH_*`)
+
+Toda la configuración en tiempo de ejecución se carga mediante `SpechatchSettings` (`pydantic-settings` en `src/spechatch/settings.py`) con precedencia estricta por capas:
+
+1. **Variables de entorno del proceso** (máxima prioridad — CI/CD, Docker)
+2. **`.spechatch/.env` local del repositorio** (`spechatch secret ... --local`, ignorado automáticamente por Git)
+3. **`.env` en la raíz del repositorio**
+4. **`~/.config/spechatch/.env` global de usuario** (predeterminado para `spechatch secret ...`)
+
+Dentro de cada capa, `SPECHATCH_<SECRET_PREFIX>_<KEY>` con prefijo de proyecto sobrescribe `SPECHATCH_<KEY>` compartido. Al ejecutarse dentro de un directorio de proyecto, `load_settings()` detecta automáticamente `secret_prefix` desde `spechatch.project.yml`.
+
+Consulta [.env.example](https://github.com/ctasca/spechatch/blob/main/.env.example) para una plantilla lista para copiar.
+
+| Variable | Predeterminado | Descripción |
+| :--- | :--- | :--- |
+| `SPECHATCH_URL` | `http://127.0.0.1:8787` | URL base del servidor Incubator utilizada por los comandos CLI. |
+| `SPECHATCH_TIMEOUT` | `30.0` | Tiempo de espera HTTP en segundos para llamadas al Incubator (auméntalo para arranques en frío de BD en la nube o ingestas grandes de pruebas; sobrescrito por `--timeout`). |
+| `SPECHATCH_CONFIG` | `spechatch.project.yml` | Ruta predeterminada del archivo de configuración del proyecto. |
+| `SPECHATCH_LOCALE` | *(sin definir; usa `locale` del proyecto / `en-US`)* | Sobrescritura de configuración regional BCP 47 para plantillas y roadmap generados (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`). |
+| `SPECHATCH_AUTHOR` | *(sin definir)* | Identificador de autor predeterminado rellenado automáticamente en `authors:` del frontmatter por `spechatch new` y `spechatch_new_spec` (sobrescrito por `--author`). |
+| `SPECHATCH_AGENT_TARGETS` | *(sin definir)* | Lista personal separada por comas de destinos IDE (p. ej. `cursor,claude,windsurf`) usada por `spechatch agents sync` cuando `agents.compiler.gitignore_targets: true` (sobrescrito por `--targets`). |
+| `SPECHATCH_INCUBATOR_AUTO_SYNC` | `false` | Establece `true` para que tanto los comandos CLI (`new`, `promote`, `roadmap sync`, `step`, `test run`/`ingest`, `version`; pasa `--local` para excluir) como las herramientas MCP se sincronicen automáticamente con el Incubator (advierte y continúa localmente si no es accesible). |
+| `SPECHATCH_MCP_PROFILE` | `full` | Perfil de exposición de herramientas MCP para `spechatch mcp`: `full` (predeterminado, las 11 herramientas) o `core` (5 herramientas esenciales del ciclo de vida para reducir el tamaño de esquemas en el prompt; sobrescrito por `--profile`). |
+| `SPECHATCH_NO_SPINNER` | `false` | Establece `true` para deshabilitar los spinners interactivos de la CLI en `stderr` (también se deshabilitan automáticamente en CI, pipes y flujos no TTY). |
+| `SPECHATCH_API_KEY` | *(sin definir)* | Clave API Bearer (`shk_...`) para autenticarse contra el Incubator. |
+| `SPECHATCH_API_TOKEN` | *(sin definir)* | Alias heredado para `SPECHATCH_API_KEY`. |
+| `SPECHATCH_DATABASE_URL` | `sqlite:///spechatch.db` | PostgreSQL/Neon (`postgres://`/`postgresql://` → `postgresql+psycopg://`), MySQL/MariaDB (`mysql://`/`mariadb://` → `mysql+pymysql://`, requiere extra `[mysql]`), o respaldo local SQLite. |
+| `SPECHATCH_TABLE_PREFIX` | `spechatch_` | Prefijo de nombre de tabla aplicado a todas las tablas SQLModel y a la tabla `alembic_version` de Alembic para un aislamiento seguro en bases de datos compartidas. |
+| `SPECHATCH_AUTH_ENABLED` | `true` | Exige claves API Bearer, RBAC por proyecto y aprobaciones de puntos de control solo `human` (predeterminado `true`); establece `false` o pasa `--allow-insecure-open-mode` para modo abierto local individual. |
+| `SPECHATCH_ADMIN_USERNAME` | *(sin definir)* | Nombre de usuario del superusuario inicial creado al arrancar el servidor. |
+| `SPECHATCH_ADMIN_PASSWORD` | *(sin definir)* | Contraseña del superusuario inicial (hasheada con Argon2id al arrancar). |
+| `SPECHATCH_BOOTSTRAP_API_KEY` | *(sin definir)* | Clave API inicial determinista opcional `shk_...` para el superusuario creado al arrancar. |
+| `SPECHATCH_WEBHOOK_BATCH_THRESHOLD` | `3` | Agrupa `> N` webhooks `spec.regressed` / `spec.recovered` de una sola ingesta JUnit en una única tarjeta resumen (`0` deshabilita la agrupación). |

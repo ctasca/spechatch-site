@@ -2,7 +2,7 @@
 
 > CLI de développement piloté par spécifications (SDD), serveur MCP natif à 11 outils et serveur Incubator multi-projets pour équipes d'humains et d'agents IA.
 
-- SpecHatch Version: v0.96.1
+- SpecHatch Version: v0.101.2
 - Index structuré des guides (JSON): https://spechatch.dev/fr/guides/index.json
 - GitHub Repository: https://github.com/ctasca/spechatch
 - PyPI Package: https://pypi.org/project/spechatch/

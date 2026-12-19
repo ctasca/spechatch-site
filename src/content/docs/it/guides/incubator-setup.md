@@ -52,11 +52,14 @@ spechatch secret put API_KEY --shared
 ### Opzione A — Processo locale (`spechatch serve`)
 
 ```bash
-# Sviluppo locale (127.0.0.1:8787)
+# Server locale autenticato (127.0.0.1:8787; SPECHATCH_AUTH_ENABLED=true di default)
 spechatch serve
 
-# Bind di produzione (richiede SPECHATCH_AUTH_ENABLED=true)
-SPECHATCH_AUTH_ENABLED=true spechatch serve --host 0.0.0.0 --port 8787
+# Bind di produzione (autenticazione attiva di default)
+spechatch serve --host 0.0.0.0 --port 8787
+
+# Modalità aperta locale individuale opzionale (opt-out esplicito, solo sviluppo locale)
+spechatch serve --allow-insecure-open-mode
 ```
 
 ### Opzione B — Container Docker stateless (`spechatch incubator init`)
@@ -167,6 +170,37 @@ Per ogni spec, `status`, `version`, `owner`, `content_hash` e `health` (`healthy
 E l'esecuzione di `spechatch test run --remote` attribuisce i risultati JUnit direttamente a ciascuna spec mentre invia gli aggiornamenti `200 OK` all'Incubator:
 
 ![Terminale diviso che mostra spechatch test run --remote accanto ai log live dell'Incubator FastAPI](/images/incubator-test-ingest.png)
+
+---
+
+## 6. Riferimento API HTTP e SSE dell'Incubator
+
+Tutti gli endpoint risiedono sotto `/api/spechatch/v1` (Swagger UI interattiva disponibile su `/docs`).
+
+| Gruppo | Metodo e percorso | Ruolo minimo | Scopo |
+| :--- | :--- | :--- | :--- |
+| **Health** | `GET /health` | Pubblico | Healthcheck DB live `SELECT 1` (`200 ok` / `503 degraded`), `db_latency_ms`, `auth_enabled` e `version`. |
+| **Auth e utenti** | `GET /auth/me` | Autenticato | Ispeziona il principal attivo, gli scope e le appartenenze. |
+| | `POST /users`, `GET /users`, `PATCH /users/{id}` | `superuser` | Crea, elenca, aggiorna o disattiva utenti (hashing Argon2id; blocca la retrocessione/disattivazione dell'ultimo superuser attivo). |
+| | `POST /users/{id}/api-keys`, `GET /users/{id}/api-keys`, `DELETE /api-keys/{id}` | `superuser` / proprio utente | Emette (in chiaro una sola volta), elenca e revoca API key `shk_*`. |
+| | `GET /audit` | `superuser` | Interroga il registro immutabile `auth_audit_events`. |
+| **Progetti** | `POST /projects`, `GET /projects`, `GET /projects/{slug}`, `PATCH /projects/{slug}` | `superuser` / `viewer+` / `owner` | Crea, elenca, ispeziona, aggiorna o archivia/riattiva progetti. |
+| | `POST /projects/{slug}/members`, `GET /projects/{slug}/members`, `DELETE /projects/{slug}/members/{user_id}` | `maintainer+` | Gestisce membri e ruoli del progetto. |
+| | `GET /projects/{slug}/settings`, `PATCH /projects/{slug}/settings` | `viewer+` / `owner` | Legge o aggiorna le impostazioni di governance autorevoli sul DB (modalità di enforcement, approvazioni umane, limiti TTL lease, hash della constitution). |
+| | `GET /projects/{slug}/version`, `POST /projects/{slug}/version/bump` | `viewer+` / `developer+` | Legge o incrementa atomicamente la versione monotonica SemVer/CalVer del progetto (`FOR UPDATE`, `Idempotency-Key`, invia webhook `version.bumped`). |
+| **Ledger** | `POST /projects/{slug}/ids` | `developer+` | Allocazione atomica di ID monotonici (richiede header `Idempotency-Key`). |
+| | `POST /projects/{slug}/roadmap`, `POST /projects/{slug}/roadmap/bulk`, `GET /projects/{slug}/roadmap` | `developer+` / `viewer+` | Esegue upsert (singolo o bulk con rilevamento cicli DAG) o elenca le righe live della roadmap (incluso `closed_reason`). |
+| | `POST /projects/{slug}/specs/{id}/tests` | `developer+` | Registra un'esecuzione test della spec associata a `content_hash`. |
+| | `POST /projects/{slug}/specs/{id}/abandon` | `developer+` | Contrassegna una spec come `abandoned` senza mai riutilizzarne l'ID. |
+| | `POST /projects/{slug}/bootstrap` | `maintainer+` | Inizializza in modo idempotente contatori e righe del ledger da un repository esistente. |
+| **Coordinamento** | `POST /projects/{slug}/specs/{id}/approvals`, `GET .../approvals` | `maintainer+` (`human`) / `viewer+` | Registra/elenca approvazioni umane ai checkpoint legate a `content_hash` e `constitution_hash`. |
+| | `POST /projects/{slug}/specs/{id}/revise`, `GET .../revisions` | `developer+` / `viewer+` | Incrementa `rev`, registra il Change Delta e riapre una spec `done`. |
+| | `POST /projects/{slug}/specs/{id}/claim`, `DELETE .../claim` | `developer+` | Acquisisce/rinnova (`409` se presente un lease attivo altrui) o rilascia un lease TTL soft. |
+| | `GET /projects/{slug}/epics/{id}`, `GET .../epics/{id}/next` | `viewer+` | Avanzamento dinamico dell'epic e coda delle spec figlie sbloccate e senza lease. |
+| | `GET /projects/{slug}/context?spec_id=...` | `viewer+` | Contesto di orientamento per agenti (spec attive, lease, spec regredite, decisioni attive, dipendenze epic/upstream). |
+| | `GET /projects/{slug}/events` | `viewer+` | Server-Sent Events tipizzati (`text/event-stream`). |
+| **CI e Webhook** | `POST /projects/{slug}/tests/ingest` | `developer+` | Acquisisce risultati JUnit attribuiti, aggiorna lo stato live `health`, emette `spec.regressed` / `spec.recovered` (con digest batch opzionale). |
+| | `POST /projects/{slug}/webhooks`, `GET .../webhooks`, `PATCH .../webhooks/{id}`, `POST .../webhooks/{id}/test`, `GET .../webhooks/{id}/deliveries`, `DELETE .../webhooks/{id}` | `maintainer+` / `viewer+` | Registra (`json`/`slack`/`discord`/`teams`), elenca (mascherati), attiva/disattiva, testa con ping, ispeziona i log di consegna ed elimina webhook filtrati firmati HMAC-SHA256. |
 
 ---
 

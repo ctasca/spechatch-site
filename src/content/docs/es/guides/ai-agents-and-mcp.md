@@ -11,7 +11,7 @@ description: "Explora y sincroniza el catálogo de 36 paquetes en Antigravity, C
 
 `spechatch` incluye **36 paquetes integrados** (17 habilidades + 19 paquetes de reglas) localizados en 5 idiomas (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`):
 
-- **Core:** Habilidades del flujo SDD (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, `spechatch-ask`) y salvaguardas (`spechatch-core`, `gitflow`, `quality-gate`, `release`).
+- **Core:** Habilidades del flujo SDD (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, `spechatch-ask`, `spechatch-search`) y salvaguardas (`spechatch-core`, `gitflow`, `quality-gate`, `release`).
 - **Nivel 1 — Metodología:** `spechatch-code-review`, `spechatch-bug-triage`, `spechatch-safe-refactor`, `spechatch-security-review`, `spechatch-semver`, `spechatch-architecture-design`, `spechatch-accessibility-audit`, `spechatch-bdd-testing`, `spechatch-domain-driven-design`, `spechatch-hatch`, además de paquetes de reglas (`conventional-commits`, `tdd-first`, `security-hygiene`, `sql-migrations`, `docs-sync`, `always-bump-semver`, `acceptance-criteria`, `clean-code`, `design-patterns`, `accessibility`, `domain-driven-design`).
 - **Nivel 2 — Herramientas:** Paquetes detectados según el stack (`python-uv`, `typescript-strict`, `go-standard`, `rust-cargo`).
 - **Nivel 3 — Personalizado / Equipo:** Directorio local `.spechatch/packs/` o directorios compartidos del equipo configurados en `agents.pack_dirs`.

@@ -23,7 +23,7 @@ spechatch [--version] [--config PATH] [--lang LOCALE] <command> [options]
 
 ## Index des commandes
 
-- **Commandes SDD locales :** [`agents`](#spechatch-agents) · [`ask`](#spechatch-ask) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`decisions`](#spechatch-decisions) · [`doctor`](#spechatch-doctor) · [`hatch`](#spechatch-hatch) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`sandbox`](#spechatch-sandbox) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`setup`](#spechatch-setup) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`understand`](#spechatch-understand) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
+- **Commandes SDD locales :** [`agents`](#spechatch-agents) · [`ask`](#spechatch-ask) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`decisions`](#spechatch-decisions) · [`doctor`](#spechatch-doctor) · [`hatch`](#spechatch-hatch) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`sandbox`](#spechatch-sandbox) · [`search`](#spechatch-search) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`setup`](#spechatch-setup) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`understand`](#spechatch-understand) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
 - **Commandes Incubator & Équipe (optionnelles) :** [`admin`](#spechatch-admin) · [`approve`](#spechatch-approve) · [`bootstrap`](#spechatch-bootstrap) · [`claim`](#spechatch-claim) · [`context`](#spechatch-context) · [`epic`](#spechatch-epic) · [`healthcheck`](#spechatch-healthcheck) · [`incubator`](#spechatch-incubator) · [`ping`](#spechatch-ping) · [`revise`](#spechatch-revise) · [`serve`](#spechatch-serve) · [`sync`](#spechatch-sync) · [`webhook`](#spechatch-webhook)
 
 ---
@@ -2161,6 +2161,51 @@ spechatch sandbox compile --target jetbrains --global
 
 ---
 
+## `spechatch search`
+
+Recherche plein texte locale, déterministe et sans dépendance sur toutes les spécifications du projet (`specification.md`, `plan.md`, `tasks.md`, `EPIC.md`, bugfixes, hotfixes, brainstorms, nice-to-haves) et les décisions d'architecture `DEC-*` (y compris le choix, la justification, les alternatives rejetées et les globs de portée). Utilise BM25 pondéré par champ avec bonus sur les identifiants exacts et les expressions, en dédupliquant les spécifications multi-fichiers vers un seul meilleur résultat par enregistrement.
+
+```bash
+spechatch search <query...> [--kind KIND] [--status STATUS] [--epic EPIC] [--section SECTION] [--limit LIMIT] [--json]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `query` | Mots-clés, expressions ou identifiants à rechercher dans les spécifications et décisions locales. |
+| `--kind` `KIND` | Filtre par type (répétable ou séparé par des virgules, ex. `spec,decision,bugfix`). |
+| `--status` `STATUS` | Filtre par statut (répétable ou séparé par des virgules, ex. `draft,done,active`). |
+| `--epic` `EPIC` | Filtre les résultats sur un identifiant d'epic parent spécifique (ex. `E-0004`). |
+| `--section` `SECTION` | Filtre les correspondances aux titres contenant ce texte (ex. `'Acceptance Criteria'`). |
+| `--limit` `LIMIT` | Nombre maximal de résultats classés à renvoyer (1–50, défaut : 10). |
+| `--json` | Produit une sortie JSON lisible par machine. |
+
+**Exemples :**
+
+```bash
+# Rechercher dans toutes les spécifications et décisions locales et afficher les extraits classés avec leur emplacement.
+spechatch search "webhook digest"
+
+# Rechercher uniquement dans les décisions d'architecture DEC-* (y compris les alternatives rejetées).
+spechatch search "sqlite" --kind decision
+
+# Filtrer les correspondances par epic et statut et émettre une sortie JSON structurée.
+spechatch search "sandbox" --epic E-0007 --status done --json
+
+# Rechercher uniquement dans les sections Acceptance Criteria, limité à 5 résultats.
+spechatch search "timeout" --section "Acceptance Criteria" --limit 5
+```
+
+**Fichiers pertinents :**
+
+- `specs/` — Spécifications locales et enregistrements mono-fichier indexés à la demande.
+- `specs/decisions/` — Fichiers autonomes de décisions d'architecture `DEC-*` indexés à la demande.
+
+**Codes de sortie :** `0` Recherche terminée proprement (zéro ou plusieurs correspondances). · `1` Requête vide, `--limit` ou `--kind` invalide, ou `spechatch.project.yml` manquant.
+
+**Voir aussi :** [`spechatch ask`](#spechatch-ask), [`spechatch understand`](#spechatch-understand), [`spechatch decisions`](#spechatch-decisions), [`spechatch status`](#spechatch-status)
+
+---
+
 ## `spechatch secret`
 
 Gère la configuration et les secrets `SPECHATCH_*` locaux (`.spechatch/.env`) et globaux utilisateur (`~/.config/spechatch/.env`) avec permissions `chmod 0600`, protections `.gitignore` automatiques, isolation par projet `secret_prefix` et suppression automatique des espaces en début/fin lors de l'écriture.
@@ -2339,7 +2384,7 @@ spechatch security scan --scanner pip-audit --json
 
 ## `spechatch serve`
 
-Démarre le serveur Incubator FastAPI + SQLModel sans état (nécessite l'extra optionnel `[incubator]`). Exécute automatiquement les migrations Alembic au démarrage sur PostgreSQL/Neon, MySQL/MariaDB ou SQLite local. Passez `--auth` pour activer l'authentification par clé API Bearer et le RBAC (équivalent à `SPECHATCH_AUTH_ENABLED=true`). Refuse la liaison sur une interface non-loopback en mode ouvert (`SPECHATCH_AUTH_ENABLED=false`) sauf si `--allow-insecure-open-mode` est activé.
+Démarre le serveur Incubator FastAPI + SQLModel sans état (nécessite l'extra optionnel `[incubator]`). Exécute automatiquement les migrations Alembic au démarrage sur PostgreSQL/Neon, MySQL/MariaDB ou SQLite local. L'authentification par clé API Bearer et le RBAC sont activés par défaut (`SPECHATCH_AUTH_ENABLED=true`) ; passez `--auth` pour surcharger explicitement `SPECHATCH_AUTH_ENABLED=false`, ou passez `--allow-insecure-open-mode` pour le développement local individuel sans authentification. Refuse la liaison sur une interface non-loopback en mode ouvert sauf si `--allow-insecure-open-mode` est activé.
 
 ```bash
 spechatch serve [--host HOST] [--port PORT] [--reload] [--auth] [--allow-insecure-open-mode]
@@ -2350,17 +2395,20 @@ spechatch serve [--host HOST] [--port PORT] [--reload] [--auth] [--allow-insecur
 | `--host` `HOST` | Hôte d'écoute (défaut : `127.0.0.1`). |
 | `--port` `PORT` | Port d'écoute (défaut : `8787`). |
 | `--reload` | Active le rechargement automatique pour le développement. |
-| `--auth` | Active l'authentification par clé API Bearer et le RBAC (définit `SPECHATCH_AUTH_ENABLED=true`). |
-| `--allow-insecure-open-mode` | Autorise explicitement l'écoute sur un hôte non-loopback avec `SPECHATCH_AUTH_ENABLED=false`. |
+| `--auth` | Impose l'authentification par clé API Bearer et le RBAC (défaut ; surcharge `SPECHATCH_AUTH_ENABLED=false`). |
+| `--allow-insecure-open-mode` | Démarre en mode ouvert superuser non authentifié (définit `SPECHATCH_AUTH_ENABLED=false` ; développement local uniquement). |
 
 **Exemples :**
 
 ```bash
-# Démarrer le serveur Incubator authentifié sur 127.0.0.1:8787.
-spechatch serve --auth
+# Démarrer le serveur Incubator authentifié sur 127.0.0.1:8787 (authentification activée par défaut).
+spechatch serve
 
 # Écouter sur toutes les interfaces pour Docker ou un accès réseau partagé avec authentification imposée.
-spechatch serve --auth --host 0.0.0.0 --port 8787
+spechatch serve --host 0.0.0.0 --port 8787
+
+# Démarrer en mode ouvert local non authentifié (affiche un avertissement ; développement local uniquement).
+spechatch serve --allow-insecure-open-mode
 ```
 
 **Codes de sortie :** `0` Le serveur s'est arrêté proprement. · `1` Extra `[incubator]` manquant, liaison non-loopback non sécurisée refusée ou erreur de démarrage.
