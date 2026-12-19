@@ -2,7 +2,7 @@
 
 > CLI de Desarrollo Guiado por Especificaciones (SDD), Servidor MCP nativo de 11 herramientas y Servidor Incubator multiproyecto para equipos humanos y agentes de IA.
 
-- SpecHatch Version: v0.101.2
+- SpecHatch Version: v0.101.5
 - Índice estructurado de guías (JSON): https://spechatch.dev/es/guides/index.json
 - GitHub Repository: https://github.com/ctasca/spechatch
 - PyPI Package: https://pypi.org/project/spechatch/
@@ -20,6 +20,7 @@
 - [Webhooks y notificaciones](https://spechatch.dev/es/guides/webhooks-and-notifications/): Envía alertas firmadas con HMAC-SHA256 sobre el ciclo de vida, regresiones e incrementos de versión a Slack, Discord, Microsoft Teams o endpoints personalizados.
 - [Referencia de spechatch.project.yml](https://spechatch.dev/es/guides/project-config-reference/): Referencia completa de cada opción de spechatch.project.yml: paths, counters, tests.runners multilenguaje (Python, JS, React, PHP, Rust), statuses, hooks, agents, commands y escáneres de seguridad.
 - [Referencia completa de la CLI](https://spechatch.dev/es/guides/cli-reference/): Referencia exhaustiva de cada comando, subcomando anidado, flag, ejemplo, archivo y código de salida de la CLI de spechatch (generada desde spechatch man --markdown).
+- [Seguridad de agentes de IA y defensa contra Prompt Injection](https://spechatch.dev/es/guides/agent-security-and-prompt-injection/): Arquitectura de defensa en profundidad para agentes de programación de IA: escaneo preinstalación y estático de prompt injection, Sandbox Policy Compiler multi-IDE, SARIF 2.1.0, aprobaciones solo humanas y limitaciones conocidas.
 
 ## Documentación en otros idiomas
 

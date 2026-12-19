@@ -135,6 +135,15 @@ if (document.readyState === 'loading') {
               slug: 'guides/ai-agents-and-mcp',
             },
             {
+              label: 'AI Agent Security & Prompt Injection',
+              translations: {
+                it: 'Sicurezza Agenti AI e Prompt Injection',
+                es: 'Seguridad de Agentes IA y Prompt Injection',
+                fr: 'Sécurité des Agents IA et Prompt Injection',
+              },
+              slug: 'guides/agent-security-and-prompt-injection',
+            },
+            {
               label: 'Architectural Decisions',
               translations: {
                 it: 'Decisioni Architetturali',

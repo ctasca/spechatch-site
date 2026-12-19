@@ -2,7 +2,7 @@
 
 > Spec-Driven Development (SDD) CLI, Native 11-Tool MCP Server & Multi-Project Incubator Server for human + AI agent teams.
 
-- SpecHatch Version: v0.101.2
+- SpecHatch Version: v0.101.5
 - Structured Guides Index (JSON): https://spechatch.dev/guides/index.json
 - GitHub Repository: https://github.com/ctasca/spechatch
 - PyPI Package: https://pypi.org/project/spechatch/
@@ -20,6 +20,7 @@
 - [Webhooks & Notifications](https://spechatch.dev/guides/webhooks-and-notifications/): Stream HMAC-SHA256 signed lifecycle, regression, and version-bump alerts to Slack, Discord, Microsoft Teams, or custom endpoints.
 - [spechatch.project.yml Reference](https://spechatch.dev/guides/project-config-reference/): Complete reference for every spechatch.project.yml option: paths, counters, multi-language tests.runners (Python, JS, React, PHP, Rust), statuses, hooks, agents, commands, and security scanners.
 - [Complete CLI Reference](https://spechatch.dev/guides/cli-reference/): Exhaustive reference of every spechatch CLI command, nested subcommand, flag, example, file, and exit code (generated from spechatch man --markdown).
+- [AI Agent Security & Prompt-Injection Defense](https://spechatch.dev/guides/agent-security-and-prompt-injection/): Defense-in-depth architecture for AI coding agents: pre-install & static prompt-injection scanning, cross-IDE Sandbox Policy Compiler, SARIF 2.1.0, human-only approvals, and known limitations.
 
 ## Localized Documentation
 

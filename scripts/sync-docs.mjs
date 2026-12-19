@@ -80,6 +80,12 @@ const GUIDES = [
       'Browse and sync the 36-pack catalog across Antigravity, Cursor, Claude Code, Codex & Copilot, build custom packs, configure IDE sandboxes, and connect the 11-tool MCP server.',
   },
   {
+    file: 'agent-security-and-prompt-injection.md',
+    title: 'AI Agent Security & Prompt-Injection Defense',
+    description:
+      'Defense-in-depth architecture for AI coding agents: pre-install & static prompt-injection scanning, cross-IDE Sandbox Policy Compiler, SARIF 2.1.0, human-only approvals, and known limitations.',
+  },
+  {
     file: 'universal-agent-compiler.md',
     title: 'Universal Agent Compiler',
     description:
