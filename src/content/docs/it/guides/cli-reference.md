@@ -2699,12 +2699,15 @@ spechatch understand <spec_id> [--audience {technical|non-technical}] [--format 
 Esegue il gate completo di verifica pre-commit / CI: valida tutte le spec, controlla la deriva di specs/ROADMAP.md (salvo --no-roadmap), esegue facoltativamente i test collegati (--run-linked) e, quando viene passato --staged, rileva la deriva tra spec e implementazione (modifiche al codice in file di proprietà di spec completate senza una revisione della spec).
 
 ```bash
-spechatch verify [--staged] [--run-linked] [--no-roadmap] [--json]
+spechatch verify [--staged] [--diff BASE] [--spec SPEC_ID] [--strict-scope] [--run-linked] [--no-roadmap] [--json]
 ```
 
 | Argomento / Opzione | Descrizione |
 | :--- | :--- |
 | `--staged` | Ispeziona i file Git in staging alla ricerca di deriva tra spec e implementazione. |
+| `--diff` `BASE` | Ispeziona i file modificati su HEAD rispetto al merge-base con BASE (es. `origin/main`). |
+| `--spec` `SPEC_ID` | Valuta il controllo scope-creep rigorosamente rispetto a questo ID spec (es. `000042`). |
+| `--strict-scope` | Eleva i risultati `spec_scope_creep` da warning a errore. |
 | `--run-linked` | Esegue i comandi di test collegati dichiarati nel frontmatter della spec. |
 | `--no-roadmap` | Salta la verifica di deriva della roadmap. |
 | `--json` | Emette il report di verifica in JSON leggibile da macchina. |
@@ -2717,6 +2720,9 @@ spechatch verify
 
 # Esegue il rilevamento della deriva sui file Git in staging ed emette un VerifyReport JSON strutturato.
 spechatch verify --staged --json
+
+# Verifica le modifiche del branch rispetto a origin/main e fallisce su spec_scope_creep.
+spechatch verify --diff origin/main --strict-scope
 ```
 
 **Codici di uscita:** `0` Verifica superata (o mode=advisory ha emesso solo warning). · `1` Una o più segnalazioni di errore in mode=strict.

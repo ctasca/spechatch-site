@@ -588,6 +588,10 @@ security:
       format: ruff-json
       severity: medium
       timeout_seconds: 120
+
+verify:
+  live_spec_drift: false   # controlli opt-in living_spec_drift e spec_scope_creep (predefinito: false)
+  strict_scope: false      # eleva i warning spec_scope_creep a errori (predefinito: false)
 ```
 
 ---
