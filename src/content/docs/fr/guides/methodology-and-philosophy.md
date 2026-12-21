@@ -145,7 +145,59 @@ spechatch create justfile --append   # Multiplateforme (macOS / Linux / Windows)
 
 ---
 
+## 8. Truth-Driven Lifecycle Engineering (TDLE)
+
+Le **Truth-Driven Lifecycle Engineering (TDLE)** étend le Spec-Driven Development avec une gouvernance stricte et déterministe sur l'ensemble du cycle de vie logiciel : il traite les spécifications et décisions versionnées dans Git comme l'unique **Single Source of Truth (SSOT)**, gouverne plusieurs environnements d'agents IA depuis une source canonique unique, bloque la dérive des specs comme les tests « fake-green » et produit des attestations de release infalsifiables.
+
+### Comment SpecHatch couvre chaque pilier TDLE
+
+| Pilier TDLE | Capacité SpecHatch |
+| :--- | :--- |
+| **Single Source of Truth (SSOT) Git-First** | `spechatch.project.yml`, `specs/constitution.md` haché en SHA-256, validation Pydantic stricte du frontmatter, Mémoire de Décisions Architecturales `DEC-*` (avec alternatives rejetées) et `specs/ROADMAP.md` auto-générée. |
+| **Gouvernance Multi-Harness** | Compilateur universel 9 IDE (`spechatch agents sync` / `compile`), points d'entrée canoniques (`forbid_raw` + `require_confirmation`), politiques sandbox IDE et serveur MCP compact de 11 outils (`full`) / 5 outils (`core`). |
+| **Garde-fous Anti-Dérive et Périmètre** | `spechatch clarify`, `spechatch inspect` et `spechatch verify --staged` / `--diff <base>` détectant `[NEEDS CLARIFICATION]`, dérive de modèles/feuille de route, `tests.paths` cassés, fichiers gouvernés par `DEC-*` et `verify.live_spec_drift` / `spec_scope_creep`. |
+| **Linting Statique Polyglotte Anti-« Fake-Green »** | Analyseur statique sans dépendance (`verify.lint_tests: true` ou `spechatch verify --lint-tests`) sur **Python (`ast`), JavaScript/TypeScript, Go, Rust et PHP** détectant les tests vides, assertions triviales (`assert True`, `expect(true).toBe(true)`), skips inconditionnels et tests sans assertion. |
+| **Portes de Vérification et Cycle de Vie** | Points de validation humains (`approved`, `done`), révisions post-merge (`spechatch revise`) et attribution JUnit XML + suivi des régressions via `spechatch test run` dans l'Incubator. |
+| **Release Truth Bundle Attestation** | `spechatch attest` émet et vérifie des manifestes JSON déterministes hachés en SHA-256 (métadonnées Git, hash de constitution, hachages des specs et décisions, compteurs d'AC, vérification et résumés optionnels JUnit/SARIF). |
+
+### Linting Polyglotte Anti-« Fake-Green » (`--lint-tests`)
+
+Activez le linting statique des tests dans `spechatch.project.yml` ou passez `--lint-tests` :
+
+```yaml
+verify:
+  lint_tests: true
+```
+
+```bash
+# Audit complet de tous les tests liés dans le dépôt
+spechatch verify --lint-tests
+
+# Sûr en équipe (pre-commit / PR CI) : limite automatiquement le linting aux tests modifiés
+spechatch verify --staged --lint-tests
+spechatch verify --diff origin/main --lint-tests
+```
+
+Pour les smoke tests intentionnels ou quarantaines temporaires documentées, ajoutez `# spechatch: allow-no-assert` / `# spechatch: allow-fake-green` (Python) ou `// spechatch: allow-no-assert` / `// spechatch: allow-fake-green` (JS/TS, Go, Rust, PHP).
+
+### Release Truth Bundle Attestation (`spechatch attest`)
+
+Générez un Truth Bundle JSON (`schema_version: 1`) en CI lors de la release et vérifiez-le contre toute altération ou dérive :
+
+```bash
+spechatch attest -o release-truth.json \
+  --junit reports/junit.xml \
+  --sarif reports/security.sarif \
+  --lint-tests
+
+spechatch attest --verify release-truth.json
+```
+
+**Bonne pratique d'équipe :** traitez `release-truth.json` comme un artefact CI / tag de release (joint aux GitHub Releases) plutôt que de le commiter sur des branches de fonctionnalités parallèles.
+
+---
+
 ## Prêt à démarrer ?
 
 - **[Premiers pas (SDD en local)](/fr/guides/getting-started/)** — Initialisez votre premier dépôt en 5 minutes.
-- **[Agents IA & MCP natif](/fr/guides/ai-agents-and-mcp/)** — Synchronisez le catalogue de 29 packs et connectez le serveur MCP à 15 outils.
+- **[Agents IA & MCP natif](/fr/guides/ai-agents-and-mcp/)** — Synchronisez le catalogue de 36 packs et connectez le serveur MCP à 11 outils.

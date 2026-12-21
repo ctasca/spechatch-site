@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "spechatch_version": "0.103.1",
+  "spechatch_version": "0.103.2",
   "locale": "es",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-21T10:45:19.811Z",
+  "generated_at": "2026-12-21T10:56:11.243Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
@@ -11,7 +11,7 @@
     "fr": "https://spechatch.dev/fr/guides/index.json"
   },
   "guide_count": 12,
-  "section_count": 277,
+  "section_count": 281,
   "guides": [
     {
       "slug": "methodology-and-philosophy",
@@ -90,11 +90,39 @@
           "content": "Sin gobernanza explícita de comandos, los agentes de IA suelen improvisar comandos de shell: invocan `pytest` directamente fuera del entorno virtual, omiten comprobaciones de tipos o linters, ejecutan flags inconsistentes entre sesiones o lanzan comandos pesados o destructivos sin preguntar.\nCuando ejecutas `spechatch init --scan` y `spechatch agents sync`:\n1. `spechatch` detecta automáticamente tus objetivos de `Makefile` o `justfile` multiplataforma.\n2. Genera la regla gestionada `spechatch-command-entrypoints` en Antigravity, Cursor, Claude Code, Codex y Copilot, indicando a los agentes que usen exclusivamente tus puntos de entrada canónicos y nunca invoquen comandos prohibidos directamente.\n3. Los objetivos marcados con `require_confirmation: true` obligan a los agentes a pedir permiso a un humano antes de ejecutarlos.\n¿Necesitas envoltorios cortos `sh-*` en tu proyecto? Genéralos con un solo comando:\nspechatch create makefile --append   # macOS / Linux\nspechatch create justfile --append   # Multiplataforma (macOS / Linux / Windows)\n---"
         },
         {
+          "heading": "8. Truth-Driven Lifecycle Engineering (TDLE)",
+          "level": 2,
+          "anchor": "#8-truth-driven-lifecycle-engineering-tdle",
+          "url": "https://spechatch.dev/es/guides/methodology-and-philosophy/#8-truth-driven-lifecycle-engineering-tdle",
+          "content": "Truth-Driven Lifecycle Engineering (TDLE) amplía Spec-Driven Development con gobernanza estricta y determinista en todo el ciclo de vida del software: trata las especificaciones y decisiones versionadas en Git como la Single Source of Truth (SSOT) autoritativa, gobierna múltiples entornos de agentes AI desde una única fuente canónica, bloquea tanto la deriva de especificaciones como las pruebas \"fake-green\", y genera atestaciones de lanzamiento verificables."
+        },
+        {
+          "heading": "Cómo SpecHatch cubre cada pilar de TDLE",
+          "level": 3,
+          "anchor": "#cómo-spechatch-cubre-cada-pilar-de-tdle",
+          "url": "https://spechatch.dev/es/guides/methodology-and-philosophy/#cómo-spechatch-cubre-cada-pilar-de-tdle",
+          "content": "| Pilar TDLE | Capacidad de SpecHatch |\n| Single Source of Truth (SSOT) Git-First | `spechatch.project.yml`, `specs/constitution.md` con hash SHA-256, validación Pydantic estricta del frontmatter, Memoria de Decisiones Arquitectónicas `DEC-*` (con alternativas rechazadas) y `specs/ROADMAP.md` autogenerado. |\n| Gobernanza Multi-Harness | Compilador universal para 9 IDEs (`spechatch agents sync` / `compile`), puntos de entrada canónicos (`forbid_raw` + `require_confirmation`), políticas sandbox de IDE y servidor MCP compacto de 11 herramientas (`full`) / 5 herramientas (`core`). |\n| Guardias Anti-Deriva y Alcance | `spechatch clarify`, `spechatch inspect` y `spechatch verify --staged` / `--diff  ` para detectar `[NEEDS CLARIFICATION]`, deriva de plantillas/roadmap, `tests.paths` rotos, archivos gobernados por `DEC-*` y `verify.live_spec_drift` / `spec_scope_creep`. |\n| Linting Estático Políglota Anti-\"Fake-Green\" | Analizador estático sin dependencias (`verify.lint_tests: true` o `spechatch verify --lint-tests`) en Python (`ast`), JavaScript/TypeScript, Go, Rust y PHP que detecta pruebas vacías, aserciones triviales (`assert True`, `expect(true).toBe(true)`), skips incondicionales y pruebas sin aserciones. |\n| Puertas de Verificación y Ciclo de Vida | Puntos de aprobación humana (`approved`, `done`), revisiones post-merge (`spechatch revise`) y atribución JUnit XML + seguimiento de regresiones con `spechatch test run` en el Incubator. |\n| Release Truth Bundle Attestation | `spechatch attest` emite y verifica manifiestos JSON deterministas con hash SHA-256 (metadatos Git, hash de constitution, hashes de specs y decisiones, conteo de ACs, verificación y resúmenes opcionales JUnit/SARIF). |"
+        },
+        {
+          "heading": "Linting Políglota Anti-\"Fake-Green\" (--lint-tests)",
+          "level": 3,
+          "anchor": "#linting-políglota-anti-fake-green-lint-tests",
+          "url": "https://spechatch.dev/es/guides/methodology-and-philosophy/#linting-políglota-anti-fake-green-lint-tests",
+          "content": "Habilita el linting estático de pruebas en `spechatch.project.yml` o pasa `--lint-tests`:\nverify:\nlint_tests: true\n# Auditoría completa de todas las pruebas vinculadas en el repositorio\nspechatch verify --lint-tests\n# Seguro para equipos en pre-commit / PR CI: limita automáticamente el linting a las pruebas modificadas\nspechatch verify --staged --lint-tests\nspechatch verify --diff origin/main --lint-tests\nPara pruebas de humo intencionales o cuarentenas temporales documentadas, añade `# spechatch: allow-no-assert` / `# spechatch: allow-fake-green` (Python) o `// spechatch: allow-no-assert` / `// spechatch: allow-fake-green` (JS/TS, Go, Rust, PHP)."
+        },
+        {
+          "heading": "Release Truth Bundle Attestation (spechatch attest)",
+          "level": 3,
+          "anchor": "#release-truth-bundle-attestation-spechatch-attest",
+          "url": "https://spechatch.dev/es/guides/methodology-and-philosophy/#release-truth-bundle-attestation-spechatch-attest",
+          "content": "Genera un Truth Bundle JSON (`schema_version: 1`) en CI al publicar una versión y verifícalo contra manipulación o deriva:\nspechatch attest -o release-truth.json \\\n--junit reports/junit.xml \\\n--sarif reports/security.sarif \\\n--lint-tests\nspechatch attest --verify release-truth.json\nBuena práctica para equipos: trata `release-truth.json` como un artefacto de CI / etiqueta de release (adjunto a GitHub Releases) en lugar de commitearlo en ramas paralelas de funcionalidad.\n---"
+        },
+        {
           "heading": "¿Listo para empezar?",
           "level": 2,
           "anchor": "#listo-para-empezar",
           "url": "https://spechatch.dev/es/guides/methodology-and-philosophy/#listo-para-empezar",
-          "content": "- Primeros pasos (SDD local) — Inicializa tu primer repositorio en 5 minutos.\n- Agentes de IA y MCP nativo — Sincroniza el catálogo de 29 paquetes y conecta el servidor MCP de 15 herramientas."
+          "content": "- Primeros pasos (SDD local) — Inicializa tu primer repositorio en 5 minutos.\n- Agentes de IA y MCP nativo — Sincroniza el catálogo de 36 paquetes y conecta el servidor MCP de 11 herramientas."
         }
       ]
     },

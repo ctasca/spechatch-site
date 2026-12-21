@@ -145,7 +145,59 @@ spechatch create justfile --append   # Multipiattaforma (macOS / Linux / Windows
 
 ---
 
+## 8. Truth-Driven Lifecycle Engineering (TDLE)
+
+Il **Truth-Driven Lifecycle Engineering (TDLE)** estende lo Spec-Driven Development con una governance rigorosa e deterministica sull'intero ciclo di vita del software: tratta le specifiche e le decisioni versionate in Git come unica **Single Source of Truth (SSOT)**, governa più harness AI da una sola fonte canonica, blocca sia la deriva delle specifiche sia i test "fake-green" ed emette attestazioni di rilascio a prova di manomissione.
+
+### Come SpecHatch copre ogni pilastro TDLE
+
+| Pilastro TDLE | Capacità di SpecHatch |
+| :--- | :--- |
+| **Single Source of Truth (SSOT) Git-First** | `spechatch.project.yml`, `specs/constitution.md` con hash SHA-256, validazione rigorosa Pydantic del frontmatter, Architectural Decision Memory `DEC-*` (incluse le alternative rifiutate) e `specs/ROADMAP.md` auto-generata. |
+| **Governance Multi-Harness** | Compilatore universale 9-IDE (`spechatch agents sync` / `compile`), entrypoint canonici (`forbid_raw` + `require_confirmation`), policy sandbox IDE e server MCP compatto da 11 tool (`full`) / 5 tool (`core`). |
+| **Controlli Anti-Deriva e Scope** | `spechatch clarify`, `spechatch inspect` e `spechatch verify --staged` / `--diff <base>` per bloccare `[NEEDS CLARIFICATION]`, deriva di template/roadmap, `tests.paths` mancanti, file governati da `DEC-*` e `verify.live_spec_drift` / `spec_scope_creep`. |
+| **Linting Statico Poliglotta Anti-"Fake-Green"** | Analizzatore statico zero-dipendenze (`verify.lint_tests: true` o `spechatch verify --lint-tests`) su **Python (`ast`), JavaScript/TypeScript, Go, Rust e PHP** per individuare test vuoti, asserzioni banali (`assert True`, `expect(true).toBe(true)`), skip incondizionati e test senza asserzioni. |
+| **Gate di Verifica e Ciclo di Vita** | Checkpoint di approvazione umana (`approved`, `done`), revisioni post-merge (`spechatch revise`) e attribuzione JUnit XML + tracking regressioni con `spechatch test run` nell'Incubator. |
+| **Release Truth Bundle Attestation** | `spechatch attest` emette e verifica manifest JSON deterministici con hash SHA-256 (metadati Git, hash della constitution, hash delle spec e decisioni, conteggi AC, risultati di verifica e riepiloghi opzionali JUnit/SARIF). |
+
+### Linting Poliglotta Anti-"Fake-Green" (`--lint-tests`)
+
+Abilita il linting statico dei test in `spechatch.project.yml` oppure passa `--lint-tests`:
+
+```yaml
+verify:
+  lint_tests: true
+```
+
+```bash
+# Audit completo di tutti i test collegati nel repository
+spechatch verify --lint-tests
+
+# Sicuro per team in pre-commit / PR CI: limita automaticamente il controllo ai soli test modificati
+spechatch verify --staged --lint-tests
+spechatch verify --diff origin/main --lint-tests
+```
+
+Per smoke test intenzionali o quarantene temporanee documentate, usa il commento inline `# spechatch: allow-no-assert` / `# spechatch: allow-fake-green` (Python) oppure `// spechatch: allow-no-assert` / `// spechatch: allow-fake-green` (JS/TS, Go, Rust, PHP).
+
+### Release Truth Bundle Attestation (`spechatch attest`)
+
+Genera un Truth Bundle JSON (`schema_version: 1`) in CI al momento del rilascio e verificalo contro manomissioni o deriva:
+
+```bash
+spechatch attest -o release-truth.json \
+  --junit reports/junit.xml \
+  --sarif reports/security.sarif \
+  --lint-tests
+
+spechatch attest --verify release-truth.json
+```
+
+**Best Practice di team:** tratta `release-truth.json` come artefatto CI / release-tag (allegato alle GitHub Release) anziché committarlo su branch paralleli di feature.
+
+---
+
 ## Pronto per iniziare?
 
 - **[Guida introduttiva (SDD locale)](/it/guides/getting-started/)** — Inizializza il tuo primo repository in 5 minuti.
-- **[Agenti AI e MCP nativo](/it/guides/ai-agents-and-mcp/)** — Sincronizza il catalogo da 29 pack e collega il server MCP a 15 tool.
+- **[Agenti AI e MCP nativo](/it/guides/ai-agents-and-mcp/)** — Sincronizza il catalogo da 36 pack e collega il server MCP a 11 tool.
