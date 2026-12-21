@@ -98,6 +98,15 @@ if (document.readyState === 'loading') {
               slug: 'guides/methodology-and-philosophy',
             },
             {
+              label: 'Truth-Driven Lifecycle Engineering (TDLE)',
+              translations: {
+                it: 'Truth-Driven Lifecycle Engineering (TDLE)',
+                es: 'Ingeniería de Ciclo de Vida Guiada por la Verdad (TDLE)',
+                fr: 'Ingénierie de Cycle de Vie Guidée par la Vérité (TDLE)',
+              },
+              slug: 'guides/truth-driven-lifecycle-engineering',
+            },
+            {
               label: 'Getting Started (Local SDD)',
               translations: {
                 it: 'Guida introduttiva (SDD locale)',
@@ -151,6 +160,15 @@ if (document.readyState === 'loading') {
                 fr: "Décisions d'Architecture",
               },
               slug: 'guides/architectural-decisions',
+            },
+            {
+              label: 'External Spec Linking',
+              translations: {
+                it: 'Collegamento Esterno delle Specifiche',
+                es: 'Enlace Externo de Especificaciones',
+                fr: 'Liaison Externe des Spécifications',
+              },
+              slug: 'guides/external-spec-linking',
             },
             {
               label: 'Universal Agent Compiler',

@@ -56,6 +56,18 @@ const GUIDES = [
       'Why Spec-Driven Development (specdriven.ai + TDD + BDD) keeps humans and AI coding agents synchronized.',
   },
   {
+    file: 'truth-driven-lifecycle-engineering.md',
+    title: 'Truth-Driven Lifecycle Engineering (TDLE)',
+    description:
+      'Polyglot anti-fake-green static test linting (Python, JS/TS, Go, Rust, PHP), team-safe --staged/--diff scoping, and tamper-evident SHA-256 Release Truth Bundles (spechatch attest).',
+  },
+  {
+    file: 'external-spec-linking.md',
+    title: 'External Spec Linking',
+    description:
+      'Connect specs to 13 trackers (Jira, GitHub Issues/PRs/Projects, Linear, GitLab, Azure DevOps, etc.) with offline frontmatter, Incubator REST reverse lookup, and spec.linked webhooks.',
+  },
+  {
     file: 'getting-started.md',
     title: 'Getting Started (Local SDD)',
     description:

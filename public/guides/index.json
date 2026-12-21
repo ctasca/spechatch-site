@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "spechatch_version": "0.103.2",
+  "spechatch_version": "0.107.0",
   "locale": "en",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-21T10:55:16.199Z",
+  "generated_at": "2026-12-21T13:09:06.493Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
     "es": "https://spechatch.dev/es/guides/index.json",
     "fr": "https://spechatch.dev/fr/guides/index.json"
   },
-  "guide_count": 12,
-  "section_count": 287,
+  "guide_count": 14,
+  "section_count": 322,
   "guides": [
     {
       "slug": "methodology-and-philosophy",
@@ -122,7 +122,113 @@
           "level": 2,
           "anchor": "#ready-to-start",
           "url": "https://spechatch.dev/guides/methodology-and-philosophy/#ready-to-start",
-          "content": "- Getting Started (Local SDD) — Initialize your first repository in 5 minutes.\n- AI Agents & Native MCP — Sync the 36-pack catalog and connect the 11-tool MCP server."
+          "content": "- Getting Started (Local SDD) — Initialize your first repository in 5 minutes.\n- Truth-Driven Lifecycle Engineering (TDLE) — Full reference for polyglot anti-fake-green test linting (`verify.lint_tests`) and SHA-256 Release Truth Bundles (`spechatch attest`).\n- External Spec Linking — Connect specs to Jira, GitHub Issues/PRs/Projects, Linear, and 10+ trackers with Incubator sync and webhooks.\n- AI Agents & Native MCP — Sync the 36-pack catalog and connect the 11-tool MCP server."
+        }
+      ]
+    },
+    {
+      "slug": "truth-driven-lifecycle-engineering",
+      "title": "Truth-Driven Lifecycle Engineering (TDLE)",
+      "url": "https://spechatch.dev/guides/truth-driven-lifecycle-engineering/",
+      "summary": "Polyglot anti-fake-green static test linting (Python, JS/TS, Go, Rust, PHP), team-safe --staged/--diff scoping, and tamper-evident SHA-256 Release Truth Bundles (spechatch attest).",
+      "sections": [
+        {
+          "heading": "Truth-Driven Lifecycle Engineering (TDLE)",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/guides/truth-driven-lifecycle-engineering/",
+          "content": "Truth-Driven Lifecycle Engineering (TDLE) (`000114`, `HF-0020`) is SpecHatch's end-to-end engineering framework for keeping human teams and AI coding agents anchored to a verifiable, tamper-evident Single Source of Truth (SSOT) from initial specification through production release.\nWhere naive AI coding workflows produce \"fake-green\" tests (`assert True`, empty bodies, skipped assertions) and silent drift between docs, code, and shipped artifacts, SpecHatch enforces TDLE deterministically with zero LLM calls:\n---"
+        },
+        {
+          "heading": "1. The TDLE Pillar Alignment Matrix",
+          "level": 2,
+          "anchor": "#1-the-tdle-pillar-alignment-matrix",
+          "url": "https://spechatch.dev/guides/truth-driven-lifecycle-engineering/#1-the-tdle-pillar-alignment-matrix",
+          "content": "| TDLE Pillar | How SpecHatch Implements It |\n| 1. Git-First Single Source of Truth (SSOT) | `spechatch.project.yml`, SHA-256-hashed `specs/constitution.md`, strict Pydantic frontmatter, `DEC-*` Architectural Decision Memory (including rejected alternatives), and auto-generated `specs/ROADMAP.md`. |\n| 2. Multi-Harness Agent Governance | 9-IDE Universal Agent Compiler (`spechatch agents sync` / `compile`), canonical command entrypoints (`forbid_raw`, `require_confirmation`), IDE sandbox policies (`spechatch sandbox compile`), and the native 11-tool MCP server (`spechatch mcp`). |\n| 3. Drift & Scope Guards | `spechatch clarify`, `spechatch inspect`, and `spechatch verify --staged` / `--diff  ` (opt-in `verify.live_spec_drift`, `verify.strict_scope`, `DEC-*` governed-file checks, dead `tests.paths`, and roadmap drift). |\n| 4. Polyglot Anti-\"Fake-Green\" Test Linting | Opt-in `verify.lint_tests: true` / `spechatch verify --lint-tests` statically flags empty tests, trivial constant assertions, unconditional skips, zero-assertion tests, and syntax errors across Python, JS/TS, Go, Rust, and PHP. |\n| 5. Human-Gated Lifecycle Checkpoints | Human-only approvals (`approved`, `done`), post-merge living revisions (`spechatch revise`), and `spechatch test run` JUnit XML attribution + regression tracking in the Incubator. |\n| 6. Tamper-Evident Release Truth Bundle | `spechatch attest -o truth-bundle.json [--junit ...] [--sarif ...] [--lint-tests]` emits a deterministic SHA-256 JSON manifest (`schema_version: 1`); `spechatch attest --verify` detects both JSON tampering and repository drift. |\n---"
+        },
+        {
+          "heading": "2. Polyglot Anti-\"Fake-Green\" Static Test Linter (verify.lint_tests)",
+          "level": 2,
+          "anchor": "#2-polyglot-anti-fake-green-static-test-linter-verifylinttests",
+          "url": "https://spechatch.dev/guides/truth-driven-lifecycle-engineering/#2-polyglot-anti-fake-green-static-test-linter-verifylinttests",
+          "content": "AI coding agents occasionally satisfy a test-count requirement by generating hollow tests that always pass (\"fake-green\"). SpecHatch's zero-dependency static test linter (`src/spechatch/test_lint.py`) inspects linked test files (`tests.paths` across your specs) before they ever reach `main`."
+        },
+        {
+          "heading": "2.1 Supported Languages (5 Ecosystems)",
+          "level": 3,
+          "anchor": "#21-supported-languages-5-ecosystems",
+          "url": "https://spechatch.dev/guides/truth-driven-lifecycle-engineering/#21-supported-languages-5-ecosystems",
+          "content": "| Language | Matched Files | Analysis Engine |\n| Python | `*.py` | Standard-library `ast` analyzer (pytest, unittest, helper `assert*`/`verify*`/`check*`/`expect*` calls) |\n| JavaScript / TypeScript | `*.js`, `*.jsx`, `*.ts`, `*.tsx`, `*.mjs`, `*.cjs` | Static pattern analyzer (`test(...)`, `it(...)`, `expect(...)`, `assert.*`, `test.skip`, `it.skip`) |\n| Go | `*_test.go` | Static analyzer (`func Test*(t *testing.T)`, `t.Error*`, `t.Fatal*`, `t.Skip*`, testify `assert.*`/`require.*`) |\n| Rust | `*.rs` | Static analyzer (`#[test]`, `#[ignore]`, `assert!`, `assert_eq!`, `assert_ne!`, `#[should_panic]`) |\n| PHP | `*.php` | Static analyzer (PHPUnit `test*` / `@test` / `#[Test]`, `$this->assert*`, `markTestSkipped`, Pest `test()`/`it()`/`expect()`) |"
+        },
+        {
+          "heading": "2.2 All 5 Anti-Fake-Green Lint Codes",
+          "level": 3,
+          "anchor": "#22-all-5-anti-fake-green-lint-codes",
+          "url": "https://spechatch.dev/guides/truth-driven-lifecycle-engineering/#22-all-5-anti-fake-green-lint-codes",
+          "content": "| Code | What It Catches | Example |\n| `fake_green_empty_test` | Test function/block contains only `pass`, `...`, comments, or a docstring | `def test_auth(): pass` |\n| `fake_green_trivial_assert` | Constant tautological assertions that can never fail | `assert True`, `assert not False`, `expect(true).toBe(true)` |\n| `fake_green_unconditional_skip` | Unconditional skip decorators or unguarded skip calls | `@pytest.mark.skip`, `pytest.skip(...)`, `it.skip(...)`, `t.Skip(...)`, `#[ignore]`, `$this->markTestSkipped(...)` |\n| `fake_green_no_assertions` | Test body executes code without any assertion, `pytest.raises`, or helper check | `def test_parse(): parse(\"x\")` |\n| `fake_green_syntax_error` | Linked Python test file fails AST parsing | Malformed `.py` syntax in `tests.paths` |"
+        },
+        {
+          "heading": "2.3 Enabling & Running the Linter",
+          "level": 3,
+          "anchor": "#23-enabling-running-the-linter",
+          "url": "https://spechatch.dev/guides/truth-driven-lifecycle-engineering/#23-enabling-running-the-linter",
+          "content": "`verify.lint_tests` defaults to `false` (opt-in) so existing repositories are never broken on upgrade. Enable it permanently or invoke it per-run:\n# spechatch.project.yml\nverify:\nlive_spec_drift: false\nstrict_scope: false\nlint_tests: true\nOr via CLI:\n# Persist in spechatch.project.yml\nspechatch config set verify.lint_tests true\n# One-off run across all linked test files\nspechatch verify --lint-tests\n# Pre-commit / PR diff-scoped run (team-safe)\nspechatch verify --staged --lint-tests\nspechatch verify --diff origin/main --lint-tests"
+        },
+        {
+          "heading": "2.4 Team-Safe Diff Scoping (--staged & --diff) (HF-0020)",
+          "level": 3,
+          "anchor": "#24-team-safe-diff-scoping-staged-diff-hf-0020",
+          "url": "https://spechatch.dev/guides/truth-driven-lifecycle-engineering/#24-team-safe-diff-scoping-staged-diff-hf-0020",
+          "content": "In multi-developer teams with legacy test suites, enabling `verify.lint_tests: true` should never block a developer's PR because of an unrelated old test file touched months ago.\n- When you run `spechatch verify --staged` or `spechatch verify --diff  `, SpecHatch automatically restricts `lint_linked_tests()` to only the test files modified in your staged set or diff (`only_files` scoping).\n- Running a full `spechatch verify` (without `--staged` / `--diff`) audits all linked test files across the repository (ideal for scheduled hygiene or release gates)."
+        },
+        {
+          "heading": "2.5 Explicit Inline Escape Hatch (spechatch: allow-fake-green)",
+          "level": 3,
+          "anchor": "#25-explicit-inline-escape-hatch-spechatch-allow-fake-green",
+          "url": "https://spechatch.dev/guides/truth-driven-lifecycle-engineering/#25-explicit-inline-escape-hatch-spechatch-allow-fake-green",
+          "content": "Sometimes a smoke test genuinely only verifies that a function executes without raising, or a platform-specific test must be skipped intentionally. Suppress a specific test with an inline comment on the line immediately before or inside the test body:\n# spechatch: allow-fake-green: smoke test verifies CLI help exits without crashing\ndef test_cli_smoke():\nbuild_parser()\n// spechatch: allow-no-assert: verifies module imports cleanly\ntest('loads module without throwing', () => {\ninitClient();\n});\nBoth `spechatch: allow-fake-green` and `spechatch: allow-no-assert` (case-insensitive) are recognized across Python (`#`), JS/TS/Go/Rust/PHP (`//` or `/* ... */`). Every finding message emitted by `spechatch verify` reminds contributors of the exact opt-out comment syntax.\n---"
+        },
+        {
+          "heading": "3. Deterministic Release Truth Bundle (spechatch attest)",
+          "level": 2,
+          "anchor": "#3-deterministic-release-truth-bundle-spechatch-attest",
+          "url": "https://spechatch.dev/guides/truth-driven-lifecycle-engineering/#3-deterministic-release-truth-bundle-spechatch-attest",
+          "content": "`spechatch attest` captures a cryptographically hashed snapshot of your repository's entire SDD & verification state as a deterministic JSON manifest (`schema_version: 1`) signed with a top-level `bundle_sha256` digest."
+        },
+        {
+          "heading": "3.1 Generating a Truth Bundle",
+          "level": 3,
+          "anchor": "#31-generating-a-truth-bundle",
+          "url": "https://spechatch.dev/guides/truth-driven-lifecycle-engineering/#31-generating-a-truth-bundle",
+          "content": "# Print human-readable summary and write truth-bundle.json\nspechatch attest -o truth-bundle.json\n# Emit pure JSON to stdout (ideal for piping or CI logs)\nspechatch attest --json\n# Include anti-fake-green linting, JUnit test results, and SARIF security scans\nspechatch attest \\\n--lint-tests \\\n--junit reports/junit.xml \\\n--sarif reports/semgrep.sarif \\\n-o release/truth-bundle.json"
+        },
+        {
+          "heading": "3.2 TruthBundle Schema (schema_version: 1)",
+          "level": 3,
+          "anchor": "#32-truthbundle-schema-schemaversion-1",
+          "url": "https://spechatch.dev/guides/truth-driven-lifecycle-engineering/#32-truthbundle-schema-schemaversion-1",
+          "content": "Every generated JSON bundle contains:\n| Top-Level Key | Contents |\n| `schema_version` | `1` |\n| `project`, `mode`, `locale`, `version`, `generated_at` | Project metadata, enforcement mode, active locale, SemVer version, and UTC ISO-8601 timestamp |\n| `git` | `{ commit, branch, dirty }` repository state at attestation time |\n| `constitution` | `{ path, exists, sha256 }` digest of `specs/constitution.md` |\n| `roadmap` | `{ path, exists, sha256, has_drift }` digest and drift status of `specs/ROADMAP.md` |\n| `decisions` | `{ total, active, records: [{ id, status, title, scope, content_sha256 }] }` |\n| `specs` | `{ total, by_status, records: [{ id, kind, status, version, title, path, content_sha256, ac_checked, ac_total, tests_required, tests_paths, links }] }` |\n| `verification` | `{ passed, findings_count, lint_tests_enabled, findings }` from `verify_repository()` |\n| `junit` *(optional)* | `{ sources, cases, passed, failures, errors, skipped }` when `--junit` is provided |\n| `sarif` *(optional)* | `{ sources, runs, findings_total, errors, warnings, notes }` when `--sarif` is provided |\n| `bundle_sha256` | Deterministic SHA-256 hex digest of the canonical sorted-key payload (excluding `bundle_sha256` itself) |"
+        },
+        {
+          "heading": "3.3 Verifying a Truth Bundle (spechatch attest --verify)",
+          "level": 3,
+          "anchor": "#33-verifying-a-truth-bundle-spechatch-attest-verify",
+          "url": "https://spechatch.dev/guides/truth-driven-lifecycle-engineering/#33-verifying-a-truth-bundle-spechatch-attest-verify",
+          "content": "# Verify bundle integrity (tamper detection) AND live repository drift\nspechatch attest --verify release/truth-bundle.json\n# Machine-readable verification output for CI\nspechatch attest --verify release/truth-bundle.json --json\n`spechatch attest --verify` checks two independent guarantees:\n1. Tamper Detection: Recomputes `bundle_sha256` over the canonical JSON body and fails with a non-zero exit code if any single field (version, AC count, verification status, JUnit/SARIF summary, or spec hash) was altered after generation.\n2. Repository Drift Detection: Re-hashes `specs/constitution.md`, `specs/ROADMAP.md`, all `DEC-*` decisions, and all `specs/*` on disk and reports any added, removed, or modified files since the bundle was minted.\n---"
+        },
+        {
+          "heading": "4. Composing TDLE in CI/CD Pipelines",
+          "level": 2,
+          "anchor": "#4-composing-tdle-in-cicd-pipelines",
+          "url": "https://spechatch.dev/guides/truth-driven-lifecycle-engineering/#4-composing-tdle-in-cicd-pipelines",
+          "content": "A complete TDLE GitHub Actions release job combines strict verification, anti-fake-green linting, JUnit test attribution, security scanning, and Release Truth Bundle attestation:\n- name: Run unit tests with JUnit report\nrun: uv run --all-extras pytest --junitxml=reports/junit.xml\n- name: Verify specs, roadmap drift & anti-fake-green tests\nrun: uv run spechatch verify --lint-tests\n- name: Generate & verify Release Truth Bundle\nrun: |\nuv run spechatch attest \\\n--lint-tests \\\n--junit reports/junit.xml \\\n-o release/truth-bundle.json\nuv run spechatch attest --verify release/truth-bundle.json\nUpload `release/truth-bundle.json` as a build artifact (or attach it to your GitHub Release) so auditors, compliance teams, and downstream consumers have verifiable proof of every spec, decision, acceptance criterion, and test run behind the release.\n---"
+        },
+        {
+          "heading": "5. Related Guides",
+          "level": 2,
+          "anchor": "#5-related-guides",
+          "url": "https://spechatch.dev/guides/truth-driven-lifecycle-engineering/#5-related-guides",
+          "content": "- Methodology & Philosophy — SDD, BDD (`GIVEN / WHEN / THEN`), and the conceptual foundations of TDLE\n- External Spec Linking — How external Jira/GitHub/Linear refs are embedded in `TruthBundle` (`specs.records[].links`)\n- Project Config Reference — Full `verify:` (`live_spec_drift`, `strict_scope`, `lint_tests`) schema\n- Complete CLI Reference — Every flag and exit code for `spechatch verify` and `spechatch attest`"
         }
       ]
     },
@@ -374,6 +480,133 @@
       ]
     },
     {
+      "slug": "external-spec-linking",
+      "title": "External Spec Linking",
+      "url": "https://spechatch.dev/guides/external-spec-linking/",
+      "summary": "Connect specs to 13 trackers (Jira, GitHub Issues/PRs/Projects, Linear, GitLab, Azure DevOps, etc.) with offline frontmatter, Incubator REST reverse lookup, and spec.linked webhooks.",
+      "sections": [
+        {
+          "heading": "External Spec Linking",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/guides/external-spec-linking/",
+          "content": "External Spec Linking (`E-0008`: specs `000115`, `000116`, `000117`) connects your Git-first SpecHatch specifications (`specs/*`, epics, bugfixes, hotfixes) to external issue trackers, pull requests, GitHub Projects, design files, documentation pages, and incident alerts — 100% offline-first in local YAML frontmatter, with optional real-time Incubator Server synchronization, JSON-body reverse lookups, and HMAC-SHA256 webhook notifications (`spec.linked` & `spec.unlinked`).\n---"
+        },
+        {
+          "heading": "1. Architecture Overview",
+          "level": 2,
+          "anchor": "#1-architecture-overview",
+          "url": "https://spechatch.dev/guides/external-spec-linking/#1-architecture-overview",
+          "content": "External links live directly in each spec's YAML frontmatter (`links:`) as the Git-first Single Source of Truth, and optionally replicate to the Incubator Server's normalized `spec_links` table for fast cross-branch reverse lookups and real-time webhook notifications:\nKey design principles:\n- Zero external API calls during local linking: URL parsing, provider auto-detection, shorthand expansion (`PROJ-123`, `ENG-42`, `#42`), and validation run 100% offline.\n- No leaked credentials: `spechatch link` and `spechatch security audit` reject URLs containing embedded userinfo (`user:pass@host`) or sensitive query parameters (`token`, `access_token`, `api_key`, `apikey`, `key`, `secret`, `password`, `passwd`, `auth`, `authorization`, `bearer`, `jwt`, `private_token`, `session`, `sid`).\n- Zero-query-parameter Incubator security: Reverse lookup on the Incubator uses a JSON POST body (`POST /api/spechatch/v1/projects/{slug}/links/query`) so external refs and URLs never leak into HTTP access logs or proxy query strings.\n---"
+        },
+        {
+          "heading": "2.1 All 13 Named Providers + custom Fallback",
+          "level": 3,
+          "anchor": "#21-all-13-named-providers-custom-fallback",
+          "url": "https://spechatch.dev/guides/external-spec-linking/#21-all-13-named-providers-custom-fallback",
+          "content": "SpecHatch automatically detects the provider, kind, and canonical `ref` when you pass a full `https://` URL, or expands short refs when `trackers. ` is configured in `spechatch.project.yml`:\n| Category | Provider | Default Kind | Supported URL Patterns & Shorthand |\n| Issue & Code Trackers | `jira` | `issue` | `https:// .atlassian.net/browse/PROJ-123` · self-hosted `/browse/PROJ-123` · shorthand `PROJ-123` |\n| | `github` | `issue` | Issues (`/owner/repo/issues/42`), PRs (`/owner/repo/pull/42`, `kind: pr`), GitHub Projects (`/orgs/ /projects/7`, `/users/ /projects/3`, `/owner/repo/projects/2`, `kind: project`) · shorthand `#42` |\n| | `gitlab` | `issue` | Issues (`/-/issues/15`), Merge Requests (`/-/merge_requests/15`, `kind: mr`) · shorthand `#15`, `!15` |\n| | `linear` | `issue` | `https://linear.app/ /issue/ENG-42/...` · shorthand `ENG-42` |\n| | `azure-devops` | `issue` | `https://dev.azure.com/ / /_workitems/edit/123` · shorthand `AB#123` |\n| | `shortcut` | `issue` | `https://app.shortcut.com/ /story/456` · shorthand `sc-456` |\n| | `bitbucket` | `issue` | Issues (`/issues/12`), PRs (`/pull-requests/12`, `kind: pr`) · shorthand `#12` |\n| | `youtrack` | `issue` | `https:// /issue/YT-99` · shorthand `YT-99` |\n| Docs, Design & Ops | `confluence` | `doc` | `https:// .atlassian.net/wiki/.../pages/ ` |\n| | `notion` | `doc` | `https://www.notion.so/...` / `https:// .notion.site/...` |\n| | `figma` | `design` | `https://www.figma.com/file/...` / `/design/...` |\n| | `sentry` | `incident` | `https://sentry.io/organizations/ /issues/ /` / ` .sentry.io/issues/ /` |\n| | `pagerduty` | `incident` | `https:// .pagerduty.com/incidents/ ` |\n| Extensible Fallback | `custom` | `custom` | Any valid `http://` or `https://` URL (internal trackers, RFC portals, runbooks) |"
+        },
+        {
+          "heading": "2.2 Link Kinds (LinkKind)",
+          "level": 3,
+          "anchor": "#22-link-kinds-linkkind",
+          "url": "https://spechatch.dev/guides/external-spec-linking/#22-link-kinds-linkkind",
+          "content": "Every link carries a validated `kind`:\n`issue` · `pr` · `mr` · `project` · `doc` · `design` · `incident` · `custom`"
+        },
+        {
+          "heading": "2.3 Relation Types (LinkRelation)",
+          "level": 3,
+          "anchor": "#23-relation-types-linkrelation",
+          "url": "https://spechatch.dev/guides/external-spec-linking/#23-relation-types-linkrelation",
+          "content": "Every link declares how the spec relates to the external item (default: `tracks`):\n| Relation | Meaning |\n| `tracks` | Default — the spec and external ticket track the same deliverable |\n| `implements` | The spec implements the requirement defined in the external ticket/doc |\n| `fixes` | The spec/bugfix/hotfix resolves the external bug or incident |\n| `blocks` | The spec blocks progress on the external item |\n| `references` | Informational cross-reference (design spec, RFC, Confluence/Notion doc, GitHub Project board) |\n---"
+        },
+        {
+          "heading": "3. Frontmatter Schema (links:)",
+          "level": 2,
+          "anchor": "#3-frontmatter-schema-links",
+          "url": "https://spechatch.dev/guides/external-spec-linking/#3-frontmatter-schema-links",
+          "content": "Links are stored as a validated list under `links:` in the spec's primary Markdown file (e.g., `specs/000115-.../specification.md`, `specs/epics/E-0008-.../EPIC.md`, or `specs/bugfixes/BF-0001-...md`):\n---\nid: '000115'\nkind: spec\ntitle: Local External Spec Linking\nstatus: done\nlinks:\n- provider: jira\nkind: issue\nref: PROJ-123\nurl: https://acme.atlassian.net/browse/PROJ-123\ntitle: External spec linking epic\nrelation: implements\n- provider: github\nkind: project\nref: acme/projects/7\nurl: https://github.com/orgs/acme/projects/7\nrelation: tracks\n---\nDuplicate `(provider, ref)` or duplicate normalized `url` entries on the same spec are rejected cleanly by `spechatch link add` and flagged by `spechatch verify`.\n---"
+        },
+        {
+          "heading": "4. Configuring Tracker Shorthands (spechatch.project.yml)",
+          "level": 2,
+          "anchor": "#4-configuring-tracker-shorthands-spechatchprojectyml",
+          "url": "https://spechatch.dev/guides/external-spec-linking/#4-configuring-tracker-shorthands-spechatchprojectyml",
+          "content": "To pass short tracker keys like `PROJ-123` or `ENG-42` instead of full URLs, add a `trackers:` block to `spechatch.project.yml`:\ntrackers:\njira:\nbase_url: \"https://acme.atlassian.net/browse/{ref}\"\nref_pattern: \"^[A-Z][A-Z0-9_]+-\\\\d+$\"   # optional regex override\nlinear:\nbase_url: \"https://linear.app/acme/issue/{ref}\"\ngithub:\nbase_url: \"https://github.com/acme/webapp/issues/{ref}\"\nValidation rules enforced by `TrackerConfig`:\n- `base_url` must start with `http://` or `https://` and must contain `{ref}`.\n- `ref_pattern` is optional; when omitted, SpecHatch applies its built-in per-provider regex (`PROJ-123` for Jira, `ENG-42` for Linear, `#42` for GitHub, `!15` for GitLab, `AB#123` for Azure DevOps, `sc-456` for Shortcut).\n---"
+        },
+        {
+          "heading": "5.1 Attach Links While Creating a Spec",
+          "level": 3,
+          "anchor": "#51-attach-links-while-creating-a-spec",
+          "url": "https://spechatch.dev/guides/external-spec-linking/#51-attach-links-while-creating-a-spec",
+          "content": "# Attach one or more external URLs or configured tracker shorthands at creation time\nspechatch new spec \"OAuth2 Token Refresh\" \\\n--link PROJ-412 \\\n--link https://github.com/orgs/acme/projects/7"
+        },
+        {
+          "heading": "5.2 Add, Remove & List Links on Existing Specs",
+          "level": 3,
+          "anchor": "#52-add-remove-list-links-on-existing-specs",
+          "url": "https://spechatch.dev/guides/external-spec-linking/#52-add-remove-list-links-on-existing-specs",
+          "content": "# Add by full URL (auto-detects provider, kind, and canonical ref)\nspechatch link add 000042 https://github.com/acme/repo/pull/108 --relation implements\n# Add a GitHub Project board link\nspechatch link add E-0008 https://github.com/orgs/acme/projects/7 \\\n--title \"Q4 Roadmap\" --relation tracks\n# Add by configured shorthand (expands via trackers.jira.base_url)\nspechatch link add 000042 PROJ-412 --relation implements\n# Remove by ref or URL\nspechatch link remove 000042 PROJ-412\nspechatch link remove 000042 https://github.com/acme/repo/pull/108\n# List all external links across the repo\nspechatch link list\n# Filter by spec ID, provider, or reverse-lookup by external ref\nspechatch link list 000042\nspechatch link list --provider github\nspechatch link list --ref PROJ-412 --json"
+        },
+        {
+          "heading": "5.3 Local vs. Remote Incubator Sync Flags",
+          "level": 3,
+          "anchor": "#53-local-vs-remote-incubator-sync-flags",
+          "url": "https://spechatch.dev/guides/external-spec-linking/#53-local-vs-remote-incubator-sync-flags",
+          "content": "When `incubator.auto_sync` is enabled in `spechatch.project.yml`:\n- `spechatch link add` and `spechatch link remove` update local frontmatter and sync the link to the Incubator Server automatically.\n- Pass `--local` to skip remote calls (offline mode).\n- Pass `--remote` on `spechatch link list` (e.g., `spechatch link list --ref PROJ-412 --remote`) to perform a cross-branch reverse lookup directly against the Incubator Server's `spec_links` table.\n---"
+        },
+        {
+          "heading": "6. Cross-Surface SDD Integration",
+          "level": 2,
+          "anchor": "#6-cross-surface-sdd-integration",
+          "url": "https://spechatch.dev/guides/external-spec-linking/#6-cross-surface-sdd-integration",
+          "content": "External links are first-class citizens across every SpecHatch surface:\n| Surface | Behavior |\n| `specs/ROADMAP.md` | Renders clickable Markdown links in the `Links` column whenever specs declare `links:` (regenerated via `spechatch roadmap sync`). |\n| `spechatch search` | Supports `--link  ` and `--provider  ` filters alongside BM25 full-text search (e.g., `spechatch search --link PROJ-412`). |\n| `spechatch understand  ` | Displays linked tickets, PRs, GitHub Projects, and docs in both technical and non-technical briefs. |\n| `spechatch roadmap summarize` | Includes linked external refs in executive, stakeholder, sprint, and release summaries. |\n| `spechatch changelog` | Appends linked external refs alongside shipped spec entries in `CHANGELOG.md`. |\n| `spechatch verify` | Validates link schema, detects duplicate links, and checks URL safety in `strict` mode. |\n| `spechatch security audit` | Flags links with unsafe schemes (`javascript:`, `file://`), embedded credentials (`user:pass@`), or sensitive query keys (`?token=`, `?api_key=`). |\n| `spechatch attest` | Embeds each spec's `links` array inside the SHA-256-hashed Release Truth Bundle (`specs.records[].links`). |\n| Native MCP (`spechatch_context`) | Exposes `links` in spec context payloads so AI agents immediately see the governing Jira/Linear/GitHub items without extra tool calls. |\n---"
+        },
+        {
+          "heading": "7. Incubator Server Integration & REST API (000116)",
+          "level": 2,
+          "anchor": "#7-incubator-server-integration-rest-api-000116",
+          "url": "https://spechatch.dev/guides/external-spec-linking/#7-incubator-server-integration-rest-api-000116",
+          "content": "When using the optional FastAPI Incubator Server (`spechatch[incubator]`), Alembic migration `0012_spec_links` creates the normalized `spec_links` table (using `512`-char URL columns for full PostgreSQL, MySQL `utf8mb4`, and SQLite compatibility)."
+        },
+        {
+          "heading": "7.1 RBAC REST Endpoints (Zero Query Parameters)",
+          "level": 3,
+          "anchor": "#71-rbac-rest-endpoints-zero-query-parameters",
+          "url": "https://spechatch.dev/guides/external-spec-linking/#71-rbac-rest-endpoints-zero-query-parameters",
+          "content": "All 5 endpoints live under `/api/spechatch/v1/projects/{slug}` and enforce standard project RBAC (`viewer` for reads/queries, `contributor`+ for writes):\n| Method & Path | Role | Purpose |\n| `GET /api/spechatch/v1/projects/{slug}/specs/{spec_id}/links` | `viewer` | List all external links attached to a single spec |\n| `POST /api/spechatch/v1/projects/{slug}/specs/{spec_id}/links` | `contributor` | Create or idempotently upsert an external link on a spec |\n| `DELETE /api/spechatch/v1/projects/{slug}/specs/{spec_id}/links/{link_id}` | `contributor` | Remove an external link by ID |\n| `GET /api/spechatch/v1/projects/{slug}/links` | `viewer` | List all external links across the project |\n| `POST /api/spechatch/v1/projects/{slug}/links/query` | `viewer` | JSON-body reverse lookup by `ref`, `provider`, `kind`, `spec_id`, or `url` |\nExample reverse lookup request:\ncurl -X POST http://127.0.0.1:8787/api/spechatch/v1/projects/my-app/links/query \\\n-H \"Authorization: Bearer $SPECHATCH_API_KEY\" \\\n-H \"Content-Type: application/json\" \\\n-d '{\"ref\": \"PROJ-412\", \"provider\": \"jira\"}'"
+        },
+        {
+          "heading": "7.2 Atomic Roadmap Reconciliation & GET /context",
+          "level": 3,
+          "anchor": "#72-atomic-roadmap-reconciliation-get-context",
+          "url": "https://spechatch.dev/guides/external-spec-linking/#72-atomic-roadmap-reconciliation-get-context",
+          "content": "- `POST /roadmap` & `POST /roadmap/bulk`: Whenever a spec is synced with a `links` list, the Incubator atomically reconciles the `spec_links` table (inserting newly added links, updating changed metadata, and removing deleted links in the same transaction).\n- `GET /api/spechatch/v1/projects/{slug}/context`: When `focus_spec` is requested, the response includes `focus_spec.links` so remote agents and CI pipelines receive external tracker context in one call.\n---"
+        },
+        {
+          "heading": "8. Webhook Notifications (spec.linked & spec.unlinked) (000117)",
+          "level": 2,
+          "anchor": "#8-webhook-notifications-speclinked-specunlinked-000117",
+          "url": "https://spechatch.dev/guides/external-spec-linking/#8-webhook-notifications-speclinked-specunlinked-000117",
+          "content": "The Incubator Server dispatches signed HMAC-SHA256 webhook notifications whenever external links are added or removed — both via direct `POST`/`DELETE` calls to `/specs/{spec_id}/links` and via atomic reconciliation during `POST /roadmap` or `POST /roadmap/bulk`:\n- `spec.linked` — fired when a new external link is attached to a spec. Idempotent no-op re-POSTs of an unchanged link do not emit duplicate notifications.\n- `spec.unlinked` — fired when an external link is removed from a spec (via `DELETE` or roadmap reconciliation)."
+        },
+        {
+          "heading": "8.1 Template Placeholders & Payload Formats",
+          "level": 3,
+          "anchor": "#81-template-placeholders-payload-formats",
+          "url": "https://spechatch.dev/guides/external-spec-linking/#81-template-placeholders-payload-formats",
+          "content": "All 4 Incubator webhook payload formats (Generic JSON, Slack Block Kit, Microsoft Teams Adaptive Card, and Custom Template) support the link event fields:\n| Placeholder | Example Value |\n| `{{provider}}` | `jira`, `github`, `linear` |\n| `{{ref}}` | `PROJ-412`, `acme/projects/7` |\n| `{{url}}` | `https://acme.atlassian.net/browse/PROJ-412` |\n| `{{relation}}` | `implements`, `tracks`, `fixes` |\nExample webhook subscription for link events:\nspechatch webhooks add https://hooks.slack.com/services/... \\\n--events spec.linked,spec.unlinked \\\n--format slack \\\n--secret \"$WEBHOOK_SECRET\"\nSee Webhooks & Notifications for full HMAC signature verification, retry backoff, and custom template syntax.\n---"
+        },
+        {
+          "heading": "9. Bundled AI Agent Skill (spechatch-link-spec)",
+          "level": 2,
+          "anchor": "#9-bundled-ai-agent-skill-spechatch-link-spec",
+          "url": "https://spechatch.dev/guides/external-spec-linking/#9-bundled-ai-agent-skill-spechatch-link-spec",
+          "content": "SpecHatch ships the bundled core skill `spechatch-link-spec` (localized in `en`, `it`, `es`, `fr`, `de`) via `spechatch agents sync`. It teaches your AI coding agent (Antigravity, Cursor, Claude Code, Codex, Copilot, Windsurf) to:\n- Attach external tracker links when scaffolding or revising specs (`spechatch link add`, `spechatch new --link`).\n- Resolve reverse lookups (`spechatch link list --ref  ` or `--remote`) when you mention a Jira key, Linear issue, GitHub PR, or GitHub Project URL in chat.\n- Keep `specs/ROADMAP.md` and Incubator links synchronized without hand-editing generated tables."
+        }
+      ]
+    },
+    {
       "slug": "ai-agents-and-mcp",
       "title": "AI Agents & Native MCP",
       "url": "https://spechatch.dev/guides/ai-agents-and-mcp/",
@@ -504,6 +737,84 @@
           "anchor": "#next-steps",
           "url": "https://spechatch.dev/guides/ai-agents-and-mcp/#next-steps",
           "content": "- Incubator Server Setup — Deploy the shared multi-project Incubator server with RBAC and atomic IDs.\n- Webhooks & Notifications — Route real-time agent & spec lifecycle events to Slack, Discord, or Teams."
+        }
+      ]
+    },
+    {
+      "slug": "agent-security-and-prompt-injection",
+      "title": "AI Agent Security & Prompt-Injection Defense",
+      "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/",
+      "summary": "Defense-in-depth architecture for AI coding agents: pre-install & static prompt-injection scanning, cross-IDE Sandbox Policy Compiler, SARIF 2.1.0, human-only approvals, and known limitations.",
+      "sections": [
+        {
+          "heading": "AI Agent Security & Prompt-Injection Defense",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/",
+          "content": "---"
+        },
+        {
+          "heading": "1. Project Overview",
+          "level": 2,
+          "anchor": "#1-project-overview",
+          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/#1-project-overview",
+          "content": "SpecHatch (`spechatch`) is an open-source, Git-first Spec-Driven Development (SDD) CLI and native 11-tool Model Context Protocol (MCP) server for teams building software with AI coding agents (Cursor, Claude Code, Codex, GitHub Copilot, Antigravity, Windsurf, Cline, Roo, and Continue).\nThe problem it addresses: Modern AI coding agents automatically ingest repository instructions (`.cursor/rules/`, `.claude/`, `.agents/`, `CLAUDE.md`, `AGENTS.md`, `specs/`), install community skill/rule packs, execute terminal commands, and modify code across repositories. This creates two closely related failure modes:\n1. Indirect Prompt Injection & Supply-Chain Poisoning (OWASP LLM01): Malicious or hidden instructions embedded in third-party skill packs, PR diffs, Markdown specs, or rule files (including invisible Unicode bidirectional/zero-width characters or `curl | sh` payloads) can hijack an agent into exfiltrating secrets or running unauthorized commands.\n2. Unconstrained Tool Execution & Silent Drift: Without least-privilege IDE sandboxes, canonical command entrypoints, and human-only approval gates, a compromised or drifting agent can bypass verification, alter repository controls, or self-approve its own changes.\n---"
+        },
+        {
+          "heading": "2. Challenge Approach & Where Safeguards Act",
+          "level": 2,
+          "anchor": "#2-challenge-approach-where-safeguards-act",
+          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/#2-challenge-approach-where-safeguards-act",
+          "content": "Rather than relying solely on probabilistic runtime LLM classifiers, SpecHatch enforces deterministic, zero-LLM defense-in-depth across four distinct layers of the AI coding lifecycle:"
+        },
+        {
+          "heading": "Layer 1 — Separating Instructions from Untrusted Content (Pre-Install & Static Audit)",
+          "level": 3,
+          "anchor": "#layer-1-separating-instructions-from-untrusted-content-pre-install-static-audit",
+          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/#layer-1-separating-instructions-from-untrusted-content-pre-install-static-audit",
+          "content": "- Where it acts: Before third-party agent packs are installed (`spechatch agents market`) and continuously on local/CI files (`spechatch security audit --category ai-rules`).\n- What it catches:\n- Hidden Unicode characters (bidi overrides, zero-width joiners/spaces, tag characters) concealed inside `.agents/`, `.cursor/`, `.claude/`, `CLAUDE.md`, `AGENTS.md`, and `specs/`.\n- Unsafe shell execution patterns (`curl ... | sh`, `wget ... | bash`, destructive shell pipes) embedded in agent rules or skills.\n- Leaked credentials (`shk_*`, AWS access keys, private key headers, webhook URLs, non-local DB URIs with passwords) across `spechatch.project.yml`, specs, and workspace files (`--category secrets`), plus unpinned GitHub Actions and `write-all` CI permissions (`--category ci`).\n- Inline false-positive suppression is explicit and auditable (` `)."
+        },
+        {
+          "heading": "Layer 2 — Authorizing Tool Calls & Constraining Blast Radius (IDE Sandbox Policy Compiler)",
+          "level": 3,
+          "anchor": "#layer-2-authorizing-tool-calls-constraining-blast-radius-ide-sandbox-policy-compiler",
+          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/#layer-2-authorizing-tool-calls-constraining-blast-radius-ide-sandbox-policy-compiler",
+          "content": "- Where it acts: At the IDE runtime boundary via declarative policies declared in `spechatch.project.yml` (`sandbox:`) and compiled with `spechatch sandbox compile` into native IDE configs (`claude-code`, `cursor`, `codex`, `jetbrains`, `vscode`).\n- What it enforces:\n- `writable_paths`: Restricts which directories an agent may modify.\n- `network.mode: allowlist` + `allowed_domains`: Blocks arbitrary outbound exfiltration.\n- `deny_env_vars`: Prevents sensitive environment variables (e.g., `AWS_SECRET_ACCESS_KEY`) from reaching agent subprocesses.\n- `allowed_executables` & `commands.forbid_raw`: Restricts command execution to declared canonical entrypoints (e.g., `make test`, `uv run pytest`).\n- `fail_if_unavailable: true`: Fails closed if sandboxing cannot be applied.\n- MCP Tool Surface Minimization: `spechatch mcp --profile core` reduces the exposed MCP surface to 5 essential lifecycle tools (vs. 11 in `full`), with read-only guardrails on orientation tools (`spechatch_context`, `spechatch_doctor`, `spechatch_verify`)."
+        },
+        {
+          "heading": "Layer 3 — Pre-Commit & CI Verification with Visible Security Decisions",
+          "level": 3,
+          "anchor": "#layer-3-pre-commit-ci-verification-with-visible-security-decisions",
+          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/#layer-3-pre-commit-ci-verification-with-visible-security-decisions",
+          "content": "- Where it acts: Locally via Git pre-commit hooks (`spechatch verify --staged`) and in CI/CD pipelines (`spechatch security audit` / `spechatch security scan`).\n- What it makes visible:\n- Every finding carries a deterministic rule code, severity (`critical`, `high`, `medium`, `low`), exact file path, line number, and remediation hint.\n- Supports machine-readable JSON and SARIF 2.1.0 (`--sarif -o security.sarif`) for native GitHub Code Scanning alerts.\n- `spechatch security scan --include-audit` merges SpecHatch's built-in Layer 1 audit with external Layer 2 scanners (`ruff`, `pip-audit`, `bandit`, `gitleaks`, etc.) under a unified `--fail-on` policy.\n- `spechatch verify --staged` blocks unapproved spec-to-code drift, governed architectural decision (`DEC-*`) violations, and dead test links."
+        },
+        {
+          "heading": "Layer 4 — Human-Only Approval Gates & Immutable Audit Trail (Optional Team Incubator)",
+          "level": 3,
+          "anchor": "#layer-4-human-only-approval-gates-immutable-audit-trail-optional-team-incubator",
+          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/#layer-4-human-only-approval-gates-immutable-audit-trail-optional-team-incubator",
+          "content": "- Where it acts: At lifecycle promotion boundaries (`approved`, `done`) on the Incubator server (`SPECHATCH_AUTH_ENABLED=true` by default).\n- What it enforces:\n- API keys carry a typed `actor_type` (`human`, `agent`, `ci`). Transitions requiring human sign-off (`spechatch approve`) are strictly rejected for `agent` and `ci` keys (`403 Forbidden`) and cryptographically bound to `content_hash` and `constitution_hash`.\n- Every privileged operation (user/key creation, revocation, role change, approval) is recorded in an immutable `auth_audit_events` table (`spechatch incubator audit`).\n---"
+        },
+        {
+          "heading": "Reproducible Local Verification",
+          "level": 3,
+          "anchor": "#reproducible-local-verification",
+          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/#reproducible-local-verification",
+          "content": "Install and run the security safeguards directly on any repository (including SpecHatch itself):\npip install \"spechatch[mcp]\"\n# Layer 1: Static SDD, secret, AI-rule prompt-injection & CI workflow audit\nspechatch security audit\nspechatch security audit --category ai-rules --fail-on medium --json\n# Layer 1 + Layer 2: Unified SARIF 2.1.0 export for GitHub Code Scanning\nspechatch security scan --include-audit --sarif -o security.sarif\n# Layer 2: Compile canonical sandbox policies across AI IDEs (dry-run preview)\nspechatch sandbox compile --dry-run\n# Layer 3: Pre-commit spec drift & governed decision check\nspechatch verify --staged"
+        },
+        {
+          "heading": "Automated Test Suites & Shipped Specs",
+          "level": 3,
+          "anchor": "#automated-test-suites-shipped-specs",
+          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/#automated-test-suites-shipped-specs",
+          "content": "SpecHatch's own repository ships with 454 automated tests (`make check`: `ruff`, `mypy --strict`, `pytest`), including dedicated security test suites and specifications:\n| Area | Automated Test Suite | Governing Spec / Doc |\n| Layer 1 Static & AI-Rule Audit (incl. hidden Unicode, secrets, SARIF) | `tests/test_security_audit.py` | `specs/000087-*` |\n| Layer 2 External Scanner Orchestration & SARIF Merge | `tests/test_security_scan.py` | `docs/project-config-reference.md` |\n| Cross-IDE Sandbox Policy Compiler | `tests/test_sandbox_compiler.py` | `specs/000096-*` |\n| Marketplace Pre-Install Prompt-Injection Scanner | `tests/test_agents_market.py` | `docs/ai-agents-and-mcp.md` |\n| Secure-by-Default Auth, RBAC & Human-Only Approvals | `tests/test_incubator_security_and_settings.py` | `docs/incubator-setup.md` |\n| Secret Isolation & `0600` Storage | `tests/test_secrets.py` | `SECURITY.md` |\n- 90-Second Product Demo (MP4): spechatch.dev/clips/spechatch-demo-captioned.mp4\n- Live Dogfooding Evidence: All 160+ specs, architectural decisions, and test links that built SpecHatch itself live in `specs/ROADMAP.md`.\n---"
+        },
+        {
+          "heading": "4. Known Limitations & Areas for Improvement",
+          "level": 2,
+          "anchor": "#4-known-limitations-areas-for-improvement",
+          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/#4-known-limitations-areas-for-improvement",
+          "content": "Security defenses should state their boundaries clearly:\n1. Governance & IDE Layer, Not a Runtime LLM Firewall: SpecHatch does not sit inline inside an LLM's token stream to classify arbitrary runtime web pages, emails, or third-party MCP tool outputs at inference time. It is designed to complement runtime prompt-injection firewalls by hardening the repository, rule supply chain, IDE sandbox, and approval boundaries.\n2. Heuristic / Pattern-Based Static Scanning: Layer 1 AI-rule scanning uses deterministic rules (Unicode bidi/zero-width detection, shell pipe patterns, secret regexes). While fast, explainable, and immune to prompt injection itself, purely static patterns can have false negatives against novel natural-language social engineering or heavily obfuscated semantic payloads.\n3. IDE Runtime Enforcement Dependency: `spechatch sandbox compile` compiles accurate least-privilege policy files for each supported IDE, but actual runtime enforcement depends on the target IDE/agent honoring its own sandbox configuration and not being launched with bypass flags.\n4. Local Mode Trust Model: In solo local-only Git mode (without the optional Incubator server), a developer or local process with unrestricted shell access can bypass Git hooks (`--no-verify`). Enforcing `spechatch verify` and `spechatch security audit` in protected CI branches and using the authenticated Incubator server closes this gap for teams.\n5. Planned Improvements: Expanding runtime MCP tool-call policy checks, adding semantic/AST-aware inspection for agent skill scripts, and broadening native sandbox compiler targets as more AI IDEs standardize declarative sandbox schemas."
         }
       ]
     },
@@ -807,7 +1118,7 @@
           "level": 2,
           "anchor": "#6-incubator-http-sse-api-reference",
           "url": "https://spechatch.dev/guides/incubator-setup/#6-incubator-http-sse-api-reference",
-          "content": "All endpoints live under `/api/spechatch/v1` (interactive Swagger UI available at `/docs`).\n| Group | Method & Path | Min Role | Purpose |\n| Health | `GET /health` | Public | Live `SELECT 1` DB healthcheck (`200 ok` / `503 degraded`), `db_latency_ms`, `auth_enabled`, and `version`. |\n| Auth & Users | `GET /auth/me` | Authenticated | Inspect active principal, scopes, and memberships. |\n| | `POST /users`, `GET /users`, `PATCH /users/{id}` | `superuser` | Create, list, update, or deactivate users (Argon2id hashing; blocks demoting/deactivating last active superuser). |\n| | `POST /users/{id}/api-keys`, `GET /users/{id}/api-keys`, `DELETE /api-keys/{id}` | `superuser` / self | Issue (one-time plaintext), list, and revoke `shk_*` API keys. |\n| | `GET /audit` | `superuser` | Query immutable `auth_audit_events` log. |\n| Projects | `POST /projects`, `GET /projects`, `GET /projects/{slug}`, `PATCH /projects/{slug}` | `superuser` / `viewer+` / `owner` | Create, list, inspect, update, or archive/reactivate projects. |\n| | `POST /projects/{slug}/members`, `GET /projects/{slug}/members`, `DELETE /projects/{slug}/members/{user_id}` | `maintainer+` | Manage project memberships & roles. |\n| | `GET /projects/{slug}/settings`, `PATCH /projects/{slug}/settings` | `viewer+` / `owner` | Read or update DB-authoritative project governance settings (enforcement mode, human approvals, lease TTL caps, constitution hash). |\n| | `GET /projects/{slug}/version`, `POST /projects/{slug}/version/bump` | `viewer+` / `developer+` | Read or atomically bump monotonic SemVer/CalVer project version (`FOR UPDATE`, `Idempotency-Key`, dispatches `version.bumped` webhooks). |\n| Ledger | `POST /projects/{slug}/ids` | `developer+` | Atomic monotonic ID allocation (requires `Idempotency-Key` header). |\n| | `POST /projects/{slug}/roadmap`, `POST /projects/{slug}/roadmap/bulk`, `GET /projects/{slug}/roadmap` | `developer+` / `viewer+` | Upsert (single or bulk with DAG cycle detection) or list live roadmap rows (including `closed_reason`). |\n| | `POST /projects/{slug}/specs/{id}/tests` | `developer+` | Record a spec test run bound to `content_hash`. |\n| | `POST /projects/{slug}/specs/{id}/abandon` | `developer+` | Mark a spec `abandoned` without ever reusing its ID. |\n| | `POST /projects/{slug}/bootstrap` | `maintainer+` | Idempotently seed counters & ledger rows from an existing repo. |\n| Coordination | `POST /projects/{slug}/specs/{id}/approvals`, `GET .../approvals` | `maintainer+` (`human`) / `viewer+` | Record/list human checkpoint approvals bound to `content_hash` & `constitution_hash`. |\n| | `POST /projects/{slug}/specs/{id}/revise`, `GET .../revisions` | `developer+` / `viewer+` | Increment `rev`, record Change Delta, reopen `done` spec. |\n| | `POST /projects/{slug}/specs/{id}/claim`, `DELETE .../claim` | `developer+` | Acquire/renew (`409` on active foreign lease) or release soft TTL lease. |\n| | `GET /projects/{slug}/epics/{id}`, `GET .../epics/{id}/next` | `viewer+` | Dynamic epic progress roll-up & unblocked, unleased child queue. |\n| | `GET /projects/{slug}/context?spec_id=...` | `viewer+` | Agent orientation context (active specs, leases, regressed specs, active decisions, epic/upstream deps). |\n| | `GET /projects/{slug}/events` | `viewer+` | Typed Server-Sent Events (`text/event-stream`). |\n| CI & Webhooks | `POST /projects/{slug}/tests/ingest` | `developer+` | Ingest JUnit attribution results, update live `health`, emit `spec.regressed` / `spec.recovered` (with optional batch digest). |\n| | `POST /projects/{slug}/webhooks`, `GET .../webhooks`, `PATCH .../webhooks/{id}`, `POST .../webhooks/{id}/test`, `GET .../webhooks/{id}/deliveries`, `DELETE .../webhooks/{id}` | `maintainer+` / `viewer+` | Register (`json`/`slack`/`discord`/`teams`), list (masked), toggle, ping-test, inspect delivery logs, and delete filtered HMAC-SHA256 webhooks. |\n---"
+          "content": "All endpoints live under `/api/spechatch/v1` (interactive Swagger UI available at `/docs`).\n| Group | Method & Path | Min Role | Purpose |\n| Health | `GET /health` | Public | Live `SELECT 1` DB healthcheck (`200 ok` / `503 degraded`), `db_latency_ms`, `auth_enabled`, and `version`. |\n| Auth & Users | `GET /auth/me` | Authenticated | Inspect active principal, scopes, and memberships. |\n| | `POST /users`, `GET /users`, `PATCH /users/{id}` | `superuser` | Create, list, update, or deactivate users (Argon2id hashing; blocks demoting/deactivating last active superuser). |\n| | `POST /users/{id}/api-keys`, `GET /users/{id}/api-keys`, `DELETE /api-keys/{id}` | `superuser` / self | Issue (one-time plaintext), list, and revoke `shk_*` API keys. |\n| | `GET /audit` | `superuser` | Query immutable `auth_audit_events` log. |\n| Projects | `POST /projects`, `GET /projects`, `GET /projects/{slug}`, `PATCH /projects/{slug}` | `superuser` / `viewer+` / `owner` | Create, list, inspect, update, or archive/reactivate projects. |\n| | `POST /projects/{slug}/members`, `GET /projects/{slug}/members`, `DELETE /projects/{slug}/members/{user_id}` | `maintainer+` | Manage project memberships & roles. |\n| | `GET /projects/{slug}/settings`, `PATCH /projects/{slug}/settings` | `viewer+` / `owner` | Read or update DB-authoritative project governance settings (enforcement mode, human approvals, lease TTL caps, constitution hash). |\n| | `GET /projects/{slug}/version`, `POST /projects/{slug}/version/bump` | `viewer+` / `developer+` | Read or atomically bump monotonic SemVer/CalVer project version (`FOR UPDATE`, `Idempotency-Key`, dispatches `version.bumped` webhooks). |\n| Ledger | `POST /projects/{slug}/ids` | `developer+` | Atomic monotonic ID allocation (requires `Idempotency-Key` header). |\n| | `POST /projects/{slug}/roadmap`, `POST /projects/{slug}/roadmap/bulk`, `GET /projects/{slug}/roadmap` | `developer+` / `viewer+` | Upsert (single or bulk with DAG cycle detection and atomic `spec_links` reconciliation) or list live roadmap rows (including `closed_reason`). |\n| Spec Links | `POST /projects/{slug}/specs/{id}/links`, `GET .../specs/{id}/links`, `DELETE .../specs/{id}/links/{link_id}` | `developer+` / `viewer+` | Idempotently upsert, list, or delete normalized external tracker/PR/Project/doc links for a spec (validates safe `http(s)` URLs). |\n| | `GET /projects/{slug}/links`, `POST /projects/{slug}/links/query` | `viewer+` | List all project links or run cross-branch reverse lookup via JSON body (`ref`, `provider`, `kind`, `spec_id`, `url`) with zero query parameters. |\n| | `POST /projects/{slug}/specs/{id}/tests` | `developer+` | Record a spec test run bound to `content_hash`. |\n| | `POST /projects/{slug}/specs/{id}/abandon` | `developer+` | Mark a spec `abandoned` without ever reusing its ID. |\n| | `POST /projects/{slug}/bootstrap` | `maintainer+` | Idempotently seed counters & ledger rows from an existing repo. |\n| Coordination | `POST /projects/{slug}/specs/{id}/approvals`, `GET .../approvals` | `maintainer+` (`human`) / `viewer+` | Record/list human checkpoint approvals bound to `content_hash` & `constitution_hash`. |\n| | `POST /projects/{slug}/specs/{id}/revise`, `GET .../revisions` | `developer+` / `viewer+` | Increment `rev`, record Change Delta, reopen `done` spec. |\n| | `POST /projects/{slug}/specs/{id}/claim`, `DELETE .../claim` | `developer+` | Acquire/renew (`409` on active foreign lease) or release soft TTL lease. |\n| | `GET /projects/{slug}/epics/{id}`, `GET .../epics/{id}/next` | `viewer+` | Dynamic epic progress roll-up & unblocked, unleased child queue. |\n| | `GET /projects/{slug}/context?spec_id=...` | `viewer+` | Agent orientation context (active specs, leases, regressed specs, active decisions, epic/upstream deps). |\n| | `GET /projects/{slug}/events` | `viewer+` | Typed Server-Sent Events (`text/event-stream`). |\n| CI & Webhooks | `POST /projects/{slug}/tests/ingest` | `developer+` | Ingest JUnit attribution results, update live `health`, emit `spec.regressed` / `spec.recovered` (with optional batch digest). |\n| | `POST /projects/{slug}/webhooks`, `GET .../webhooks`, `PATCH .../webhooks/{id}`, `POST .../webhooks/{id}/test`, `GET .../webhooks/{id}/deliveries`, `DELETE .../webhooks/{id}` | `maintainer+` / `viewer+` | Register (`json`/`slack`/`discord`/`teams`), list (masked), toggle, ping-test, inspect delivery logs, and delete filtered HMAC-SHA256 webhooks. |\n---"
         },
         {
           "heading": "Next Steps",
@@ -956,7 +1267,7 @@
           "level": 2,
           "anchor": "#1-supported-events",
           "url": "https://spechatch.dev/guides/webhooks-and-notifications/#1-supported-events",
-          "content": "| Event | Trigger |\n| `roadmap.upserted` | Spec created or changed status/version (metadata-only re-syncs are deduplicated). |\n| `roadmap.summarized` | On-demand or scheduled roadmap summary pushed via `spechatch roadmap summarize --notify` (or `--webhook-url`). |\n| `decision.created` / `decision.superseded` / `decision.deprecated` | Architectural Decision (`DEC-*`) recorded, superseded, or deprecated in the Incubator ledger. |\n| `spec.claimed` / `spec.released` | Developer or agent acquires or releases a soft advisory TTL lease. |\n| `spec.approved` | Human checkpoint approval recorded (`spechatch approve`). |\n| `spec.revised` | Living revision opened with a Change Delta (`spechatch revise`). |\n| `spec.regressed` / `spec.recovered` | CI/local JUnit ingestion detects a failing spec or a subsequent fix (batched when count ≥ `SPECHATCH_WEBHOOK_BATCH_THRESHOLD`). |\n| `spec.abandoned` | Spec explicitly marked `abandoned`. |\n| `version.bumped` | Atomic project version bumped via `spechatch version bump --remote` or `spechatch_version`. |\n| `webhook.ping` | Manual connectivity test (`spechatch webhook test  `). |\n---"
+          "content": "| Event | Trigger |\n| `roadmap.upserted` | Spec created or changed status/version (metadata-only re-syncs are deduplicated). |\n| `roadmap.summarized` | On-demand or scheduled roadmap summary pushed via `spechatch roadmap summarize --notify` (or `--webhook-url`). |\n| `decision.created` / `decision.superseded` / `decision.deprecated` | Architectural Decision (`DEC-*`) recorded, superseded, or deprecated in the Incubator ledger. |\n| `spec.claimed` / `spec.released` | Developer or agent acquires or releases a soft advisory TTL lease. |\n| `spec.approved` | Human checkpoint approval recorded (`spechatch approve`). |\n| `spec.revised` | Living revision opened with a Change Delta (`spechatch revise`). |\n| `spec.linked` / `spec.unlinked` | External tracker, PR, GitHub Project, or doc link attached to or removed from a spec (`spechatch link add/remove --remote`, `POST /roadmap/bulk`, or the `/links` API). |\n| `spec.regressed` / `spec.recovered` | CI/local JUnit ingestion detects a failing spec or a subsequent fix (batched when count ≥ `SPECHATCH_WEBHOOK_BATCH_THRESHOLD`). |\n| `spec.abandoned` | Spec explicitly marked `abandoned`. |\n| `version.bumped` | Atomic project version bumped via `spechatch version bump --remote` or `spechatch_version`. |\n| `webhook.ping` | Manual connectivity test (`spechatch webhook test  `). |\n---"
         },
         {
           "heading": "2. Register a Webhook (slack, discord, teams, or json)",
@@ -984,7 +1295,7 @@
           "level": 2,
           "anchor": "#4-custom-local-payload-templates-template",
           "url": "https://spechatch.dev/guides/webhooks-and-notifications/#4-custom-local-payload-templates-template",
-          "content": "Need custom Slack Block Kit layouts, Teams Adaptive Card buttons, or custom JSON for an internal automation? Pass `--template  ` on `add` or `update`.\nAvailable template placeholders:\n- `{{event}}`, `{{project}}`, `{{spec_id}}`, `{{title}}`, `{{kind}}`\n- `{{status}}`, `{{previous_status}}`, `{{status_transition}}`\n- `{{version}}`, `{{actor}}`, `{{next_action}}`, `{{timestamp}}`\nExample custom JSON template (`webhook-card.json`):\n{\n\"text\": \"[{{project}}] {{spec_id}} — {{title}} ({{status_transition}} @ v{{version}}) by {{actor}}\"\n}\nApply or clear a custom template anytime:\n# Attach custom template to an existing webhook\nspechatch webhook update whk_01abc... --template webhook-card.json\n# Revert to the built-in format preset\nspechatch webhook update whk_01abc... --clear-template\n---"
+          "content": "Need custom Slack Block Kit layouts, Teams Adaptive Card buttons, or custom JSON for an internal automation? Pass `--template  ` on `add` or `update`.\nAvailable template placeholders:\n- `{{event}}`, `{{project}}`, `{{spec_id}}`, `{{title}}`, `{{kind}}`\n- `{{status}}`, `{{previous_status}}`, `{{status_transition}}`\n- `{{version}}`, `{{provider}}`, `{{ref}}`, `{{url}}`, `{{relation}}`, `{{actor}}`, `{{next_action}}`, `{{timestamp}}`\nExample custom JSON template (`webhook-card.json`):\n{\n\"text\": \"[{{project}}] {{spec_id}} — {{title}} ({{status_transition}} @ v{{version}}) by {{actor}}\"\n}\nApply or clear a custom template anytime:\n# Attach custom template to an existing webhook\nspechatch webhook update whk_01abc... --template webhook-card.json\n# Revert to the built-in format preset\nspechatch webhook update whk_01abc... --clear-template\n---"
         },
         {
           "heading": "6. Batched Test Regression & Recovery Digests",
@@ -1139,7 +1450,7 @@
           "level": 2,
           "anchor": "#12-complete-annotated-example",
           "url": "https://spechatch.dev/guides/project-config-reference/#12-complete-annotated-example",
-          "content": "schema_version: 1\nproject: acme-platform\nsecret_prefix: ACME_PLATFORM\nlocale: en-US\nmode: strict\npaths:\nspecs_dir: specs\nconstitution_file: specs/constitution.md\nroadmap_file: specs/ROADMAP.md\ntemplates_dir: .spechatch/templates\nkinds:\nepic: epics\nspec: .\nbugfix: bugfixes\nhotfix: hotfixes\nbrainstorm: brainstorms\nnice-to-have: nice-to-have\ncode-review: reviews\nartifacts:\nspec: [specification.md, plan.md, tasks.md]\nepic: [EPIC.md]\nbugfix: [single]\nhotfix: [single]\nbrainstorm: [single]\nnice-to-have: [single]\ncode-review: [single]\ncounters:\nglobal: { prefix: \"\", start: 1, pad: 6, step: 1 }\nepic: { counter: epic, prefix: \"E-\", start: 1, pad: 4, step: 1 }\nspec: { counter: global }\nbugfix: { counter: bugfix, prefix: \"BUG-\", start: 1, pad: 4, step: 1 }\nhotfix: { counter: hotfix, prefix: \"HF-\", start: 1, pad: 4, step: 1 }\nbrainstorm: { counter: brainstorm, prefix: \"BS-\", start: 1, pad: 4, step: 1 }\nnice-to-have: { counter: nice-to-have, prefix: \"NTH-\", start: 1, pad: 4, step: 1 }\ncode-review: { counter: code-review, prefix: \"CR-\", start: 1, pad: 4, step: 1 }\ntests:\nrequired: [epic, spec, bugfix, hotfix, code-review]\noptional: [brainstorm, nice-to-have]\nrunners:\npytest:\ncommand: \"uv run pytest {targets} --junitxml={report}\"\nweb-vitest:\ncommand: \"pnpm --dir apps/web exec vitest run {targets} --reporter=junit --outputFile={report}\"\nstatuses:\ndefault: draft\ndefinitions:\ndraft: { category: open }\nclarified: { category: open, requires_no_ambiguity: true }\napproved: { category: open, requires_human_approval: true }\nin_progress: { category: active }\nin_review: { category: active }\nblocked: { category: active }\ndone: { category: complete, requires_test: true, requires_human_approval: true }\ndeferred: { category: closed }\nabandoned: { category: closed }\nwont_fix: { category: closed }\nhooks:\nafter-spec:\n- command: \"spechatch roadmap sync\"\nagents:\ntargets: [antigravity, cursor, claude, codex, copilot]\nskills: [spechatch-driven-development, spechatch-context, spechatch-sync-cursor]\nrule_packs: [spechatch-core, python-uv]\npack_dirs: [.spechatch/packs]\ncommands:\nstrict: true\nentrypoints:\n- name: make\nfile: Makefile\ninvoke: make\nforbid_raw: [pytest, ruff, mypy]\ntargets:\ntest: { description: \"Run test suite\" }\ncheck: { description: \"Run full quality gate\", require_confirmation: true }\nsecurity:\nfail_on: high\nscanners:\nruff-security:\ncommand: \"uv run ruff check --select S --output-format json\"\nformat: ruff-json\nseverity: medium\ntimeout_seconds: 120\nverify:\nlive_spec_drift: false   # opt-in living_spec_drift & spec_scope_creep checks (default: false)\nstrict_scope: false      # elevate spec_scope_creep warnings to errors (default: false)\nlint_tests: false        # opt-in polyglot anti-fake-green test linting (Python, JS/TS, Go, Rust, PHP)\n---"
+          "content": "schema_version: 1\nproject: acme-platform\nsecret_prefix: ACME_PLATFORM\nlocale: en-US\nmode: strict\npaths:\nspecs_dir: specs\nconstitution_file: specs/constitution.md\nroadmap_file: specs/ROADMAP.md\ntemplates_dir: .spechatch/templates\nkinds:\nepic: epics\nspec: .\nbugfix: bugfixes\nhotfix: hotfixes\nbrainstorm: brainstorms\nnice-to-have: nice-to-have\ncode-review: reviews\nartifacts:\nspec: [specification.md, plan.md, tasks.md]\nepic: [EPIC.md]\nbugfix: [single]\nhotfix: [single]\nbrainstorm: [single]\nnice-to-have: [single]\ncode-review: [single]\ncounters:\nglobal: { prefix: \"\", start: 1, pad: 6, step: 1 }\nepic: { counter: epic, prefix: \"E-\", start: 1, pad: 4, step: 1 }\nspec: { counter: global }\nbugfix: { counter: bugfix, prefix: \"BUG-\", start: 1, pad: 4, step: 1 }\nhotfix: { counter: hotfix, prefix: \"HF-\", start: 1, pad: 4, step: 1 }\nbrainstorm: { counter: brainstorm, prefix: \"BS-\", start: 1, pad: 4, step: 1 }\nnice-to-have: { counter: nice-to-have, prefix: \"NTH-\", start: 1, pad: 4, step: 1 }\ncode-review: { counter: code-review, prefix: \"CR-\", start: 1, pad: 4, step: 1 }\ntests:\nrequired: [epic, spec, bugfix, hotfix, code-review]\noptional: [brainstorm, nice-to-have]\nrunners:\npytest:\ncommand: \"uv run pytest {targets} --junitxml={report}\"\nweb-vitest:\ncommand: \"pnpm --dir apps/web exec vitest run {targets} --reporter=junit --outputFile={report}\"\nstatuses:\ndefault: draft\ndefinitions:\ndraft: { category: open }\nclarified: { category: open, requires_no_ambiguity: true }\napproved: { category: open, requires_human_approval: true }\nin_progress: { category: active }\nin_review: { category: active }\nblocked: { category: active }\ndone: { category: complete, requires_test: true, requires_human_approval: true }\ndeferred: { category: closed }\nabandoned: { category: closed }\nwont_fix: { category: closed }\nhooks:\nafter-spec:\n- command: \"spechatch roadmap sync\"\nagents:\ntargets: [antigravity, cursor, claude, codex, copilot]\nskills: [spechatch-driven-development, spechatch-context, spechatch-sync-cursor]\nrule_packs: [spechatch-core, python-uv]\npack_dirs: [.spechatch/packs]\ncommands:\nstrict: true\nentrypoints:\n- name: make\nfile: Makefile\ninvoke: make\nforbid_raw: [pytest, ruff, mypy]\ntargets:\ntest: { description: \"Run test suite\" }\ncheck: { description: \"Run full quality gate\", require_confirmation: true }\nsecurity:\nfail_on: high\nscanners:\nruff-security:\ncommand: \"uv run ruff check --select S --output-format json\"\nformat: ruff-json\nseverity: medium\ntimeout_seconds: 120\nverify:\nlive_spec_drift: false   # opt-in living_spec_drift & spec_scope_creep checks (default: false)\nstrict_scope: false      # elevate spec_scope_creep warnings to errors (default: false)\nlint_tests: false        # opt-in polyglot anti-fake-green test linting (Python, JS/TS, Go, Rust, PHP)\ntrackers:                  # optional external tracker shorthand templates for `spechatch link`\njira:\nbase_url: \"https://acme.atlassian.net/browse/{ref}\"\nref_pattern: \"^[A-Z][A-Z0-9_]+-\\\\d+$\"   # optional; sensible defaults per provider\nlinear:\nbase_url: \"https://linear.app/acme/issue/{ref}\"\n---"
         },
         {
           "heading": "Environment Variables (SPECHATCH_*)",
@@ -1175,7 +1486,7 @@
           "level": 2,
           "anchor": "#commands-index",
           "url": "https://spechatch.dev/guides/cli-reference/#commands-index",
-          "content": "- Local SDD Commands: `agents` · `ask` · `attest` · `changelog` · `ci` · `clarify` · `completion` · `config` · `constitute` · `create` · `decisions` · `doctor` · `hatch` · `init` · `inspect` · `install-hooks` · `man` · `mcp` · `new` · `promote` · `resolve` · `roadmap` · `rules` · `sandbox` · `search` · `secret` · `security` · `setup` · `skills` · `status` · `step` · `test` · `understand` · `verify` · `version`\n- Incubator & Team Commands (optional): `admin` · `approve` · `bootstrap` · `claim` · `context` · `epic` · `healthcheck` · `incubator` · `ping` · `revise` · `serve` · `sync` · `webhook`\n---"
+          "content": "- Local SDD Commands: `agents` · `ask` · `attest` · `changelog` · `ci` · `clarify` · `completion` · `config` · `constitute` · `create` · `decisions` · `doctor` · `hatch` · `init` · `inspect` · `install-hooks` · `link` · `man` · `mcp` · `new` · `promote` · `resolve` · `roadmap` · `rules` · `sandbox` · `search` · `secret` · `security` · `setup` · `skills` · `status` · `step` · `test` · `understand` · `verify` · `version`\n- Incubator & Team Commands (optional): `admin` · `approve` · `bootstrap` · `claim` · `context` · `epic` · `healthcheck` · `incubator` · `ping` · `revise` · `serve` · `sync` · `webhook`\n---"
         },
         {
           "heading": "spechatch admin",
@@ -1626,6 +1937,34 @@
           "content": "Install or uninstall a managed .git/hooks/pre-commit shim (supporting both standard repositories and git worktrees) that runs 'spechatch verify --staged' before every commit.\nspechatch install-hooks [--force] [--uninstall]\n| Argument / Option | Description |\n| `--force` | Overwrite an existing unmanaged pre-commit hook. |\n| `--uninstall` | Remove the managed pre-commit hook. |\nExamples:\n# Install the managed pre-commit verification hook.\nspechatch install-hooks\n# Remove the managed pre-commit hook cleanly.\nspechatch install-hooks --uninstall\nRelevant Files:\n- `.git/hooks/pre-commit` — Managed pre-commit hook script.\nExit Codes: `0` Command succeeded. · `1` Configuration error, validation failure, or runtime error.\nSee also: `spechatch verify`, `spechatch test`\n---"
         },
         {
+          "heading": "spechatch link",
+          "level": 2,
+          "anchor": "#spechatch-link",
+          "url": "https://spechatch.dev/guides/cli-reference/#spechatch-link",
+          "content": "Link one or more SpecHatch specs to external issue trackers, pull/merge requests, GitHub Projects, design docs, or incident records directly in Git Markdown frontmatter (`links:`) with zero external API keys required. Auto-detects 13 built-in providers (jira, github, gitlab, linear, azure-devops, shortcut, bitbucket, youtrack, confluence, notion, figma, sentry, pagerduty) plus custom URLs and expands `trackers. .base_url` shorthands configured in spechatch.project.yml.\nspechatch link"
+        },
+        {
+          "heading": "spechatch link add",
+          "level": 3,
+          "anchor": "#spechatch-link-add",
+          "url": "https://spechatch.dev/guides/cli-reference/#spechatch-link-add",
+          "content": "Link one or more specs to an external URL or configured tracker shorthand.\nspechatch link add   [--provider {azure-devops|bitbucket|confluence|custom|figma|github|gitlab|jira|linear|notion|pagerduty|sentry|shortcut|youtrack}] [--kind {custom|design|doc|incident|issue|mr|pr|project}] [--relation {blocks|fixes|implements|references|tracks}] [--title TITLE] [--remote] [--local] [--json]\n| Argument / Option | Description |\n| `SPEC_ID... URL_OR_REF` | One or more spec IDs followed by the external URL or configured shorthand key. |\n| `--provider` `azure-devops`/`bitbucket`/`confluence`/`custom`/`figma`/`github`/`gitlab`/`jira`/`linear`/`notion`/`pagerduty`/`sentry`/`shortcut`/`youtrack` | Override detected external provider (e.g. jira, github, linear, custom). |\n| `--kind` `custom`/`design`/`doc`/`incident`/`issue`/`mr`/`pr`/`project` | Override detected link kind (issue, pr, mr, project, doc, design, incident, custom). |\n| `--relation` `blocks`/`fixes`/`implements`/`references`/`tracks` | Semantic relation to the spec (default: tracks). |\n| `--title` `TITLE` | Optional human-readable title for the external reference. |\n| `--remote` | Sync added link(s) to the configured Incubator server. |\n| `--local` | Force local-only update even when SPECHATCH_INCUBATOR_AUTO_SYNC=true. |\n| `--json` | Emit machine-readable JSON output. |"
+        },
+        {
+          "heading": "spechatch link list",
+          "level": 3,
+          "anchor": "#spechatch-link-list",
+          "url": "https://spechatch.dev/guides/cli-reference/#spechatch-link-list",
+          "content": "List external links for a spec or reverse-lookup specs by external ref.\nspechatch link list [spec_id] [--provider {azure-devops|bitbucket|confluence|custom|figma|github|gitlab|jira|linear|notion|pagerduty|sentry|shortcut|youtrack}] [--kind {custom|design|doc|incident|issue|mr|pr|project}] [--ref REF] [--remote] [--local] [--json]\n| Argument / Option | Description |\n| `spec_id` | Optional spec ID to filter by (omit to list/reverse-lookup across all specs). |\n| `--provider` `azure-devops`/`bitbucket`/`confluence`/`custom`/`figma`/`github`/`gitlab`/`jira`/`linear`/`notion`/`pagerduty`/`sentry`/`shortcut`/`youtrack` | Filter links by provider. |\n| `--kind` `custom`/`design`/`doc`/`incident`/`issue`/`mr`/`pr`/`project` | Filter links by kind. |\n| `--ref` `REF` | Reverse-lookup specs linked to a specific external ref (e.g. PROJ-123, #42). |\n| `--remote` | Query links across all branches via the configured Incubator server. |\n| `--local` | Query local Git frontmatter only (default). |\n| `--json` | Emit machine-readable JSON output. |"
+        },
+        {
+          "heading": "spechatch link remove",
+          "level": 3,
+          "anchor": "#spechatch-link-remove",
+          "url": "https://spechatch.dev/guides/cli-reference/#spechatch-link-remove",
+          "content": "Remove a linked external reference (by ref or URL) from one or more specs.\nspechatch link remove   [--remote] [--local] [--json]\n| Argument / Option | Description |\n| `SPEC_ID... REF_OR_URL` | One or more spec IDs followed by the external ref or URL to remove. |\n| `--remote` | Delete matching link(s) on the configured Incubator server. |\n| `--local` | Force local-only removal even when SPECHATCH_INCUBATOR_AUTO_SYNC=true. |\n| `--json` | Emit machine-readable JSON output. |\nExamples:\n# Link spec 000042 to a GitHub issue with auto-detected provider, kind, and ref.\nspechatch link add 000042 https://github.com/acme/app/issues/17\n# Link two specs at once using a configured Jira shorthand key.\nspechatch link add 000042 000043 PROJ-123 --relation implements\n# Reverse-lookup all local specs linked to Jira ticket PROJ-123.\nspechatch link list --ref PROJ-123\n# Remove PROJ-123 from spec 000042 frontmatter.\nspechatch link remove 000042 PROJ-123\nExit Codes: `0` Link added, removed, or listed cleanly. · `1` Unknown spec ID, unsafe URL, or unmatched tracker shorthand.\nSee also: `spechatch new`, `spechatch config`, `spechatch search`, `spechatch roadmap`, `spechatch understand`\n---"
+        },
+        {
           "heading": "spechatch man",
           "level": 2,
           "anchor": "#spechatch-man",
@@ -1644,7 +1983,7 @@
           "level": 2,
           "anchor": "#spechatch-new",
           "url": "https://spechatch.dev/guides/cli-reference/#spechatch-new",
-          "content": "Scaffold a new specification (spec, epic, bugfix, hotfix, brainstorm, nice-to-have, or code-review) using configured counters, active BCP 47 locale, optional .spechatch/templates/ overrides, and SPECHATCH_AUTHOR default handle. Allocates sequential IDs locally by default, atomically via the Incubator with --remote, or collision-free DRAFT-* IDs with --offline.\nspechatch new     [--epic EPIC] [--depends-on DEPENDS_ON] [--version SPEC_VERSION] [--author AUTHOR] [--offline] [--remote] [--local] [--id ID] [--no-hooks]\n| Argument / Option | Description |\n| `kind` | Spec kind (e.g. spec, epic, bugfix, hotfix, brainstorm). |\n| `title` | Human-readable spec title. |\n| `--epic` `EPIC` | Owning epic ID (e.g. E-0001). |\n| `--depends-on` `DEPENDS_ON` | Comma-separated upstream spec IDs. |\n| `--version` `SPEC_VERSION` | Target or shipped SemVer version (e.g. 0.4.1). |\n| `--author` `AUTHOR` | Author handle (defaults to SPECHATCH_AUTHOR if set). |\n| `--offline` | Allocate a non-colliding DRAFT-YYYYMMDD-  ID without advancing counters. |\n| `--remote` | Allocate the spec ID atomically from the configured incubator server. |\n| `--local` | Force local-only creation even when SPECHATCH_INCUBATOR_AUTO_SYNC=true. |\n| `--id` `ID` | Explicit spec ID override. |\n| `--no-hooks` | Skip configured before-spec and after-spec hooks. |\nExamples:\n# Scaffold a multi-file spec (specification.md, plan.md, tasks.md) with the next local ID.\nspechatch new spec \"OAuth2 PKCE Login\"\n# Allocate an atomic sequential BUG-* ID from the Incubator and upsert immediately.\nspechatch new bugfix \"Fix null pointer in parser\" --remote\n# Create an offline Spanish DRAFT-* spec to reconcile later with 'spechatch sync'.\nspechatch --lang es-ES new spec \"Pagos con Tarjeta\" --offline\nRelevant Files:\n- `specs/` — Default directory for scaffolded specs.\n- `.spechatch/templates/` — Optional project-local Markdown template overrides.\nExit Codes: `0` Command succeeded. · `1` Configuration error, validation failure, or runtime error.\nSee also: `spechatch sync`, `spechatch roadmap`, `spechatch verify`, `spechatch test`\n---"
+          "content": "Scaffold a new specification (spec, epic, bugfix, hotfix, brainstorm, nice-to-have, or code-review) using configured counters, active BCP 47 locale, optional .spechatch/templates/ overrides, and SPECHATCH_AUTHOR default handle. Allocates sequential IDs locally by default, atomically via the Incubator with --remote, or collision-free DRAFT-* IDs with --offline.\nspechatch new     [--epic EPIC] [--depends-on DEPENDS_ON] [--version SPEC_VERSION] [--author AUTHOR] [--offline] [--remote] [--local] [--id ID] [--link URL_OR_REF] [--no-hooks]\n| Argument / Option | Description |\n| `kind` | Spec kind (e.g. spec, epic, bugfix, hotfix, brainstorm). |\n| `title` | Human-readable spec title. |\n| `--epic` `EPIC` | Owning epic ID (e.g. E-0001). |\n| `--depends-on` `DEPENDS_ON` | Comma-separated upstream spec IDs. |\n| `--version` `SPEC_VERSION` | Target or shipped SemVer version (e.g. 0.4.1). |\n| `--author` `AUTHOR` | Author handle (defaults to SPECHATCH_AUTHOR if set). |\n| `--offline` | Allocate a non-colliding DRAFT-YYYYMMDD-  ID without advancing counters. |\n| `--remote` | Allocate the spec ID atomically from the configured incubator server. |\n| `--local` | Force local-only creation even when SPECHATCH_INCUBATOR_AUTO_SYNC=true. |\n| `--id` `ID` | Explicit spec ID override. |\n| `--link` `URL_OR_REF` | Attach an external tracker/PR/doc URL or configured shorthand (repeatable). |\n| `--no-hooks` | Skip configured before-spec and after-spec hooks. |\nExamples:\n# Scaffold a multi-file spec (specification.md, plan.md, tasks.md) with the next local ID.\nspechatch new spec \"OAuth2 PKCE Login\"\n# Allocate an atomic sequential BUG-* ID from the Incubator and upsert immediately.\nspechatch new bugfix \"Fix null pointer in parser\" --remote\n# Create an offline Spanish DRAFT-* spec to reconcile later with 'spechatch sync'.\nspechatch --lang es-ES new spec \"Pagos con Tarjeta\" --offline\nRelevant Files:\n- `specs/` — Default directory for scaffolded specs.\n- `.spechatch/templates/` — Optional project-local Markdown template overrides.\nExit Codes: `0` Command succeeded. · `1` Configuration error, validation failure, or runtime error.\nSee also: `spechatch sync`, `spechatch roadmap`, `spechatch verify`, `spechatch test`\n---"
         },
         {
           "heading": "spechatch ping",
@@ -2037,84 +2376,6 @@
           "anchor": "#spechatch-webhook-update",
           "url": "https://spechatch.dev/guides/cli-reference/#spechatch-webhook-update",
           "content": "Update a webhook's events, format, or custom payload template.\nspechatch webhook update   [--events EVENTS] [--format {json|slack|discord|teams}] [--template PATH] [--clear-template] [--project PROJECT]\n| Argument / Option | Description |\n| `webhook_id` | Webhook ID (e.g. whk_...). |\n| `--events` `EVENTS` | Comma-separated event filter (empty string clears filter to all events). |\n| `--format` `json`/`slack`/`discord`/`teams` | Change payload format preset. |\n| `--template` `PATH` | Upload a local JSON or text/Markdown payload template file. |\n| `--clear-template` | Remove the custom template and revert to the built-in format preset. |\n| `--project` `PROJECT` | Override project slug. |\nExamples:\n# Register a Slack webhook for regression and approval alerts.\nspechatch webhook add https://hooks.slack.com/services/... --events spec.regressed,spec.approved --format slack\n# Send a signed webhook.ping delivery and print HTTP status and latency.\nspechatch webhook test whk_0123456789abcdef\n# Inspect the most recent delivery attempts persisted in the Incubator DB.\nspechatch webhook deliveries whk_0123456789abcdef\nExit Codes: `0` Webhook operation succeeded. · `1` Incubator unreachable, authentication failed, or webhook not found.\nSee also: `spechatch serve`, `spechatch test`, `spechatch approve`, `spechatch claim`"
-        }
-      ]
-    },
-    {
-      "slug": "agent-security-and-prompt-injection",
-      "title": "AI Agent Security & Prompt-Injection Defense",
-      "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/",
-      "summary": "Defense-in-depth architecture for AI coding agents: pre-install & static prompt-injection scanning, cross-IDE Sandbox Policy Compiler, SARIF 2.1.0, human-only approvals, and known limitations.",
-      "sections": [
-        {
-          "heading": "AI Agent Security & Prompt-Injection Defense",
-          "level": 1,
-          "anchor": "",
-          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/",
-          "content": "---"
-        },
-        {
-          "heading": "1. Project Overview",
-          "level": 2,
-          "anchor": "#1-project-overview",
-          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/#1-project-overview",
-          "content": "SpecHatch (`spechatch`) is an open-source, Git-first Spec-Driven Development (SDD) CLI and native 11-tool Model Context Protocol (MCP) server for teams building software with AI coding agents (Cursor, Claude Code, Codex, GitHub Copilot, Antigravity, Windsurf, Cline, Roo, and Continue).\nThe problem it addresses: Modern AI coding agents automatically ingest repository instructions (`.cursor/rules/`, `.claude/`, `.agents/`, `CLAUDE.md`, `AGENTS.md`, `specs/`), install community skill/rule packs, execute terminal commands, and modify code across repositories. This creates two closely related failure modes:\n1. Indirect Prompt Injection & Supply-Chain Poisoning (OWASP LLM01): Malicious or hidden instructions embedded in third-party skill packs, PR diffs, Markdown specs, or rule files (including invisible Unicode bidirectional/zero-width characters or `curl | sh` payloads) can hijack an agent into exfiltrating secrets or running unauthorized commands.\n2. Unconstrained Tool Execution & Silent Drift: Without least-privilege IDE sandboxes, canonical command entrypoints, and human-only approval gates, a compromised or drifting agent can bypass verification, alter repository controls, or self-approve its own changes.\n---"
-        },
-        {
-          "heading": "2. Challenge Approach & Where Safeguards Act",
-          "level": 2,
-          "anchor": "#2-challenge-approach-where-safeguards-act",
-          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/#2-challenge-approach-where-safeguards-act",
-          "content": "Rather than relying solely on probabilistic runtime LLM classifiers, SpecHatch enforces deterministic, zero-LLM defense-in-depth across four distinct layers of the AI coding lifecycle:"
-        },
-        {
-          "heading": "Layer 1 — Separating Instructions from Untrusted Content (Pre-Install & Static Audit)",
-          "level": 3,
-          "anchor": "#layer-1-separating-instructions-from-untrusted-content-pre-install-static-audit",
-          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/#layer-1-separating-instructions-from-untrusted-content-pre-install-static-audit",
-          "content": "- Where it acts: Before third-party agent packs are installed (`spechatch agents market`) and continuously on local/CI files (`spechatch security audit --category ai-rules`).\n- What it catches:\n- Hidden Unicode characters (bidi overrides, zero-width joiners/spaces, tag characters) concealed inside `.agents/`, `.cursor/`, `.claude/`, `CLAUDE.md`, `AGENTS.md`, and `specs/`.\n- Unsafe shell execution patterns (`curl ... | sh`, `wget ... | bash`, destructive shell pipes) embedded in agent rules or skills.\n- Leaked credentials (`shk_*`, AWS access keys, private key headers, webhook URLs, non-local DB URIs with passwords) across `spechatch.project.yml`, specs, and workspace files (`--category secrets`), plus unpinned GitHub Actions and `write-all` CI permissions (`--category ci`).\n- Inline false-positive suppression is explicit and auditable (` `)."
-        },
-        {
-          "heading": "Layer 2 — Authorizing Tool Calls & Constraining Blast Radius (IDE Sandbox Policy Compiler)",
-          "level": 3,
-          "anchor": "#layer-2-authorizing-tool-calls-constraining-blast-radius-ide-sandbox-policy-compiler",
-          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/#layer-2-authorizing-tool-calls-constraining-blast-radius-ide-sandbox-policy-compiler",
-          "content": "- Where it acts: At the IDE runtime boundary via declarative policies declared in `spechatch.project.yml` (`sandbox:`) and compiled with `spechatch sandbox compile` into native IDE configs (`claude-code`, `cursor`, `codex`, `jetbrains`, `vscode`).\n- What it enforces:\n- `writable_paths`: Restricts which directories an agent may modify.\n- `network.mode: allowlist` + `allowed_domains`: Blocks arbitrary outbound exfiltration.\n- `deny_env_vars`: Prevents sensitive environment variables (e.g., `AWS_SECRET_ACCESS_KEY`) from reaching agent subprocesses.\n- `allowed_executables` & `commands.forbid_raw`: Restricts command execution to declared canonical entrypoints (e.g., `make test`, `uv run pytest`).\n- `fail_if_unavailable: true`: Fails closed if sandboxing cannot be applied.\n- MCP Tool Surface Minimization: `spechatch mcp --profile core` reduces the exposed MCP surface to 5 essential lifecycle tools (vs. 11 in `full`), with read-only guardrails on orientation tools (`spechatch_context`, `spechatch_doctor`, `spechatch_verify`)."
-        },
-        {
-          "heading": "Layer 3 — Pre-Commit & CI Verification with Visible Security Decisions",
-          "level": 3,
-          "anchor": "#layer-3-pre-commit-ci-verification-with-visible-security-decisions",
-          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/#layer-3-pre-commit-ci-verification-with-visible-security-decisions",
-          "content": "- Where it acts: Locally via Git pre-commit hooks (`spechatch verify --staged`) and in CI/CD pipelines (`spechatch security audit` / `spechatch security scan`).\n- What it makes visible:\n- Every finding carries a deterministic rule code, severity (`critical`, `high`, `medium`, `low`), exact file path, line number, and remediation hint.\n- Supports machine-readable JSON and SARIF 2.1.0 (`--sarif -o security.sarif`) for native GitHub Code Scanning alerts.\n- `spechatch security scan --include-audit` merges SpecHatch's built-in Layer 1 audit with external Layer 2 scanners (`ruff`, `pip-audit`, `bandit`, `gitleaks`, etc.) under a unified `--fail-on` policy.\n- `spechatch verify --staged` blocks unapproved spec-to-code drift, governed architectural decision (`DEC-*`) violations, and dead test links."
-        },
-        {
-          "heading": "Layer 4 — Human-Only Approval Gates & Immutable Audit Trail (Optional Team Incubator)",
-          "level": 3,
-          "anchor": "#layer-4-human-only-approval-gates-immutable-audit-trail-optional-team-incubator",
-          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/#layer-4-human-only-approval-gates-immutable-audit-trail-optional-team-incubator",
-          "content": "- Where it acts: At lifecycle promotion boundaries (`approved`, `done`) on the Incubator server (`SPECHATCH_AUTH_ENABLED=true` by default).\n- What it enforces:\n- API keys carry a typed `actor_type` (`human`, `agent`, `ci`). Transitions requiring human sign-off (`spechatch approve`) are strictly rejected for `agent` and `ci` keys (`403 Forbidden`) and cryptographically bound to `content_hash` and `constitution_hash`.\n- Every privileged operation (user/key creation, revocation, role change, approval) is recorded in an immutable `auth_audit_events` table (`spechatch incubator audit`).\n---"
-        },
-        {
-          "heading": "Reproducible Local Verification",
-          "level": 3,
-          "anchor": "#reproducible-local-verification",
-          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/#reproducible-local-verification",
-          "content": "Install and run the security safeguards directly on any repository (including SpecHatch itself):\npip install \"spechatch[mcp]\"\n# Layer 1: Static SDD, secret, AI-rule prompt-injection & CI workflow audit\nspechatch security audit\nspechatch security audit --category ai-rules --fail-on medium --json\n# Layer 1 + Layer 2: Unified SARIF 2.1.0 export for GitHub Code Scanning\nspechatch security scan --include-audit --sarif -o security.sarif\n# Layer 2: Compile canonical sandbox policies across AI IDEs (dry-run preview)\nspechatch sandbox compile --dry-run\n# Layer 3: Pre-commit spec drift & governed decision check\nspechatch verify --staged"
-        },
-        {
-          "heading": "Automated Test Suites & Shipped Specs",
-          "level": 3,
-          "anchor": "#automated-test-suites-shipped-specs",
-          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/#automated-test-suites-shipped-specs",
-          "content": "SpecHatch's own repository ships with 454 automated tests (`make check`: `ruff`, `mypy --strict`, `pytest`), including dedicated security test suites and specifications:\n| Area | Automated Test Suite | Governing Spec / Doc |\n| Layer 1 Static & AI-Rule Audit (incl. hidden Unicode, secrets, SARIF) | `tests/test_security_audit.py` | `specs/000087-*` |\n| Layer 2 External Scanner Orchestration & SARIF Merge | `tests/test_security_scan.py` | `docs/project-config-reference.md` |\n| Cross-IDE Sandbox Policy Compiler | `tests/test_sandbox_compiler.py` | `specs/000096-*` |\n| Marketplace Pre-Install Prompt-Injection Scanner | `tests/test_agents_market.py` | `docs/ai-agents-and-mcp.md` |\n| Secure-by-Default Auth, RBAC & Human-Only Approvals | `tests/test_incubator_security_and_settings.py` | `docs/incubator-setup.md` |\n| Secret Isolation & `0600` Storage | `tests/test_secrets.py` | `SECURITY.md` |\n- 90-Second Product Demo (MP4): spechatch.dev/clips/spechatch-demo-captioned.mp4\n- Live Dogfooding Evidence: All 160+ specs, architectural decisions, and test links that built SpecHatch itself live in `specs/ROADMAP.md`.\n---"
-        },
-        {
-          "heading": "4. Known Limitations & Areas for Improvement",
-          "level": 2,
-          "anchor": "#4-known-limitations-areas-for-improvement",
-          "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/#4-known-limitations-areas-for-improvement",
-          "content": "Security defenses should state their boundaries clearly:\n1. Governance & IDE Layer, Not a Runtime LLM Firewall: SpecHatch does not sit inline inside an LLM's token stream to classify arbitrary runtime web pages, emails, or third-party MCP tool outputs at inference time. It is designed to complement runtime prompt-injection firewalls by hardening the repository, rule supply chain, IDE sandbox, and approval boundaries.\n2. Heuristic / Pattern-Based Static Scanning: Layer 1 AI-rule scanning uses deterministic rules (Unicode bidi/zero-width detection, shell pipe patterns, secret regexes). While fast, explainable, and immune to prompt injection itself, purely static patterns can have false negatives against novel natural-language social engineering or heavily obfuscated semantic payloads.\n3. IDE Runtime Enforcement Dependency: `spechatch sandbox compile` compiles accurate least-privilege policy files for each supported IDE, but actual runtime enforcement depends on the target IDE/agent honoring its own sandbox configuration and not being launched with bypass flags.\n4. Local Mode Trust Model: In solo local-only Git mode (without the optional Incubator server), a developer or local process with unrestricted shell access can bypass Git hooks (`--no-verify`). Enforcing `spechatch verify` and `spechatch security audit` in protected CI branches and using the authenticated Incubator server closes this gap for teams.\n5. Planned Improvements: Expanding runtime MCP tool-call policy checks, adding semantic/AST-aware inspection for agent skill scripts, and broadening native sandbox compiler targets as more AI IDEs standardize declarative sandbox schemas."
         }
       ]
     }

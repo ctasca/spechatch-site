@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "spechatch_version": "0.103.2",
+  "spechatch_version": "0.107.0",
   "locale": "es",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-21T10:56:11.243Z",
+  "generated_at": "2026-12-21T13:09:06.493Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
     "es": "https://spechatch.dev/es/guides/index.json",
     "fr": "https://spechatch.dev/fr/guides/index.json"
   },
-  "guide_count": 12,
-  "section_count": 281,
+  "guide_count": 14,
+  "section_count": 295,
   "guides": [
     {
       "slug": "methodology-and-philosophy",
@@ -123,6 +123,56 @@
           "anchor": "#listo-para-empezar",
           "url": "https://spechatch.dev/es/guides/methodology-and-philosophy/#listo-para-empezar",
           "content": "- Primeros pasos (SDD local) — Inicializa tu primer repositorio en 5 minutos.\n- Agentes de IA y MCP nativo — Sincroniza el catálogo de 36 paquetes y conecta el servidor MCP de 11 herramientas."
+        }
+      ]
+    },
+    {
+      "slug": "truth-driven-lifecycle-engineering",
+      "title": "Ingeniería de Ciclo de Vida Guiada por la Verdad (TDLE)",
+      "url": "https://spechatch.dev/es/guides/truth-driven-lifecycle-engineering/",
+      "summary": "Linting estático políglota anti-fake-green de pruebas (Python, JS/TS, Go, Rust, PHP), alcance seguro por equipo con --staged/--diff y Release Truth Bundles SHA-256 (spechatch attest).",
+      "sections": [
+        {
+          "heading": "Ingeniería de Ciclo de Vida Guiada por la Verdad (TDLE)",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/es/guides/truth-driven-lifecycle-engineering/",
+          "content": "Truth-Driven Lifecycle Engineering (TDLE) (`000114`, `HF-0020`) es el enfoque integral de SpecHatch para mantener a equipos humanos y agentes de IA anclados a una Fuente Única de Verdad (SSOT) verificable y a prueba de manipulaciones desde la especificación inicial hasta el lanzamiento en producción — de forma 100% determinista y sin llamadas a LLMs.\n---"
+        },
+        {
+          "heading": "1. Matriz de Alineación TDLE",
+          "level": 2,
+          "anchor": "#1-matriz-de-alineación-tdle",
+          "url": "https://spechatch.dev/es/guides/truth-driven-lifecycle-engineering/#1-matriz-de-alineación-tdle",
+          "content": "| Pilar TDLE | Implementación en SpecHatch |\n| 1. SSOT Git-First | `spechatch.project.yml`, `specs/constitution.md` con hash SHA-256, frontmatter Pydantic estricto, decisiones `DEC-*` (con alternativas rechazadas) y `specs/ROADMAP.md` autogenerado. |\n| 2. Gobernanza Multi-Harness | Compilador Universal de Agentes para 9 IDEs (`spechatch agents sync` / `compile`), puntos de entrada canónicos (`forbid_raw`, `require_confirmation`), sandboxes IDE (`spechatch sandbox compile`) y servidor MCP nativo de 11 herramientas. |\n| 3. Guardias Anti-Drift y de Alcance | `spechatch clarify`, `spechatch inspect` y `spechatch verify --staged` / `--diff  ` (`verify.live_spec_drift`, `verify.strict_scope`, comprobación de archivos gobernados por `DEC-*`, `tests.paths` y drift del roadmap). |\n| 4. Linter Políglota Anti-\"Fake-Green\" | Opt-in `verify.lint_tests: true` / `spechatch verify --lint-tests` detecta estáticamente pruebas vacías, aserciones triviales, skips incondicionales y pruebas sin aserciones en Python, JS/TS, Go, Rust y PHP. |\n| 5. Puntos de Control Humanos y Atribución | Aprobaciones exclusivas humanas (`approved`, `done`), revisiones post-merge (`spechatch revise`) y atribución JUnit XML (`spechatch test run`). |\n| 6. Release Truth Bundle SHA-256 | `spechatch attest -o truth-bundle.json` emite un manifiesto JSON determinista (`schema_version: 1`) con resumen `bundle_sha256`; `spechatch attest --verify` detecta manipulación y drift del repositorio. |\n---"
+        },
+        {
+          "heading": "2.1 Lenguajes Soportados (5 Ecosistemas)",
+          "level": 3,
+          "anchor": "#21-lenguajes-soportados-5-ecosistemas",
+          "url": "https://spechatch.dev/es/guides/truth-driven-lifecycle-engineering/#21-lenguajes-soportados-5-ecosistemas",
+          "content": "- **Python (`*.py`):** analizador basado en `ast` de la biblioteca estándar (pytest, unittest, helpers `assert*`/`verify*`/`check*`/`expect*`).\n- **JavaScript / TypeScript (`*.js`, `*.jsx`, `*.ts`, `*.tsx`, `*.mjs`, `*.cjs`):** analizador estático para `test(...)`, `it(...)`, `expect(...)`, `assert.*`, `it.skip`.\n- **Go (`*_test.go`):** `func Test*(t *testing.T)`, `t.Error*`, `t.Fatal*`, `t.Skip*`, testify `assert.*`/`require.*`.\n- **Rust (`*.rs`): `#[test]`, `#[ignore]`, `assert!`, `assert_eq!`, `assert_ne!`, `#[should_panic]`.\n- PHP (`*.php`):** PHPUnit (`test*`, `@test`, `#[Test]`, `$this->assert*`, `markTestSkipped`) y Pest (`test()`, `it()`, `expect()`)."
+        },
+        {
+          "heading": "2.2 Los 5 Códigos de Linting",
+          "level": 3,
+          "anchor": "#22-los-5-códigos-de-linting",
+          "url": "https://spechatch.dev/es/guides/truth-driven-lifecycle-engineering/#22-los-5-códigos-de-linting",
+          "content": "| Código | Qué Detecta |\n| `fake_green_empty_test` | Cuerpo de prueba vacío (`pass`, `...`, solo comentarios o docstring) |\n| `fake_green_trivial_assert` | Aserciones tautológicas constantes (`assert True`, `assert not False`, `expect(true).toBe(true)`) |\n| `fake_green_unconditional_skip` | Skips incondicionales (`@pytest.mark.skip`, `pytest.skip(...)`, `it.skip`, `t.Skip`, `#[ignore]`, `markTestSkipped`) |\n| `fake_green_no_assertions` | Prueba sin ninguna aserción, `pytest.raises` ni helper de verificación |\n| `fake_green_syntax_error` | Error de sintaxis Python en un archivo de pruebas vinculado |"
+        },
+        {
+          "heading": "2.3 Activación, Alcance Seguro por Equipo y Excepción Inline",
+          "level": 3,
+          "anchor": "#23-activación-alcance-seguro-por-equipo-y-excepción-inline",
+          "url": "https://spechatch.dev/es/guides/truth-driven-lifecycle-engineering/#23-activación-alcance-seguro-por-equipo-y-excepción-inline",
+          "content": "# spechatch.project.yml\nverify:\nlint_tests: true\nspechatch config set verify.lint_tests true\nspechatch verify --lint-tests\nspechatch verify --staged --lint-tests\nspechatch verify --diff origin/main --lint-tests\n- Alcance seguro por equipo (`HF-0020`): con `--staged` o `--diff  `, el linter analiza solo los archivos de prueba modificados en el diff actual, evitando que pruebas heredadas de compañeros bloqueen tu PR.\n- Excepción explícita inline: añade `# spechatch: allow-fake-green:  ` o `// spechatch: allow-no-assert:  ` en la línea anterior o dentro del cuerpo de la prueba.\n---"
+        },
+        {
+          "heading": "3. Release Truth Bundle Determinista (spechatch attest)",
+          "level": 2,
+          "anchor": "#3-release-truth-bundle-determinista-spechatch-attest",
+          "url": "https://spechatch.dev/es/guides/truth-driven-lifecycle-engineering/#3-release-truth-bundle-determinista-spechatch-attest",
+          "content": "# Genera un manifiesto JSON determinista con hash SHA-256\nspechatch attest \\\n--lint-tests \\\n--junit reports/junit.xml \\\n--sarif reports/semgrep.sarif \\\n-o release/truth-bundle.json\n# Verifica integridad criptográfica (detección de manipulación) y cero drift\nspechatch attest --verify release/truth-bundle.json\nEl manifiesto (`schema_version: 1`) incluye `project`, `mode`, `locale`, `version`, `generated_at`, `git`, `constitution` (SHA-256), `roadmap` (SHA-256 + `has_drift`), `decisions`, `specs` (con `content_sha256`, `ac_checked`/`ac_total`, `tests_paths` y `links`), `verification`, `junit` (opcional), `sarif` (opcional) y el resumen canónico `bundle_sha256`.\nConsulta también Metodología y Filosofía, Enlace Externo de Especificaciones y Referencia completa de CLI."
         }
       ]
     },
@@ -374,6 +424,70 @@
       ]
     },
     {
+      "slug": "external-spec-linking",
+      "title": "Enlace Externo de Especificaciones",
+      "url": "https://spechatch.dev/es/guides/external-spec-linking/",
+      "summary": "Conecta especificaciones a 13 trackers (Jira, GitHub Issues/PRs/Projects, Linear, GitLab, Azure DevOps, etc.) con frontmatter offline, búsqueda inversa REST en Incubator y webhooks spec.linked.",
+      "sections": [
+        {
+          "heading": "Enlace Externo de Especificaciones",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/es/guides/external-spec-linking/",
+          "content": "El Enlace Externo de Especificaciones (`E-0008`: especificaciones `000115`, `000116`, `000117`) conecta tus especificaciones Git-first de SpecHatch (`specs/*`, épicas, bugfixes, hotfixes) con gestores de incidencias, pull requests, GitHub Projects, diseños, documentación e incidentes — 100% offline-first en el frontmatter YAML local, con sincronización opcional en tiempo real con el Servidor Incubator, búsqueda inversa por cuerpo JSON y webhooks firmados HMAC-SHA256 (`spec.linked` y `spec.unlinked`).\n---"
+        },
+        {
+          "heading": "1. Arquitectura",
+          "level": 2,
+          "anchor": "#1-arquitectura",
+          "url": "https://spechatch.dev/es/guides/external-spec-linking/#1-arquitectura",
+          "content": "Los enlaces viven en el frontmatter YAML de cada especificación (`links:`) como Fuente Única de Verdad en Git y opcionalmente se replican en la tabla normalizada `spec_links` del Servidor Incubator:\n- Cero llamadas a APIs externas en local: el análisis de URLs, la autodetección de proveedor, la expansión de abreviaturas (`PROJ-123`, `ENG-42`, `#42`) y la validación funcionan 100% sin conexión.\n- Sin fuga de credenciales: `spechatch link` y `spechatch security audit` rechazan URLs con credenciales embebidas (`user:pass@host`) o parámetros sensibles (`token`, `api_key`, `secret`, `password`, `jwt`, etc.).\n- Cero query parameters en Incubator: la búsqueda inversa usa un cuerpo JSON (`POST /api/spechatch/v1/projects/{slug}/links/query`) para no exponer referencias ni URLs en los registros HTTP.\n---"
+        },
+        {
+          "heading": "2.1 Proveedores (LinkProvider)",
+          "level": 3,
+          "anchor": "#21-proveedores-linkprovider",
+          "url": "https://spechatch.dev/es/guides/external-spec-linking/#21-proveedores-linkprovider",
+          "content": "| Categoría | Proveedor | Tipo por defecto | Patrones URL y Abreviaturas |\n| Trackers de Issues y Código | `jira` | `issue` | `https:// .atlassian.net/browse/PROJ-123` · abreviatura `PROJ-123` |\n| | `github` | `issue` | Issues (`/issues/42`), PRs (`/pull/42`, `kind: pr`), GitHub Projects (`/orgs/ /projects/7`, `/users/ /projects/3`, `/owner/repo/projects/2`, `kind: project`) · abreviatura `#42` |\n| | `gitlab` | `issue` | Issues (`/-/issues/15`), Merge Requests (`/-/merge_requests/15`, `kind: mr`) · abreviatura `#15`, `!15` |\n| | `linear` | `issue` | `https://linear.app/ /issue/ENG-42/...` · abreviatura `ENG-42` |\n| | `azure-devops` | `issue` | `https://dev.azure.com/ / /_workitems/edit/123` · abreviatura `AB#123` |\n| | `shortcut` | `issue` | `https://app.shortcut.com/ /story/456` · abreviatura `sc-456` |\n| | `bitbucket` | `issue` | Issues (`/issues/12`), PRs (`/pull-requests/12`, `kind: pr`) · abreviatura `#12` |\n| | `youtrack` | `issue` | `https:// /issue/YT-99` · abreviatura `YT-99` |\n| Docs, Diseño y Ops | `confluence` | `doc` | `https:// .atlassian.net/wiki/.../pages/ ` |\n| | `notion` | `doc` | `https://www.notion.so/...` / `https:// .notion.site/...` |\n| | `figma` | `design` | `https://www.figma.com/file/...` / `/design/...` |\n| | `sentry` | `incident` | `https://sentry.io/organizations/ /issues/ /` |\n| | `pagerduty` | `incident` | `https:// .pagerduty.com/incidents/ ` |\n| Alternativa extensible | `custom` | `custom` | Cualquier URL `http://` o `https://` válida |"
+        },
+        {
+          "heading": "2.2 Tipos (LinkKind) y Relaciones (LinkRelation)",
+          "level": 3,
+          "anchor": "#22-tipos-linkkind-y-relaciones-linkrelation",
+          "url": "https://spechatch.dev/es/guides/external-spec-linking/#22-tipos-linkkind-y-relaciones-linkrelation",
+          "content": "- Tipos: `issue` · `pr` · `mr` · `project` · `doc` · `design` · `incident` · `custom`\n- Relaciones: `tracks` (por defecto) · `implements` · `fixes` · `blocks` · `references`\n---"
+        },
+        {
+          "heading": "3. Configuración trackers: en spechatch.project.yml",
+          "level": 2,
+          "anchor": "#3-configuración-trackers-en-spechatchprojectyml",
+          "url": "https://spechatch.dev/es/guides/external-spec-linking/#3-configuración-trackers-en-spechatchprojectyml",
+          "content": "trackers:\njira:\nbase_url: \"https://acme.atlassian.net/browse/{ref}\"\nref_pattern: \"^[A-Z][A-Z0-9_]+-\\\\d+$\"   # opcional\nlinear:\nbase_url: \"https://linear.app/acme/issue/{ref}\"\ngithub:\nbase_url: \"https://github.com/acme/webapp/issues/{ref}\"\n`base_url` debe comenzar con `http://` o `https://` e incluir el marcador `{ref}`.\n---"
+        },
+        {
+          "heading": "4. Comandos CLI (spechatch link y spechatch new --link)",
+          "level": 2,
+          "anchor": "#4-comandos-cli-spechatch-link-y-spechatch-new-link",
+          "url": "https://spechatch.dev/es/guides/external-spec-linking/#4-comandos-cli-spechatch-link-y-spechatch-new-link",
+          "content": "# Adjunta enlaces al crear una nueva especificación\nspechatch new spec \"OAuth2 Token Refresh\" \\\n--link PROJ-412 \\\n--link https://github.com/orgs/acme/projects/7\n# Añadir, eliminar y listar enlaces en especificaciones existentes\nspechatch link add 000042 https://github.com/acme/repo/pull/108 --relation implements\nspechatch link add E-0008 https://github.com/orgs/acme/projects/7 --title \"Q4 Roadmap\" --relation tracks\nspechatch link add 000042 PROJ-412 --relation implements\nspechatch link remove 000042 PROJ-412\n# Listar y búsqueda inversa local o remota (Incubator)\nspechatch link list\nspechatch link list 000042\nspechatch link list --provider github\nspechatch link list --ref PROJ-412 --remote --json\nUsa `--local` para omitir llamadas remotas cuando `incubator.auto_sync` esté activado.\n---"
+        },
+        {
+          "heading": "5. Integración Transversal en Todas las Superficies SDD",
+          "level": 2,
+          "anchor": "#5-integración-transversal-en-todas-las-superficies-sdd",
+          "url": "https://spechatch.dev/es/guides/external-spec-linking/#5-integración-transversal-en-todas-las-superficies-sdd",
+          "content": "- `specs/ROADMAP.md`: columna `Links` con enlaces clicables generados por `spechatch roadmap sync`.\n- `spechatch search`: filtros `--link  ` y `--provider  `.\n- `spechatch understand`, `spechatch roadmap summarize`, `spechatch changelog`: incluyen las referencias externas en resúmenes y `CHANGELOG.md`.\n- `spechatch verify` y `spechatch security audit`: detectan duplicados, esquemas inseguros y credenciales en URLs.\n- `spechatch attest` y MCP (`spechatch_context`): incluyen `links` en el Release Truth Bundle y en el contexto del agente IA.\n---"
+        },
+        {
+          "heading": "6. Servidor Incubator, API REST y Webhooks (spec.linked / spec.unlinked)",
+          "level": 2,
+          "anchor": "#6-servidor-incubator-api-rest-y-webhooks-speclinked-specunlinked",
+          "url": "https://spechatch.dev/es/guides/external-spec-linking/#6-servidor-incubator-api-rest-y-webhooks-speclinked-specunlinked",
+          "content": "La migración Alembic `0012_spec_links` crea la tabla `spec_links` (compatible con PostgreSQL, MySQL `utf8mb4` y SQLite) y expone 5 endpoints RBAC bajo `/api/spechatch/v1/projects/{slug}`:\n- `GET /specs/{spec_id}/links` (`viewer`)\n- `POST /specs/{spec_id}/links` (`contributor`)\n- `DELETE /specs/{spec_id}/links/{link_id}` (`contributor`)\n- `GET /links` (`viewer`)\n- `POST /links/query` (`viewer` — búsqueda inversa con cuerpo JSON)\nAdemás, `POST /roadmap` y `POST /roadmap/bulk` reconcilian atómicamente `spec_links`, `GET /context` devuelve `focus_spec.links`, y el notificador envía webhooks firmados HMAC-SHA256 `spec.linked` (suprimiendo re-POSTs idempotentes) y `spec.unlinked` con los marcadores `{{provider}}`, `{{ref}}`, `{{url}}`, `{{relation}}` en los 4 formatos (Generic JSON, Slack, Teams Adaptive Card, Custom Template).\nLa skill core incluida `spechatch-link-spec` (5 idiomas) enseña a tu agente IA a enlazar y resolver búsquedas inversas automáticamente. Consulta también Webhooks y Notificaciones y Referencia completa de CLI."
+        }
+      ]
+    },
+    {
       "slug": "ai-agents-and-mcp",
       "title": "Agentes de IA y MCP nativo",
       "url": "https://spechatch.dev/es/guides/ai-agents-and-mcp/",
@@ -504,6 +618,84 @@
           "anchor": "#próximos-pasos",
           "url": "https://spechatch.dev/es/guides/ai-agents-and-mcp/#próximos-pasos",
           "content": "- Configuración del servidor Incubator — Despliega el servidor Incubator multiproyecto compartido con RBAC e IDs atómicos.\n- Webhooks y notificaciones — Enruta eventos en tiempo real de agentes y del ciclo de vida de especificaciones a Slack, Discord o Teams."
+        }
+      ]
+    },
+    {
+      "slug": "agent-security-and-prompt-injection",
+      "title": "Seguridad de agentes de IA y defensa contra Prompt Injection",
+      "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/",
+      "summary": "Arquitectura de defensa en profundidad para agentes de programación de IA: escaneo preinstalación y estático de prompt injection, Sandbox Policy Compiler multi-IDE, SARIF 2.1.0, aprobaciones solo humanas y limitaciones conocidas.",
+      "sections": [
+        {
+          "heading": "Seguridad de agentes de IA y defensa contra Prompt Injection",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/",
+          "content": "---"
+        },
+        {
+          "heading": "1. Resumen del proyecto",
+          "level": 2,
+          "anchor": "#1-resumen-del-proyecto",
+          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/#1-resumen-del-proyecto",
+          "content": "SpecHatch (`spechatch`) es una CLI open-source Git-first para Spec-Driven Development (SDD) y un servidor nativo Model Context Protocol (MCP) de 11 herramientas pensado para equipos que desarrollan software con agentes de programación de IA (Cursor, Claude Code, Codex, GitHub Copilot, Antigravity, Windsurf, Cline, Roo y Continue).\nEl problema que aborda: los agentes de programación de IA modernos ingieren automáticamente las instrucciones del repositorio (`.cursor/rules/`, `.claude/`, `.agents/`, `CLAUDE.md`, `AGENTS.md`, `specs/`), instalan paquetes comunitarios de habilidades y reglas, ejecutan comandos de terminal y modifican código. Esto crea dos modos de fallo estrechamente ligados:\n1. Prompt Injection indirecto y envenenamiento de la cadena de suministro (OWASP LLM01): instrucciones maliciosas u ocultas en paquetes de terceros, diffs de PR, especificaciones Markdown o archivos de reglas (incluidos caracteres Unicode invisibles bidireccionales/de ancho cero o cargas `curl | sh`) pueden secuestrar un agente para exfiltrar secretos o ejecutar comandos no autorizados.\n2. Ejecución sin restricciones de herramientas y deriva silenciosa: sin sandboxes de IDE con mínimo privilegio, puntos de entrada canónicos para comandos y puertas de aprobación exclusivamente humanas, un agente comprometido o desviado puede eludir las verificaciones, alterar controles del repositorio o autoaprobar sus propios cambios.\n---"
+        },
+        {
+          "heading": "2. Enfoque del reto y dónde actúan las salvaguardas",
+          "level": 2,
+          "anchor": "#2-enfoque-del-reto-y-dónde-actúan-las-salvaguardas",
+          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/#2-enfoque-del-reto-y-dónde-actúan-las-salvaguardas",
+          "content": "En lugar de depender únicamente de clasificadores LLM probabilísticos en tiempo de ejecución, SpecHatch aplica defensa en profundidad determinista y sin LLM en cuatro capas diferenciadas del ciclo de vida del desarrollo asistido por IA:"
+        },
+        {
+          "heading": "Capa 1 — Separar instrucciones del contenido no fiable (Escaneo preinstalación y estático)",
+          "level": 3,
+          "anchor": "#capa-1-separar-instrucciones-del-contenido-no-fiable-escaneo-preinstalación-y-estático",
+          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/#capa-1-separar-instrucciones-del-contenido-no-fiable-escaneo-preinstalación-y-estático",
+          "content": "- Dónde actúa: antes de instalar paquetes de terceros (`spechatch agents market`) y de forma continua sobre archivos locales y de CI (`spechatch security audit --category ai-rules`).\n- Qué detecta:\n- Caracteres Unicode ocultos (anulaciones bidireccionales, espacios/uniones de ancho cero, caracteres de etiqueta) escondidos en `.agents/`, `.cursor/`, `.claude/`, `CLAUDE.md`, `AGENTS.md` y `specs/`.\n- Patrones inseguros de ejecución en shell (`curl ... | sh`, `wget ... | bash`, tuberías destructivas) incrustados en reglas o habilidades para agentes.\n- Credenciales filtradas (`shk_*`, claves AWS, cabeceras de clave privada, URLs de webhook, URIs de BD no locales con contraseña) en `spechatch.project.yml`, especificaciones y archivos del workspace (`--category secrets`), además de GitHub Actions sin fijar por SHA y permisos `write-all` en CI (`--category ci`).\n- La supresión en línea de falsos positivos es explícita y auditable (` `)."
+        },
+        {
+          "heading": "Capa 2 — Autorización de llamadas a herramientas y contención del radio de impacto (IDE Sandbox Policy Compiler)",
+          "level": 3,
+          "anchor": "#capa-2-autorización-de-llamadas-a-herramientas-y-contención-del-radio-de-impacto-ide-sandbox-policy-compiler",
+          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/#capa-2-autorización-de-llamadas-a-herramientas-y-contención-del-radio-de-impacto-ide-sandbox-policy-compiler",
+          "content": "- Dónde actúa: en el límite de ejecución del IDE mediante políticas declarativas definidas en `spechatch.project.yml` (`sandbox:`) y compiladas con `spechatch sandbox compile` a los formatos nativos de cada IDE (`claude-code`, `cursor`, `codex`, `jetbrains`, `vscode`).\n- Qué exige:\n- `writable_paths`: restringe los directorios que un agente puede modificar.\n- `network.mode: allowlist` + `allowed_domains`: bloquea exfiltraciones salientes arbitrarias.\n- `deny_env_vars`: impide que variables de entorno sensibles (p. ej., `AWS_SECRET_ACCESS_KEY`) lleguen a los subprocesos del agente.\n- `allowed_executables` y `commands.forbid_raw`: limita la ejecución a los puntos de entrada canónicos declarados (p. ej., `make test`, `uv run pytest`).\n- `fail_if_unavailable: true`: falla de forma cerrada si no se puede aplicar el sandbox.\n- Minimización de la superficie MCP: `spechatch mcp --profile core` reduce las herramientas MCP expuestas a las 5 esenciales del ciclo de vida (frente a 11 en `full`), con salvaguardas de solo lectura en herramientas de orientación (`spechatch_context`, `spechatch_doctor`, `spechatch_verify`)."
+        },
+        {
+          "heading": "Capa 3 — Verificación pre-commit y CI con decisiones de seguridad visibles",
+          "level": 3,
+          "anchor": "#capa-3-verificación-pre-commit-y-ci-con-decisiones-de-seguridad-visibles",
+          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/#capa-3-verificación-pre-commit-y-ci-con-decisiones-de-seguridad-visibles",
+          "content": "- Dónde actúa: localmente mediante hooks pre-commit de Git (`spechatch verify --staged`) y en pipelines CI/CD (`spechatch security audit` / `spechatch security scan`).\n- Qué hace visible:\n- Cada hallazgo incluye un código de regla determinista, severidad (`critical`, `high`, `medium`, `low`), ruta exacta de archivo, número de línea y guía de corrección.\n- Soporta salidas legibles por máquina en JSON y SARIF 2.1.0 (`--sarif -o security.sarif`) para alertas nativas de GitHub Code Scanning.\n- `spechatch security scan --include-audit` fusiona la auditoría integrada de Capa 1 con escáneres externos de Capa 2 (`ruff`, `pip-audit`, `bandit`, `gitleaks`, etc.) bajo una política unificada `--fail-on`.\n- `spechatch verify --staged` bloquea derivas no aprobadas entre especificación y código, infracciones de decisiones arquitectónicas (`DEC-*`) y enlaces rotos a pruebas."
+        },
+        {
+          "heading": "Capa 4 — Puertas de aprobación solo humanas y registro de auditoría inmutable (Incubator opcional para equipos)",
+          "level": 3,
+          "anchor": "#capa-4-puertas-de-aprobación-solo-humanas-y-registro-de-auditoría-inmutable-incubator-opcional-para-equipos",
+          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/#capa-4-puertas-de-aprobación-solo-humanas-y-registro-de-auditoría-inmutable-incubator-opcional-para-equipos",
+          "content": "- Dónde actúa: en los puntos de control de promoción del ciclo de vida (`approved`, `done`) en el servidor Incubator (`SPECHATCH_AUTH_ENABLED=true` por defecto).\n- Qué exige:\n- Las claves API tienen un `actor_type` tipado (`human`, `agent`, `ci`). Las transiciones que requieren aprobación humana (`spechatch approve`) se rechazan estrictamente para claves `agent` y `ci` (`403 Forbidden`) y quedan vinculadas criptográficamente a `content_hash` y `constitution_hash`.\n- Cada operación privilegiada (creación/revocación de usuarios y claves, cambio de rol, aprobaciones) queda registrada en una tabla inmutable `auth_audit_events` (`spechatch incubator audit`).\n---"
+        },
+        {
+          "heading": "Verificación local reproducible",
+          "level": 3,
+          "anchor": "#verificación-local-reproducible",
+          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/#verificación-local-reproducible",
+          "content": "Instala y ejecuta las salvaguardas de seguridad directamente en cualquier repositorio (incluido el propio SpecHatch):\npip install \"spechatch[mcp]\"\n# Capa 1: Auditoría estática SDD, secretos, prompt injection en reglas IA y flujos CI\nspechatch security audit\nspechatch security audit --category ai-rules --fail-on medium --json\n# Capa 1 + Capa 2: Exportación SARIF 2.1.0 unificada para GitHub Code Scanning\nspechatch security scan --include-audit --sarif -o security.sarif\n# Capa 2: Compila políticas sandbox canónicas para IDEs IA (vista previa dry-run)\nspechatch sandbox compile --dry-run\n# Capa 3: Comprobación pre-commit de deriva de specs y decisiones arquitectónicas\nspechatch verify --staged"
+        },
+        {
+          "heading": "Suites de pruebas automatizadas y especificaciones publicadas",
+          "level": 3,
+          "anchor": "#suites-de-pruebas-automatizadas-y-especificaciones-publicadas",
+          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/#suites-de-pruebas-automatizadas-y-especificaciones-publicadas",
+          "content": "El repositorio de SpecHatch cuenta con 454 pruebas automatizadas (`make check`: `ruff`, `mypy --strict`, `pytest`), incluidas suites dedicadas de seguridad y sus especificaciones:\n| Área | Suite de pruebas automatizada | Spec / Documentación |\n| Auditoría estática y reglas IA Capa 1 (Unicode oculto, secretos, SARIF) | `tests/test_security_audit.py` | `specs/000087-*` |\n| Orquestación de escáneres externos Capa 2 y fusión SARIF | `tests/test_security_scan.py` | `Referencia de spechatch.project.yml` |\n| Compilador de políticas Sandbox multi-IDE | `tests/test_sandbox_compiler.py` | `specs/000096-*` |\n| Escáner preinstalación de prompt injection del Marketplace | `tests/test_agents_market.py` | `Agentes de IA y MCP nativo` |\n| Autenticación segura por defecto, RBAC y aprobaciones solo humanas | `tests/test_incubator_security_and_settings.py` | `Configuración del Servidor Incubator` |\n| Aislamiento de secretos y almacenamiento `0600` | `tests/test_secrets.py` | `SECURITY.md` |\n- Demo de producto de 90 segundos (MP4): spechatch.dev/clips/spechatch-demo-captioned.mp4\n- Evidencia real de dogfooding: las más de 160 especificaciones, decisiones arquitectónicas y enlaces a pruebas con los que se construyó SpecHatch viven en `specs/ROADMAP.md`.\n---"
+        },
+        {
+          "heading": "4. Limitaciones conocidas y áreas de mejora",
+          "level": 2,
+          "anchor": "#4-limitaciones-conocidas-y-áreas-de-mejora",
+          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/#4-limitaciones-conocidas-y-áreas-de-mejora",
+          "content": "Toda defensa de seguridad debe exponer con claridad sus límites:\n1. Capa de gobernanza e IDE, no firewall LLM en tiempo de ejecución: SpecHatch no se interpone en el flujo de tokens del LLM durante la inferencia para clasificar páginas web, correos o salidas arbitrarias de herramientas MCP de terceros. Está diseñado para complementar a los firewalls en tiempo de ejecución endureciendo el repositorio, la cadena de suministro de reglas, el sandbox del IDE y las fronteras de aprobación.\n2. Escaneo estático heurístico / basado en patrones: el análisis de reglas de IA de Capa 1 utiliza reglas deterministas (detección Unicode bidi/ancho cero, tuberías shell, expresiones regulares de secretos). Aunque es rápido, explicable e inmune al prompt injection, los patrones estáticos pueden tener falsos negativos frente a ingeniería social inédita en lenguaje natural o cargas semánticas fuertemente ofuscadas.\n3. Dependencia del cumplimiento en tiempo de ejecución del IDE: `spechatch sandbox compile` compila archivos de política de mínimo privilegio precisos para cada IDE compatible, pero la aplicación real depende de que el IDE/agente respete su propia configuración de sandbox y no se inicie con opciones de omisión.\n4. Modelo de confianza en modo local: en modo Git puramente local (sin el servidor Incubator opcional), un desarrollador o proceso local con acceso shell ilimitado puede omitir los hooks de Git (`--no-verify`). Ejecutar `spechatch verify` y `spechatch security audit` en ramas protegidas de CI y usar el servidor Incubator autenticado cierra esta brecha en equipos.\n5. Mejoras previstas: ampliar las comprobaciones de política en tiempo de ejecución sobre llamadas MCP, añadir inspección semántica/AST de scripts de habilidades y expandir los destinos del compilador Sandbox a medida que más IDEs estandaricen esquemas declarativos."
         }
       ]
     },
@@ -1995,84 +2187,6 @@
           "anchor": "#spechatch-webhook-update",
           "url": "https://spechatch.dev/es/guides/cli-reference/#spechatch-webhook-update",
           "content": "Actualiza los eventos, el formato o la plantilla de carga útil personalizada de un webhook.\nspechatch webhook update   [--events EVENTS] [--format {json|slack|discord|teams}] [--template PATH] [--clear-template] [--project PROJECT]\n| Argumento / Opción | Descripción |\n| `webhook_id` | ID del webhook (p. ej., whk_...). |\n| `--events` `EVENTS` | Filtro de eventos separados por comas (una cadena vacía limpia el filtro para todos los eventos). |\n| `--format` `json`/`slack`/`discord`/`teams` | Cambia el formato predefinido de carga útil. |\n| `--template` `PATH` | Sube un archivo de plantilla de carga útil local en JSON o texto/Markdown. |\n| `--clear-template` | Elimina la plantilla personalizada y vuelve al formato predefinido integrado. |\n| `--project` `PROJECT` | Sobrescribe el slug del proyecto. |\nEjemplos:\n# Registra un webhook de Slack para alertas de regresiones y aprobaciones.\nspechatch webhook add https://hooks.slack.com/services/... --events spec.regressed,spec.approved --format slack\n# Envía una entrega firmada webhook.ping e imprime el estado HTTP y la latencia.\nspechatch webhook test whk_0123456789abcdef\n# Inspecciona los intentos de entrega más recientes guardados en la BD del Incubator.\nspechatch webhook deliveries whk_0123456789abcdef\nCódigos de salida: `0` Operación de webhook completada correctamente. · `1` Incubator inaccesible, autenticación fallida o webhook no encontrado.\nVéase también: `spechatch serve`, `spechatch test`, `spechatch approve`, `spechatch claim`"
-        }
-      ]
-    },
-    {
-      "slug": "agent-security-and-prompt-injection",
-      "title": "Seguridad de agentes de IA y defensa contra Prompt Injection",
-      "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/",
-      "summary": "Arquitectura de defensa en profundidad para agentes de programación de IA: escaneo preinstalación y estático de prompt injection, Sandbox Policy Compiler multi-IDE, SARIF 2.1.0, aprobaciones solo humanas y limitaciones conocidas.",
-      "sections": [
-        {
-          "heading": "Seguridad de agentes de IA y defensa contra Prompt Injection",
-          "level": 1,
-          "anchor": "",
-          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/",
-          "content": "---"
-        },
-        {
-          "heading": "1. Resumen del proyecto",
-          "level": 2,
-          "anchor": "#1-resumen-del-proyecto",
-          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/#1-resumen-del-proyecto",
-          "content": "SpecHatch (`spechatch`) es una CLI open-source Git-first para Spec-Driven Development (SDD) y un servidor nativo Model Context Protocol (MCP) de 11 herramientas pensado para equipos que desarrollan software con agentes de programación de IA (Cursor, Claude Code, Codex, GitHub Copilot, Antigravity, Windsurf, Cline, Roo y Continue).\nEl problema que aborda: los agentes de programación de IA modernos ingieren automáticamente las instrucciones del repositorio (`.cursor/rules/`, `.claude/`, `.agents/`, `CLAUDE.md`, `AGENTS.md`, `specs/`), instalan paquetes comunitarios de habilidades y reglas, ejecutan comandos de terminal y modifican código. Esto crea dos modos de fallo estrechamente ligados:\n1. Prompt Injection indirecto y envenenamiento de la cadena de suministro (OWASP LLM01): instrucciones maliciosas u ocultas en paquetes de terceros, diffs de PR, especificaciones Markdown o archivos de reglas (incluidos caracteres Unicode invisibles bidireccionales/de ancho cero o cargas `curl | sh`) pueden secuestrar un agente para exfiltrar secretos o ejecutar comandos no autorizados.\n2. Ejecución sin restricciones de herramientas y deriva silenciosa: sin sandboxes de IDE con mínimo privilegio, puntos de entrada canónicos para comandos y puertas de aprobación exclusivamente humanas, un agente comprometido o desviado puede eludir las verificaciones, alterar controles del repositorio o autoaprobar sus propios cambios.\n---"
-        },
-        {
-          "heading": "2. Enfoque del reto y dónde actúan las salvaguardas",
-          "level": 2,
-          "anchor": "#2-enfoque-del-reto-y-dónde-actúan-las-salvaguardas",
-          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/#2-enfoque-del-reto-y-dónde-actúan-las-salvaguardas",
-          "content": "En lugar de depender únicamente de clasificadores LLM probabilísticos en tiempo de ejecución, SpecHatch aplica defensa en profundidad determinista y sin LLM en cuatro capas diferenciadas del ciclo de vida del desarrollo asistido por IA:"
-        },
-        {
-          "heading": "Capa 1 — Separar instrucciones del contenido no fiable (Escaneo preinstalación y estático)",
-          "level": 3,
-          "anchor": "#capa-1-separar-instrucciones-del-contenido-no-fiable-escaneo-preinstalación-y-estático",
-          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/#capa-1-separar-instrucciones-del-contenido-no-fiable-escaneo-preinstalación-y-estático",
-          "content": "- Dónde actúa: antes de instalar paquetes de terceros (`spechatch agents market`) y de forma continua sobre archivos locales y de CI (`spechatch security audit --category ai-rules`).\n- Qué detecta:\n- Caracteres Unicode ocultos (anulaciones bidireccionales, espacios/uniones de ancho cero, caracteres de etiqueta) escondidos en `.agents/`, `.cursor/`, `.claude/`, `CLAUDE.md`, `AGENTS.md` y `specs/`.\n- Patrones inseguros de ejecución en shell (`curl ... | sh`, `wget ... | bash`, tuberías destructivas) incrustados en reglas o habilidades para agentes.\n- Credenciales filtradas (`shk_*`, claves AWS, cabeceras de clave privada, URLs de webhook, URIs de BD no locales con contraseña) en `spechatch.project.yml`, especificaciones y archivos del workspace (`--category secrets`), además de GitHub Actions sin fijar por SHA y permisos `write-all` en CI (`--category ci`).\n- La supresión en línea de falsos positivos es explícita y auditable (` `)."
-        },
-        {
-          "heading": "Capa 2 — Autorización de llamadas a herramientas y contención del radio de impacto (IDE Sandbox Policy Compiler)",
-          "level": 3,
-          "anchor": "#capa-2-autorización-de-llamadas-a-herramientas-y-contención-del-radio-de-impacto-ide-sandbox-policy-compiler",
-          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/#capa-2-autorización-de-llamadas-a-herramientas-y-contención-del-radio-de-impacto-ide-sandbox-policy-compiler",
-          "content": "- Dónde actúa: en el límite de ejecución del IDE mediante políticas declarativas definidas en `spechatch.project.yml` (`sandbox:`) y compiladas con `spechatch sandbox compile` a los formatos nativos de cada IDE (`claude-code`, `cursor`, `codex`, `jetbrains`, `vscode`).\n- Qué exige:\n- `writable_paths`: restringe los directorios que un agente puede modificar.\n- `network.mode: allowlist` + `allowed_domains`: bloquea exfiltraciones salientes arbitrarias.\n- `deny_env_vars`: impide que variables de entorno sensibles (p. ej., `AWS_SECRET_ACCESS_KEY`) lleguen a los subprocesos del agente.\n- `allowed_executables` y `commands.forbid_raw`: limita la ejecución a los puntos de entrada canónicos declarados (p. ej., `make test`, `uv run pytest`).\n- `fail_if_unavailable: true`: falla de forma cerrada si no se puede aplicar el sandbox.\n- Minimización de la superficie MCP: `spechatch mcp --profile core` reduce las herramientas MCP expuestas a las 5 esenciales del ciclo de vida (frente a 11 en `full`), con salvaguardas de solo lectura en herramientas de orientación (`spechatch_context`, `spechatch_doctor`, `spechatch_verify`)."
-        },
-        {
-          "heading": "Capa 3 — Verificación pre-commit y CI con decisiones de seguridad visibles",
-          "level": 3,
-          "anchor": "#capa-3-verificación-pre-commit-y-ci-con-decisiones-de-seguridad-visibles",
-          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/#capa-3-verificación-pre-commit-y-ci-con-decisiones-de-seguridad-visibles",
-          "content": "- Dónde actúa: localmente mediante hooks pre-commit de Git (`spechatch verify --staged`) y en pipelines CI/CD (`spechatch security audit` / `spechatch security scan`).\n- Qué hace visible:\n- Cada hallazgo incluye un código de regla determinista, severidad (`critical`, `high`, `medium`, `low`), ruta exacta de archivo, número de línea y guía de corrección.\n- Soporta salidas legibles por máquina en JSON y SARIF 2.1.0 (`--sarif -o security.sarif`) para alertas nativas de GitHub Code Scanning.\n- `spechatch security scan --include-audit` fusiona la auditoría integrada de Capa 1 con escáneres externos de Capa 2 (`ruff`, `pip-audit`, `bandit`, `gitleaks`, etc.) bajo una política unificada `--fail-on`.\n- `spechatch verify --staged` bloquea derivas no aprobadas entre especificación y código, infracciones de decisiones arquitectónicas (`DEC-*`) y enlaces rotos a pruebas."
-        },
-        {
-          "heading": "Capa 4 — Puertas de aprobación solo humanas y registro de auditoría inmutable (Incubator opcional para equipos)",
-          "level": 3,
-          "anchor": "#capa-4-puertas-de-aprobación-solo-humanas-y-registro-de-auditoría-inmutable-incubator-opcional-para-equipos",
-          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/#capa-4-puertas-de-aprobación-solo-humanas-y-registro-de-auditoría-inmutable-incubator-opcional-para-equipos",
-          "content": "- Dónde actúa: en los puntos de control de promoción del ciclo de vida (`approved`, `done`) en el servidor Incubator (`SPECHATCH_AUTH_ENABLED=true` por defecto).\n- Qué exige:\n- Las claves API tienen un `actor_type` tipado (`human`, `agent`, `ci`). Las transiciones que requieren aprobación humana (`spechatch approve`) se rechazan estrictamente para claves `agent` y `ci` (`403 Forbidden`) y quedan vinculadas criptográficamente a `content_hash` y `constitution_hash`.\n- Cada operación privilegiada (creación/revocación de usuarios y claves, cambio de rol, aprobaciones) queda registrada en una tabla inmutable `auth_audit_events` (`spechatch incubator audit`).\n---"
-        },
-        {
-          "heading": "Verificación local reproducible",
-          "level": 3,
-          "anchor": "#verificación-local-reproducible",
-          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/#verificación-local-reproducible",
-          "content": "Instala y ejecuta las salvaguardas de seguridad directamente en cualquier repositorio (incluido el propio SpecHatch):\npip install \"spechatch[mcp]\"\n# Capa 1: Auditoría estática SDD, secretos, prompt injection en reglas IA y flujos CI\nspechatch security audit\nspechatch security audit --category ai-rules --fail-on medium --json\n# Capa 1 + Capa 2: Exportación SARIF 2.1.0 unificada para GitHub Code Scanning\nspechatch security scan --include-audit --sarif -o security.sarif\n# Capa 2: Compila políticas sandbox canónicas para IDEs IA (vista previa dry-run)\nspechatch sandbox compile --dry-run\n# Capa 3: Comprobación pre-commit de deriva de specs y decisiones arquitectónicas\nspechatch verify --staged"
-        },
-        {
-          "heading": "Suites de pruebas automatizadas y especificaciones publicadas",
-          "level": 3,
-          "anchor": "#suites-de-pruebas-automatizadas-y-especificaciones-publicadas",
-          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/#suites-de-pruebas-automatizadas-y-especificaciones-publicadas",
-          "content": "El repositorio de SpecHatch cuenta con 454 pruebas automatizadas (`make check`: `ruff`, `mypy --strict`, `pytest`), incluidas suites dedicadas de seguridad y sus especificaciones:\n| Área | Suite de pruebas automatizada | Spec / Documentación |\n| Auditoría estática y reglas IA Capa 1 (Unicode oculto, secretos, SARIF) | `tests/test_security_audit.py` | `specs/000087-*` |\n| Orquestación de escáneres externos Capa 2 y fusión SARIF | `tests/test_security_scan.py` | `Referencia de spechatch.project.yml` |\n| Compilador de políticas Sandbox multi-IDE | `tests/test_sandbox_compiler.py` | `specs/000096-*` |\n| Escáner preinstalación de prompt injection del Marketplace | `tests/test_agents_market.py` | `Agentes de IA y MCP nativo` |\n| Autenticación segura por defecto, RBAC y aprobaciones solo humanas | `tests/test_incubator_security_and_settings.py` | `Configuración del Servidor Incubator` |\n| Aislamiento de secretos y almacenamiento `0600` | `tests/test_secrets.py` | `SECURITY.md` |\n- Demo de producto de 90 segundos (MP4): spechatch.dev/clips/spechatch-demo-captioned.mp4\n- Evidencia real de dogfooding: las más de 160 especificaciones, decisiones arquitectónicas y enlaces a pruebas con los que se construyó SpecHatch viven en `specs/ROADMAP.md`.\n---"
-        },
-        {
-          "heading": "4. Limitaciones conocidas y áreas de mejora",
-          "level": 2,
-          "anchor": "#4-limitaciones-conocidas-y-áreas-de-mejora",
-          "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/#4-limitaciones-conocidas-y-áreas-de-mejora",
-          "content": "Toda defensa de seguridad debe exponer con claridad sus límites:\n1. Capa de gobernanza e IDE, no firewall LLM en tiempo de ejecución: SpecHatch no se interpone en el flujo de tokens del LLM durante la inferencia para clasificar páginas web, correos o salidas arbitrarias de herramientas MCP de terceros. Está diseñado para complementar a los firewalls en tiempo de ejecución endureciendo el repositorio, la cadena de suministro de reglas, el sandbox del IDE y las fronteras de aprobación.\n2. Escaneo estático heurístico / basado en patrones: el análisis de reglas de IA de Capa 1 utiliza reglas deterministas (detección Unicode bidi/ancho cero, tuberías shell, expresiones regulares de secretos). Aunque es rápido, explicable e inmune al prompt injection, los patrones estáticos pueden tener falsos negativos frente a ingeniería social inédita en lenguaje natural o cargas semánticas fuertemente ofuscadas.\n3. Dependencia del cumplimiento en tiempo de ejecución del IDE: `spechatch sandbox compile` compila archivos de política de mínimo privilegio precisos para cada IDE compatible, pero la aplicación real depende de que el IDE/agente respete su propia configuración de sandbox y no se inicie con opciones de omisión.\n4. Modelo de confianza en modo local: en modo Git puramente local (sin el servidor Incubator opcional), un desarrollador o proceso local con acceso shell ilimitado puede omitir los hooks de Git (`--no-verify`). Ejecutar `spechatch verify` y `spechatch security audit` en ramas protegidas de CI y usar el servidor Incubator autenticado cierra esta brecha en equipos.\n5. Mejoras previstas: ampliar las comprobaciones de política en tiempo de ejecución sobre llamadas MCP, añadir inspección semántica/AST de scripts de habilidades y expandir los destinos del compilador Sandbox a medida que más IDEs estandaricen esquemas declarativos."
         }
       ]
     }

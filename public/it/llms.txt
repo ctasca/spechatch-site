@@ -2,7 +2,7 @@
 
 > CLI Spec-Driven Development (SDD), Server MCP nativo a 11 tool e Server Incubator multi-progetto per team di umani e agenti AI.
 
-- SpecHatch Version: v0.103.2
+- SpecHatch Version: v0.107.0
 - Indice strutturato delle guide (JSON): https://spechatch.dev/it/guides/index.json
 - GitHub Repository: https://github.com/ctasca/spechatch
 - PyPI Package: https://pypi.org/project/spechatch/
@@ -10,9 +10,12 @@
 ## Guide
 
 - [Metodologia e filosofia](https://spechatch.dev/it/guides/methodology-and-philosophy/): Perché lo Spec-Driven Development (specdriven.ai + TDD + BDD) mantiene sincronizzati umani e agenti di coding AI.
+- [Truth-Driven Lifecycle Engineering (TDLE)](https://spechatch.dev/it/guides/truth-driven-lifecycle-engineering/): Linting statico poliglotta anti-fake-green dei test (Python, JS/TS, Go, Rust, PHP), scoping sicuro per team con --staged/--diff e Release Truth Bundle SHA-256 (spechatch attest).
 - [Guida introduttiva (SDD locale)](https://spechatch.dev/it/guides/getting-started/): Installa spechatch, analizza il repository, crea e promuovi spec, sincronizza ROADMAP.md, aggiorna le versioni e genera CHANGELOG.md.
 - [Guida completa passo dopo passo](https://spechatch.dev/it/guides/step-by-step-guide/): Percorso lineare in 8 fasi: dall'installazione pulita, completamento shell (macOS/Linux/Windows), blueprint, spechatch config, skill/regole core e configurazione MCP fino a una funzionalità verificata e rilasciata.
+- [Collegamento Esterno delle Specifiche](https://spechatch.dev/it/guides/external-spec-linking/): Collega le specifiche a 13 tracker (Jira, GitHub Issues/PR/Projects, Linear, GitLab, Azure DevOps, ecc.) con frontmatter offline, reverse lookup REST su Incubator e webhook spec.linked.
 - [Agenti AI e MCP nativo](https://spechatch.dev/it/guides/ai-agents-and-mcp/): Esplora e sincronizza il catalogo da 36 pack su Antigravity, Cursor, Claude Code, Codex e Copilot, crea pack personalizzati, configura sandbox IDE e collega il server MCP a 11 tool.
+- [Sicurezza degli agenti AI e difesa dal Prompt Injection](https://spechatch.dev/it/guides/agent-security-and-prompt-injection/): Architettura di difesa in profondità per agenti di coding AI: scansione pre-installazione e statica del prompt injection, Sandbox Policy Compiler multi-IDE, SARIF 2.1.0, approvazioni solo umane e limiti noti.
 - [Registro delle Decisioni Architetturali](https://spechatch.dev/it/guides/architectural-decisions/): Mantieni vive le decisioni architetturali tra sessioni AI con file standalone DEC-0001-*.md, wizard interattivo ?keyword, ritiro senza eliminazione, guardrail anti-rot, registro in ROADMAP.md e sync Incubator.
 - [Compilatore universale di agenti](https://spechatch.dev/it/guides/universal-agent-compiler/): L'USB-C per regole e skill degli agenti AI: IR canonica, matrice di compilazione su 9 IDE, modalità zero-clutter gitignore_targets, importazione brownfield, drift guard e registro Org Pack dell'Incubator.
 - [Configurazione del server Incubator](https://spechatch.dev/it/guides/incubator-setup/): Distribuisci l'Incubator FastAPI multi-progetto con PostgreSQL/Neon, MySQL/MariaDB, SQLite o Docker e inizializza il modello RBAC.
@@ -20,7 +23,6 @@
 - [Webhook e notifiche](https://spechatch.dev/it/guides/webhooks-and-notifications/): Invia notifiche firmate HMAC-SHA256 su ciclo di vita, regressioni e aggiornamenti di versione a Slack, Discord, Microsoft Teams o endpoint personalizzati.
 - [Riferimento spechatch.project.yml](https://spechatch.dev/it/guides/project-config-reference/): Riferimento completo per ogni opzione di spechatch.project.yml: paths, counters, tests.runners multi-linguaggio (Python, JS, React, PHP, Rust), statuses, hooks, agents, commands e security scanner.
 - [Riferimento CLI completo](https://spechatch.dev/it/guides/cli-reference/): Riferimento esaustivo di ogni comando CLI di spechatch, sottocomando annidato, flag, esempio, file e codice di uscita (generato da spechatch man --markdown).
-- [Sicurezza degli agenti AI e difesa dal Prompt Injection](https://spechatch.dev/it/guides/agent-security-and-prompt-injection/): Architettura di difesa in profondità per agenti di coding AI: scansione pre-installazione e statica del prompt injection, Sandbox Policy Compiler multi-IDE, SARIF 2.1.0, approvazioni solo umane e limiti noti.
 
 ## Documentazione in altre lingue
 

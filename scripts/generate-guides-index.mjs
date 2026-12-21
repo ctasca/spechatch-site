@@ -79,9 +79,12 @@ const LOCALES = [
 
 const CANONICAL_ORDER = [
   'methodology-and-philosophy',
+  'truth-driven-lifecycle-engineering',
   'getting-started',
   'step-by-step-guide',
+  'external-spec-linking',
   'ai-agents-and-mcp',
+  'agent-security-and-prompt-injection',
   'architectural-decisions',
   'universal-agent-compiler',
   'incubator-setup',
