@@ -2,7 +2,7 @@
 
 > Spec-Driven Development (SDD) CLI, Native 11-Tool MCP Server & Multi-Project Incubator Server for human + AI agent teams.
 
-- SpecHatch Version: v0.102.0
+- SpecHatch Version: v0.103.1
 - Structured Guides Index (JSON): https://spechatch.dev/guides/index.json
 - GitHub Repository: https://github.com/ctasca/spechatch
 - PyPI Package: https://pypi.org/project/spechatch/

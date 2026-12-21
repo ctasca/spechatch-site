@@ -2699,7 +2699,7 @@ spechatch understand <spec_id> [--audience {technical|non-technical}] [--format 
 Ejecuta la puerta completa de verificación pre-commit / CI: valida todas las especificaciones, comprueba si specs/ROADMAP.md presenta deriva (salvo --no-roadmap), opcionalmente ejecuta pruebas vinculadas (--run-linked) y, cuando se pasa --staged, detecta deriva especificación-implementación (ediciones de código en archivos propiedad de especificaciones completadas sin una revisión de especificación).
 
 ```bash
-spechatch verify [--staged] [--diff BASE] [--spec SPEC_ID] [--strict-scope] [--run-linked] [--no-roadmap] [--json]
+spechatch verify [--staged] [--diff BASE] [--spec SPEC_ID] [--strict-scope] [--lint-tests] [--run-linked] [--no-roadmap] [--json]
 ```
 
 | Argumento / Opción | Descripción |
@@ -2708,6 +2708,7 @@ spechatch verify [--staged] [--diff BASE] [--spec SPEC_ID] [--strict-scope] [--r
 | `--diff` `BASE` | Inspecciona los archivos modificados en HEAD respecto al merge-base con BASE (p. ej. `origin/main`). |
 | `--spec` `SPEC_ID` | Evalúa el control scope-creep estrictamente contra este ID de spec (p. ej. `000042`). |
 | `--strict-scope` | Eleva los hallazgos `spec_scope_creep` de advertencia a error. |
+| `--lint-tests` | Ejecuta linting estático políglota anti-fake-green en las pruebas vinculadas (Python, JS/TS, Go, Rust, PHP). |
 | `--run-linked` | Ejecuta los comandos de prueba vinculados declarados en el frontmatter de la especificación. |
 | `--no-roadmap` | Omite la verificación de deriva del roadmap. |
 | `--json` | Emite un informe de verificación JSON legible por máquina. |
@@ -2718,8 +2719,8 @@ spechatch verify [--staged] [--diff BASE] [--spec SPEC_ID] [--strict-scope] [--r
 # Valida todas las especificaciones y verifica que specs/ROADMAP.md esté actualizado.
 spechatch verify
 
-# Ejecuta detección de deriva en Git en stage y emite un VerifyReport estructurado en JSON.
-spechatch verify --staged --json
+# Ejecuta detección de deriva en Git en stage con linting anti-fake-green de pruebas.
+spechatch verify --staged --lint-tests
 
 # Verifica los cambios de la rama respecto a origin/main y falla en spec_scope_creep.
 spechatch verify --diff origin/main --strict-scope
@@ -2727,7 +2728,44 @@ spechatch verify --diff origin/main --strict-scope
 
 **Códigos de salida:** `0` Verificación aprobada (o mode=advisory emitió solo advertencias). · `1` Uno o más hallazgos de error en mode=strict.
 
-**Véase también:** [`spechatch test`](#spechatch-test), [`spechatch install-hooks`](#spechatch-install-hooks), [`spechatch revise`](#spechatch-revise), [`spechatch roadmap`](#spechatch-roadmap)
+**Véase también:** [`spechatch attest`](#spechatch-attest), [`spechatch test`](#spechatch-test), [`spechatch install-hooks`](#spechatch-install-hooks), [`spechatch revise`](#spechatch-revise), [`spechatch roadmap`](#spechatch-roadmap)
+
+---
+
+## `spechatch attest`
+
+Genera o verifica un manifiesto JSON determinista **Release Truth Bundle** con hash SHA-256 que captura la Single Source of Truth del repositorio (commit/rama Git, SHA-256 de la constitution, deriva del roadmap, hashes de decisiones `DEC-*`, hashes y conteos de AC de specs, hallazgos de verificación y resúmenes opcionales de JUnit/SARIF).
+
+```bash
+spechatch attest [-o PATH] [--junit XML] [--sarif SARIF] [--lint-tests] [--version VER] [--verify BUNDLE_JSON] [--json]
+```
+
+| Argumento / Opción | Descripción |
+| :--- | :--- |
+| `-o`, `--output` `PATH` | Escribe el Truth Bundle JSON en `PATH` (predeterminado: stdout). |
+| `--junit` `XML` | Incluye el resumen de pruebas JUnit XML en el Truth Bundle (repetible). |
+| `--sarif` `SARIF` | Incluye el resumen de escaneo de seguridad SARIF 2.1.0 (repetible). |
+| `--lint-tests` | Incluye linting estático políglota anti-fake-green en la verificación del bundle. |
+| `--version` `VER` | Sobrescribe la versión del proyecto registrada en el Truth Bundle. |
+| `--verify` `BUNDLE_JSON` | Verifica un Truth Bundle existente contra manipulación SHA-256 y deriva del repositorio. |
+| `--json` | Emite salida JSON legible por máquina durante `--verify`. |
+
+**Ejemplos:**
+
+```bash
+# Genera un Truth Bundle JSON determinista para el commit actual.
+spechatch attest -o truth-bundle.json
+
+# Incluye resultados JUnit, escaneos SARIF y linting anti-fake-green.
+spechatch attest -o release-truth.json --junit report.xml --sarif scan.sarif --lint-tests
+
+# Verifica integridad SHA-256 y ausencia de deriva en constitution y specs.
+spechatch attest --verify truth-bundle.json
+```
+
+**Códigos de salida:** `0` Truth Bundle generado o `--verify` aprobado sin discrepancias. · `1` Entrada JUnit/SARIF inválida, SHA-256 manipulado o deriva detectada.
+
+**Véase también:** [`spechatch verify`](#spechatch-verify), [`spechatch test`](#spechatch-test), [`spechatch security`](#spechatch-security), [`spechatch changelog`](#spechatch-changelog)
 
 ---
 

@@ -592,6 +592,7 @@ security:
 verify:
   live_spec_drift: false   # controlli opt-in living_spec_drift e spec_scope_creep (predefinito: false)
   strict_scope: false      # eleva i warning spec_scope_creep a errori (predefinito: false)
+  lint_tests: false        # linting statico poliglotta anti-fake-green sui test (Python, JS/TS, Go, Rust, PHP)
 ```
 
 ---
