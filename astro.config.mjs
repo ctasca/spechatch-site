@@ -21,6 +21,7 @@ export default defineConfig({
       },
       logo: {
         src: './src/assets/spechatch-logo.svg',
+        alt: 'SpecHatch',
         replacesTitle: true,
       },
       favicon: '/spechatch-icon.svg',

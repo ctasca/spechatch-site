@@ -1,6 +1,6 @@
 ---
 title: "spechatch.project.yml Reference"
-description: "Complete reference for every spechatch.project.yml option: paths, counters, multi-language tests.runners (Python, JS, React, PHP, Rust), statuses, hooks, agents, commands, and security scanners."
+description: "Reference for spechatch.project.yml: paths, counters, multi-language test runners (Python, JS, React, PHP, Rust), hooks, agents, commands, and security."
 ---
 `spechatch.project.yml` is the single source of truth for a repository's Spec-Driven Development (SDD) layout, monotonic ID counters, test runners, lifecycle statuses, hooks, AI agent packs, canonical command entrypoints, and Layer 2 security scanners.
 
@@ -615,7 +615,7 @@ All runtime configuration is loaded through `SpechatchSettings` (`pydantic-setti
 
 Within each layer, project-prefixed `SPECHATCH_<SECRET_PREFIX>_<KEY>` overrides shared `SPECHATCH_<KEY>`. When running inside a project directory, `load_settings()` automatically detects `secret_prefix` from `spechatch.project.yml`.
 
-See [.env.example](../.env.example) for a ready-to-copy template.
+See [.env.example](https://github.com/ctasca/spechatch/blob/main/.env.example) for a ready-to-copy template.
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |

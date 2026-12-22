@@ -59,13 +59,13 @@ const GUIDES = [
     file: 'truth-driven-lifecycle-engineering.md',
     title: 'Truth-Driven Lifecycle Engineering (TDLE)',
     description:
-      'Polyglot anti-fake-green static test linting (Python, JS/TS, Go, Rust, PHP), team-safe --staged/--diff scoping, and tamper-evident SHA-256 Release Truth Bundles (spechatch attest).',
+      'Polyglot anti-fake-green static test linting (Python, JS/TS, Go, Rust, PHP), --staged/--diff scoping, and SHA-256 Release Truth Bundles (spechatch attest).',
   },
   {
     file: 'external-spec-linking.md',
     title: 'External Spec Linking',
     description:
-      'Connect specs to 13 trackers (Jira, GitHub Issues/PRs/Projects, Linear, GitLab, Azure DevOps, etc.) with offline frontmatter, Incubator REST reverse lookup, and spec.linked webhooks.',
+      'Link specs to 13 trackers (Jira, GitHub Issues/PRs, Linear, GitLab, Azure DevOps) with offline frontmatter, Incubator lookup, and spec.linked webhooks.',
   },
   {
     file: 'getting-started.md',
@@ -77,31 +77,31 @@ const GUIDES = [
     file: 'step-by-step-guide.md',
     title: 'Complete Step-by-Step Guide',
     description:
-      'Linear 8-stage walkthrough from fresh install, shell autocompletion (macOS/Linux/Windows), blueprints, spechatch config, core skills/rules & MCP setup to a verified, shipped feature.',
+      '8-stage walkthrough from install, shell completion, blueprints, spechatch config, and MCP setup to a verified, shipped feature.',
   },
   {
     file: 'project-config-reference.md',
     title: 'spechatch.project.yml Reference',
     description:
-      'Complete reference for every spechatch.project.yml option: paths, counters, multi-language tests.runners (Python, JS, React, PHP, Rust), statuses, hooks, agents, commands, and security scanners.',
+      'Reference for spechatch.project.yml: paths, counters, multi-language test runners (Python, JS, React, PHP, Rust), hooks, agents, commands, and security.',
   },
   {
     file: 'ai-agents-and-mcp.md',
     title: 'AI Agents & Native MCP',
     description:
-      'Browse and sync the 36-pack catalog across Antigravity, Cursor, Claude Code, Codex & Copilot, build custom packs, configure IDE sandboxes, and connect the 11-tool MCP server.',
+      'Browse and sync 36 rule packs across Antigravity, Cursor, Claude Code, Codex, and Copilot, build custom packs, configure sandboxes, and connect MCP.',
   },
   {
     file: 'agent-security-and-prompt-injection.md',
     title: 'AI Agent Security & Prompt-Injection Defense',
     description:
-      'Defense-in-depth architecture for AI coding agents: pre-install & static prompt-injection scanning, cross-IDE Sandbox Policy Compiler, SARIF 2.1.0, human-only approvals, and known limitations.',
+      'Defense-in-depth for AI coding agents: prompt-injection scanning, cross-IDE Sandbox Policy Compiler, SARIF 2.1.0 reports, and human-only approvals.',
   },
   {
     file: 'universal-agent-compiler.md',
     title: 'Universal Agent Compiler',
     description:
-      'USB-C for AI agent rules & skills: Canonical IR, 9-IDE compilation matrix, zero-clutter gitignore_targets, brownfield import, drift guard, and Incubator Org Pack Registry.',
+      'Compile AI agent rules and skills from one canonical IR to 9 IDEs with gitignore_targets, brownfield import, drift guard, and Org Pack Registry.',
   },
   {
     file: 'incubator-setup.md',
@@ -113,7 +113,7 @@ const GUIDES = [
     file: 'cloud-deployment-guide.md',
     title: 'Cloud Deployment Guide',
     description:
-      'Step-by-step guide for deploying the stateless Incubator container to Google Cloud Run + Neon (with Secret Manager & scale-to-zero), plus Cloudflare Containers and Fly.io recipes.',
+      'Deploy the stateless Incubator container to Google Cloud Run + Neon (Secret Manager, scale-to-zero), plus Cloudflare Containers and Fly.io recipes.',
   },
   {
     file: 'webhooks-and-notifications.md',
@@ -181,6 +181,12 @@ function transformForStarlight(rawMarkdown, { title, description }) {
   body = body.replace(
     /\]\(\.\/([a-z0-9-]+)\.md(#[^)]+)?\)/gi,
     (_m, slug, anchor) => `](/guides/${slug}/${anchor || ''})`,
+  );
+
+  // Rewrite relative repo-root links `](../.env.example)` etc. -> GitHub blob URL
+  body = body.replace(
+    /\]\(\.\.\/([A-Za-z0-9._/-]+)\)/g,
+    (_m, relPath) => `](https://github.com/ctasca/spechatch/blob/main/${relPath})`,
   );
 
   // Rewrite relative screenshot links `(images/foo.png)` -> `(/images/foo.png)`

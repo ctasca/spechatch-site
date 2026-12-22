@@ -1,6 +1,6 @@
 ---
 title: "Cloud Deployment Guide"
-description: "Step-by-step guide for deploying the stateless Incubator container to Google Cloud Run + Neon (with Secret Manager & scale-to-zero), plus Cloudflare Containers and Fly.io recipes."
+description: "Deploy the stateless Incubator container to Google Cloud Run + Neon (Secret Manager, scale-to-zero), plus Cloudflare Containers and Fly.io recipes."
 ---
 This guide walks you step-by-step through deploying `spechatch`'s stateless **FastAPI + SQLModel Incubator** container to managed cloud platforms backed by **Neon PostgreSQL** (or MySQL/MariaDB), so your team and AI agents never have to run `spechatch serve` locally.
 

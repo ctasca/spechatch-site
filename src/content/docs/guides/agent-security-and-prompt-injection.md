@@ -1,6 +1,6 @@
 ---
 title: "AI Agent Security & Prompt-Injection Defense"
-description: "Defense-in-depth architecture for AI coding agents: pre-install & static prompt-injection scanning, cross-IDE Sandbox Policy Compiler, SARIF 2.1.0, human-only approvals, and known limitations."
+description: "Defense-in-depth for AI coding agents: prompt-injection scanning, cross-IDE Sandbox Policy Compiler, SARIF 2.1.0 reports, and human-only approvals."
 ---
 ---
 

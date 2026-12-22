@@ -1,6 +1,6 @@
 ---
 title: "External Spec Linking"
-description: "Connect specs to 13 trackers (Jira, GitHub Issues/PRs/Projects, Linear, GitLab, Azure DevOps, etc.) with offline frontmatter, Incubator REST reverse lookup, and spec.linked webhooks."
+description: "Link specs to 13 trackers (Jira, GitHub Issues/PRs, Linear, GitLab, Azure DevOps) with offline frontmatter, Incubator lookup, and spec.linked webhooks."
 ---
 **External Spec Linking** (`E-0008`: specs `000115`, `000116`, `000117`) connects your Git-first SpecHatch specifications (`specs/*`, epics, bugfixes, hotfixes) to external issue trackers, pull requests, GitHub Projects, design files, documentation pages, and incident alerts — **100% offline-first** in local YAML frontmatter, with optional real-time **Incubator Server synchronization**, **JSON-body reverse lookups**, and **HMAC-SHA256 webhook notifications** (`spec.linked` & `spec.unlinked`).
 

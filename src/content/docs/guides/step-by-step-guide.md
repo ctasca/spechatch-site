@@ -1,6 +1,6 @@
 ---
 title: "Complete Step-by-Step Guide"
-description: "Linear 8-stage walkthrough from fresh install, shell autocompletion (macOS/Linux/Windows), blueprints, spechatch config, core skills/rules & MCP setup to a verified, shipped feature."
+description: "8-stage walkthrough from install, shell completion, blueprints, spechatch config, and MCP setup to a verified, shipped feature."
 ---
 > **Who this guide is for:** Engineers and teams adopting Spec-Driven Development (SDD) with AI coding agents (Cursor, Claude Code, Codex, GitHub Copilot, Antigravity, Windsurf, Cline, Roo Code, Continue) who want one clear, linear walkthrough from a fresh install to a verified, versioned release.
 

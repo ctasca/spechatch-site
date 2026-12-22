@@ -1,6 +1,6 @@
 ---
 title: "Truth-Driven Lifecycle Engineering (TDLE)"
-description: "Polyglot anti-fake-green static test linting (Python, JS/TS, Go, Rust, PHP), team-safe --staged/--diff scoping, and tamper-evident SHA-256 Release Truth Bundles (spechatch attest)."
+description: "Polyglot anti-fake-green static test linting (Python, JS/TS, Go, Rust, PHP), --staged/--diff scoping, and SHA-256 Release Truth Bundles (spechatch attest)."
 ---
 **Truth-Driven Lifecycle Engineering (TDLE)** (`000114`, `HF-0020`) is SpecHatch's end-to-end engineering framework for keeping human teams and AI coding agents anchored to a **verifiable, tamper-evident Single Source of Truth (SSOT)** from initial specification through production release.
 

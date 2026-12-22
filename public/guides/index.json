@@ -3,7 +3,7 @@
   "spechatch_version": "0.107.0",
   "locale": "en",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-21T13:09:06.493Z",
+  "generated_at": "2026-12-22T08:05:07.724Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
@@ -130,7 +130,7 @@
       "slug": "truth-driven-lifecycle-engineering",
       "title": "Truth-Driven Lifecycle Engineering (TDLE)",
       "url": "https://spechatch.dev/guides/truth-driven-lifecycle-engineering/",
-      "summary": "Polyglot anti-fake-green static test linting (Python, JS/TS, Go, Rust, PHP), team-safe --staged/--diff scoping, and tamper-evident SHA-256 Release Truth Bundles (spechatch attest).",
+      "summary": "Polyglot anti-fake-green static test linting (Python, JS/TS, Go, Rust, PHP), --staged/--diff scoping, and SHA-256 Release Truth Bundles (spechatch attest).",
       "sections": [
         {
           "heading": "Truth-Driven Lifecycle Engineering (TDLE)",
@@ -349,7 +349,7 @@
       "slug": "step-by-step-guide",
       "title": "Complete Step-by-Step Guide",
       "url": "https://spechatch.dev/guides/step-by-step-guide/",
-      "summary": "Linear 8-stage walkthrough from fresh install, shell autocompletion (macOS/Linux/Windows), blueprints, spechatch config, core skills/rules & MCP setup to a verified, shipped feature.",
+      "summary": "8-stage walkthrough from install, shell completion, blueprints, spechatch config, and MCP setup to a verified, shipped feature.",
       "sections": [
         {
           "heading": "Complete Step-by-Step Guide",
@@ -483,7 +483,7 @@
       "slug": "external-spec-linking",
       "title": "External Spec Linking",
       "url": "https://spechatch.dev/guides/external-spec-linking/",
-      "summary": "Connect specs to 13 trackers (Jira, GitHub Issues/PRs/Projects, Linear, GitLab, Azure DevOps, etc.) with offline frontmatter, Incubator REST reverse lookup, and spec.linked webhooks.",
+      "summary": "Link specs to 13 trackers (Jira, GitHub Issues/PRs, Linear, GitLab, Azure DevOps) with offline frontmatter, Incubator lookup, and spec.linked webhooks.",
       "sections": [
         {
           "heading": "External Spec Linking",
@@ -610,7 +610,7 @@
       "slug": "ai-agents-and-mcp",
       "title": "AI Agents & Native MCP",
       "url": "https://spechatch.dev/guides/ai-agents-and-mcp/",
-      "summary": "Browse and sync the 36-pack catalog across Antigravity, Cursor, Claude Code, Codex & Copilot, build custom packs, configure IDE sandboxes, and connect the 11-tool MCP server.",
+      "summary": "Browse and sync 36 rule packs across Antigravity, Cursor, Claude Code, Codex, and Copilot, build custom packs, configure sandboxes, and connect MCP.",
       "sections": [
         {
           "heading": "AI Agents & Native MCP",
@@ -744,7 +744,7 @@
       "slug": "agent-security-and-prompt-injection",
       "title": "AI Agent Security & Prompt-Injection Defense",
       "url": "https://spechatch.dev/guides/agent-security-and-prompt-injection/",
-      "summary": "Defense-in-depth architecture for AI coding agents: pre-install & static prompt-injection scanning, cross-IDE Sandbox Policy Compiler, SARIF 2.1.0, human-only approvals, and known limitations.",
+      "summary": "Defense-in-depth for AI coding agents: prompt-injection scanning, cross-IDE Sandbox Policy Compiler, SARIF 2.1.0 reports, and human-only approvals.",
       "sections": [
         {
           "heading": "AI Agent Security & Prompt-Injection Defense",
@@ -914,7 +914,7 @@
       "slug": "universal-agent-compiler",
       "title": "Universal Agent Compiler",
       "url": "https://spechatch.dev/guides/universal-agent-compiler/",
-      "summary": "USB-C for AI agent rules & skills: Canonical IR, 9-IDE compilation matrix, zero-clutter gitignore_targets, brownfield import, drift guard, and Incubator Org Pack Registry.",
+      "summary": "Compile AI agent rules and skills from one canonical IR to 9 IDEs with gitignore_targets, brownfield import, drift guard, and Org Pack Registry.",
       "sections": [
         {
           "heading": "Universal Agent Compiler",
@@ -1133,7 +1133,7 @@
       "slug": "cloud-deployment-guide",
       "title": "Cloud Deployment Guide",
       "url": "https://spechatch.dev/guides/cloud-deployment-guide/",
-      "summary": "Step-by-step guide for deploying the stateless Incubator container to Google Cloud Run + Neon (with Secret Manager & scale-to-zero), plus Cloudflare Containers and Fly.io recipes.",
+      "summary": "Deploy the stateless Incubator container to Google Cloud Run + Neon (Secret Manager, scale-to-zero), plus Cloudflare Containers and Fly.io recipes.",
       "sections": [
         {
           "heading": "Cloud Deployment Guide",
@@ -1324,7 +1324,7 @@
       "slug": "project-config-reference",
       "title": "spechatch.project.yml Reference",
       "url": "https://spechatch.dev/guides/project-config-reference/",
-      "summary": "Complete reference for every spechatch.project.yml option: paths, counters, multi-language tests.runners (Python, JS, React, PHP, Rust), statuses, hooks, agents, commands, and security scanners.",
+      "summary": "Reference for spechatch.project.yml: paths, counters, multi-language test runners (Python, JS, React, PHP, Rust), hooks, agents, commands, and security.",
       "sections": [
         {
           "heading": "spechatch.project.yml Reference",

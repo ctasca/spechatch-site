@@ -1,6 +1,6 @@
 ---
 title: "Universal Agent Compiler"
-description: "USB-C for AI agent rules & skills: Canonical IR, 9-IDE compilation matrix, zero-clutter gitignore_targets, brownfield import, drift guard, and Incubator Org Pack Registry."
+description: "Compile AI agent rules and skills from one canonical IR to 9 IDEs with gitignore_targets, brownfield import, drift guard, and Org Pack Registry."
 ---
 > *Think of it as USB-C for AI agent rules & skills — write once, compile deterministically to every IDE.*
 
