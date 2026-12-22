@@ -10,7 +10,7 @@ description: "8-stage walkthrough from install, shell completion, blueprints, sp
 
 ## The 8-Stage Loop at a Glance
 
-<video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+<video controls loop muted playsinline preload="metadata" style="width: 100%; border-radius: 10px; margin: 1rem 0;">
   <source src="/clips/step-by-step-walkthrough.mp4" type="video/mp4" />
 </video>
 

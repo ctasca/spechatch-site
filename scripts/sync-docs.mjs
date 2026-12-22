@@ -196,7 +196,7 @@ function transformForStarlight(rawMarkdown, { title, description }) {
   body = body.replace(
     /!\[[^\]]*\]\(\.\.\/media\/clips\/([^/]+)\/clip\d+-[^)]+\.gif\)/g,
     (_m, slug) =>
-      `<video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin: 1rem 0;">\n  <source src="/clips/${slug}.mp4" type="video/mp4" />\n</video>`,
+      `<video controls loop muted playsinline preload="metadata" style="width: 100%; border-radius: 10px; margin: 1rem 0;">\n  <source src="/clips/${slug}.mp4" type="video/mp4" />\n</video>`,
   );
 
   // Convert fenced ```mermaid code blocks into <pre class="mermaid"> so Starlight's

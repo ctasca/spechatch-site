@@ -3,15 +3,15 @@
   "spechatch_version": "0.107.0",
   "locale": "en",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-22T08:05:07.724Z",
+  "generated_at": "2026-12-22T08:26:48.056Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
     "es": "https://spechatch.dev/es/guides/index.json",
     "fr": "https://spechatch.dev/fr/guides/index.json"
   },
-  "guide_count": 14,
-  "section_count": 322,
+  "guide_count": 17,
+  "section_count": 343,
   "guides": [
     {
       "slug": "methodology-and-philosophy",
@@ -123,6 +123,56 @@
           "anchor": "#ready-to-start",
           "url": "https://spechatch.dev/guides/methodology-and-philosophy/#ready-to-start",
           "content": "- Getting Started (Local SDD) — Initialize your first repository in 5 minutes.\n- Truth-Driven Lifecycle Engineering (TDLE) — Full reference for polyglot anti-fake-green test linting (`verify.lint_tests`) and SHA-256 Release Truth Bundles (`spechatch attest`).\n- External Spec Linking — Connect specs to Jira, GitHub Issues/PRs/Projects, Linear, and 10+ trackers with Incubator sync and webhooks.\n- AI Agents & Native MCP — Sync the 36-pack catalog and connect the 11-tool MCP server."
+        }
+      ]
+    },
+    {
+      "slug": "spec-driven-development-vs-vibe-coding",
+      "title": "Spec-Driven Development vs. Vibe Coding",
+      "url": "https://spechatch.dev/guides/spec-driven-development-vs-vibe-coding/",
+      "summary": "An engineering comparison of Spec-Driven Development (SDD) and prompt-driven vibe coding: when each works, where chat prompts fail, and how to adopt SDD.",
+      "sections": [
+        {
+          "heading": "Spec-Driven Development vs. Vibe Coding",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/guides/spec-driven-development-vs-vibe-coding/",
+          "content": "Prompt-driven coding—often called *vibe coding*—works well for throwaway prototypes, quick scripts, and solo experiments. You describe what you want in chat, accept the diff, and iterate until it looks right.\nIn a production codebase with multiple contributors, long-lived APIs, or compliance requirements, that workflow breaks down quickly. Requirements vanish into closed chat sessions, reviewers cannot tell what the code was *supposed* to do, and refactors silently break earlier assumptions.\nSpec-Driven Development (SDD) keeps the speed of AI coding agents while putting a short, versioned specification in Git before implementation starts."
+        },
+        {
+          "heading": "Side-by-side comparison",
+          "level": 2,
+          "anchor": "#side-by-side-comparison",
+          "url": "https://spechatch.dev/guides/spec-driven-development-vs-vibe-coding/#side-by-side-comparison",
+          "content": "| Dimension | Vibe Coding (Prompt-Driven) | Spec-Driven Development (SDD) |\n| Source of truth | Ephemeral chat history | Versioned Markdown specs in Git (`specs/`) |\n| Ambiguities | Agent guesses silently | Blocked by `[NEEDS CLARIFICATION]` gate |\n| Acceptance criteria | Implicit or missing | Explicit `GIVEN / WHEN / THEN` checkboxes |\n| Architectural memory | Lost between sessions | Active `DEC-*` records injected via MCP |\n| Verification | Manual spot-checking | Automated drift checks + test execution gates |\n| Roadmap & changelog | Hand-maintained (often stale) | Generated deterministically from Git specs |\n| Human role | Prompting and fixing regressions | Reviewing specs, approving checkpoints, owning architecture |"
+        },
+        {
+          "heading": "When vibe coding is the right choice",
+          "level": 2,
+          "anchor": "#when-vibe-coding-is-the-right-choice",
+          "url": "https://spechatch.dev/guides/spec-driven-development-vs-vibe-coding/#when-vibe-coding-is-the-right-choice",
+          "content": "You do not need a spec for everything. Prompt-driven coding is faster and completely appropriate when:\n- Building a one-off data script or throwaway spike to test an idea.\n- Prototyping UI layout before requirements exist.\n- Exploring an unfamiliar API or library locally."
+        },
+        {
+          "heading": "When Spec-Driven Development pays off",
+          "level": 2,
+          "anchor": "#when-spec-driven-development-pays-off",
+          "url": "https://spechatch.dev/guides/spec-driven-development-vs-vibe-coding/#when-spec-driven-development-pays-off",
+          "content": "Switch to SDD as soon as code needs to survive past the current afternoon:\n- Multi-developer or multi-agent repositories: Two people (or two AI sessions) working in parallel need shared specs and explicit non-goals so their changes do not collide.\n- Brownfield systems: Existing contracts, migrations, and APIs must not break silently when an agent refactors a module.\n- Auditable releases: Teams that need traceability from requirement to test to `CHANGELOG.md` without maintaining heavy external ticket workflows."
+        },
+        {
+          "heading": "What lightweight SDD looks like in practice",
+          "level": 2,
+          "anchor": "#what-lightweight-sdd-looks-like-in-practice",
+          "url": "https://spechatch.dev/guides/spec-driven-development-vs-vibe-coding/#what-lightweight-sdd-looks-like-in-practice",
+          "content": "SDD is not waterfall documentation. A typical spec takes five minutes to draft—and an AI agent can help draft it—before a human approves it and implementation begins:\n# 1. Scan your repo once\nspechatch init --scan\n# 2. Scaffold a focused feature spec\nspechatch new spec \"Rate Limit Public API\" --version 0.4.0\n# 3. Verify no open ambiguities or drift before committing\nspechatch verify --staged\n# 4. Regenerate ROADMAP.md and CHANGELOG.md from verified specs\nspechatch roadmap sync\nThe goal is simple: spend a few minutes agreeing on *what* to build and *how to verify it* so AI agents can move at full speed without creating unreviewable tech debt."
+        },
+        {
+          "heading": "Next steps",
+          "level": 2,
+          "anchor": "#next-steps",
+          "url": "https://spechatch.dev/guides/spec-driven-development-vs-vibe-coding/#next-steps",
+          "content": "- Read Methodology & Philosophy for the full SDD + TDD + BDD lifecycle.\n- Try the Getting Started guide in a local repository with zero server setup.\n- Learn how to Prevent AI Coding Agent Drift in Git."
         }
       ]
     },
@@ -476,6 +526,127 @@
           "anchor": "#82-optional-next-steps-ci-gates-team-incubator",
           "url": "https://spechatch.dev/guides/step-by-step-guide/#82-optional-next-steps-ci-gates-team-incubator",
           "content": "When your repository grows to multiple engineers or parallel AI agents:\n- Drop-in GitHub Actions / GitLab CI gates:\n```bash\nspechatch ci init --provider github\n```\n- Self-hosted Multi-Project Incubator Server (atomic cross-branch IDs, advisory spec leases, human-only phase approvals, JUnit regression tracking, and org rule pack registry):\n```bash\n# Scaffold production Dockerfile & docker-compose.yml\nspechatch incubator init\n# Start locally with Bearer API-key auth & RBAC enforced\nspechatch serve --auth\n# Point your CLI + MCP server at the Incubator (zero MCP reconfiguration needed!)\nspechatch secret put URL http://127.0.0.1:8787\nspechatch secret put API_KEY shk_your_key_here\nspechatch secret put AUTO_SYNC true\n```\nSee Incubator Server Setup and Universal Agent Compiler to go deeper."
+        }
+      ]
+    },
+    {
+      "slug": "sync-cursor-claude-copilot-rules",
+      "title": "Sync Cursor, Claude Code & Copilot Rules",
+      "url": "https://spechatch.dev/guides/sync-cursor-claude-copilot-rules/",
+      "summary": "Stop maintaining CLAUDE.md, .cursor/rules/, and Copilot instructions by hand. Consolidate AI coding rules into one Git source and compile to 9 IDEs.",
+      "sections": [
+        {
+          "heading": "Sync Cursor, Claude Code & Copilot Rules",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/guides/sync-cursor-claude-copilot-rules/",
+          "content": "When a team uses more than one AI coding editor, instruction files multiply fast: `.cursor/rules/` for Cursor, `CLAUDE.md` for Claude Code, `.github/copilot-instructions.md` for GitHub Copilot, `AGENTS.md` for Codex, plus separate formats for Windsurf, Antigravity, Cline, Roo Code, and Continue.\nWithin a few weeks, the files diverge. One developer updates a testing rule in `CLAUDE.md`, another adds a security rule in `.cursor/rules/`, and everyone else's AI assistant keeps following outdated instructions.\nThis guide shows how to replace scattered editor configs with a single canonical source in Git using SpecHatch."
+        },
+        {
+          "heading": "Why manual rule syncing breaks down",
+          "level": 2,
+          "anchor": "#why-manual-rule-syncing-breaks-down",
+          "url": "https://spechatch.dev/guides/sync-cursor-claude-copilot-rules/#why-manual-rule-syncing-breaks-down",
+          "content": "- Silent drift: Nothing warns you when `.cursor/rules/` and `CLAUDE.md` disagree on formatting, test commands, or architectural boundaries.\n- Copy-paste fatigue: Updating a single convention across 4 or 5 files means people stop updating them altogether.\n- Unvetted instructions: Shared AI rule files are an overlooked prompt-injection vector if external rules or skills are pasted in without scanning."
+        },
+        {
+          "heading": "Step 1: Import your existing rules",
+          "level": 2,
+          "anchor": "#step-1-import-your-existing-rules",
+          "url": "https://spechatch.dev/guides/sync-cursor-claude-copilot-rules/#step-1-import-your-existing-rules",
+          "content": "If your repository already has editor-specific files, you do not need to rewrite them from scratch. Run a dry-run import to inspect what SpecHatch finds:\nspechatch agents import --dry-run\nOnce the preview looks right, import and deduplicate them into `.spechatch/agents/`:\nspechatch agents import\nSpecHatch normalizes your existing rules into a single Markdown-based canonical format under `.spechatch/agents/rules/` and `.spechatch/agents/skills/`."
+        },
+        {
+          "heading": "Step 2: Author rules once",
+          "level": 2,
+          "anchor": "#step-2-author-rules-once",
+          "url": "https://spechatch.dev/guides/sync-cursor-claude-copilot-rules/#step-2-author-rules-once",
+          "content": "Keep your team's coding standards, testing expectations, and architectural boundaries in `.spechatch/agents/rules/`:\n---\nid: testing-standards\ndescription: Require real unit tests for every behavior change\nglobs:\n- \"src/\"\n- \"tests/\"\n---\n- Write or update tests before changing implementation code.\n- Never skip assertions or silence failing tests to get a green build.\n- Run tests through the canonical `Makefile` or `justfile` target.\nYou can also add vetted packs from the built-in catalog:\nspechatch agents list\nspechatch agents add tdd-first acceptance-criteria --sync"
+        },
+        {
+          "heading": "Step 3: Compile to all 9 AI IDEs",
+          "level": 2,
+          "anchor": "#step-3-compile-to-all-9-ai-ides",
+          "url": "https://spechatch.dev/guides/sync-cursor-claude-copilot-rules/#step-3-compile-to-all-9-ai-ides",
+          "content": "Configure the editors your team uses in `spechatch.project.yml`, then compile deterministically:\nspechatch agents sync\nSpecHatch generates native rule and skill files for Antigravity, Cursor, Claude Code, Codex, GitHub Copilot, Windsurf, Cline, Roo Code, and Continue — while scanning every rule for prompt-injection patterns and leaked secrets before writing to disk."
+        },
+        {
+          "heading": "Keeping Git diffs clean",
+          "level": 3,
+          "anchor": "#keeping-git-diffs-clean",
+          "url": "https://spechatch.dev/guides/sync-cursor-claude-copilot-rules/#keeping-git-diffs-clean",
+          "content": "If you do not want generated IDE files cluttering pull requests, enable `gitignore_targets: true` in `spechatch.project.yml`. Only `.spechatch/agents/` is committed to Git, and each developer runs `spechatch agents sync` (or a post-checkout hook) to regenerate their local editor files."
+        },
+        {
+          "heading": "Step 4: Catch manual drift in CI and pre-commit",
+          "level": 2,
+          "anchor": "#step-4-catch-manual-drift-in-ci-and-pre-commit",
+          "url": "https://spechatch.dev/guides/sync-cursor-claude-copilot-rules/#step-4-catch-manual-drift-in-ci-and-pre-commit",
+          "content": "If someone edits a compiled target file directly instead of updating the canonical source, `spechatch verify` catches the mismatch immediately:\nspechatch verify --staged\nRun `spechatch verify` in CI so every pull request guarantees that all editor instructions stay synchronized with `.spechatch/agents/`."
+        },
+        {
+          "heading": "Next steps",
+          "level": 2,
+          "anchor": "#next-steps",
+          "url": "https://spechatch.dev/guides/sync-cursor-claude-copilot-rules/#next-steps",
+          "content": "- Read the full Universal Agent Compiler specification for the 9-IDE matrix and Org Pack Registry.\n- Configure AI Agent Security & Prompt-Injection Defense to enforce SARIF scans and IDE sandboxes.\n- Connect the AI Agents & Native MCP server so agents can query specs and active decisions directly."
+        }
+      ]
+    },
+    {
+      "slug": "prevent-ai-coding-agent-drift",
+      "title": "Prevent AI Coding Agent Drift in Git",
+      "url": "https://spechatch.dev/guides/prevent-ai-coding-agent-drift/",
+      "summary": "Stop AI coding agents from inventing requirements, breaking completed specs, or faking passing tests. Enforce Git-native drift checks before commit.",
+      "sections": [
+        {
+          "heading": "Prevent AI Coding Agent Drift in Git",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/guides/prevent-ai-coding-agent-drift/",
+          "content": "AI coding agents are fast at writing code, but without mechanical guardrails they introduce subtle drift:\n- Requirement drift: Ambiguous prompts lead the agent to guess edge cases instead of asking.\n- Regression drift: A refactor for feature B quietly alters behavior that was agreed on for feature A.\n- Test drift: An agent weakens an assertion, skips a test, or reports a passing run without executing linked tests.\n- Architectural drift: Fresh chat sessions have no memory of why the team chose one library or pattern and rejected another.\nSpecHatch prevents these failure modes using local Git checks rather than relying on polite prompt instructions."
+        },
+        {
+          "heading": "1. Block coding until ambiguities are resolved",
+          "level": 2,
+          "anchor": "#1-block-coding-until-ambiguities-are-resolved",
+          "url": "https://spechatch.dev/guides/prevent-ai-coding-agent-drift/#1-block-coding-until-ambiguities-are-resolved",
+          "content": "When drafting a spec (`specs/SPEC-0001/specification.md`), unresolved questions are marked explicitly with `[NEEDS CLARIFICATION]`.\nBefore implementation begins, run:\nspechatch verify\nIf any `[NEEDS CLARIFICATION]` markers remain, `spechatch verify` fails with a non-zero exit code. Connected MCP agents can also call `spechatch_clarify` to surface open questions to a human before writing code."
+        },
+        {
+          "heading": "2. Guard completed specs and governed files",
+          "level": 2,
+          "anchor": "#2-guard-completed-specs-and-governed-files",
+          "url": "https://spechatch.dev/guides/prevent-ai-coding-agent-drift/#2-guard-completed-specs-and-governed-files",
+          "content": "Every completed spec records the files and tests that implement it, and every active architectural decision (`specs/decisions/DEC-*.md`) can declare governed path globs.\nBefore committing, run:\nspechatch verify --staged\nIf staged changes modify files tied to a completed spec or an active architectural decision, SpecHatch flags the change so a human reviews whether the spec or decision needs to be updated or superseded."
+        },
+        {
+          "heading": "3. Catch fake-green and skipped tests",
+          "level": 2,
+          "anchor": "#3-catch-fake-green-and-skipped-tests",
+          "url": "https://spechatch.dev/guides/prevent-ai-coding-agent-drift/#3-catch-fake-green-and-skipped-tests",
+          "content": "Passing CI is meaningless if an agent commented out assertions or wrote empty test stubs. SpecHatch includes polyglot static test linting across Python, JavaScript/TypeScript, Go, Rust, and PHP:\nspechatch verify --lint-tests --staged\nCombined with JUnit execution checks (`executed_count > 0`), a spec cannot be marked `done` until real linked tests execute and pass."
+        },
+        {
+          "heading": "4. Keep architectural memory across sessions",
+          "level": 2,
+          "anchor": "#4-keep-architectural-memory-across-sessions",
+          "url": "https://spechatch.dev/guides/prevent-ai-coding-agent-drift/#4-keep-architectural-memory-across-sessions",
+          "content": "Chat history disappears when you open a new thread. Record durable technical choices in Git-tracked decision files:\nspechatch decisions add -i\nWhen an AI agent starts a new session via `spechatch mcp`, `spechatch_context` automatically injects only `active` decisions into context—so agents stop re-proposing rejected architectures."
+        },
+        {
+          "heading": "5. Restrict agents to canonical project commands",
+          "level": 2,
+          "anchor": "#5-restrict-agents-to-canonical-project-commands",
+          "url": "https://spechatch.dev/guides/prevent-ai-coding-agent-drift/#5-restrict-agents-to-canonical-project-commands",
+          "content": "Declare your approved build, lint, and test entrypoints once in `spechatch.project.yml`:\ncommands:\nstrict: true\nentrypoints:\ntest: \"make test\"\nlint: \"make lint\"\nAgents invoke your canonical targets instead of inventing raw shell commands or bypassing quality gates."
+        },
+        {
+          "heading": "Next steps",
+          "level": 2,
+          "anchor": "#next-steps",
+          "url": "https://spechatch.dev/guides/prevent-ai-coding-agent-drift/#next-steps",
+          "content": "- Explore Truth-Driven Lifecycle Engineering (TDLE) for anti-fake-green linting and SHA-256 release attestations.\n- Set up the Architectural Decision Registry for `DEC-*` records.\n- Follow Getting Started to install the pre-commit hook in your repository."
         }
       ]
     },

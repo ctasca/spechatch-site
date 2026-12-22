@@ -1,11 +1,11 @@
 ---
 title: "Registro de Decisiones Arquitectónicas"
-description: "Mantén vivas las decisiones arquitectónicas entre sesiones de IA con archivos standalone DEC-0001-*.md, asistente interactivo ?keyword, retiro sin borrado, guardrails anti-rot, tabla en ROADMAP.md y sincronización con Incubator."
+description: "Registra decisiones arquitectónicas en Git (DEC-0001): asistente ?keyword, guardrails anti-rot, tabla en ROADMAP.md y sincronización con Incubator."
 ---
 
 > *Las specs dicen a los agentes de IA **qué** construir. Las decisiones explican **por qué** — y qué se rechazó explícitamente, para que sesiones nuevas o tras compactación nunca vuelvan a proponer un callejón sin salida.*
 
-<video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+<video controls loop muted playsinline preload="metadata" style="width: 100%; border-radius: 10px; margin: 1rem 0;">
   <source src="/clips/architectural-decisions.mp4" type="video/mp4" />
 </video>
 

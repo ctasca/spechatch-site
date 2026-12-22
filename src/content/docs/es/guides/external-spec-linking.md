@@ -1,6 +1,6 @@
 ---
 title: Enlace Externo de Especificaciones
-description: Conecta especificaciones a 13 trackers (Jira, GitHub Issues/PRs/Projects, Linear, GitLab, Azure DevOps, etc.) con frontmatter offline, búsqueda inversa REST en Incubator y webhooks spec.linked.
+description: "Vincula especificaciones a 13 trackers (Jira, GitHub Issues/PR, Linear, GitLab, Azure DevOps) con frontmatter offline, lookup Incubator y webhooks."
 ---
 
 El **Enlace Externo de Especificaciones** (`E-0008`: especificaciones `000115`, `000116`, `000117`) conecta tus especificaciones Git-first de SpecHatch (`specs/*`, épicas, bugfixes, hotfixes) con gestores de incidencias, pull requests, **GitHub Projects**, diseños, documentación e incidentes — **100% offline-first** en el frontmatter YAML local, con sincronización opcional en tiempo real con el **Servidor Incubator**, **búsqueda inversa por cuerpo JSON** y **webhooks firmados HMAC-SHA256** (`spec.linked` y `spec.unlinked`).

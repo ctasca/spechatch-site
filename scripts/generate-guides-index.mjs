@@ -79,9 +79,12 @@ const LOCALES = [
 
 const CANONICAL_ORDER = [
   'methodology-and-philosophy',
+  'spec-driven-development-vs-vibe-coding',
   'truth-driven-lifecycle-engineering',
   'getting-started',
   'step-by-step-guide',
+  'sync-cursor-claude-copilot-rules',
+  'prevent-ai-coding-agent-drift',
   'external-spec-linking',
   'ai-agents-and-mcp',
   'agent-security-and-prompt-injection',

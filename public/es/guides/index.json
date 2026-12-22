@@ -3,15 +3,15 @@
   "spechatch_version": "0.107.0",
   "locale": "es",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-21T13:09:06.493Z",
+  "generated_at": "2026-12-22T08:26:48.056Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
     "es": "https://spechatch.dev/es/guides/index.json",
     "fr": "https://spechatch.dev/fr/guides/index.json"
   },
-  "guide_count": 14,
-  "section_count": 295,
+  "guide_count": 17,
+  "section_count": 314,
   "guides": [
     {
       "slug": "methodology-and-philosophy",
@@ -127,13 +127,63 @@
       ]
     },
     {
-      "slug": "truth-driven-lifecycle-engineering",
-      "title": "Ingeniería de Ciclo de Vida Guiada por la Verdad (TDLE)",
-      "url": "https://spechatch.dev/es/guides/truth-driven-lifecycle-engineering/",
-      "summary": "Linting estático políglota anti-fake-green de pruebas (Python, JS/TS, Go, Rust, PHP), alcance seguro por equipo con --staged/--diff y Release Truth Bundles SHA-256 (spechatch attest).",
+      "slug": "spec-driven-development-vs-vibe-coding",
+      "title": "SDD frente a Vibe Coding con IA",
+      "url": "https://spechatch.dev/es/guides/spec-driven-development-vs-vibe-coding/",
+      "summary": "Comparativa entre Desarrollo Guiado por Especificaciones (SDD) y vibe coding: cuándo conviene cada enfoque, dónde fallan los chats y cómo empezar.",
       "sections": [
         {
-          "heading": "Ingeniería de Ciclo de Vida Guiada por la Verdad (TDLE)",
+          "heading": "SDD frente a Vibe Coding con IA",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/es/guides/spec-driven-development-vs-vibe-coding/",
+          "content": "El *vibe coding* (programar solo desde prompts en chat) es rápido para prototipos desechables y scripts puntuales. Sin embargo, en un repositorio de producción con varios desarrolladores o APIs estables, los requisitos desaparecen en chats cerrados y los refactorings rompen comportamientos anteriores en silencio.\nEl Desarrollo Guiado por Especificaciones (SDD) conserva la velocidad de los agentes de IA añadiendo una especificación corta y versionada en Git antes de implementar."
+        },
+        {
+          "heading": "Comparativa directa",
+          "level": 2,
+          "anchor": "#comparativa-directa",
+          "url": "https://spechatch.dev/es/guides/spec-driven-development-vs-vibe-coding/#comparativa-directa",
+          "content": "| Dimensión | Vibe Coding (Prompts) | Spec-Driven Development (SDD) |\n| Fuente de verdad | Historial de chat efímero | Especificaciones Markdown en Git (`specs/`) |\n| Ambigüedades | El agente adivina | Bloqueadas por `[NEEDS CLARIFICATION]` |\n| Criterios de aceptación | Implícitos o ausentes | Checkboxes `GIVEN / WHEN / THEN` |\n| Memoria arquitectónica | Se pierde entre sesiones | Decisiones `DEC-*` activas vía MCP |\n| Verificación | Revisión manual | Controles anti-deriva + ejecución real de pruebas |\n| Roadmap y changelog | Mantenidos a mano | Generados automáticamente desde Git |"
+        },
+        {
+          "heading": "Cuándo funciona el vibe coding",
+          "level": 2,
+          "anchor": "#cuándo-funciona-el-vibe-coding",
+          "url": "https://spechatch.dev/es/guides/spec-driven-development-vs-vibe-coding/#cuándo-funciona-el-vibe-coding",
+          "content": "- Scripts puntuales o pruebas de concepto desechables.\n- Prototipos rápidos de interfaz antes de fijar requisitos."
+        },
+        {
+          "heading": "Cuándo compensa adoptar SDD",
+          "level": 2,
+          "anchor": "#cuándo-compensa-adoptar-sdd",
+          "url": "https://spechatch.dev/es/guides/spec-driven-development-vs-vibe-coding/#cuándo-compensa-adoptar-sdd",
+          "content": "- Repositorios con varios desarrolladores o agentes, donde hacen falta límites claros.\n- Sistemas brownfield cuyos contratos existentes no deben romperse.\n- Lanzamientos auditables con trazabilidad de requisito a prueba y `CHANGELOG.md`."
+        },
+        {
+          "heading": "Un ciclo SDD ligero en la práctica",
+          "level": 2,
+          "anchor": "#un-ciclo-sdd-ligero-en-la-práctica",
+          "url": "https://spechatch.dev/es/guides/spec-driven-development-vs-vibe-coding/#un-ciclo-sdd-ligero-en-la-práctica",
+          "content": "spechatch init --scan\nspechatch new spec \"Rate Limit Public API\" --version 0.4.0\nspechatch verify --staged\nspechatch roadmap sync"
+        },
+        {
+          "heading": "Siguientes pasos",
+          "level": 2,
+          "anchor": "#siguientes-pasos",
+          "url": "https://spechatch.dev/es/guides/spec-driven-development-vs-vibe-coding/#siguientes-pasos",
+          "content": "- Metodología y Filosofía\n- Primeros pasos\n- Evita la deriva de agentes de IA en Git"
+        }
+      ]
+    },
+    {
+      "slug": "truth-driven-lifecycle-engineering",
+      "title": "Ingeniería Guiada por la Verdad (TDLE)",
+      "url": "https://spechatch.dev/es/guides/truth-driven-lifecycle-engineering/",
+      "summary": "Linting estático anti-fake-green (Python, JS/TS, Go, Rust, PHP), alcance --staged/--diff y Release Truth Bundles SHA-256 (spechatch attest).",
+      "sections": [
+        {
+          "heading": "Ingeniería Guiada por la Verdad (TDLE)",
           "level": 1,
           "anchor": "",
           "url": "https://spechatch.dev/es/guides/truth-driven-lifecycle-engineering/",
@@ -293,7 +343,7 @@
       "slug": "step-by-step-guide",
       "title": "Guía completa paso a paso",
       "url": "https://spechatch.dev/es/guides/step-by-step-guide/",
-      "summary": "Recorrido lineal en 8 etapas desde la instalación inicial, autocompletado de shell (macOS/Linux/Windows), blueprints, spechatch config, habilidades/reglas principales y configuración de MCP hasta una funcionalidad verificada y publicada.",
+      "summary": "Recorrido en 8 etapas desde la instalación, autocompletado de shell, blueprints, spechatch config y MCP hasta una funcionalidad verificada.",
       "sections": [
         {
           "heading": "Guía completa paso a paso",
@@ -424,10 +474,117 @@
       ]
     },
     {
+      "slug": "sync-cursor-claude-copilot-rules",
+      "title": "Sincroniza reglas Cursor, Claude y Copilot",
+      "url": "https://spechatch.dev/es/guides/sync-cursor-claude-copilot-rules/",
+      "summary": "Deja de mantener CLAUDE.md, .cursor/rules/ e instrucciones de Copilot a mano. Consolida las reglas de IA en Git y compílalas a 9 IDEs.",
+      "sections": [
+        {
+          "heading": "Sincroniza reglas Cursor, Claude y Copilot",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/es/guides/sync-cursor-claude-copilot-rules/",
+          "content": "Cuando un equipo usa más de un editor de IA, los archivos de instrucciones se multiplican: `.cursor/rules/` para Cursor, `CLAUDE.md` para Claude Code, `.github/copilot-instructions.md` para GitHub Copilot, `AGENTS.md` para Codex, además de Windsurf, Antigravity, Cline, Roo Code y Continue.\nEn pocas semanas esos archivos divergen y los asistentes del equipo empiezan a seguir reglas contradictorias."
+        },
+        {
+          "heading": "Paso 1: Importa tus reglas existentes",
+          "level": 2,
+          "anchor": "#paso-1-importa-tus-reglas-existentes",
+          "url": "https://spechatch.dev/es/guides/sync-cursor-claude-copilot-rules/#paso-1-importa-tus-reglas-existentes",
+          "content": "spechatch agents import --dry-run\nspechatch agents import\nSpecHatch normaliza y deduplica las reglas existentes en una única fuente canónica dentro de `.spechatch/agents/rules/` y `.spechatch/agents/skills/`."
+        },
+        {
+          "heading": "Paso 2: Define las reglas una sola vez",
+          "level": 2,
+          "anchor": "#paso-2-define-las-reglas-una-sola-vez",
+          "url": "https://spechatch.dev/es/guides/sync-cursor-claude-copilot-rules/#paso-2-define-las-reglas-una-sola-vez",
+          "content": "Guarda tus estándares de código y pruebas en `.spechatch/agents/rules/`, o añade paquetes del catálogo integrado:\nspechatch agents list\nspechatch agents add tdd-first acceptance-criteria --sync"
+        },
+        {
+          "heading": "Paso 3: Compila para los 9 IDEs de IA",
+          "level": 2,
+          "anchor": "#paso-3-compila-para-los-9-ides-de-ia",
+          "url": "https://spechatch.dev/es/guides/sync-cursor-claude-copilot-rules/#paso-3-compila-para-los-9-ides-de-ia",
+          "content": "spechatch agents sync\nSpecHatch genera los archivos nativos para los 9 editores mientras analiza cada regla contra inyección de prompts y secretos expuestos. Con `gitignore_targets: true` en `spechatch.project.yml` solo comiteas `.spechatch/agents/`."
+        },
+        {
+          "heading": "Paso 4: Detecta derivas en CI y pre-commit",
+          "level": 2,
+          "anchor": "#paso-4-detecta-derivas-en-ci-y-pre-commit",
+          "url": "https://spechatch.dev/es/guides/sync-cursor-claude-copilot-rules/#paso-4-detecta-derivas-en-ci-y-pre-commit",
+          "content": "spechatch verify --staged\nSi alguien edita un archivo compilado a mano en lugar de la fuente canónica, `spechatch verify` lo detecta antes del commit."
+        },
+        {
+          "heading": "Siguientes pasos",
+          "level": 2,
+          "anchor": "#siguientes-pasos",
+          "url": "https://spechatch.dev/es/guides/sync-cursor-claude-copilot-rules/#siguientes-pasos",
+          "content": "- Compilador Universal de Agentes\n- Seguridad de Agentes IA y Prompt Injection\n- Agentes de IA y MCP nativo"
+        }
+      ]
+    },
+    {
+      "slug": "prevent-ai-coding-agent-drift",
+      "title": "Evita la deriva de agentes de IA en Git",
+      "url": "https://spechatch.dev/es/guides/prevent-ai-coding-agent-drift/",
+      "summary": "Impide que los agentes de IA inventen requisitos, rompan especificaciones completadas o simulen pruebas verdes con controles locales en Git.",
+      "sections": [
+        {
+          "heading": "Evita la deriva de agentes de IA en Git",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/es/guides/prevent-ai-coding-agent-drift/",
+          "content": "Los agentes de programación con IA escriben código rápido, pero sin controles mecánicos introducen deriva: requisitos inventados ante prompts ambiguos, regresiones en funciones completadas, pruebas omitidas o falsos positivos y pérdida de memoria arquitectónica entre sesiones.\nSpecHatch evita estos fallos con verificaciones locales en Git."
+        },
+        {
+          "heading": "1. Bloquea el código hasta resolver ambigüedades",
+          "level": 2,
+          "anchor": "#1-bloquea-el-código-hasta-resolver-ambigüedades",
+          "url": "https://spechatch.dev/es/guides/prevent-ai-coding-agent-drift/#1-bloquea-el-código-hasta-resolver-ambigüedades",
+          "content": "Las preguntas abiertas en `specs/SPEC-0001/specification.md` se marcan con `[NEEDS CLARIFICATION]`. Antes de implementar:\nspechatch verify\nSi quedan marcadores abiertos, la verificación falla. Los agentes conectados por MCP pueden usar `spechatch_clarify` para consultar a una persona."
+        },
+        {
+          "heading": "2. Protege especificaciones completadas y archivos gobernados",
+          "level": 2,
+          "anchor": "#2-protege-especificaciones-completadas-y-archivos-gobernados",
+          "url": "https://spechatch.dev/es/guides/prevent-ai-coding-agent-drift/#2-protege-especificaciones-completadas-y-archivos-gobernados",
+          "content": "spechatch verify --staged\nSi los cambios preparados tocan archivos vinculados a una especificación completada o a una decisión arquitectónica activa (`DEC-*`), SpecHatch alerta antes del commit."
+        },
+        {
+          "heading": "3. Detecta pruebas falsamente verdes u omitidas",
+          "level": 2,
+          "anchor": "#3-detecta-pruebas-falsamente-verdes-u-omitidas",
+          "url": "https://spechatch.dev/es/guides/prevent-ai-coding-agent-drift/#3-detecta-pruebas-falsamente-verdes-u-omitidas",
+          "content": "SpecHatch incluye linting estático de pruebas para Python, JavaScript/TypeScript, Go, Rust y PHP, además de exigir ejecución real de pruebas vinculadas (`executed_count > 0`):\nspechatch verify --lint-tests --staged"
+        },
+        {
+          "heading": "4. Mantén memoria arquitectónica entre sesiones",
+          "level": 2,
+          "anchor": "#4-mantén-memoria-arquitectónica-entre-sesiones",
+          "url": "https://spechatch.dev/es/guides/prevent-ai-coding-agent-drift/#4-mantén-memoria-arquitectónica-entre-sesiones",
+          "content": "spechatch decisions add -i\nA través de `spechatch mcp`, `spechatch_context` inyecta automáticamente solo las decisiones `active` en cada nueva sesión de IA."
+        },
+        {
+          "heading": "5. Restringe los agentes a comandos canónicos",
+          "level": 2,
+          "anchor": "#5-restringe-los-agentes-a-comandos-canónicos",
+          "url": "https://spechatch.dev/es/guides/prevent-ai-coding-agent-drift/#5-restringe-los-agentes-a-comandos-canónicos",
+          "content": "Declara tus objetivos aprobados (`Makefile` o `justfile`) en `spechatch.project.yml` para que los agentes no inventen comandos arbitrarios."
+        },
+        {
+          "heading": "Siguientes pasos",
+          "level": 2,
+          "anchor": "#siguientes-pasos",
+          "url": "https://spechatch.dev/es/guides/prevent-ai-coding-agent-drift/#siguientes-pasos",
+          "content": "- Ingeniería Guiada por la Verdad (TDLE)\n- Decisiones Arquitectónicas\n- Primeros pasos"
+        }
+      ]
+    },
+    {
       "slug": "external-spec-linking",
       "title": "Enlace Externo de Especificaciones",
       "url": "https://spechatch.dev/es/guides/external-spec-linking/",
-      "summary": "Conecta especificaciones a 13 trackers (Jira, GitHub Issues/PRs/Projects, Linear, GitLab, Azure DevOps, etc.) con frontmatter offline, búsqueda inversa REST en Incubator y webhooks spec.linked.",
+      "summary": "Vincula especificaciones a 13 trackers (Jira, GitHub Issues/PR, Linear, GitLab, Azure DevOps) con frontmatter offline, lookup Incubator y webhooks.",
       "sections": [
         {
           "heading": "Enlace Externo de Especificaciones",
@@ -491,7 +648,7 @@
       "slug": "ai-agents-and-mcp",
       "title": "Agentes de IA y MCP nativo",
       "url": "https://spechatch.dev/es/guides/ai-agents-and-mcp/",
-      "summary": "Explora y sincroniza el catálogo de 36 paquetes en Antigravity, Cursor, Claude Code, Codex y Copilot, crea paquetes personalizados, configura sandboxes de IDE y conecta el servidor MCP de 11 herramientas.",
+      "summary": "Sincroniza 36 paquetes de reglas en Antigravity, Cursor, Claude Code, Codex y Copilot, crea paquetes propios, configura sandboxes y conecta MCP.",
       "sections": [
         {
           "heading": "Agentes de IA y MCP nativo",
@@ -623,12 +780,12 @@
     },
     {
       "slug": "agent-security-and-prompt-injection",
-      "title": "Seguridad de agentes de IA y defensa contra Prompt Injection",
+      "title": "Seguridad de Agentes IA y Prompt Injection",
       "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/",
-      "summary": "Arquitectura de defensa en profundidad para agentes de programación de IA: escaneo preinstalación y estático de prompt injection, Sandbox Policy Compiler multi-IDE, SARIF 2.1.0, aprobaciones solo humanas y limitaciones conocidas.",
+      "summary": "Defensa en profundidad para agentes IA: escaneo de prompt injection, Sandbox Policy Compiler multi-IDE, informes SARIF 2.1.0 y aprobaciones humanas.",
       "sections": [
         {
-          "heading": "Seguridad de agentes de IA y defensa contra Prompt Injection",
+          "heading": "Seguridad de Agentes IA y Prompt Injection",
           "level": 1,
           "anchor": "",
           "url": "https://spechatch.dev/es/guides/agent-security-and-prompt-injection/",
@@ -703,7 +860,7 @@
       "slug": "architectural-decisions",
       "title": "Registro de Decisiones Arquitectónicas",
       "url": "https://spechatch.dev/es/guides/architectural-decisions/",
-      "summary": "Mantén vivas las decisiones arquitectónicas entre sesiones de IA con archivos standalone DEC-0001-*.md, asistente interactivo ?keyword, retiro sin borrado, guardrails anti-rot, tabla en ROADMAP.md y sincronización con Incubator.",
+      "summary": "Registra decisiones arquitectónicas en Git (DEC-0001): asistente ?keyword, guardrails anti-rot, tabla en ROADMAP.md y sincronización con Incubator.",
       "sections": [
         {
           "heading": "Registro de Decisiones Arquitectónicas",
@@ -753,7 +910,7 @@
       "slug": "universal-agent-compiler",
       "title": "Compilador universal de agentes",
       "url": "https://spechatch.dev/es/guides/universal-agent-compiler/",
-      "summary": "USB-C para reglas y habilidades de agentes de IA: IR canónico, matriz de compilación para 9 IDEs, gitignore_targets sin desorden, importación brownfield, guardia de deriva y Registro de Paquetes Org en Incubator.",
+      "summary": "Compila reglas y habilidades de agentes IA desde un IR canónico a 9 IDEs con gitignore_targets, importación brownfield, drift guard y Org Packs.",
       "sections": [
         {
           "heading": "Compilador universal de agentes",
@@ -972,7 +1129,7 @@
       "slug": "cloud-deployment-guide",
       "title": "Guía de despliegue en la nube",
       "url": "https://spechatch.dev/es/guides/cloud-deployment-guide/",
-      "summary": "Guía paso a paso para desplegar el contenedor sin estado del Incubator en Google Cloud Run + Neon (con Secret Manager y escalado a cero), además de recetas para Cloudflare Containers y Fly.io.",
+      "summary": "Despliega el contenedor Incubator en Google Cloud Run + Neon (Secret Manager, escalado a cero), más recetas para Cloudflare Containers y Fly.io.",
       "sections": [
         {
           "heading": "Guía de despliegue en la nube",
@@ -1092,7 +1249,7 @@
       "slug": "webhooks-and-notifications",
       "title": "Webhooks y notificaciones",
       "url": "https://spechatch.dev/es/guides/webhooks-and-notifications/",
-      "summary": "Envía alertas firmadas con HMAC-SHA256 sobre el ciclo de vida, regresiones e incrementos de versión a Slack, Discord, Microsoft Teams o endpoints personalizados.",
+      "summary": "Envía alertas firmadas con HMAC-SHA256 sobre el ciclo de vida, regresiones y versiones a Slack, Discord, Microsoft Teams o endpoints propios.",
       "sections": [
         {
           "heading": "Webhooks y notificaciones",
@@ -1163,7 +1320,7 @@
       "slug": "project-config-reference",
       "title": "Referencia de spechatch.project.yml",
       "url": "https://spechatch.dev/es/guides/project-config-reference/",
-      "summary": "Referencia completa de cada opción de spechatch.project.yml: paths, counters, tests.runners multilenguaje (Python, JS, React, PHP, Rust), statuses, hooks, agents, commands y escáneres de seguridad.",
+      "summary": "Referencia de spechatch.project.yml: rutas, contadores, runners multilenguaje (Python, JS, React, PHP, Rust), hooks, agentes, comandos y seguridad.",
       "sections": [
         {
           "heading": "Referencia de spechatch.project.yml",
@@ -1304,7 +1461,7 @@
       "slug": "cli-reference",
       "title": "Referencia completa de la CLI",
       "url": "https://spechatch.dev/es/guides/cli-reference/",
-      "summary": "Referencia exhaustiva de cada comando, subcomando anidado, flag, ejemplo, archivo y código de salida de la CLI de spechatch (generada desde spechatch man --markdown).",
+      "summary": "Referencia completa de cada comando, subcomando, flag, ejemplo, archivo y código de salida de la CLI de spechatch (generada desde spechatch man).",
       "sections": [
         {
           "heading": "Referencia completa de la CLI",

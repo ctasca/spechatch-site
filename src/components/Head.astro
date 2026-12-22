@@ -1,0 +1,85 @@
+---
+import Default from '@astrojs/starlight/components/Head.astro';
+
+const route = Astro.locals.starlightRoute;
+const entry = route?.entry;
+const locale = route?.locale;
+const lang = route?.lang || 'en';
+const pathname = Astro.url.pathname;
+const siteOrigin = 'https://spechatch.dev';
+const canonicalUrl = new URL(pathname, siteOrigin).toString();
+const isGuide = pathname.includes('/guides/');
+
+const homeLabels: Record<string, string> = {
+  en: 'Home',
+  it: 'Home',
+  es: 'Inicio',
+  fr: 'Accueil',
+};
+
+const guidesLabels: Record<string, string> = {
+  en: 'Guides',
+  it: 'Guide',
+  es: 'Guías',
+  fr: 'Guides',
+};
+
+const homeUrl = locale ? `${siteOrigin}/${locale}/` : `${siteOrigin}/`;
+
+const guideJsonLd =
+  isGuide && entry
+    ? JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'TechArticle',
+            headline: entry.data.title,
+            description: entry.data.description,
+            inLanguage: lang,
+            url: canonicalUrl,
+            image: `${siteOrigin}/og-card.png`,
+            author: {
+              '@type': 'Organization',
+              name: 'SpecHatch',
+              url: `${siteOrigin}/`,
+            },
+            publisher: {
+              '@type': 'Organization',
+              name: 'SpecHatch',
+              url: `${siteOrigin}/`,
+              logo: {
+                '@type': 'ImageObject',
+                url: `${siteOrigin}/apple-touch-icon.png`,
+              },
+            },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              {
+                '@type': 'ListItem',
+                position: 1,
+                name: homeLabels[lang] || 'Home',
+                item: homeUrl,
+              },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: guidesLabels[lang] || 'Guides',
+                item: `${homeUrl}guides/getting-started/`,
+              },
+              {
+                '@type': 'ListItem',
+                position: 3,
+                name: entry.data.title,
+                item: canonicalUrl,
+              },
+            ],
+          },
+        ],
+      })
+    : null;
+---
+
+<Default {...Astro.props}><slot /></Default>
+{guideJsonLd && <script type="application/ld+json" set:html={guideJsonLd} />}

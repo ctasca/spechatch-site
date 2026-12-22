@@ -1,6 +1,6 @@
 ---
 title: "Guida completa passo dopo passo"
-description: "Percorso lineare in 8 fasi: dall'installazione pulita, completamento shell (macOS/Linux/Windows), blueprint, spechatch config, skill/regole core e configurazione MCP fino a una funzionalità verificata e rilasciata."
+description: "Percorso in 8 fasi: da installazione, completamento shell, blueprint, spechatch config e setup MCP fino a una funzionalità verificata e rilasciata."
 ---
 > **A chi è rivolta questa guida:** ingegneri e team che adottano lo Spec-Driven Development (SDD) con agenti di coding AI (Cursor, Claude Code, Codex, GitHub Copilot, Antigravity, Windsurf, Cline, Roo Code, Continue) e desiderano un percorso lineare e chiaro da un'installazione pulita fino a una release verificata e versionata.
 
@@ -10,7 +10,7 @@ description: "Percorso lineare in 8 fasi: dall'installazione pulita, completamen
 
 ## Il ciclo in 8 fasi a colpo d'occhio
 
-<video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+<video controls loop muted playsinline preload="metadata" style="width: 100%; border-radius: 10px; margin: 1rem 0;">
   <source src="/clips/step-by-step-walkthrough.mp4" type="video/mp4" />
 </video>
 

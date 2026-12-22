@@ -1,6 +1,6 @@
 ---
 title: "Guide de déploiement cloud"
-description: "Guide étape par étape pour déployer le conteneur Incubator sans état sur Google Cloud Run + Neon (avec Secret Manager et scale-to-zero), plus des recettes Cloudflare Containers et Fly.io."
+description: "Déployez le conteneur Incubator sur Google Cloud Run + Neon (Secret Manager, scale-to-zero), plus des recettes Cloudflare Containers et Fly.io."
 ---
 Ce guide vous accompagne étape par étape dans le déploiement du conteneur **FastAPI + SQLModel Incubator** sans état de `spechatch` sur des plateformes cloud managées adossées à **Neon PostgreSQL** (ou MySQL/MariaDB), afin que votre équipe et vos agents IA n'aient jamais à exécuter `spechatch serve` localement.
 

@@ -1,6 +1,6 @@
 ---
 title: Liaison Externe des Spécifications
-description: Connectez vos spécifications à 13 trackers (Jira, GitHub Issues/PRs/Projects, Linear, GitLab, Azure DevOps, etc.) avec frontmatter hors-ligne, recherche inverse REST sur Incubator et webhooks spec.linked.
+description: "Reliez vos spécifications à 13 trackers (Jira, GitHub Issues/PR, Linear, GitLab, Azure DevOps) avec frontmatter hors-ligne, lookup Incubator et webhooks."
 ---
 
 La **Liaison Externe des Spécifications** (`E-0008` : spécifications `000115`, `000116`, `000117`) relie vos spécifications Git-first SpecHatch (`specs/*`, epics, bugfixes, hotfixes) aux trackers de tickets, pull requests, **GitHub Projects**, maquettes, pages de documentation et incidents — **100 % offline-first** dans le frontmatter YAML local, avec synchronisation optionnelle en temps réel vers le **Serveur Incubator**, **recherche inverse par corps JSON** et **notifications webhook signées HMAC-SHA256** (`spec.linked` et `spec.unlinked`).

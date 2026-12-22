@@ -1,6 +1,6 @@
 ---
-title: "Seguridad de agentes de IA y defensa contra Prompt Injection"
-description: "Arquitectura de defensa en profundidad para agentes de programación de IA: escaneo preinstalación y estático de prompt injection, Sandbox Policy Compiler multi-IDE, SARIF 2.1.0, aprobaciones solo humanas y limitaciones conocidas."
+title: "Seguridad de Agentes IA y Prompt Injection"
+description: "Defensa en profundidad para agentes IA: escaneo de prompt injection, Sandbox Policy Compiler multi-IDE, informes SARIF 2.1.0 y aprobaciones humanas."
 ---
 ---
 

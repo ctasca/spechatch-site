@@ -1,6 +1,6 @@
 ---
-title: Truth-Driven Lifecycle Engineering (TDLE)
-description: Linting statico poliglotta anti-fake-green dei test (Python, JS/TS, Go, Rust, PHP), scoping sicuro per team con --staged/--diff e Release Truth Bundle SHA-256 (spechatch attest).
+title: "Ingegneria del Ciclo di Vita (TDLE)"
+description: "Linting statico anti-fake-green (Python, JS/TS, Go, Rust, PHP), scoping --staged/--diff e Release Truth Bundle SHA-256 (spechatch attest)."
 ---
 
 **Truth-Driven Lifecycle Engineering (TDLE)** (`000114`, `HF-0020`) è l'approccio end-to-end di SpecHatch per mantenere team umani e agenti AI ancorati a una **Single Source of Truth (SSOT) verificabile e a prova di manomissione** dalla specifica iniziale fino al rilascio in produzione — in modo 100% deterministico e senza chiamate LLM.

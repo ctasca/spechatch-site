@@ -1,11 +1,11 @@
 ---
 title: "Registro delle Decisioni Architetturali"
-description: "Mantieni vive le decisioni architetturali tra sessioni AI con file standalone DEC-0001-*.md, wizard interattivo ?keyword, ritiro senza eliminazione, guardrail anti-rot, registro in ROADMAP.md e sync Incubator."
+description: "Gestisci decisioni architetturali in Git (DEC-0001): wizard interattivo ?keyword, guardrail anti-rot, tabella ROADMAP.md e sync con Incubator."
 ---
 
 > *Le spec dicono agli agenti AI **cosa** costruire. Le decisioni spiegano **perché** — e cosa è stato scartato esplicitamente, evitando che nuove sessioni o sessioni post-compattazione ripropongano vicoli ciechi.*
 
-<video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+<video controls loop muted playsinline preload="metadata" style="width: 100%; border-radius: 10px; margin: 1rem 0;">
   <source src="/clips/architectural-decisions.mp4" type="video/mp4" />
 </video>
 

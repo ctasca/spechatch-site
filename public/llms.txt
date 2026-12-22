@@ -10,9 +10,12 @@
 ## Guides
 
 - [Methodology & Philosophy](https://spechatch.dev/guides/methodology-and-philosophy/): Why Spec-Driven Development (specdriven.ai + TDD + BDD) keeps humans and AI coding agents synchronized.
+- [Spec-Driven Development vs. Vibe Coding](https://spechatch.dev/guides/spec-driven-development-vs-vibe-coding/): An engineering comparison of Spec-Driven Development (SDD) and prompt-driven vibe coding: when each works, where chat prompts fail, and how to adopt SDD.
 - [Truth-Driven Lifecycle Engineering (TDLE)](https://spechatch.dev/guides/truth-driven-lifecycle-engineering/): Polyglot anti-fake-green static test linting (Python, JS/TS, Go, Rust, PHP), --staged/--diff scoping, and SHA-256 Release Truth Bundles (spechatch attest).
 - [Getting Started (Local SDD)](https://spechatch.dev/guides/getting-started/): Install spechatch, scan your repository, author & promote specs, sync ROADMAP.md, bump versions, and generate CHANGELOG.md.
 - [Complete Step-by-Step Guide](https://spechatch.dev/guides/step-by-step-guide/): 8-stage walkthrough from install, shell completion, blueprints, spechatch config, and MCP setup to a verified, shipped feature.
+- [Sync Cursor, Claude Code & Copilot Rules](https://spechatch.dev/guides/sync-cursor-claude-copilot-rules/): Stop maintaining CLAUDE.md, .cursor/rules/, and Copilot instructions by hand. Consolidate AI coding rules into one Git source and compile to 9 IDEs.
+- [Prevent AI Coding Agent Drift in Git](https://spechatch.dev/guides/prevent-ai-coding-agent-drift/): Stop AI coding agents from inventing requirements, breaking completed specs, or faking passing tests. Enforce Git-native drift checks before commit.
 - [External Spec Linking](https://spechatch.dev/guides/external-spec-linking/): Link specs to 13 trackers (Jira, GitHub Issues/PRs, Linear, GitLab, Azure DevOps) with offline frontmatter, Incubator lookup, and spec.linked webhooks.
 - [AI Agents & Native MCP](https://spechatch.dev/guides/ai-agents-and-mcp/): Browse and sync 36 rule packs across Antigravity, Cursor, Claude Code, Codex, and Copilot, build custom packs, configure sandboxes, and connect MCP.
 - [AI Agent Security & Prompt-Injection Defense](https://spechatch.dev/guides/agent-security-and-prompt-injection/): Defense-in-depth for AI coding agents: prompt-injection scanning, cross-IDE Sandbox Policy Compiler, SARIF 2.1.0 reports, and human-only approvals.

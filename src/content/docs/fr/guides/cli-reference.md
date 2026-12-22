@@ -1,6 +1,6 @@
 ---
 title: "Référence CLI complète"
-description: "Référence exhaustive de chaque commande CLI spechatch, sous-commande imbriquée, option, exemple, fichier et code de sortie (générée depuis spechatch man --markdown)."
+description: "Référence complète de chaque commande CLI spechatch, sous-commande, option, exemple, fichier et code de sortie (générée depuis spechatch man)."
 ---
 Référence complète de chaque commande `spechatch`, sous-commande imbriquée, drapeau, option, exemple, fichier et code de sortie — générée directement à partir de l'analyseur CLI actif (`spechatch man --markdown`).
 

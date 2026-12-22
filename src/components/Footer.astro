@@ -1,0 +1,52 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import { getCollection } from 'astro:content';
+import { RELATED_GUIDES, RELATED_HEADINGS } from '../data/related-guides';
+
+const route = Astro.locals.starlightRoute;
+const locale = route?.locale;
+const lang = route?.lang || 'en';
+const pathname = Astro.url.pathname;
+
+const guideMatch = pathname.match(/\/guides\/([^/]+)\/?$/);
+const currentSlug = guideMatch ? guideMatch[1] : null;
+const relatedSlugs = currentSlug ? RELATED_GUIDES[currentSlug] || [] : [];
+
+let relatedItems: { href: string; title: string; description: string }[] = [];
+
+if (relatedSlugs.length > 0) {
+  const allDocs = await getCollection('docs');
+  const byId = new Map(allDocs.map((doc) => [doc.id, doc]));
+
+  for (const slug of relatedSlugs) {
+    const localizedId = locale ? `${locale}/guides/${slug}` : `guides/${slug}`;
+    const doc = byId.get(localizedId) || byId.get(`guides/${slug}`);
+    if (!doc) continue;
+    const href = locale ? `/${locale}/guides/${slug}/` : `/guides/${slug}/`;
+    relatedItems.push({
+      href,
+      title: doc.data.title,
+      description: doc.data.description || '',
+    });
+  }
+}
+
+const heading = RELATED_HEADINGS[lang] || RELATED_HEADINGS.en;
+---
+
+{
+  relatedItems.length > 0 && (
+    <aside class="sh-related not-content" aria-labelledby="sh-related-heading">
+      <h2 id="sh-related-heading">{heading}</h2>
+      <div class="sh-related-grid">
+        {relatedItems.map((item) => (
+          <a class="sh-doc-link" href={item.href}>
+            <strong>{item.title}</strong>
+            <span>{item.description}</span>
+          </a>
+        ))}
+      </div>
+    </aside>
+  )
+}
+<Default {...Astro.props}><slot /></Default>

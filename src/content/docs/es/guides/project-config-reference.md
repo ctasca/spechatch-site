@@ -1,6 +1,6 @@
 ---
 title: "Referencia de spechatch.project.yml"
-description: "Referencia completa de cada opción de spechatch.project.yml: paths, counters, tests.runners multilenguaje (Python, JS, React, PHP, Rust), statuses, hooks, agents, commands y escáneres de seguridad."
+description: "Referencia de spechatch.project.yml: rutas, contadores, runners multilenguaje (Python, JS, React, PHP, Rust), hooks, agentes, comandos y seguridad."
 ---
 `spechatch.project.yml` es la única fuente de verdad para la estructura de Desarrollo Guiado por Especificaciones (SDD) de un repositorio, los contadores monotónicos de IDs, los ejecutores de pruebas, los estados del ciclo de vida, los hooks, los paquetes de agentes de IA, los puntos de entrada de comandos canónicos y los escáneres de seguridad de Capa 2.
 

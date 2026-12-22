@@ -1,6 +1,6 @@
 ---
 title: "Webhooks y notificaciones"
-description: "Envía alertas firmadas con HMAC-SHA256 sobre el ciclo de vida, regresiones e incrementos de versión a Slack, Discord, Microsoft Teams o endpoints personalizados."
+description: "Envía alertas firmadas con HMAC-SHA256 sobre el ciclo de vida, regresiones y versiones a Slack, Discord, Microsoft Teams o endpoints propios."
 ---
 El Incubator despacha webhooks asíncronos **firmados con HMAC-SHA256** y filtrados por evento cada vez que ocurren eventos clave de especificaciones, estado de pruebas o versiones, con tarjetas enriquecidas integradas para **Slack**, **Discord** y **Microsoft Teams**, además de plantillas locales personalizadas en JSON/Markdown.
 

@@ -1,6 +1,6 @@
 ---
 title: "Agentes de IA y MCP nativo"
-description: "Explora y sincroniza el catálogo de 36 paquetes en Antigravity, Cursor, Claude Code, Codex y Copilot, crea paquetes personalizados, configura sandboxes de IDE y conecta el servidor MCP de 11 herramientas."
+description: "Sincroniza 36 paquetes de reglas en Antigravity, Cursor, Claude Code, Codex y Copilot, crea paquetes propios, configura sandboxes y conecta MCP."
 ---
 `spechatch` trata a los agentes de programación de IA como compañeros de equipo de primera clase combinando **habilidades y paquetes de reglas versionados** (sincronizados en 5 IDEs) con un **servidor nativo de Model Context Protocol (MCP)** que expone 11 herramientas SDD y 3 recursos en vivo.
 

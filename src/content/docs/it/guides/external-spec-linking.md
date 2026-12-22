@@ -1,6 +1,6 @@
 ---
 title: Collegamento Esterno delle Specifiche
-description: Collega le specifiche a 13 tracker (Jira, GitHub Issues/PR/Projects, Linear, GitLab, Azure DevOps, ecc.) con frontmatter offline, reverse lookup REST su Incubator e webhook spec.linked.
+description: "Collega le specifiche a 13 tracker (Jira, GitHub Issues/PR, Linear, GitLab, Azure DevOps) con frontmatter offline, lookup Incubator e webhook."
 ---
 
 Il **Collegamento Esterno delle Specifiche** (`E-0008`: specifiche `000115`, `000116`, `000117`) connette le specifiche Git-first di SpecHatch (`specs/*`, epic, bugfix, hotfix) a issue tracker esterni, pull request, **GitHub Projects**, file di design, pagine di documentazione e incidenti — **100% offline-first** nel frontmatter YAML locale, con sincronizzazione opzionale in tempo reale sul **Server Incubator**, **reverse lookup con body JSON** e **notifiche webhook firmate HMAC-SHA256** (`spec.linked` e `spec.unlinked`).

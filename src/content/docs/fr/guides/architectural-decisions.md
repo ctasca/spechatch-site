@@ -1,11 +1,11 @@
 ---
 title: "Registre des Décisions d'Architecture"
-description: "Gardez vos décisions d'architecture vivantes entre sessions IA avec des fichiers autonomes DEC-0001-*.md, assistant interactif ?keyword, retrait sans suppression, garde-fous anti-obsolescence, registre ROADMAP.md et synchro Incubator."
+description: "Suivez vos décisions d’architecture dans Git (DEC-0001) : assistant ?keyword, garde-fous anti-obsolescence, registre ROADMAP.md et synchro Incubator."
 ---
 
 > *Les specs disent aux agents IA **quoi** construire. Les décisions expliquent **pourquoi** — et ce qui a été explicitement écarté, afin qu'une nouvelle session ou une session post-compaction ne repropose jamais une impasse.*
 
-<video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+<video controls loop muted playsinline preload="metadata" style="width: 100%; border-radius: 10px; margin: 1rem 0;">
   <source src="/clips/architectural-decisions.mp4" type="video/mp4" />
 </video>
 

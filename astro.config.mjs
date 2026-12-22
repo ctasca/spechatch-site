@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import seoMediaIntegration from './src/integrations/seo-media.mjs';
 
 const docsMeta = JSON.parse(fs.readFileSync(new URL('./docs-version.json', import.meta.url), 'utf8'));
 const SPECHATCH_VERSION = docsMeta.spechatch_version || '0.0.0';
@@ -8,7 +9,12 @@ const SPECHATCH_VERSION = docsMeta.spechatch_version || '0.0.0';
 export default defineConfig({
   site: 'https://spechatch.dev',
   integrations: [
+    seoMediaIntegration(),
     starlight({
+      components: {
+        Head: './src/components/Head.astro',
+        Footer: './src/components/Footer.astro',
+      },
       title: 'SpecHatch',
       description:
         'Open-source Spec-Driven Development (SDD) CLI for Git. Write specs before code, sync rules across 9 AI IDEs, connect via MCP, and prevent code drift.',
@@ -45,6 +51,30 @@ export default defineConfig({
         {
           tag: 'link',
           attrs: { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+        },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image', content: 'https://spechatch.dev/og-card.png' },
+        },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image:width', content: '1200' },
+        },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image:height', content: '630' },
+        },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image:alt', content: 'SpecHatch — Spec-Driven Development, versioned in Git' },
+        },
+        {
+          tag: 'meta',
+          attrs: { name: 'twitter:card', content: 'summary_large_image' },
+        },
+        {
+          tag: 'meta',
+          attrs: { name: 'twitter:image', content: 'https://spechatch.dev/og-card.png' },
         },
         {
           tag: 'script',
@@ -124,6 +154,43 @@ if (document.readyState === 'loading') {
                 fr: 'Guide complet étape par étape',
               },
               slug: 'guides/step-by-step-guide',
+            },
+          ],
+        },
+        {
+          label: 'Use Cases',
+          translations: {
+            it: 'Casi d’uso',
+            es: 'Casos de uso',
+            fr: "Cas d'usage",
+          },
+          items: [
+            {
+              label: 'Spec-Driven Development vs. Vibe Coding',
+              translations: {
+                it: 'SDD e Vibe Coding a confronto',
+                es: 'SDD frente a Vibe Coding con IA',
+                fr: "SDD face au Vibe Coding avec l'IA",
+              },
+              slug: 'guides/spec-driven-development-vs-vibe-coding',
+            },
+            {
+              label: 'Sync Cursor, Claude Code & Copilot Rules',
+              translations: {
+                it: 'Sincronizza regole Cursor, Claude e Copilot',
+                es: 'Sincroniza reglas Cursor, Claude y Copilot',
+                fr: 'Synchroniser Cursor, Claude et Copilot',
+              },
+              slug: 'guides/sync-cursor-claude-copilot-rules',
+            },
+            {
+              label: 'Prevent AI Coding Agent Drift in Git',
+              translations: {
+                it: 'Previeni la deriva degli agenti AI in Git',
+                es: 'Evita la deriva de agentes de IA en Git',
+                fr: 'Éviter la dérive des agents IA dans Git',
+              },
+              slug: 'guides/prevent-ai-coding-agent-drift',
             },
           ],
         },

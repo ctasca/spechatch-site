@@ -1,6 +1,6 @@
 ---
 title: "Referencia completa de la CLI"
-description: "Referencia exhaustiva de cada comando, subcomando anidado, flag, ejemplo, archivo y código de salida de la CLI de spechatch (generada desde spechatch man --markdown)."
+description: "Referencia completa de cada comando, subcomando, flag, ejemplo, archivo y código de salida de la CLI de spechatch (generada desde spechatch man)."
 ---
 Referencia completa de cada comando, subcomando anidado, flag, opción, ejemplo, archivo y código de salida de `spechatch`, generada directamente desde el analizador de la CLI en vivo (`spechatch man --markdown`).
 

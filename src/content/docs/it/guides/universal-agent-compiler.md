@@ -1,6 +1,6 @@
 ---
 title: "Compilatore universale di agenti"
-description: "L'USB-C per regole e skill degli agenti AI: IR canonica, matrice di compilazione su 9 IDE, modalità zero-clutter gitignore_targets, importazione brownfield, drift guard e registro Org Pack dell'Incubator."
+description: "Compila regole e skill per agenti AI da una IR canonica su 9 IDE con gitignore_targets, import brownfield, drift guard e Org Pack Registry."
 ---
 > *Pensalo come l'USB-C per regole e skill degli agenti AI — scrivi una volta, compila in modo deterministico su ogni IDE.*
 

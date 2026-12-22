@@ -1,6 +1,6 @@
 ---
 title: "Guía completa paso a paso"
-description: "Recorrido lineal en 8 etapas desde la instalación inicial, autocompletado de shell (macOS/Linux/Windows), blueprints, spechatch config, habilidades/reglas principales y configuración de MCP hasta una funcionalidad verificada y publicada."
+description: "Recorrido en 8 etapas desde la instalación, autocompletado de shell, blueprints, spechatch config y MCP hasta una funcionalidad verificada."
 ---
 > **Para quién es esta guía:** Ingenieros y equipos que adoptan el Desarrollo Guiado por Especificaciones (SDD) con agentes de programación de IA (Cursor, Claude Code, Codex, GitHub Copilot, Antigravity, Windsurf, Cline, Roo Code, Continue) y desean un recorrido claro y lineal desde una instalación nueva hasta un lanzamiento verificado y versionado.
 
@@ -10,7 +10,7 @@ description: "Recorrido lineal en 8 etapas desde la instalación inicial, autoco
 
 ## El ciclo de 8 etapas de un vistazo
 
-<video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+<video controls loop muted playsinline preload="metadata" style="width: 100%; border-radius: 10px; margin: 1rem 0;">
   <source src="/clips/step-by-step-walkthrough.mp4" type="video/mp4" />
 </video>
 

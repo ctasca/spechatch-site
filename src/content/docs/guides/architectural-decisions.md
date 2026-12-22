@@ -4,7 +4,7 @@ description: "Git-first Architectural Decision Memory (DEC-0001): standalone rec
 ---
 > *Specs tell AI agents **what** to build. Decisions tell them **why** — and what was explicitly rejected so fresh or post-compaction sessions never cheerfully re-propose a dead end.*
 
-<video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+<video controls loop muted playsinline preload="metadata" style="width: 100%; border-radius: 10px; margin: 1rem 0;">
   <source src="/clips/architectural-decisions.mp4" type="video/mp4" />
 </video>
 
