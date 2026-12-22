@@ -200,4 +200,4 @@ spechatch attest --verify release-truth.json
 ## Prêt à démarrer ?
 
 - **[Premiers pas (SDD en local)](/fr/guides/getting-started/)** — Initialisez votre premier dépôt en 5 minutes.
-- **[Agents IA & MCP natif](/fr/guides/ai-agents-and-mcp/)** — Synchronisez le catalogue de 36 packs et connectez le serveur MCP à 11 outils.
+- **[Agents IA & MCP natif](/fr/guides/ai-agents-and-mcp/)** — Synchronisez le catalogue de 43 packs et connectez le serveur MCP à 11 outils.

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "spechatch_version": "0.107.0",
+  "spechatch_version": "0.109.0",
   "locale": "en",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-22T08:26:48.056Z",
+  "generated_at": "2026-12-22T09:15:45.588Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
@@ -122,7 +122,7 @@
           "level": 2,
           "anchor": "#ready-to-start",
           "url": "https://spechatch.dev/guides/methodology-and-philosophy/#ready-to-start",
-          "content": "- Getting Started (Local SDD) — Initialize your first repository in 5 minutes.\n- Truth-Driven Lifecycle Engineering (TDLE) — Full reference for polyglot anti-fake-green test linting (`verify.lint_tests`) and SHA-256 Release Truth Bundles (`spechatch attest`).\n- External Spec Linking — Connect specs to Jira, GitHub Issues/PRs/Projects, Linear, and 10+ trackers with Incubator sync and webhooks.\n- AI Agents & Native MCP — Sync the 36-pack catalog and connect the 11-tool MCP server."
+          "content": "- Getting Started (Local SDD) — Initialize your first repository in 5 minutes.\n- Truth-Driven Lifecycle Engineering (TDLE) — Full reference for polyglot anti-fake-green test linting (`verify.lint_tests`) and SHA-256 Release Truth Bundles (`spechatch attest`).\n- External Spec Linking — Connect specs to Jira, GitHub Issues/PRs/Projects, Linear, and 10+ trackers with Incubator sync and webhooks.\n- AI Agents & Native MCP — Sync the 43-pack catalog and connect the 11-tool MCP server."
         }
       ]
     },
@@ -271,7 +271,7 @@
           "level": 2,
           "anchor": "#4-composing-tdle-in-cicd-pipelines",
           "url": "https://spechatch.dev/guides/truth-driven-lifecycle-engineering/#4-composing-tdle-in-cicd-pipelines",
-          "content": "A complete TDLE GitHub Actions release job combines strict verification, anti-fake-green linting, JUnit test attribution, security scanning, and Release Truth Bundle attestation:\n- name: Run unit tests with JUnit report\nrun: uv run --all-extras pytest --junitxml=reports/junit.xml\n- name: Verify specs, roadmap drift & anti-fake-green tests\nrun: uv run spechatch verify --lint-tests\n- name: Generate & verify Release Truth Bundle\nrun: |\nuv run spechatch attest \\\n--lint-tests \\\n--junit reports/junit.xml \\\n-o release/truth-bundle.json\nuv run spechatch attest --verify release/truth-bundle.json\nUpload `release/truth-bundle.json` as a build artifact (or attach it to your GitHub Release) so auditors, compliance teams, and downstream consumers have verifiable proof of every spec, decision, acceptance criterion, and test run behind the release.\n---"
+          "content": "A complete TDLE GitHub Actions release job combines strict verification, anti-fake-green linting, JUnit test attribution, security scanning, and Release Truth Bundle attestation:\n- name: Run unit tests with JUnit report\nrun: uv run --all-extras pytest --junitxml=reports/junit.xml\n- name: Verify specs, roadmap drift & anti-fake-green tests\nrun: uv run spechatch verify --lint-tests\n- name: Generate & verify Release Truth Bundle\nrun: |\nuv run spechatch attest \\\n--lint-tests \\\n--junit reports/junit.xml \\\n-o release/truth-bundle.json\nuv run spechatch attest --verify release/truth-bundle.json\nUpload `release/truth-bundle.json` as a build artifact (or attach it to your GitHub Release) so auditors, compliance teams, and downstream consumers have verifiable proof of every spec, decision, acceptance criterion, and test run behind the release.\nBundled AI Agent Core Skills: Use `/spechatch-review` for deterministic spec-grounded PR/diff reviews (`spechatch verify --diff   --lint-tests`, BDD `AC-*` coverage, active `DEC-*` compliance, and `spechatch security audit`) and `/spechatch-release` to run the full TDLE release gate (`verify --lint-tests`, `test run`, `security audit`, SemVer bump, `CHANGELOG.md`, and `spechatch attest` + `--verify`) with a human checkpoint before tagging or pushing.\n---"
         },
         {
           "heading": "5. Related Guides",
@@ -391,7 +391,7 @@
           "level": 2,
           "anchor": "#where-to-go-next",
           "url": "https://spechatch.dev/guides/getting-started/#where-to-go-next",
-          "content": "- AI Agents & Native MCP — Sync the 36-pack catalog (including core `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, `spechatch-ask`, and optional `spechatch-hatch`) across Antigravity, Cursor, Claude Code, Codex, and Copilot, configure zero-token IDE sandboxes, and connect the 11-tool native MCP server.\n- Incubator Server Setup — Run the multi-project FastAPI Incubator with Neon PostgreSQL / MySQL / SQLite for atomic IDs, human checkpoints, and team coordination.\n- Webhooks & Notifications — Stream real-time spec lifecycle, regression digests, and `roadmap.summarized` cards to Slack, Discord, or Microsoft Teams."
+          "content": "- AI Agents & Native MCP — Sync the 43-pack catalog (including 14 core skills such as `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, `spechatch-ask`, `spechatch-search`, `spechatch-link-spec`, `spechatch-release`, `spechatch-review`, `spechatch-security`, `spechatch-triage`, `spechatch-onboard`, and optional `spechatch-hatch`) across Antigravity, Cursor, Claude Code, Codex, and Copilot, configure zero-token IDE sandboxes, and connect the 11-tool native MCP server.\n- Incubator Server Setup — Run the multi-project FastAPI Incubator with Neon PostgreSQL / MySQL / SQLite for atomic IDs, human checkpoints, and team coordination.\n- Webhooks & Notifications — Stream real-time spec lifecycle, regression digests, and `roadmap.summarized` cards to Slack, Discord, or Microsoft Teams."
         }
       ]
     },
@@ -781,7 +781,7 @@
       "slug": "ai-agents-and-mcp",
       "title": "AI Agents & Native MCP",
       "url": "https://spechatch.dev/guides/ai-agents-and-mcp/",
-      "summary": "Browse and sync 36 rule packs across Antigravity, Cursor, Claude Code, Codex, and Copilot, build custom packs, configure sandboxes, and connect MCP.",
+      "summary": "Browse and sync 43 bundled packs (24 skills + 19 rule packs) across Antigravity, Cursor, Claude Code, Codex, and Copilot, build custom packs, configure sandboxes, and connect MCP.",
       "sections": [
         {
           "heading": "AI Agents & Native MCP",
@@ -795,7 +795,7 @@
           "level": 2,
           "anchor": "#1-browse-enable-the-3-tier-agent-catalog",
           "url": "https://spechatch.dev/guides/ai-agents-and-mcp/#1-browse-enable-the-3-tier-agent-catalog",
-          "content": "`spechatch` ships 36 bundled packs (17 skills + 19 rule packs) localized across 5 languages (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`):\n- Core: SDD workflow skills (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, `spechatch-ask`, `spechatch-search`) and guardrails (`spechatch-core`, `gitflow`, `quality-gate`, `release`).\n- Tier 1 — Methodology: `spechatch-code-review`, `spechatch-bug-triage`, `spechatch-safe-refactor`, `spechatch-security-review`, `spechatch-semver`, `spechatch-architecture-design`, `spechatch-accessibility-audit`, `spechatch-bdd-testing`, `spechatch-domain-driven-design`, `spechatch-hatch`, plus rule packs (`conventional-commits`, `tdd-first`, `security-hygiene`, `sql-migrations`, `docs-sync`, `always-bump-semver`, `acceptance-criteria`, `clean-code`, `design-patterns`, `accessibility`, `domain-driven-design`).\n- Tier 2 — Tooling: Stack-detected packs (`python-uv`, `typescript-strict`, `go-standard`, `rust-cargo`).\n- Tier 3 — Custom / Team: Repo-local `.spechatch/packs/` or shared team directories configured in `agents.pack_dirs`.\n# Browse the full catalog (or filter with --tier core|methodology|tooling|custom)\nspechatch agents catalog\n# Enable packs in spechatch.project.yml and sync immediately\nspechatch agents add spechatch-code-review acceptance-criteria clean-code python-uv --sync\n# Preview diffs before writing\nspechatch agents sync --diff"
+          "content": "`spechatch` ships 43 bundled packs (24 skills + 19 rule packs) localized across 5 languages (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`):\n- Core: SDD workflow skills (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, `spechatch-ask`, `spechatch-search`, `spechatch-link-spec`, `spechatch-release`, `spechatch-review`, `spechatch-security`, `spechatch-triage`, `spechatch-onboard`) and guardrails (`spechatch-core`, `gitflow`, `quality-gate`, `release`).\n- Tier 1 — Methodology: `spechatch-code-review`, `spechatch-bug-triage`, `spechatch-safe-refactor`, `spechatch-security-review`, `spechatch-semver`, `spechatch-architecture-design`, `spechatch-accessibility-audit`, `spechatch-bdd-testing`, `spechatch-domain-driven-design`, `spechatch-hatch`, plus rule packs (`conventional-commits`, `tdd-first`, `security-hygiene`, `sql-migrations`, `docs-sync`, `always-bump-semver`, `acceptance-criteria`, `clean-code`, `design-patterns`, `accessibility`, `domain-driven-design`).\n- Tier 2 — Tooling: Stack-detected packs (`python-uv`, `typescript-strict`, `go-standard`, `rust-cargo`).\n- Tier 3 — Custom / Team: Repo-local `.spechatch/packs/` or shared team directories configured in `agents.pack_dirs`.\n# Browse the full catalog (or filter with --tier core|methodology|tooling|custom)\nspechatch agents catalog\n# Enable packs in spechatch.project.yml and sync immediately\nspechatch agents add spechatch-code-review acceptance-criteria clean-code python-uv --sync\n# Preview diffs before writing\nspechatch agents sync --diff"
         },
         {
           "heading": "Supported IDE / Agent Targets",

@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "spechatch_version": "0.107.0",
+  "spechatch_version": "0.109.0",
   "locale": "it",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-22T08:26:48.056Z",
+  "generated_at": "2026-12-22T09:15:45.588Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
@@ -122,7 +122,7 @@
           "level": 2,
           "anchor": "#pronto-per-iniziare",
           "url": "https://spechatch.dev/it/guides/methodology-and-philosophy/#pronto-per-iniziare",
-          "content": "- Guida introduttiva (SDD locale) — Inizializza il tuo primo repository in 5 minuti.\n- Agenti AI e MCP nativo — Sincronizza il catalogo da 36 pack e collega il server MCP a 11 tool."
+          "content": "- Guida introduttiva (SDD locale) — Inizializza il tuo primo repository in 5 minuti.\n- Agenti AI e MCP nativo — Sincronizza il catalogo da 43 pack e collega il server MCP a 11 tool."
         }
       ]
     },
@@ -222,7 +222,7 @@
           "level": 2,
           "anchor": "#3-release-truth-bundle-deterministico-spechatch-attest",
           "url": "https://spechatch.dev/it/guides/truth-driven-lifecycle-engineering/#3-release-truth-bundle-deterministico-spechatch-attest",
-          "content": "# Genera un manifest JSON deterministico con hash SHA-256\nspechatch attest \\\n--lint-tests \\\n--junit reports/junit.xml \\\n--sarif reports/semgrep.sarif \\\n-o release/truth-bundle.json\n# Verifica integrità crittografica (anti-manomissione) e assenza di drift del repository\nspechatch attest --verify release/truth-bundle.json\nIl manifest (`schema_version: 1`) include `project`, `mode`, `locale`, `version`, `generated_at`, `git`, `constitution` (SHA-256), `roadmap` (SHA-256 + `has_drift`), `decisions`, `specs` (con `content_sha256`, `ac_checked`/`ac_total`, `tests_paths` e `links`), `verification`, `junit` (opzionale), `sarif` (opzionale) e il digest canonico `bundle_sha256`.\nConsulta anche Metodologia e Filosofia, Collegamento Esterno delle Specifiche e Riferimento completo CLI."
+          "content": "# Genera un manifest JSON deterministico con hash SHA-256\nspechatch attest \\\n--lint-tests \\\n--junit reports/junit.xml \\\n--sarif reports/semgrep.sarif \\\n-o release/truth-bundle.json\n# Verifica integrità crittografica (anti-manomissione) e assenza di drift del repository\nspechatch attest --verify release/truth-bundle.json\nIl manifest (`schema_version: 1`) include `project`, `mode`, `locale`, `version`, `generated_at`, `git`, `constitution` (SHA-256), `roadmap` (SHA-256 + `has_drift`), `decisions`, `specs` (con `content_sha256`, `ac_checked`/`ac_total`, `tests_paths` e `links`), `verification`, `junit` (opzionale), `sarif` (opzionale) e il digest canonico `bundle_sha256`.\nSkill Core Integrate: Usa `/spechatch-review` per revisioni PR/diff deterministiche ancorate alle specifiche (`spechatch verify --diff   --lint-tests`, copertura `AC-*`, decisioni `DEC-*` e `spechatch security audit`) e `/spechatch-release` per eseguire il gate di rilascio TDLE completo (`verify --lint-tests`, `test run`, `security audit`, bump SemVer, `CHANGELOG.md` e `spechatch attest` + `--verify`) con checkpoint umano prima di taggare o fare push.\nConsulta anche Metodologia e Filosofia, Collegamento Esterno delle Specifiche e Riferimento completo CLI."
         }
       ]
     },
@@ -648,7 +648,7 @@
       "slug": "ai-agents-and-mcp",
       "title": "Agenti AI e MCP nativo",
       "url": "https://spechatch.dev/it/guides/ai-agents-and-mcp/",
-      "summary": "Sincronizza 36 pack di regole su Antigravity, Cursor, Claude Code, Codex e Copilot, crea pack personalizzati, configura sandbox e collega MCP.",
+      "summary": "Sincronizza 43 pack integrati (24 skill + 19 rule pack) su Antigravity, Cursor, Claude Code, Codex e Copilot, crea pack personalizzati, configura sandbox e collega MCP.",
       "sections": [
         {
           "heading": "Agenti AI e MCP nativo",
@@ -662,7 +662,7 @@
           "level": 2,
           "anchor": "#1-esplora-e-abilita-il-catalogo-agenti-a-3-livelli",
           "url": "https://spechatch.dev/it/guides/ai-agents-and-mcp/#1-esplora-e-abilita-il-catalogo-agenti-a-3-livelli",
-          "content": "`spechatch` include 36 pack integrati (17 skill + 19 rule pack) localizzati in 5 lingue (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`):\n- Core: skill di workflow SDD (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, `spechatch-ask`, `spechatch-search`) e guardrail (`spechatch-core`, `gitflow`, `quality-gate`, `release`).\n- Tier 1 — Metodologia: `spechatch-code-review`, `spechatch-bug-triage`, `spechatch-safe-refactor`, `spechatch-security-review`, `spechatch-semver`, `spechatch-architecture-design`, `spechatch-accessibility-audit`, `spechatch-bdd-testing`, `spechatch-domain-driven-design`, `spechatch-hatch`, più i rule pack (`conventional-commits`, `tdd-first`, `security-hygiene`, `sql-migrations`, `docs-sync`, `always-bump-semver`, `acceptance-criteria`, `clean-code`, `design-patterns`, `accessibility`, `domain-driven-design`).\n- Tier 2 — Tooling: pack rilevati dallo stack (`python-uv`, `typescript-strict`, `go-standard`, `rust-cargo`).\n- Tier 3 — Personalizzati / Team: directory locale al repo `.spechatch/packs/` o directory condivise di team configurate in `agents.pack_dirs`.\n# Esplora l'intero catalogo (o filtra con --tier core|methodology|tooling|custom)\nspechatch agents catalog\n# Abilita i pack in spechatch.project.yml e sincronizza subito\nspechatch agents add spechatch-code-review acceptance-criteria clean-code python-uv --sync\n# Visualizza l'anteprima dei diff prima di scrivere\nspechatch agents sync --diff"
+          "content": "`spechatch` include 43 pack integrati (24 skill + 19 rule pack) localizzati in 5 lingue (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`):\n- Core: skill di workflow SDD (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, `spechatch-ask`, `spechatch-search`, `spechatch-link-spec`, `spechatch-release`, `spechatch-review`, `spechatch-security`, `spechatch-triage`, `spechatch-onboard`) e guardrail (`spechatch-core`, `gitflow`, `quality-gate`, `release`).\n- Tier 1 — Metodologia: `spechatch-code-review`, `spechatch-bug-triage`, `spechatch-safe-refactor`, `spechatch-security-review`, `spechatch-semver`, `spechatch-architecture-design`, `spechatch-accessibility-audit`, `spechatch-bdd-testing`, `spechatch-domain-driven-design`, `spechatch-hatch`, più i rule pack (`conventional-commits`, `tdd-first`, `security-hygiene`, `sql-migrations`, `docs-sync`, `always-bump-semver`, `acceptance-criteria`, `clean-code`, `design-patterns`, `accessibility`, `domain-driven-design`).\n- Tier 2 — Tooling: pack rilevati dallo stack (`python-uv`, `typescript-strict`, `go-standard`, `rust-cargo`).\n- Tier 3 — Personalizzati / Team: directory locale al repo `.spechatch/packs/` o directory condivise di team configurate in `agents.pack_dirs`.\n# Esplora l'intero catalogo (o filtra con --tier core|methodology|tooling|custom)\nspechatch agents catalog\n# Abilita i pack in spechatch.project.yml e sincronizza subito\nspechatch agents add spechatch-code-review acceptance-criteria clean-code python-uv --sync\n# Visualizza l'anteprima dei diff prima di scrivere\nspechatch agents sync --diff"
         },
         {
           "heading": "Target IDE / Agenti supportati",

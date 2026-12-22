@@ -2,7 +2,7 @@
 
 > CLI Spec-Driven Development (SDD), Server MCP nativo a 11 tool e Server Incubator multi-progetto per team di umani e agenti AI.
 
-- SpecHatch Version: v0.107.0
+- SpecHatch Version: v0.109.0
 - Indice strutturato delle guide (JSON): https://spechatch.dev/it/guides/index.json
 - GitHub Repository: https://github.com/ctasca/spechatch
 - PyPI Package: https://pypi.org/project/spechatch/
@@ -17,7 +17,7 @@
 - [Sincronizza regole Cursor, Claude e Copilot](https://spechatch.dev/it/guides/sync-cursor-claude-copilot-rules/): Smetti di mantenere a mano CLAUDE.md, .cursor/rules/ e istruzioni Copilot. Consolida le regole AI in Git e compilale su 9 IDE.
 - [Previeni la deriva degli agenti AI in Git](https://spechatch.dev/it/guides/prevent-ai-coding-agent-drift/): Impedisci agli agenti AI di inventare requisiti, rompere specifiche completate o simulare test verdi con controlli locali in Git.
 - [Collegamento Esterno delle Specifiche](https://spechatch.dev/it/guides/external-spec-linking/): Collega le specifiche a 13 tracker (Jira, GitHub Issues/PR, Linear, GitLab, Azure DevOps) con frontmatter offline, lookup Incubator e webhook.
-- [Agenti AI e MCP nativo](https://spechatch.dev/it/guides/ai-agents-and-mcp/): Sincronizza 36 pack di regole su Antigravity, Cursor, Claude Code, Codex e Copilot, crea pack personalizzati, configura sandbox e collega MCP.
+- [Agenti AI e MCP nativo](https://spechatch.dev/it/guides/ai-agents-and-mcp/): Sincronizza 43 pack integrati (24 skill + 19 rule pack) su Antigravity, Cursor, Claude Code, Codex e Copilot, crea pack personalizzati, configura sandbox e collega MCP.
 - [Sicurezza Agenti AI e Prompt Injection](https://spechatch.dev/it/guides/agent-security-and-prompt-injection/): Difesa in profondità per agenti AI: scansione prompt injection, Sandbox Policy Compiler multi-IDE, report SARIF 2.1.0 e approvazioni solo umane.
 - [Registro delle Decisioni Architetturali](https://spechatch.dev/it/guides/architectural-decisions/): Gestisci decisioni architetturali in Git (DEC-0001): wizard interattivo ?keyword, guardrail anti-rot, tabella ROADMAP.md e sync con Incubator.
 - [Compilatore universale di agenti](https://spechatch.dev/it/guides/universal-agent-compiler/): Compila regole e skill per agenti AI da una IR canonica su 9 IDE con gitignore_targets, import brownfield, drift guard e Org Pack Registry.

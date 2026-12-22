@@ -89,7 +89,7 @@ const GUIDES = [
     file: 'ai-agents-and-mcp.md',
     title: 'AI Agents & Native MCP',
     description:
-      'Browse and sync 36 rule packs across Antigravity, Cursor, Claude Code, Codex, and Copilot, build custom packs, configure sandboxes, and connect MCP.',
+      'Browse and sync 43 bundled packs (24 skills + 19 rule packs) across Antigravity, Cursor, Claude Code, Codex, and Copilot, build custom packs, configure sandboxes, and connect MCP.',
   },
   {
     file: 'agent-security-and-prompt-injection.md',
@@ -183,6 +183,14 @@ function transformForStarlight(rawMarkdown, { title, description }) {
     (_m, slug, anchor) => `](/guides/${slug}/${anchor || ''})`,
   );
 
+  // Rewrite relative VHS clip GIF links `![...](../media/clips/<dir>/clip<N>-<slug>.gif)` -> HTML5 <video>
+  // (must run BEFORE the generic `../` -> GitHub blob rewrite below!)
+  body = body.replace(
+    /!\[[^\]]*\]\(\.\.\/media\/clips\/([^/]+)\/clip\d+-[^)]+\.gif\)/g,
+    (_m, slug) =>
+      `<video controls loop muted playsinline preload="metadata" style="width: 100%; border-radius: 10px; margin: 1rem 0;">\n  <source src="/clips/${slug}.mp4" type="video/mp4" />\n</video>`,
+  );
+
   // Rewrite relative repo-root links `](../.env.example)` etc. -> GitHub blob URL
   body = body.replace(
     /\]\(\.\.\/([A-Za-z0-9._/-]+)\)/g,
@@ -191,13 +199,6 @@ function transformForStarlight(rawMarkdown, { title, description }) {
 
   // Rewrite relative screenshot links `(images/foo.png)` -> `(/images/foo.png)`
   body = body.replace(/\]\(images\/([^)]+)\)/g, '](/images/$1)');
-
-  // Rewrite relative VHS clip GIF links `![...](../media/clips/<dir>/clip<N>-<slug>.gif)` -> HTML5 <video>
-  body = body.replace(
-    /!\[[^\]]*\]\(\.\.\/media\/clips\/([^/]+)\/clip\d+-[^)]+\.gif\)/g,
-    (_m, slug) =>
-      `<video controls loop muted playsinline preload="metadata" style="width: 100%; border-radius: 10px; margin: 1rem 0;">\n  <source src="/clips/${slug}.mp4" type="video/mp4" />\n</video>`,
-  );
 
   // Convert fenced ```mermaid code blocks into <pre class="mermaid"> so Starlight's
   // client-side Mermaid loader renders them as interactive SVGs instead of raw code blocks.

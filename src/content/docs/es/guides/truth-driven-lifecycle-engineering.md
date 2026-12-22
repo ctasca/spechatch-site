@@ -76,4 +76,6 @@ spechatch attest --verify release/truth-bundle.json
 
 El manifiesto (`schema_version: 1`) incluye `project`, `mode`, `locale`, `version`, `generated_at`, `git`, `constitution` (SHA-256), `roadmap` (SHA-256 + `has_drift`), `decisions`, `specs` (con `content_sha256`, `ac_checked`/`ac_total`, `tests_paths` y `links`), `verification`, `junit` (opcional), `sarif` (opcional) y el resumen canónico `bundle_sha256`.
 
+> **Habilidades Core Integradas:** Usa **`/spechatch-review`** para revisiones de PR/diff deterministas basadas en especificaciones (`spechatch verify --diff <base> --lint-tests`, cobertura `AC-*`, decisiones `DEC-*` y `spechatch security audit`) y **`/spechatch-release`** para ejecutar la puerta de lanzamiento TDLE completa (`verify --lint-tests`, `test run`, `security audit`, bump SemVer, `CHANGELOG.md` y `spechatch attest` + `--verify`) con punto de control humano antes de etiquetar o subir cambios.
+
 Consulta también [Metodología y Filosofía](/es/guides/methodology-and-philosophy/), [Enlace Externo de Especificaciones](/es/guides/external-spec-linking/) y [Referencia completa de CLI](/es/guides/cli-reference/).

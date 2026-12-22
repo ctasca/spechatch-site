@@ -1,6 +1,6 @@
 ---
 title: "Agentes de IA y MCP nativo"
-description: "Sincroniza 36 paquetes de reglas en Antigravity, Cursor, Claude Code, Codex y Copilot, crea paquetes propios, configura sandboxes y conecta MCP."
+description: "Sincroniza 43 paquetes integrados (24 habilidades + 19 paquetes de reglas) en Antigravity, Cursor, Claude Code, Codex y Copilot, crea paquetes propios, configura sandboxes y conecta MCP."
 ---
 `spechatch` trata a los agentes de programación de IA como compañeros de equipo de primera clase combinando **habilidades y paquetes de reglas versionados** (sincronizados en 5 IDEs) con un **servidor nativo de Model Context Protocol (MCP)** que expone 11 herramientas SDD y 3 recursos en vivo.
 
@@ -9,9 +9,9 @@ description: "Sincroniza 36 paquetes de reglas en Antigravity, Cursor, Claude Co
 
 ## 1. Explora y habilita el catálogo de agentes de 3 niveles
 
-`spechatch` incluye **36 paquetes integrados** (17 habilidades + 19 paquetes de reglas) localizados en 5 idiomas (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`):
+`spechatch` incluye **43 paquetes integrados** (24 habilidades + 19 paquetes de reglas) localizados en 5 idiomas (`en-US`, `es-ES`, `it-IT`, `fr-FR`, `de-DE`):
 
-- **Core:** Habilidades del flujo SDD (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, `spechatch-ask`, `spechatch-search`) y salvaguardas (`spechatch-core`, `gitflow`, `quality-gate`, `release`).
+- **Core:** Habilidades del flujo SDD (`spechatch-driven-development`, `spechatch-context`, `spechatch-sync-cursor`, `spechatch-understand`, `spechatch-roadmap-summarize`, `spechatch-decisions`, `spechatch-ask`, `spechatch-search`, `spechatch-link-spec`, `spechatch-release`, `spechatch-review`, `spechatch-security`, `spechatch-triage`, `spechatch-onboard`) y salvaguardas (`spechatch-core`, `gitflow`, `quality-gate`, `release`).
 - **Nivel 1 — Metodología:** `spechatch-code-review`, `spechatch-bug-triage`, `spechatch-safe-refactor`, `spechatch-security-review`, `spechatch-semver`, `spechatch-architecture-design`, `spechatch-accessibility-audit`, `spechatch-bdd-testing`, `spechatch-domain-driven-design`, `spechatch-hatch`, además de paquetes de reglas (`conventional-commits`, `tdd-first`, `security-hygiene`, `sql-migrations`, `docs-sync`, `always-bump-semver`, `acceptance-criteria`, `clean-code`, `design-patterns`, `accessibility`, `domain-driven-design`).
 - **Nivel 2 — Herramientas:** Paquetes detectados según el stack (`python-uv`, `typescript-strict`, `go-standard`, `rust-cargo`).
 - **Nivel 3 — Personalizado / Equipo:** Directorio local `.spechatch/packs/` o directorios compartidos del equipo configurados en `agents.pack_dirs`.
