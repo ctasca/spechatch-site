@@ -1,26 +1,54 @@
 ---
-title: Spec-Driven Development (SDD) incubator
-description: Spec-Driven Development (SDD) CLI, Native 11-Tool MCP Server & Multi-Project Incubator Server for human + AI agent teams.
+title: Spec-Driven Development, versioned in Git
+description: Open-source Spec-Driven Development (SDD) CLI for Git. Write specs before code, sync rules across 9 AI IDEs, connect via MCP, and prevent code drift.
 template: splash
 head:
   - tag: title
-    content: 'SpecHatch | Spec-Driven Development (SDD) incubator'
+    content: 'SpecHatch — Spec-Driven Development (SDD) CLI for AI Coding Teams'
+  - tag: meta
+    attrs:
+      property: og:type
+      content: website
   - tag: meta
     attrs:
       property: og:title
-      content: 'SpecHatch | Spec-Driven Development (SDD) incubator'
+      content: 'SpecHatch — Spec-Driven Development (SDD) CLI for AI Coding Teams'
+  - tag: meta
+    attrs:
+      property: og:description
+      content: Open-source Spec-Driven Development (SDD) CLI for Git. Write specs before code, sync rules across 9 AI IDEs, connect via MCP, and prevent code drift.
+  - tag: meta
+    attrs:
+      property: og:url
+      content: 'https://spechatch.dev/'
+  - tag: meta
+    attrs:
+      name: twitter:card
+      content: summary
+  - tag: meta
+    attrs:
+      name: twitter:title
+      content: 'SpecHatch — Spec-Driven Development (SDD) CLI for AI Coding Teams'
+  - tag: meta
+    attrs:
+      name: twitter:description
+      content: Open-source Spec-Driven Development (SDD) CLI for Git. Write specs before code, sync rules across 9 AI IDEs, connect via MCP, and prevent code drift.
+  - tag: script
+    attrs:
+      type: application/ld+json
+    content: '{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SpecHatch","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","programmingLanguage":"Python","url":"https://spechatch.dev/","codeRepository":"https://github.com/ctasca/spechatch","description":"Open-source Spec-Driven Development (SDD) CLI for Git. Write Markdown specs before code, compile AI agent rules across 9 IDEs, connect via MCP, and prevent specification drift.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}'
 hero:
-  title: 'Spec-Driven Development (SDD) incubator'
-  tagline: A Spec-Driven Development CLI, 11-tool MCP server, 9-IDE agent compiler, and optional FastAPI Incubator for human + AI agent teams.
+  title: 'Spec-Driven Development, versioned in Git'
+  tagline: Write plain Markdown specs and acceptance criteria before coding. SpecHatch keeps your codebase, tests, architectural decisions, and AI coding agents aligned.
   image:
     file: ../../assets/spechatch-logo.svg
-    alt: SpecHatch — Spec-Driven Incubator
+    alt: SpecHatch logo
   actions:
     - text: Get Started
       link: /guides/getting-started/
       icon: right-arrow
       variant: primary
-    - text: Why SDD?
+    - text: How SDD Works
       link: /guides/methodology-and-philosophy/
       icon: open-book
       variant: secondary
@@ -30,9 +58,79 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-## Install in Seconds
+## What SpecHatch does
+
+AI coding assistants make it fast to produce code, but requirements disappear into chat threads, editor rules diverge across teammates, and refactors quietly break earlier behavior.
+
+SpecHatch is an open-source, local-first Python CLI that turns Markdown specifications in your Git repository into a verifiable engineering workflow. You define what to build and how to test it before implementation starts; SpecHatch checks for open ambiguities, verifies that linked tests actually run, compiles one set of AI rules across your team's editors, and keeps `ROADMAP.md` and `CHANGELOG.md` up to date automatically.
+
+## How it works
+
+<div class="sh-steps">
+  <div class="sh-step">
+    <span class="sh-step-num">01 · INITIALIZE</span>
+    <h3>Scan your repository</h3>
+    <p>Run <code>spechatch init --scan</code> to detect your languages, test runners, and <code>Makefile</code> or <code>justfile</code> targets, then generate a project constitution grounded in your actual stack.</p>
+  </div>
+  <div class="sh-step">
+    <span class="sh-step-num">02 · SPECIFY</span>
+    <h3>Write specs before code</h3>
+    <p>Create versioned specs, epics, or bugfixes with clear non-goals, <code>GIVEN / WHEN / THEN</code> acceptance criteria, an implementation plan, and a task checklist.</p>
+  </div>
+  <div class="sh-step">
+    <span class="sh-step-num">03 · SYNC AGENTS</span>
+    <h3>Use any AI IDE or MCP client</h3>
+    <p>Author agent rules and skills once in <code>.spechatch/agents/</code> and compile them to Cursor, Claude Code, GitHub Copilot, Codex, Windsurf, Antigravity, Cline, Roo Code, and Continue, or connect via MCP.</p>
+  </div>
+  <div class="sh-step">
+    <span class="sh-step-num">04 · VERIFY</span>
+    <h3>Catch drift before commit</h3>
+    <p>Block unresolved <code>[NEEDS CLARIFICATION]</code> markers, detect unreviewed changes to governed files, confirm real test execution, and generate roadmaps and changelogs from Git.</p>
+  </div>
+</div>
+
+```bash
+spechatch init --scan
+spechatch new spec "JWT Login Flow" --version 0.2.0
+spechatch agents sync
+spechatch verify --staged
+spechatch roadmap sync
+```
+
+## What it is used for
+
+<div class="sh-grid">
+  <div class="sh-item">
+    <h3>Keeping AI coding sessions grounded</h3>
+    <p>Replace fragile chat prompts with versioned specs, explicit acceptance criteria, and active architectural decisions that AI agents can read directly through the built-in MCP server.</p>
+  </div>
+  <div class="sh-item">
+    <h3>Standardizing rules across 9 AI editors</h3>
+    <p>Stop maintaining separate <code>CLAUDE.md</code>, <code>.cursor/rules/</code>, and Copilot instruction files by hand. Compile from one canonical source with built-in prompt-injection and secret scanning.</p>
+  </div>
+  <div class="sh-item">
+    <h3>Preventing silent spec and test drift</h3>
+    <p>Verify staged changes against completed specs, flag fake-green or skipped tests across Python, JS/TS, Go, Rust, and PHP, and ensure agents only invoke your approved build and test entrypoints.</p>
+  </div>
+  <div class="sh-item">
+    <h3>Recording architectural decisions (ADRs)</h3>
+    <p>Document why a technical choice was made and what alternatives were rejected in Git-tracked <code>DEC-*</code> files. Active decisions are surfaced to every fresh AI session automatically.</p>
+  </div>
+  <div class="sh-item">
+    <h3>Keeping humans in charge of approvals</h3>
+    <p>Let agents draft specs, write tests, and implement tasks while keeping spec sign-off, sensitive commands, and release checkpoints strictly human-owned.</p>
+  </div>
+  <div class="sh-item">
+    <h3>Scaling from solo repos to teams</h3>
+    <p>Start 100% locally in Git with no server required. When multiple developers and agents work in parallel, deploy the optional FastAPI Incubator for shared spec IDs, work leases, CI test tracking, and Slack, Discord, or Teams alerts.</p>
+  </div>
+</div>
+
+## Install
+
+Requires Python 3.11+.
 
 <Tabs>
   <TabItem label="uv (Recommended)">
@@ -48,119 +146,37 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
   <TabItem label="pip">
     ```bash
     pip install "spechatch[incubator,mcp,mysql]"
-    # Or core standalone CLI only:
+    # Or standalone local CLI only:
     pip install spechatch
     ```
   </TabItem>
 </Tabs>
 
-## See It in Action
+## Documentation
 
-<Tabs>
-  <TabItem label="Full Product Demo">
-    Watch SpecHatch end-to-end in 90 seconds: Architecture Blueprint & 9-IDE sync, live MCP `spechatch_clarify` ambiguity gate, pre-commit drift guard, and an instant HTML Stakeholder Report:
-    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-      <source src="/clips/spechatch-demo-captioned.mp4" type="video/mp4" />
-    </video>
-  </TabItem>
-  <TabItem label="Setup Wizard">
-    Go from zero to hero in 30 seconds with `spechatch setup`: scan your stack, generate `constitution.md` + optional Architecture Blueprint, sync AI IDEs, install Git hooks, print copy-paste MCP JSON, and run `spechatch setup summarize`:
-    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-      <source src="/clips/setup-wizard.mp4" type="video/mp4" />
-    </video>
-  </TabItem>
-  <TabItem label="Zero to Shipped">
-    Watch the full 8-stage SpecHatch loop from `spechatch init --scan` and multi-IDE rule sync to spec clarification, zero-drift verification, and an instant stakeholder summary:
-    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-      <source src="/clips/step-by-step-walkthrough.mp4" type="video/mp4" />
-    </video>
-  </TabItem>
-  <TabItem label="Architectural Decisions">
-    Record *why* you chose X and rejected Y (`DEC-0001`), catch governed-file edits before commit, supersede decisions without deleting history, and sync `ROADMAP.md` + `spechatch status`:
-    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-      <source src="/clips/architectural-decisions.mp4" type="video/mp4" />
-    </video>
-  </TabItem>
-  <TabItem label="9-IDE Compiler">
-    Write an AI coding rule once in `.spechatch/agents/rules/`, compile deterministically to **9 AI IDEs**, and catch manual drift before committing:
-    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-      <source src="/clips/9-ide-compiler.mp4" type="video/mp4" />
-    </video>
-  </TabItem>
-  <TabItem label="SDD Drift Guard">
-    Catch `[NEEDS CLARIFICATION]` markers before coding starts, resolve them cleanly, and block silent code drift on completed specs:
-    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-      <source src="/clips/sdd-drift-guard.mp4" type="video/mp4" />
-    </video>
-  </TabItem>
-  <TabItem label="Incubator & MCP Sync">
-    Coordinate parallel developers and AI agents with atomic cross-branch IDs, advisory TTL leases, and live epic progress:
-    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-      <source src="/clips/incubator-team-sync.mp4" type="video/mp4" />
-    </video>
-  </TabItem>
-  <TabItem label="Security Gate">
-    Block prompt injection and leaked secrets inside shared AI agent rules before a single file is written to disk:
-    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-      <source src="/clips/security-gate.mp4" type="video/mp4" />
-    </video>
-  </TabItem>
-  <TabItem label="Brownfield Import">
-    Migrate scattered `.cursor/rules/`, `CLAUDE.md`, and `.github/copilot-instructions.md` into one deduplicated canonical source:
-    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-      <source src="/clips/brownfield-import.mp4" type="video/mp4" />
-    </video>
-  </TabItem>
-</Tabs>
-
-## Morning Status Cockpit (`spechatch status`)
-
-Get an instant, zero-latency pulse of your entire repository straight from the terminal — local-first from Git, with optional live Incubator claims and CI test health (`--remote`):
-
-<Tabs>
-  <TabItem label="Morning Cockpit">
-    Overall completion bar, roadmap &amp; compiler drift health, active specs with task progress bars, active architectural decisions, and recently shipped releases (`spechatch status --remote`):
-    <img src="/images/status-cockpit.png" alt="spechatch status --remote morning cockpit with Incubator status, progress bars, and recent releases" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
-  </TabItem>
-  <TabItem label="Kanban Board (--board)">
-    Three-column terminal Kanban board (`OPEN | IN PROGRESS | DONE · RECENT`) with per-spec task progress bars (`spechatch status --board`):
-    <img src="/images/status-board.png" alt="spechatch status --board 3-column terminal Kanban board" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
-  </TabItem>
-  <TabItem label="Dependency Graph (--graph)">
-    Epic &amp; `depends_on` dependency tree with `[done]`, `[ready]`, `[blocked]`, `[draft]`, and `[deferred]` badges (`spechatch status --graph`):
-    <img src="/images/status-graph.png" alt="spechatch status --graph epic and dependency tree" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
-  </TabItem>
-  <TabItem label="Recent Releases (--recent 10)">
-    Expand the shipped history to the last `N` SemVer-sorted releases (`spechatch status --recent 10`):
-    <img src="/images/status-recent.png" alt="spechatch status --recent 10 showing last 10 shipped specs" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
-  </TabItem>
-</Tabs>
-
-## Built for Software Engineering Rigor + AI Speed
-
-<CardGrid stagger>
-  <Card title="Architectural Decision Registry" icon="open-book">
-    Record *why* you chose X and explicitly rejected Y in standalone Markdown files (`specs/decisions/DEC-0001-*.md`, interactive `spechatch decisions add -i` wizard with `?keyword` scope picker, 5-locale templates, auto-synced `ROADMAP.md` ledger, and optional Incubator atomic counters + `decision.*` webhooks). `spechatch_context` (MCP) injects only **`active`** decisions into every fresh AI session, while `verify --staged` &amp; `doctor` catch governed diffs and 0-match stale scopes.
-  </Card>
-  <Card title="Audience-Aware Roadmap Reports" icon="list-format">
-    Turn verified Git specs into instant sprint reviews, release digests, or executive updates with `spechatch roadmap summarize` (`--audience engineering|stakeholders`, 5 formats including self-contained HTML, and date ranges).
-  </Card>
-  <Card title="Software Engineering First" icon="document">
-    Built on specdriven.ai, TDD, BDD (`GIVEN / WHEN / THEN` living docs), and DDD (Event Storming, Bounded Contexts, Aggregates). Every feature starts with architecture blueprints, clear intent, and testable contracts.
-  </Card>
-  <Card title="Always Human-in-the-Loop" icon="approve-check">
-    AI agents draft, plan, implement, and test — humans own checkpoints and approvals. Authenticated Incubator servers separate `human`, `agent`, and `ci` API keys and reject non-human approvals with `403`.
-  </Card>
-  <Card title="Universal 9-IDE Agent Compiler" icon="puzzle">
-    Write rules and multi-file skills once and compile deterministically across Antigravity, Cursor, Claude Code, Codex, Copilot, Windsurf, Cline, Roo Code, and Continue — plus 31 bundled packs and an optional Incubator Org Pack Registry.
-  </Card>
-  <Card title="Native 11-Tool MCP Server" icon="rocket">
-    Connect `spechatch mcp` to let AI agents scaffold specs, clarify ambiguity, inspect templates, run security audits/SARIF scans, verify drift, sync roadmaps, and run tests via structured JSON.
-  </Card>
-  <Card title="No Rogue Agent Commands" icon="setting">
-    Declare your canonical `Makefile` or cross-platform `justfile` targets once in `spechatch.project.yml` so agents never invent raw shell commands or skip quality gates.
-  </Card>
-  <Card title="Multi-Project Incubator & Webhooks" icon="laptop">
-    Start 100% locally with zero server, then optionally deploy the stateless FastAPI Incubator (Neon Postgres, MySQL/MariaDB, or SQLite) for atomic IDs, soft TTL leases, JUnit regression attribution, and Slack / Discord / Teams cards.
-  </Card>
-</CardGrid>
+<div class="sh-doc-links">
+  <a class="sh-doc-link" href="/guides/getting-started/">
+    <strong>Getting Started</strong>
+    <span>Install SpecHatch, scan your repository, and ship your first spec locally.</span>
+  </a>
+  <a class="sh-doc-link" href="/guides/methodology-and-philosophy/">
+    <strong>Methodology &amp; Philosophy</strong>
+    <span>How Spec-Driven Development combines TDD, BDD, and human checkpoints.</span>
+  </a>
+  <a class="sh-doc-link" href="/guides/universal-agent-compiler/">
+    <strong>Universal Agent Compiler</strong>
+    <span>Write AI agent rules once and compile them cleanly to 9 IDEs.</span>
+  </a>
+  <a class="sh-doc-link" href="/guides/ai-agents-and-mcp/">
+    <strong>AI Agents &amp; MCP Server</strong>
+    <span>Connect the 11-tool MCP server and manage bundled or custom rule packs.</span>
+  </a>
+  <a class="sh-doc-link" href="/guides/architectural-decisions/">
+    <strong>Architectural Decisions</strong>
+    <span>Track DEC-* decision records in Git and catch edits to governed files.</span>
+  </a>
+  <a class="sh-doc-link" href="/guides/incubator-setup/">
+    <strong>Incubator Server Setup</strong>
+    <span>Optional self-hosted server for multi-developer and multi-agent coordination.</span>
+  </a>
+</div>

@@ -1,26 +1,54 @@
 ---
-title: Incubatore per Spec-Driven Development (SDD)
-description: CLI per Spec-Driven Development (SDD), server MCP nativo a 11 tool e server Incubator multi-progetto per team composti da umani e agenti AI.
+title: Spec-Driven Development, versionato in Git
+description: CLI open-source di Spec-Driven Development (SDD) per Git. Scrivi specifiche prima del codice, sincronizza regole su 9 IDE AI, collega via MCP e previeni la deriva.
 template: splash
 head:
   - tag: title
-    content: 'SpecHatch | Incubatore per Spec-Driven Development (SDD)'
+    content: 'SpecHatch — CLI Spec-Driven Development (SDD) per team con agenti AI'
+  - tag: meta
+    attrs:
+      property: og:type
+      content: website
   - tag: meta
     attrs:
       property: og:title
-      content: 'SpecHatch | Incubatore per Spec-Driven Development (SDD)'
+      content: 'SpecHatch — CLI Spec-Driven Development (SDD) per team con agenti AI'
+  - tag: meta
+    attrs:
+      property: og:description
+      content: CLI open-source di Spec-Driven Development (SDD) per Git. Scrivi specifiche prima del codice, sincronizza regole su 9 IDE AI, collega via MCP e previeni la deriva.
+  - tag: meta
+    attrs:
+      property: og:url
+      content: 'https://spechatch.dev/it/'
+  - tag: meta
+    attrs:
+      name: twitter:card
+      content: summary
+  - tag: meta
+    attrs:
+      name: twitter:title
+      content: 'SpecHatch — CLI Spec-Driven Development (SDD) per team con agenti AI'
+  - tag: meta
+    attrs:
+      name: twitter:description
+      content: CLI open-source di Spec-Driven Development (SDD) per Git. Scrivi specifiche prima del codice, sincronizza regole su 9 IDE AI, collega via MCP e previeni la deriva.
+  - tag: script
+    attrs:
+      type: application/ld+json
+    content: '{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SpecHatch","applicationCategory":"DeveloperApplication","operatingSystem":"macOS, Linux, Windows","programmingLanguage":"Python","url":"https://spechatch.dev/it/","codeRepository":"https://github.com/ctasca/spechatch","description":"CLI open-source di Spec-Driven Development (SDD) per Git. Scrivi specifiche Markdown prima del codice, compila regole per agenti AI su 9 IDE, collega via MCP e previeni la deriva del codice.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}'
 hero:
-  title: 'Incubatore per Spec-Driven Development (SDD)'
-  tagline: Una CLI per Spec-Driven Development, un server MCP nativo a 11 tool, un compilatore di agenti per 9 IDE e un Incubator FastAPI opzionale per team di umani e agenti AI.
+  title: 'Spec-Driven Development, versionato in Git'
+  tagline: Scrivi specifiche Markdown e criteri di accettazione prima di programmare. SpecHatch mantiene allineati codice, test, decisioni architetturali e agenti AI.
   image:
     file: ../../../assets/spechatch-logo.svg
-    alt: SpecHatch — Incubatore Spec-Driven
+    alt: Logo SpecHatch
   actions:
     - text: Inizia subito
       link: /it/guides/getting-started/
       icon: right-arrow
       variant: primary
-    - text: Perché SDD?
+    - text: Come funziona l'SDD
       link: /it/guides/methodology-and-philosophy/
       icon: open-book
       variant: secondary
@@ -30,9 +58,79 @@ hero:
       variant: minimal
 ---
 
-import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
+import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-## Installazione in pochi secondi
+## Cosa fa SpecHatch
+
+Gli assistenti di coding AI rendono veloce produrre codice, ma i requisiti si perdono nelle chat, le regole degli editor divergono tra i membri del team e i refactor rompono silenziosamente comportamenti precedenti.
+
+SpecHatch è una CLI Python open-source e local-first che trasforma le specifiche Markdown nel tuo repository Git in un flusso di ingegneria verificabile. Definisci cosa costruire e come testarlo prima di iniziare a scrivere codice; SpecHatch segnala ambiguità aperte, verifica che i test collegati vengano eseguiti davvero, compila un unico set di regole AI per gli editor del team e aggiorna automaticamente `ROADMAP.md` e `CHANGELOG.md`.
+
+## Come funziona
+
+<div class="sh-steps">
+  <div class="sh-step">
+    <span class="sh-step-num">01 · INIZIALIZZA</span>
+    <h3>Scansiona il repository</h3>
+    <p>Esegui <code>spechatch init --scan</code> per rilevare linguaggi, test runner e target di <code>Makefile</code> o <code>justfile</code>, poi genera una costituzione di progetto basata sul tuo stack reale.</p>
+  </div>
+  <div class="sh-step">
+    <span class="sh-step-num">02 · SPECIFICA</span>
+    <h3>Scrivi le specifiche prima del codice</h3>
+    <p>Crea specifiche, epic o bugfix versionati con non-obiettivi espliciti, criteri di accettazione <code>GIVEN / WHEN / THEN</code>, un piano di implementazione e una checklist di task.</p>
+  </div>
+  <div class="sh-step">
+    <span class="sh-step-num">03 · SINCRONIZZA AGENTI</span>
+    <h3>Usa qualsiasi IDE AI o client MCP</h3>
+    <p>Scrivi regole e skill una sola volta in <code>.spechatch/agents/</code> e compilale per Cursor, Claude Code, GitHub Copilot, Codex, Windsurf, Antigravity, Cline, Roo Code e Continue, oppure collegati tramite MCP.</p>
+  </div>
+  <div class="sh-step">
+    <span class="sh-step-num">04 · VERIFICA</span>
+    <h3>Intercetta la deriva prima del commit</h3>
+    <p>Blocca i marker <code>[NEEDS CLARIFICATION]</code> irrisolti, segnala modifiche non revisionate a file governati, conferma l'esecuzione reale dei test e genera roadmap e changelog da Git.</p>
+  </div>
+</div>
+
+```bash
+spechatch init --scan
+spechatch new spec "JWT Login Flow" --version 0.2.0
+spechatch agents sync
+spechatch verify --staged
+spechatch roadmap sync
+```
+
+## A cosa serve
+
+<div class="sh-grid">
+  <div class="sh-item">
+    <h3>Dare contesto stabile agli agenti AI</h3>
+    <p>Sostituisci prompt fragili in chat con specifiche versionate, criteri di accettazione espliciti e decisioni architetturali attive che gli agenti possono leggere direttamente tramite il server MCP integrato.</p>
+  </div>
+  <div class="sh-item">
+    <h3>Standardizzare le regole su 9 editor AI</h3>
+    <p>Smetti di mantenere a mano file separati come <code>CLAUDE.md</code>, <code>.cursor/rules/</code> e istruzioni Copilot. Compila da un'unica sorgente canonica con controlli integrati contro prompt injection e segreti esposti.</p>
+  </div>
+  <div class="sh-item">
+    <h3>Prevenire deriva di codice e test</h3>
+    <p>Verifica le modifiche in staging rispetto alle specifiche completate, individua test saltati o falsi verdi in Python, JS/TS, Go, Rust e PHP, e assicurati che gli agenti usino solo i comandi approvati.</p>
+  </div>
+  <div class="sh-item">
+    <h3>Registrare le decisioni architetturali (ADR)</h3>
+    <p>Documenta perché è stata scelta una soluzione tecnica e quali alternative sono state scartate in file <code>DEC-*</code> versionati in Git. Le decisioni attive vengono fornite automaticamente a ogni nuova sessione AI.</p>
+  </div>
+  <div class="sh-item">
+    <h3>Mantenere gli umani al controllo</h3>
+    <p>Lascia agli agenti la redazione delle bozze, i test e l'implementazione dei task, mantenendo approvazioni delle specifiche, comandi sensibili e checkpoint di rilascio sotto controllo umano.</p>
+  </div>
+  <div class="sh-item">
+    <h3>Scalare da repository singolo a team</h3>
+    <p>Inizia al 100% in locale su Git senza alcun server. Quando più sviluppatori e agenti lavorano in parallelo, aggiungi il server FastAPI Incubator opzionale per ID condivisi, lease di lavoro, tracciamento test CI e notifiche Slack, Discord o Teams.</p>
+  </div>
+</div>
+
+## Installazione
+
+Richiede Python 3.11+.
 
 <Tabs>
   <TabItem label="uv (Consigliato)">
@@ -48,119 +146,37 @@ import { Card, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components';
   <TabItem label="pip">
     ```bash
     pip install "spechatch[incubator,mcp,mysql]"
-    # Oppure solo la CLI standalone di base:
+    # Oppure solo la CLI locale standalone:
     pip install spechatch
     ```
   </TabItem>
 </Tabs>
 
-## Guardalo in azione
+## Documentazione
 
-<Tabs>
-  <TabItem label="Demo completa">
-    Guarda SpecHatch end-to-end in 90 secondi: Blueprint architetturale e compilatore 9-IDE, verifica live via MCP con `spechatch_clarify`, guardia anti-drift pre-commit e report HTML istantaneo per gli stakeholder:
-    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-      <source src="/clips/spechatch-demo-captioned.mp4" type="video/mp4" />
-    </video>
-  </TabItem>
-  <TabItem label="Wizard di Setup">
-    Passa da zero a pronto in 30 secondi con `spechatch setup`: scansiona lo stack, genera `constitution.md` e Blueprint architetturale opzionale, sincronizza gli IDE AI, installa gli hook Git, genera la config MCP e lancia `spechatch setup summarize`:
-    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-      <source src="/clips/setup-wizard.mp4" type="video/mp4" />
-    </video>
-  </TabItem>
-  <TabItem label="Da zero al rilascio">
-    Guarda l'intero ciclo in 8 fasi di SpecHatch: da `spechatch init --scan` e sincronizzazione delle regole multi-IDE fino alla chiarificazione delle spec, verifica zero-drift e riepilogo istantaneo per gli stakeholder:
-    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-      <source src="/clips/step-by-step-walkthrough.mp4" type="video/mp4" />
-    </video>
-  </TabItem>
-  <TabItem label="Decisioni Architetturali">
-    Registra *perché* hai scelto X e scartato Y (`DEC-0001`), ricevi un avviso pre-commit sui file governati, sostituisci decisioni senza cancellare la cronologia e sincronizza `ROADMAP.md` e `spechatch status`:
-    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-      <source src="/clips/architectural-decisions.mp4" type="video/mp4" />
-    </video>
-  </TabItem>
-  <TabItem label="Compilatore 9-IDE">
-    Scrivi una regola di coding AI una sola volta in `.spechatch/agents/rules/`, compilala in modo deterministico su **9 IDE AI** e intercetta la deriva manuale prima del commit:
-    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-      <source src="/clips/9-ide-compiler.mp4" type="video/mp4" />
-    </video>
-  </TabItem>
-  <TabItem label="Protezione Drift SDD">
-    Intercetta i marker `[NEEDS CLARIFICATION]` prima di iniziare a scrivere codice, risolvili in modo pulito e blocca la deriva silenziosa del codice sulle spec completate:
-    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-      <source src="/clips/sdd-drift-guard.mp4" type="video/mp4" />
-    </video>
-  </TabItem>
-  <TabItem label="Incubator e Sync MCP">
-    Coordina sviluppatori e agenti AI in parallelo con ID atomici cross-branch, lease TTL consultivi e stato di avanzamento degli epic in tempo reale:
-    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-      <source src="/clips/incubator-team-sync.mp4" type="video/mp4" />
-    </video>
-  </TabItem>
-  <TabItem label="Security Gate">
-    Blocca prompt injection e segreti esposti all'interno delle regole condivise degli agenti AI prima che un singolo file venga scritto su disco:
-    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-      <source src="/clips/security-gate.mp4" type="video/mp4" />
-    </video>
-  </TabItem>
-  <TabItem label="Importazione Brownfield">
-    Migra `.cursor/rules/`, `CLAUDE.md` e `.github/copilot-instructions.md` sparsi nel repository in un'unica sorgente canonica deduplicata:
-    <video autoplay loop muted playsinline controls style="width: 100%; border-radius: 10px; margin-top: 0.75rem;">
-      <source src="/clips/brownfield-import.mp4" type="video/mp4" />
-    </video>
-  </TabItem>
-</Tabs>
-
-## Cockpit di Stato Mattutino (`spechatch status`)
-
-Ottieni una panoramica istantanea a latenza zero dell'intero repository direttamente da terminale — local-first da Git, con stato live dell'Incubator, claim attivi e regressioni CI opzionali (`--remote`):
-
-<Tabs>
-  <TabItem label="Cockpit Mattutino">
-    Barra di completamento complessiva, salute di roadmap e compilatore, spec attive con barre dei task, decisioni architetturali attive e ultimi rilasci (`spechatch status --remote`):
-    <img src="/images/status-cockpit.png" alt="Cockpit mattutino spechatch status --remote con stato Incubator, barre di avanzamento e rilasci recenti" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
-  </TabItem>
-  <TabItem label="Bacheca Kanban (--board)">
-    Bacheca Kanban a tre colonne su terminale (`OPEN | IN PROGRESS | DONE · RECENT`) con avanzamento dei task per spec (`spechatch status --board`):
-    <img src="/images/status-board.png" alt="Bacheca Kanban a 3 colonne spechatch status --board" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
-  </TabItem>
-  <TabItem label="Grafo Dipendenze (--graph)">
-    Albero di epic e dipendenze `depends_on` con badge `[done]`, `[ready]`, `[blocked]`, `[draft]` e `[deferred]` (`spechatch status --graph`):
-    <img src="/images/status-graph.png" alt="Albero epic e dipendenze spechatch status --graph" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
-  </TabItem>
-  <TabItem label="Rilasci Recenti (--recent 10)">
-    Espandi la cronologia agli ultimi `N` rilasci ordinati per SemVer (`spechatch status --recent 10`):
-    <img src="/images/status-recent.png" alt="spechatch status --recent 10 con gli ultimi 10 rilasci completati" style="width: 100%; border-radius: 10px; margin-top: 0.75rem;" />
-  </TabItem>
-</Tabs>
-
-## Progettato per il rigore dell'ingegneria del software e la velocità dell'AI
-
-<CardGrid stagger>
-  <Card title="Registro delle decisioni architetturali" icon="open-book">
-    Registra *perché* hai scelto X e scartato Y in file Markdown dedicati (`specs/decisions/DEC-0001-*.md`, wizard interattivo `spechatch decisions add -i` con ricerca `?keyword`, template in 5 lingue, registro automatico in `ROADMAP.md` e contatori atomici + webhook `decision.*` sull'Incubator). `spechatch_context` (MCP) inietta solo le decisioni **`active`** in ogni sessione AI, mentre `verify --staged` e `doctor` segnalano modifiche coperte e scope obsoleti.
-  </Card>
-  <Card title="Report Roadmap per pubblico" icon="list-format">
-    Trasforma le spec verificate in Git in sprint review o riepiloghi esecutivi istantanei con `spechatch roadmap summarize` (`--audience engineering|stakeholders`, 5 formati incluso HTML autonomo e filtri per data).
-  </Card>
-  <Card title="Prima l'ingegneria del software" icon="document">
-    Basato su specdriven.ai, TDD, BDD (documentazione vivente `GIVEN / WHEN / THEN`) e DDD (Event Storming, Bounded Context, Aggregate). Ogni funzionalità nasce da blueprint architetturali, intenti chiari e contratti testabili.
-  </Card>
-  <Card title="Sempre Human-in-the-Loop" icon="approve-check">
-    Gli agenti AI redigono bozze, pianificano, implementano e testano — gli umani mantengono il controllo di checkpoint e approvazioni. I server Incubator autenticati separano le API key `human`, `agent` e `ci`, rifiutando con `403` le approvazioni non umane.
-  </Card>
-  <Card title="Compilatore universale di agenti per 9 IDE" icon="puzzle">
-    Scrivi regole e skill multi-file una sola volta e compilale in modo deterministico per Antigravity, Cursor, Claude Code, Codex, Copilot, Windsurf, Cline, Roo Code e Continue — con 31 pack inclusi e un registro opzionale di Org Pack sull'Incubator.
-  </Card>
-  <Card title="Server MCP nativo a 11 tool" icon="rocket">
-    Collega `spechatch mcp` per consentire agli agenti AI di generare spec, chiarire ambiguità, ispezionare template, eseguire audit di sicurezza e scansioni SARIF, verificare la deriva, sincronizzare roadmap ed eseguire test tramite JSON strutturato.
-  </Card>
-  <Card title="Nessun comando agente fuori controllo" icon="setting">
-    Dichiara una sola volta i target canonici `Makefile` o `justfile` multipiattaforma in `spechatch.project.yml`, così gli agenti non inventano mai comandi shell grezzi né saltano i quality gate.
-  </Card>
-  <Card title="Incubator multi-progetto e Webhook" icon="laptop">
-    Inizia al 100% in locale senza alcun server, poi distribuisci facoltativamente l'Incubator FastAPI stateless (Neon Postgres, MySQL/MariaDB o SQLite) per ID atomici, lease TTL soft, attribuzione delle regressioni JUnit e schede Slack / Discord / Teams.
-  </Card>
-</CardGrid>
+<div class="sh-doc-links">
+  <a class="sh-doc-link" href="/it/guides/getting-started/">
+    <strong>Guida introduttiva</strong>
+    <span>Installa SpecHatch, scansiona il repository e rilascia la tua prima specifica in locale.</span>
+  </a>
+  <a class="sh-doc-link" href="/it/guides/methodology-and-philosophy/">
+    <strong>Metodologia e Filosofia</strong>
+    <span>Come lo Spec-Driven Development unisce TDD, BDD e checkpoint umani.</span>
+  </a>
+  <a class="sh-doc-link" href="/it/guides/universal-agent-compiler/">
+    <strong>Compilatore Universale di Agenti</strong>
+    <span>Scrivi le regole per agenti AI una sola volta e compilale in modo pulito su 9 IDE.</span>
+  </a>
+  <a class="sh-doc-link" href="/it/guides/ai-agents-and-mcp/">
+    <strong>Agenti AI e Server MCP</strong>
+    <span>Collega il server MCP a 11 tool e gestisci pack di regole inclusi o personalizzati.</span>
+  </a>
+  <a class="sh-doc-link" href="/it/guides/architectural-decisions/">
+    <strong>Decisioni Architetturali</strong>
+    <span>Traccia i record DEC-* in Git e intercetta modifiche ai file governati.</span>
+  </a>
+  <a class="sh-doc-link" href="/it/guides/incubator-setup/">
+    <strong>Configurazione Server Incubator</strong>
+    <span>Server self-hosted opzionale per il coordinamento di team e agenti in parallelo.</span>
+  </a>
+</div>

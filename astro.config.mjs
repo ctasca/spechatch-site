@@ -11,7 +11,7 @@ export default defineConfig({
     starlight({
       title: 'SpecHatch',
       description:
-        'Spec-Driven Development (SDD) CLI, Native 11-Tool MCP Server & Multi-Project Incubator Server for human + AI agent teams.',
+        'Open-source Spec-Driven Development (SDD) CLI for Git. Write specs before code, sync rules across 9 AI IDEs, connect via MCP, and prevent code drift.',
       defaultLocale: 'root',
       locales: {
         root: { label: 'English', lang: 'en' },
