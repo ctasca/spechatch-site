@@ -198,9 +198,43 @@ Todos los endpoints se encuentran bajo `/api/spechatch/v1` (Swagger UI interacti
 | | `POST /projects/{slug}/specs/{id}/claim`, `DELETE .../claim` | `developer+` | Adquiere/renueva (`409` si existe un lease ajeno activo) o libera un lease TTL blando. |
 | | `GET /projects/{slug}/epics/{id}`, `GET .../epics/{id}/next` | `viewer+` | Resumen dinámico de progreso de épica y cola de hijas desbloqueadas sin lease. |
 | | `GET /projects/{slug}/context?spec_id=...` | `viewer+` | Contexto de orientación para agentes (especificaciones activas, leases, especificaciones con regresión, decisiones activas, dependencias de épica/upstream). |
-| | `GET /projects/{slug}/events` | `viewer+` | Server-Sent Events tipados (`text/event-stream`). |
+| | `GET /projects/{slug}/events` | `viewer+` | Server-Sent Events tipados (`text/event-stream`; acepta Bearer API key o cookie de sesión del tablero). |
+| **Live Spec Board** | `POST /projects/{slug}/board/session`, `GET /ui/projects/{slug}/board/redeem`, `GET /ui/projects/{slug}/board`, `GET /projects/{slug}/board/data`, `POST /projects/{slug}/board/logout` | `viewer+` / Cookie | Tablero Kanban y Grafo de Dependencias interactivos lanzados desde CLI (`spechatch board`) con tickets de un solo uso de `30s`, cookies `HttpOnly` por proyecto, CSP estricta sin `unsafe-inline` y actualizaciones SSE en tiempo real. |
 | **CI y Webhooks** | `POST /projects/{slug}/tests/ingest` | `developer+` | Ingiere resultados JUnit atribuidos, actualiza `health` en vivo y emite `spec.regressed` / `spec.recovered` (con resumen por lotes opcional). |
 | | `POST /projects/{slug}/webhooks`, `GET .../webhooks`, `PATCH .../webhooks/{id}`, `POST .../webhooks/{id}/test`, `GET .../webhooks/{id}/deliveries`, `DELETE .../webhooks/{id}` | `maintainer+` / `viewer+` | Registra (`json`/`slack`/`discord`/`teams`), lista (enmascarados), activa/desactiva, prueba con ping, inspecciona registros de entrega y elimina webhooks filtrados firmados con HMAC-SHA256. |
+
+---
+
+## 7. Spec Board interactivo en vivo y Grafo de Dependencias (`spechatch board`)
+
+Abre el Spec Board en tiempo real directamente desde tu terminal — autenticado con un ticket de un solo uso de `30s` canjeado por una cookie `HttpOnly` por proyecto (o `--local` para una vista previa offline en `127.0.0.1` con actualización automática por huella de archivos):
+
+```bash
+# Abrir el Live Spec Board conectado a tu Incubator (actualizaciones SSE en tiempo real)
+spechatch board
+
+# Abrir directamente en la vista interactiva de Grafo de Dependencias
+spechatch board --view graph
+
+# Ejecutar offline sobre specs/ locales en 127.0.0.1 con refresco automático
+spechatch board --local
+```
+
+- **Tablero Kanban e Inspector lateral:** Sigue tus especificaciones por columnas de flujo con columnas `Done`, `Deferred` y `Wont Fix` plegables, ordenación `ID ↓` / `ID ↑` en `Done`, KPIs en vivo y panel lateral de detalle con progreso de tareas, estado de tests, responsable, leases y dependencias clicables:
+
+![Live Spec Board mostrando columnas de flujo, columna Done expandida y panel Spec Inspector](/images/live-spec-board-drawer.png)
+
+- **Columnas compactas plegables:** Mantén visibles las columnas activas plegando `Done`, `Deferred` y `Wont Fix` en barras verticales con contador (un clic para expandir):
+
+![Live Spec Board con la columna Done plegada en barra vertical](/images/live-spec-board-collapsed.png)
+
+- **Grafo de Dependencias interactivo y resaltado de linaje:** Desplaza, haz zoom y pasa el cursor sobre cualquier epic o spec para resaltar su linaje completo de dependencias:
+
+![Grafo de Dependencias interactivo resaltando el linaje del epic E-0004](/images/live-spec-graph-lineage.png)
+
+- **Filtrado por Epic y Tipo:** Filtra el tablero o grafo por búsqueda, ID de epic, tipo de spec, regresiones o leases activos:
+
+![Grafo de Dependencias filtrado al epic E-0005 mostrando su DAG de specs hijas](/images/live-spec-graph-epic.png)
 
 ---
 

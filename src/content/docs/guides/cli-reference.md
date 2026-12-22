@@ -23,7 +23,7 @@ spechatch [--version] [--config PATH] [--lang LOCALE] <command> [options]
 
 ## Commands Index
 
-- **Local SDD Commands:** [`agents`](#spechatch-agents) · [`ask`](#spechatch-ask) · [`attest`](#spechatch-attest) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`decisions`](#spechatch-decisions) · [`doctor`](#spechatch-doctor) · [`hatch`](#spechatch-hatch) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`link`](#spechatch-link) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`sandbox`](#spechatch-sandbox) · [`search`](#spechatch-search) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`setup`](#spechatch-setup) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`understand`](#spechatch-understand) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
+- **Local SDD Commands:** [`agents`](#spechatch-agents) · [`ask`](#spechatch-ask) · [`attest`](#spechatch-attest) · [`board`](#spechatch-board) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`decisions`](#spechatch-decisions) · [`doctor`](#spechatch-doctor) · [`hatch`](#spechatch-hatch) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`link`](#spechatch-link) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`sandbox`](#spechatch-sandbox) · [`search`](#spechatch-search) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`setup`](#spechatch-setup) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`transition`](#spechatch-transition) · [`understand`](#spechatch-understand) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
 - **Incubator & Team Commands (optional):** [`admin`](#spechatch-admin) · [`approve`](#spechatch-approve) · [`bootstrap`](#spechatch-bootstrap) · [`claim`](#spechatch-claim) · [`context`](#spechatch-context) · [`epic`](#spechatch-epic) · [`healthcheck`](#spechatch-healthcheck) · [`incubator`](#spechatch-incubator) · [`ping`](#spechatch-ping) · [`revise`](#spechatch-revise) · [`serve`](#spechatch-serve) · [`sync`](#spechatch-sync) · [`webhook`](#spechatch-webhook)
 
 ---
@@ -443,6 +443,43 @@ spechatch attest --verify truth-bundle.json
 **Exit Codes:** `0` Truth Bundle generated cleanly or --verify passed with zero mismatches. · `1` Invalid JUnit/SARIF input, tampered bundle SHA-256, or repository drift.
 
 **See also:** [`spechatch verify`](#spechatch-verify), [`spechatch test`](#spechatch-test), [`spechatch security`](#spechatch-security), [`spechatch changelog`](#spechatch-changelog)
+
+---
+
+## `spechatch board`
+
+Open the live interactive Spec Board & Dependency Graph ([ Board | Graph | Decisions ]) in your browser. In Incubator mode, exchanges your project-scoped API key for a single-use 30-second launch ticket that sets a project-scoped HttpOnly session cookie (never placing API keys in URLs) and streams real-time SSE updates. Pass --local to preview the exact same zero-XSS static board locally on 127.0.0.1 with zero server.
+
+```bash
+spechatch board [--view {board|graph}] [--no-open] [--ttl TTL] [--local] [--port PORT] [--project PROJECT] [--json]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `--view` `board`/`graph` | Initial view to open (default: board). |
+| `--no-open` | Print the launch URL without automatically opening a browser. |
+| `--ttl` `TTL` | Browser session duration in seconds (300..86400, default: 7200). |
+| `--local` | Serve the Spec Board locally on 127.0.0.1 with zero Incubator server required. |
+| `--port` `PORT` | TCP port for --local mode (default: 0 for an automatic free port). |
+| `--project` `PROJECT` | Override target Incubator project slug. |
+| `--json` | Emit machine-readable JSON output. |
+
+**Examples:**
+
+```bash
+# Mint a single-use launch ticket on the Incubator and open the live Spec Board.
+spechatch board
+
+# Print a one-time launch URL opening directly in the Dependency Graph view.
+spechatch board --view graph --no-open --json
+
+# Serve the interactive Spec Board & Dependency Graph locally on 127.0.0.1.
+spechatch board --local
+```
+
+**Exit Codes:** `0` Launch URL generated/opened or local preview server exited cleanly. · `1` Missing project config, unreachable Incubator, or unauthorized API key.
+
+**See also:** [`spechatch status`](#spechatch-status), [`spechatch serve`](#spechatch-serve), [`spechatch context`](#spechatch-context), [`spechatch link`](#spechatch-link)
 
 ---
 
@@ -2941,6 +2978,42 @@ spechatch test ingest --junit report.xml --commit abc1234 --branch main --remote
 **Exit Codes:** `0` All specs validated and all executed/ingested tests passed. · `1` Validation failure, test failure/regression, or Incubator ingest error.
 
 **See also:** [`spechatch verify`](#spechatch-verify), [`spechatch roadmap`](#spechatch-roadmap), [`spechatch install-hooks`](#spechatch-install-hooks)
+
+---
+
+## `spechatch transition`
+
+Validate and transition a specification's lifecycle status (e.g., approved, in_progress, in_review, done), update its YAML frontmatter and updated timestamp, regenerate specs/ROADMAP.md, and auto-sync to the Incubator so the Live Spec Board moves the card in real time.
+
+```bash
+spechatch transition <SPEC_ID> <STATUS> [--force] [--json] [--remote] [--no-remote]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `SPEC_ID` | Spec ID to transition (e.g. 000124, E-0009, BUG-0017). |
+| `STATUS` | Target status declared in spechatch.project.yml (e.g. approved, in_progress, in_review, done). |
+| `--force` | Override statuses.transitions or requires_no_ambiguity guards. |
+| `--json` | Emit machine-readable JSON output. |
+| `--remote` | Upsert updated status to the Incubator ledger. |
+| `--local`, `--no-remote` | Skip remote upsert even when SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
+
+**Examples:**
+
+```bash
+# Transition spec 000124 to in_progress, sync ROADMAP.md, and upsert to Incubator.
+spechatch transition 000124 in_progress
+
+# Transition locally without remote Incubator sync and emit JSON output.
+spechatch transition 000124 approved --no-remote --json
+
+# Override configured statuses.transitions or requires_no_ambiguity guards.
+spechatch transition 000124 in_progress --force
+```
+
+**Exit Codes:** `0` Command succeeded. · `1` Configuration error, validation failure, or runtime error.
+
+**See also:** [`spechatch clarify`](#spechatch-clarify), [`spechatch step`](#spechatch-step), [`spechatch roadmap`](#spechatch-roadmap), [`spechatch board`](#spechatch-board)
 
 ---
 

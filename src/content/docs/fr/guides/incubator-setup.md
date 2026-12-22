@@ -198,9 +198,43 @@ Tous les endpoints se trouvent sous `/api/spechatch/v1` (interface Swagger UI in
 | | `POST /projects/{slug}/specs/{id}/claim`, `DELETE .../claim` | `developer+` | Acquiert/renouvelle (`409` en cas de bail étranger actif) ou libère un bail TTL souple. |
 | | `GET /projects/{slug}/epics/{id}`, `GET .../epics/{id}/next` | `viewer+` | Avancement dynamique d'epic et file des sous-spécifications débloquées sans bail. |
 | | `GET /projects/{slug}/context?spec_id=...` | `viewer+` | Contexte d'orientation pour agents (spécifications actives, baux, spécifications en régression, décisions actives, dépendances epic/amont). |
-| | `GET /projects/{slug}/events` | `viewer+` | Server-Sent Events typés (`text/event-stream`). |
+| | `GET /projects/{slug}/events` | `viewer+` | Server-Sent Events typés (`text/event-stream`; accepte une clé API Bearer ou le cookie de session de la board). |
+| **Live Spec Board** | `POST /projects/{slug}/board/session`, `GET /ui/projects/{slug}/board/redeem`, `GET /ui/projects/{slug}/board`, `GET /projects/{slug}/board/data`, `POST /projects/{slug}/board/logout` | `viewer+` / Cookie | Tableau Kanban et Graphe de Dépendances interactifs lancés depuis la CLI (`spechatch board`) avec tickets à usage unique `30s`, cookies `HttpOnly` scopés au projet, CSP stricte sans `unsafe-inline` et mises à jour SSE en direct. |
 | **CI & Webhooks** | `POST /projects/{slug}/tests/ingest` | `developer+` | Ingère les résultats JUnit attribués, met à jour `health` en direct et émet `spec.regressed` / `spec.recovered` (avec synthèse par lot optionnelle). |
 | | `POST /projects/{slug}/webhooks`, `GET .../webhooks`, `PATCH .../webhooks/{id}`, `POST .../webhooks/{id}/test`, `GET .../webhooks/{id}/deliveries`, `DELETE .../webhooks/{id}` | `maintainer+` / `viewer+` | Enregistre (`json`/`slack`/`discord`/`teams`), liste (masqués), active/désactive, teste par ping, inspecte les journaux de livraison et supprime les webhooks filtrés signés HMAC-SHA256. |
+
+---
+
+## 7. Live Spec Board & Graphe de Dépendances interactif (`spechatch board`)
+
+Lancez le Spec Board en temps réel directement depuis votre terminal — authentifié par un ticket à usage unique de `30s` échangé contre un cookie `HttpOnly` scopé au projet (ou `--local` pour un aperçu hors ligne sur `127.0.0.1` avec rafraîchissement automatique par empreinte de fichiers) :
+
+```bash
+# Ouvrir le Live Spec Board connecté à votre Incubator (mises à jour SSE en temps réel)
+spechatch board
+
+# Ouvrir directement dans la vue interactive Graphe de Dépendances
+spechatch board --view graph
+
+# Exécuter hors ligne sur vos specs/ locales sur 127.0.0.1 avec rafraîchissement automatique
+spechatch board --local
+```
+
+- **Tableau Kanban & Inspecteur latéral :** Suivez vos spécifications à travers les colonnes de workflow avec colonnes `Done`, `Deferred` et `Wont Fix` repliables, tri `ID ↓` / `ID ↑` sur `Done`, KPIs en direct et tiroir de détail affichant l'avancement des tâches, la santé des tests, le propriétaire, les baux et les dépendances cliquables :
+
+![Live Spec Board affichant les colonnes de workflow, la colonne Done dépliée et le tiroir Spec Inspector](/images/live-spec-board-drawer.png)
+
+- **Colonnes compactes repliables :** Gardez les colonnes actives au premier plan en repliant `Done`, `Deferred` et `Wont Fix` en bandes verticales avec compteur (un clic pour déplier) :
+
+![Live Spec Board avec la colonne Done repliée en bande verticale](/images/live-spec-board-collapsed.png)
+
+- **Graphe de Dépendances interactif et mise en évidence du lignage :** Déplacez, zoomez et survolez n'importe quel epic ou spec pour mettre en évidence toute sa chaîne de dépendances :
+
+![Graphe de Dépendances interactif mettant en évidence le lignage de l'epic E-0004](/images/live-spec-graph-lineage.png)
+
+- **Filtrage ciblé par Epic et Type :** Filtrez le tableau ou le graphe par recherche, identifiant d'epic, type de spec, régressions ou baux actifs :
+
+![Graphe de Dépendances filtré sur l'epic E-0005 montrant son DAG de specs enfants](/images/live-spec-graph-epic.png)
 
 ---
 
