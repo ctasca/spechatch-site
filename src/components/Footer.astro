@@ -32,6 +32,38 @@ if (relatedSlugs.length > 0) {
 }
 
 const heading = RELATED_HEADINGS[lang] || RELATED_HEADINGS.en;
+const year = new Date().getFullYear();
+
+const FOOTER_LABELS: Record<
+  string,
+  { license: string; security: string; support: string; rights: string }
+> = {
+  en: {
+    license: 'MIT License',
+    security: 'Security',
+    support: 'Support',
+    rights: 'Open-source under the MIT License.',
+  },
+  it: {
+    license: 'Licenza MIT',
+    security: 'Sicurezza',
+    support: 'Supporto',
+    rights: 'Open-source con Licenza MIT.',
+  },
+  es: {
+    license: 'Licencia MIT',
+    security: 'Seguridad',
+    support: 'Soporte',
+    rights: 'Código abierto bajo Licencia MIT.',
+  },
+  fr: {
+    license: 'Licence MIT',
+    security: 'Sécurité',
+    support: 'Support',
+    rights: 'Open-source sous Licence MIT.',
+  },
+};
+const labels = FOOTER_LABELS[lang] || FOOTER_LABELS.en;
 ---
 
 {
@@ -50,3 +82,62 @@ const heading = RELATED_HEADINGS[lang] || RELATED_HEADINGS.en;
   )
 }
 <Default {...Astro.props}><slot /></Default>
+<div class="sh-site-footer not-content" role="contentinfo">
+  <p class="sh-site-footer-copy">
+    &copy; {year} Carlo Tasca &middot; <strong>SpecHatch</strong> &middot; {labels.rights}
+  </p>
+  <nav class="sh-site-footer-links" aria-label="Footer">
+    <a href="https://github.com/ctasca/spechatch" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://pypi.org/project/spechatch/" target="_blank" rel="noopener noreferrer">PyPI</a>
+    <a
+      href="https://github.com/ctasca/spechatch/blob/main/LICENSE"
+      target="_blank"
+      rel="noopener noreferrer">{labels.license}</a
+    >
+    <a
+      href="https://github.com/ctasca/spechatch/blob/main/SECURITY.md"
+      target="_blank"
+      rel="noopener noreferrer">{labels.security}</a
+    >
+    <a
+      href="https://github.com/ctasca/spechatch/blob/main/SUPPORT.md"
+      target="_blank"
+      rel="noopener noreferrer">{labels.support}</a
+    >
+  </nav>
+</div>
+
+<style>
+  .sh-site-footer {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+  }
+
+  .sh-site-footer-copy {
+    margin: 0;
+  }
+
+  .sh-site-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .sh-site-footer-links a {
+    color: var(--sl-color-gray-3);
+    text-decoration: none;
+  }
+
+  .sh-site-footer-links a:hover {
+    color: var(--sl-color-text-accent);
+    text-decoration: underline;
+  }
+</style>
