@@ -62,6 +62,12 @@ const GUIDES = [
       'Polyglot anti-fake-green static test linting (Python, JS/TS, Go, Rust, PHP), --staged/--diff scoping, and SHA-256 Release Truth Bundles (spechatch attest).',
   },
   {
+    file: 'harness-engineering.md',
+    title: 'Harness Engineering (Lessons, Invalidation & Repair Loops)',
+    description:
+      'Compounding LL-* lessons learned with JUnit error_signature matching, selective upstream invalidation on depends_on:, bounded repair loops, stall detection, and --review-package.',
+  },
+  {
     file: 'external-spec-linking.md',
     title: 'External Spec Linking',
     description:

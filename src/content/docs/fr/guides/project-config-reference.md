@@ -64,6 +64,7 @@ Contrôle où `spechatch` lit et écrit les spécifications, la constitution, la
 | :--- | :--- | :--- | :--- |
 | `paths.specs_dir` | `str` | `"specs"` | Répertoire racine contenant toutes les spécifications. |
 | `paths.decisions_dir` | `str \| null` | `"specs/decisions"` | Répertoire contenant les documents autonomes de décisions d'architecture (`DEC-0001-<slug>.md` ; par défaut `<paths.specs_dir>/decisions`). |
+| `paths.lessons_dir` | `str \| null` | `"specs/lessons"` | Répertoire contenant les leçons apprises rétrospectives autonomes (`LL-0001-<slug>.md` ; par défaut `<paths.specs_dir>/lessons`). |
 | `paths.constitution_file` | `str` | `"specs/constitution.md"` | Chemin vers la constitution du projet générée par `spechatch constitute` et exposée via `spechatch://constitution`. |
 | `paths.roadmap_file` | `str` | `"specs/ROADMAP.md"` | Chemin vers la feuille de route déterministe écrite par `spechatch roadmap sync`. |
 | `paths.templates_dir` | `str` | `".spechatch/templates"` | Répertoire optionnel des surcharges de modèles Markdown personnalisés (vérifié avant les modèles localisés intégrés par `spechatch new` et `spechatch inspect`). |
@@ -593,6 +594,10 @@ verify:
   live_spec_drift: false   # contrôles opt-in living_spec_drift et spec_scope_creep (défaut : false)
   strict_scope: false      # élève les avertissements spec_scope_creep en erreurs (défaut : false)
   lint_tests: false        # linting statique polyglotte anti-fake-green des tests (Python, JS/TS, Go, Rust, PHP)
+  invalidation_depth: direct  # profondeur d'invalidation amont depends_on : 'direct' (par défaut) ou 'transitive'
+  block_stale_done: false  # bloque le passage en 'done' des specs stale jusqu'à `spechatch revalidate` (par défaut : false)
+  max_attempts: 5          # tentatives max de la boucle de réparation avant verdict='exhausted' (par défaut : 5)
+  stall_threshold: 2       # tentatives bloquées consécutives avant verdict='blocked' / needs_human (par défaut : 2)
 ```
 
 ---

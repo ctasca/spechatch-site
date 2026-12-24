@@ -138,6 +138,15 @@ if (document.readyState === 'loading') {
               slug: 'guides/truth-driven-lifecycle-engineering',
             },
             {
+              label: 'Harness Engineering',
+              translations: {
+                it: 'Harness Engineering',
+                es: 'Harness Engineering',
+                fr: 'Harness Engineering',
+              },
+              slug: 'guides/harness-engineering',
+            },
+            {
               label: 'Getting Started (Local SDD)',
               translations: {
                 it: 'Guida introduttiva (SDD locale)',
@@ -191,6 +200,15 @@ if (document.readyState === 'loading') {
                 fr: 'Éviter la dérive des agents IA dans Git',
               },
               slug: 'guides/prevent-ai-coding-agent-drift',
+            },
+            {
+              label: 'Harness Engineering: Beyond Prompting',
+              translations: {
+                it: 'Harness Engineering: oltre il prompting',
+                es: 'Harness Engineering: más allá del prompting',
+                fr: 'Harness Engineering : au-delà du prompting',
+              },
+              slug: 'guides/harness-engineering-beyond-prompting',
             },
           ],
         },

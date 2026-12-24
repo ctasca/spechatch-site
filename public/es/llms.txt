@@ -2,7 +2,7 @@
 
 > CLI de Desarrollo Guiado por Especificaciones (SDD), Servidor MCP nativo de 11 herramientas y Servidor Incubator multiproyecto para equipos humanos y agentes de IA.
 
-- SpecHatch Version: v0.114.2
+- SpecHatch Version: v0.125.4
 - Índice estructurado de guías (JSON): https://spechatch.dev/es/guides/index.json
 - GitHub Repository: https://github.com/ctasca/spechatch
 - PyPI Package: https://pypi.org/project/spechatch/
@@ -12,10 +12,12 @@
 - [Metodología y filosofía](https://spechatch.dev/es/guides/methodology-and-philosophy/): Por qué el Desarrollo Guiado por Especificaciones (specdriven.ai + TDD + BDD) mantiene sincronizados a humanos y agentes de programación de IA.
 - [SDD frente a Vibe Coding con IA](https://spechatch.dev/es/guides/spec-driven-development-vs-vibe-coding/): Comparativa entre Desarrollo Guiado por Especificaciones (SDD) y vibe coding: cuándo conviene cada enfoque, dónde fallan los chats y cómo empezar.
 - [Ingeniería Guiada por la Verdad (TDLE)](https://spechatch.dev/es/guides/truth-driven-lifecycle-engineering/): Linting estático anti-fake-green (Python, JS/TS, Go, Rust, PHP), alcance --staged/--diff y Release Truth Bundles SHA-256 (spechatch attest).
+- [Harness Engineering (Lecciones, Invalidación y Bucles de Reparación)](https://spechatch.dev/es/guides/harness-engineering/): Lecciones aprendidas LL-* con coincidencia JUnit error_signature, invalidación selectiva upstream en depends_on:, bucles de reparación acotados, detección de bloqueos y --review-package.
 - [Primeros pasos (SDD local)](https://spechatch.dev/es/guides/getting-started/): Instala spechatch, escanea tu repositorio, redacta y promueve especificaciones, sincroniza ROADMAP.md, incrementa versiones y genera CHANGELOG.md.
 - [Guía completa paso a paso](https://spechatch.dev/es/guides/step-by-step-guide/): Recorrido en 8 etapas desde la instalación, autocompletado de shell, blueprints, spechatch config y MCP hasta una funcionalidad verificada.
 - [Sincroniza reglas Cursor, Claude y Copilot](https://spechatch.dev/es/guides/sync-cursor-claude-copilot-rules/): Deja de mantener CLAUDE.md, .cursor/rules/ e instrucciones de Copilot a mano. Consolida las reglas de IA en Git y compílalas a 9 IDEs.
 - [Evita la deriva de agentes de IA en Git](https://spechatch.dev/es/guides/prevent-ai-coding-agent-drift/): Impide que los agentes de IA inventen requisitos, rompan especificaciones completadas o simulen pruebas verdes con controles locales en Git.
+- [Harness Engineering: por qué el prompting por sí solo falla en equipos con agentes de IA](https://spechatch.dev/es/guides/harness-engineering-beyond-prompting/): Supera prompts frágiles y archivos de instrucciones inflados. Aprende cómo el harness engineering determinista—memoria acumulativa, invalidación selectiva y bucles acotados—mantiene fiables a los agentes de IA a escala de equipo.
 - [Enlace Externo de Especificaciones](https://spechatch.dev/es/guides/external-spec-linking/): Vincula especificaciones a 13 trackers (Jira, GitHub Issues/PR, Linear, GitLab, Azure DevOps) con frontmatter offline, lookup Incubator y webhooks.
 - [Agentes de IA y MCP nativo](https://spechatch.dev/es/guides/ai-agents-and-mcp/): Sincroniza 43 paquetes integrados (24 habilidades + 19 paquetes de reglas) en Antigravity, Cursor, Claude Code, Codex y Copilot, crea paquetes propios, configura sandboxes y conecta MCP.
 - [Seguridad de Agentes IA y Prompt Injection](https://spechatch.dev/es/guides/agent-security-and-prompt-injection/): Defensa en profundidad para agentes IA: escaneo de prompt injection, Sandbox Policy Compiler multi-IDE, informes SARIF 2.1.0 y aprobaciones humanas.

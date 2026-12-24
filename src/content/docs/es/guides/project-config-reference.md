@@ -64,6 +64,7 @@ Controla dónde lee y escribe `spechatch` las especificaciones, la constitución
 | :--- | :--- | :--- | :--- |
 | `paths.specs_dir` | `str` | `"specs"` | Directorio raíz donde viven todas las especificaciones. |
 | `paths.decisions_dir` | `str \| null` | `"specs/decisions"` | Directorio donde viven los documentos standalone de decisiones arquitectónicas (`DEC-0001-<slug>.md`; por defecto `<paths.specs_dir>/decisions`). |
+| `paths.lessons_dir` | `str \| null` | `"specs/lessons"` | Directorio donde viven las lecciones aprendidas retrospectivas standalone (`LL-0001-<slug>.md`; por defecto `<paths.specs_dir>/lessons`). |
 | `paths.constitution_file` | `str` | `"specs/constitution.md"` | Ruta a la constitución del proyecto generada por `spechatch constitute` y expuesta mediante `spechatch://constitution`. |
 | `paths.roadmap_file` | `str` | `"specs/ROADMAP.md"` | Ruta al roadmap determinista escrito por `spechatch roadmap sync`. |
 | `paths.templates_dir` | `str` | `".spechatch/templates"` | Directorio opcional de sobrescrituras de plantillas Markdown personalizadas (consultado antes que las plantillas localizadas integradas tanto por `spechatch new` como por `spechatch inspect`). |
@@ -593,6 +594,10 @@ verify:
   live_spec_drift: false   # comprobaciones opt-in living_spec_drift y spec_scope_creep (predeterminado: false)
   strict_scope: false      # eleva las advertencias spec_scope_creep a errores (predeterminado: false)
   lint_tests: false        # linting estático políglota anti-fake-green en pruebas (Python, JS/TS, Go, Rust, PHP)
+  invalidation_depth: direct  # profundidad de invalidación upstream depends_on: 'direct' (por defecto) o 'transitive'
+  block_stale_done: false  # bloquea pasar specs stale a 'done' hasta ejecutar `spechatch revalidate` (por defecto: false)
+  max_attempts: 5          # máximo de intentos del bucle de reparación antes de verdict='exhausted' (por defecto: 5)
+  stall_threshold: 2       # intentos estancados consecutivos antes de verdict='blocked' / needs_human (por defecto: 2)
 ```
 
 ---

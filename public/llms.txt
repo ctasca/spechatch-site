@@ -2,7 +2,7 @@
 
 > Spec-Driven Development (SDD) CLI, Native 11-Tool MCP Server & Multi-Project Incubator Server for human + AI agent teams.
 
-- SpecHatch Version: v0.114.2
+- SpecHatch Version: v0.125.4
 - Structured Guides Index (JSON): https://spechatch.dev/guides/index.json
 - GitHub Repository: https://github.com/ctasca/spechatch
 - PyPI Package: https://pypi.org/project/spechatch/
@@ -12,10 +12,12 @@
 - [Methodology & Philosophy](https://spechatch.dev/guides/methodology-and-philosophy/): Why Spec-Driven Development (specdriven.ai + TDD + BDD) keeps humans and AI coding agents synchronized.
 - [Spec-Driven Development vs. Vibe Coding](https://spechatch.dev/guides/spec-driven-development-vs-vibe-coding/): An engineering comparison of Spec-Driven Development (SDD) and prompt-driven vibe coding: when each works, where chat prompts fail, and how to adopt SDD.
 - [Truth-Driven Lifecycle Engineering (TDLE)](https://spechatch.dev/guides/truth-driven-lifecycle-engineering/): Polyglot anti-fake-green static test linting (Python, JS/TS, Go, Rust, PHP), --staged/--diff scoping, and SHA-256 Release Truth Bundles (spechatch attest).
+- [Harness Engineering (Lessons, Invalidation & Repair Loops)](https://spechatch.dev/guides/harness-engineering/): Compounding LL-* lessons learned with JUnit error_signature matching, selective upstream invalidation on depends_on:, bounded repair loops, stall detection, and --review-package.
 - [Getting Started (Local SDD)](https://spechatch.dev/guides/getting-started/): Install spechatch, scan your repository, author & promote specs, sync ROADMAP.md, bump versions, and generate CHANGELOG.md.
 - [Complete Step-by-Step Guide](https://spechatch.dev/guides/step-by-step-guide/): 8-stage walkthrough from install, shell completion, blueprints, spechatch config, and MCP setup to a verified, shipped feature.
 - [Sync Cursor, Claude Code & Copilot Rules](https://spechatch.dev/guides/sync-cursor-claude-copilot-rules/): Stop maintaining CLAUDE.md, .cursor/rules/, and Copilot instructions by hand. Consolidate AI coding rules into one Git source and compile to 9 IDEs.
 - [Prevent AI Coding Agent Drift in Git](https://spechatch.dev/guides/prevent-ai-coding-agent-drift/): Stop AI coding agents from inventing requirements, breaking completed specs, or faking passing tests. Enforce Git-native drift checks before commit.
+- [Harness Engineering: Why Prompting Alone Fails AI Coding Teams](https://spechatch.dev/guides/harness-engineering-beyond-prompting/): Move beyond fragile prompts and bloated instruction files. Learn how deterministic harness engineering—compounding memory, selective invalidation, and bounded repair loops—keeps AI coding agents reliable at team scale.
 - [External Spec Linking](https://spechatch.dev/guides/external-spec-linking/): Link specs to 13 trackers (Jira, GitHub Issues/PRs, Linear, GitLab, Azure DevOps) with offline frontmatter, Incubator lookup, and spec.linked webhooks.
 - [AI Agents & Native MCP](https://spechatch.dev/guides/ai-agents-and-mcp/): Browse and sync 43 bundled packs (24 skills + 19 rule packs) across Antigravity, Cursor, Claude Code, Codex, and Copilot, build custom packs, configure sandboxes, and connect MCP.
 - [AI Agent Security & Prompt-Injection Defense](https://spechatch.dev/guides/agent-security-and-prompt-injection/): Defense-in-depth for AI coding agents: prompt-injection scanning, cross-IDE Sandbox Policy Compiler, SARIF 2.1.0 reports, and human-only approvals.

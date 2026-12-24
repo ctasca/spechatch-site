@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "spechatch_version": "0.114.2",
+  "spechatch_version": "0.125.4",
   "locale": "en",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-22T14:17:32.984Z",
+  "generated_at": "2026-12-24T10:28:24.351Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
     "es": "https://spechatch.dev/es/guides/index.json",
     "fr": "https://spechatch.dev/fr/guides/index.json"
   },
-  "guide_count": 17,
-  "section_count": 346,
+  "guide_count": 19,
+  "section_count": 380,
   "guides": [
     {
       "slug": "methodology-and-philosophy",
@@ -279,6 +279,133 @@
           "anchor": "#5-related-guides",
           "url": "https://spechatch.dev/guides/truth-driven-lifecycle-engineering/#5-related-guides",
           "content": "- Methodology & Philosophy — SDD, BDD (`GIVEN / WHEN / THEN`), and the conceptual foundations of TDLE\n- External Spec Linking — How external Jira/GitHub/Linear refs are embedded in `TruthBundle` (`specs.records[].links`)\n- Project Config Reference — Full `verify:` (`live_spec_drift`, `strict_scope`, `lint_tests`) schema\n- Complete CLI Reference — Every flag and exit code for `spechatch verify` and `spechatch attest`"
+        }
+      ]
+    },
+    {
+      "slug": "harness-engineering",
+      "title": "Harness Engineering (Lessons, Invalidation & Repair Loops)",
+      "url": "https://spechatch.dev/guides/harness-engineering/",
+      "summary": "Compounding LL-* lessons learned with JUnit error_signature matching, selective upstream invalidation on depends_on:, bounded repair loops, stall detection, and --review-package.",
+      "sections": [
+        {
+          "heading": "Harness Engineering (Lessons, Invalidation & Repair Loops)",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/guides/harness-engineering/",
+          "content": "*\"Prompting gets an agent started. A deterministic harness keeps a team of agents accurate, bounded, and compounding over months.\"*\nIntroduced across Epic `E-0010` (`000132`–`000134`), `000135`, `000136`, and `000137` (`v0.121.0`–`v0.125.2`), SpecHatch's Harness Engineering layer upgrades Spec-Driven Development (SDD) from static prompt instructions into a closed-loop, deterministic engineering harness with zero LLM calls:\n1. **Compounding Memory (`LL-*` Lessons Learned):** File-scoped retrospective lessons that auto-surface in `spechatch_context`, match JUnit test failures by `error_signature`, sync to the Incubator & Live Spec Board, and promote into `DEC-*` decisions or repo rules.\n2. Selective Upstream Invalidation (`needs_revalidation`): Content-hash tracking on `depends_on:` edges so revising an upstream spec surgically flags only affected downstream specs instead of forcing a full-repo re-audit.\n3. Bounded Repair Loop, Stall Detection & Human Review Package: Deterministic retry caps (`max_attempts`), identical-failure stall detection (`stall_threshold`), `needs_human` escalation, and a one-command review bundle (`spechatch understand   --review-package`).\n---"
+        },
+        {
+          "heading": "1. Pillar 1 — Retrospective Lessons Learned (LL-*) & Compounding Memory",
+          "level": 2,
+          "anchor": "#1-pillar-1-retrospective-lessons-learned-ll-compounding-memory",
+          "url": "https://spechatch.dev/guides/harness-engineering/#1-pillar-1-retrospective-lessons-learned-ll-compounding-memory",
+          "content": "*Implemented in Epic `E-0010`: `000132` (local core), `000133` (JUnit `error_signature` matching), `000134` (Incubator & Live Board sync).*\nArchitectural decisions (`DEC-*`) capture *deliberate design choices and rejected alternatives*. **Lessons Learned (`LL-*`)** capture *operational gotchas, recurring failure modes, and hard-won debugging insights* scoped to exact file paths so future agent sessions never repeat the same mistake."
+        },
+        {
+          "heading": "1.1 Standalone Lesson Files (specs/lessons/LL-*.md)",
+          "level": 3,
+          "anchor": "#11-standalone-lesson-files-specslessonsll-md",
+          "url": "https://spechatch.dev/guides/harness-engineering/#11-standalone-lesson-files-specslessonsll-md",
+          "content": "Lessons live in Git under `paths.lessons_dir` (default: `specs/lessons/`) with strict Pydantic-validated YAML frontmatter:\n---\nid: LL-0001\ntitle: Keep spechatch.project.yml in sync when adding ProjectConfig fields\nstatus: active                       # active | retired | promoted\nseverity: high                       # low | medium | high | critical\nscope:\n- src/spechatch/config.py\n- spechatch.project.yml\nerror_signature: \"ValidationError.*ProjectConfig\"\nsource_spec: '000136'\ntags:\n- config\n- dogfooding\npromoted_to: null                    # Optional DEC-* ID or rule path after promotion\ncreated: '2026-12-24 09:10'\nupdated: '2026-12-24 09:10'\n---\n## What Happened\nAdding new fields to `VerifyConfig` without updating `spechatch.project.yml` left defaults implicit.\n## Prevention / Rule of Thumb\nWhenever a spec introduces new `ProjectConfig` keys, explicitly declare them in `spechatch.project.yml` and update `docs/project-config-reference.md`."
+        },
+        {
+          "heading": "1.2 CLI Workflow (spechatch lessons)",
+          "level": 3,
+          "anchor": "#12-cli-workflow-spechatch-lessons",
+          "url": "https://spechatch.dev/guides/harness-engineering/#12-cli-workflow-spechatch-lessons",
+          "content": "# Capture a new retrospective lesson (auto-syncs to Incubator when auto_sync=true)\nspechatch lessons add \\\n--title \"Avoid server_default on MySQL TEXT columns in Alembic migrations\" \\\n--severity high \\\n--scope \"src/spechatch/incubator/migrations/**\" \\\n--error-signature \"BLOB, TEXT, GEOMETRY or JSON column.*can't have a default value\" \\\n--source-spec 000134 \\\n--tags mysql,migrations\n# List active lessons (filter by scope, severity, tag, or status)\nspechatch lessons list\nspechatch lessons list --scope \"src/spechatch/incubator/**\" --severity high --json\n# Retire a lesson once the underlying pitfall is permanently eliminated\nspechatch lessons retire LL-0001\n# Promote a proven lesson into a formal DEC-* decision or permanent repo rule\nspechatch lessons promote LL-0001 --to DEC-0002"
+        },
+        {
+          "heading": "1.3 Automatic JUnit error_signature Matching (000133)",
+          "level": 3,
+          "anchor": "#13-automatic-junit-errorsignature-matching-000133",
+          "url": "https://spechatch.dev/guides/harness-engineering/#13-automatic-junit-errorsignature-matching-000133",
+          "content": "When `spechatch test run` or the MCP tool `spechatch_test_run` executes your test suite and parses JUnit XML failures, SpecHatch automatically compares each failing test's message and stack trace (`JUnitCase.details`) against every active lesson's `error_signature` (regex or substring match):\n- Matching lessons are returned directly under `matched_lessons` in CLI JSON output and MCP tool responses.\n- Agents immediately receive the exact past fix for that failure signature without searching Git history or repeating failed debugging loops."
+        },
+        {
+          "heading": "1.4 Context Injection, Incubator Sync & Live Spec Board (000134)",
+          "level": 3,
+          "anchor": "#14-context-injection-incubator-sync-live-spec-board-000134",
+          "url": "https://spechatch.dev/guides/harness-engineering/#14-context-injection-incubator-sync-live-spec-board-000134",
+          "content": "- MCP `spechatch_context`: Automatically returns `active_lessons` prioritized by file scope (`focus_paths`), alongside active `DEC-*` decisions.\n- Incubator Server: Persists lessons in the `spechatch_lessons` table (Alembic migration `0014_lessons_ledger.py`, MySQL/MariaDB/PostgreSQL/SQLite safe) with RBAC (`developer+`) endpoints `GET/PUT/POST /api/spechatch/v1/projects/{slug}/lessons`, `IntegrityError` upsert retry, and post-commit `lesson.created` / `lesson.updated` SSE events.\n- Live Spec Board: Dedicated Lessons tab with severity pills (`critical`, `high`, `medium`, `low`), search filtering, scope chips, and real-time SSE updates.\n- `specs/ROADMAP.md`: Automatically includes a `## Lessons Learned` table synced by `spechatch roadmap sync`.\n---"
+        },
+        {
+          "heading": "2. Pillar 2 — Selective Upstream Invalidation (needs_revalidation)",
+          "level": 2,
+          "anchor": "#2-pillar-2-selective-upstream-invalidation-needsrevalidation",
+          "url": "https://spechatch.dev/guides/harness-engineering/#2-pillar-2-selective-upstream-invalidation-needsrevalidation",
+          "content": "*Implemented in Spec `000135` (`v0.124.0`).*\nIn real repositories, specs depend on other specs via `depends_on:`. When an upstream spec changes post-merge (via `spechatch revise` or direct edits), downstream specs that were previously verified against the old upstream contract can silently drift — yet re-verifying every spec in the repository is slow and noisy.\nSpecHatch solves this deterministically with content-hash upstream invalidation:"
+        },
+        {
+          "heading": "2.1 How upstream_hashes Works",
+          "level": 3,
+          "anchor": "#21-how-upstreamhashes-works",
+          "url": "https://spechatch.dev/guides/harness-engineering/#21-how-upstreamhashes-works",
+          "content": "Each spec's frontmatter can store a SHA-256 fingerprint map of its upstream prerequisites:\ndepends_on:\n- '000132'\n- '000134'\nupstream_hashes:\n'000132': sha256:9f86d081884c7d65...\n'000134': sha256:4b227777d4dd1fc6...\nWhen `compute_upstream_invalidation()` runs (cycle-safe DFS/BFS over the `depends_on:` graph):\n- It hashes each upstream spec's specification content and compares it against the downstream spec's recorded `upstream_hashes`.\n- Any mismatch marks the downstream spec `needs_revalidation` (`stale`) with the exact list of changed upstream IDs.\n- Controlled by two `verify:` settings in `spechatch.project.yml`:\n- `verify.invalidation_depth`: `direct` (default — immediate dependents only) or `transitive` (propagates down the full dependency chain).\n- `verify.block_stale_done`: `false` (default — emits a non-blocking warning) or `true` (hard-fails `spechatch verify` if a `done` spec has un-revalidated upstream changes)."
+        },
+        {
+          "heading": "2.2 Revalidating Downstream Specs (spechatch revalidate)",
+          "level": 3,
+          "anchor": "#22-revalidating-downstream-specs-spechatch-revalidate",
+          "url": "https://spechatch.dev/guides/harness-engineering/#22-revalidating-downstream-specs-spechatch-revalidate",
+          "content": "After reviewing or updating a flagged downstream spec to confirm compatibility with the revised upstream spec, re-snapshot its hashes:\n# Revalidate a single downstream spec\nspechatch revalidate 000136\n# Revalidate all stale specs in the repository\nspechatch revalidate --all\n# Preview what would be revalidated without writing\nspechatch revalidate --all --dry-run --json"
+        },
+        {
+          "heading": "2.3 Visibility Across CLI, MCP, Roadmap & Live Board",
+          "level": 3,
+          "anchor": "#23-visibility-across-cli-mcp-roadmap-live-board",
+          "url": "https://spechatch.dev/guides/harness-engineering/#23-visibility-across-cli-mcp-roadmap-live-board",
+          "content": "| Surface | What You See |\n| `spechatch verify` | Emits `[upstream_stale]` findings naming the exact modified upstream spec ID(s). |\n| `spechatch_context` | Surfaces `stale_specs` so agents know a dependency shifted before writing code. |\n| `specs/ROADMAP.md` | Marks affected rows as stale in the generated roadmap table. |\n| Incubator & Live Board | `spechatch revise` publishes a post-commit `spec.needs_revalidation` SSE event; affected cards display a `stale` chip and highlighted dependency edges in the Graph view. |\n---"
+        },
+        {
+          "heading": "3. Pillar 3 — Bounded Repair Loop, Stall Detection & Human Review Package",
+          "level": 2,
+          "anchor": "#3-pillar-3-bounded-repair-loop-stall-detection-human-review-package",
+          "url": "https://spechatch.dev/guides/harness-engineering/#3-pillar-3-bounded-repair-loop-stall-detection-human-review-package",
+          "content": "*Implemented in Spec `000136` (`v0.125.0`).*\nAutonomous coding agents frequently fall into expensive, unproductive repair loops — re-running the same failing verification check 10+ times with tiny edits while producing the exact same error signature.\nSpecHatch introduces a local, deterministic repair-loop state machine (`src/spechatch/repair_loop.py`) plus a one-command Human Review Package for clean human handoffs."
+        },
+        {
+          "heading": "3.1 Repair Loop Outcomes & Escalation",
+          "level": 3,
+          "anchor": "#31-repair-loop-outcomes-escalation",
+          "url": "https://spechatch.dev/guides/harness-engineering/#31-repair-loop-outcomes-escalation",
+          "content": "Every `spechatch verify --spec  ` or `spechatch_verify(spec_id=...)` evaluation records an attempt in a gitignored per-spec ledger at `.spechatch/runs/ .json` and computes a deterministic status:\n| Status | Meaning | `needs_human` |\n| `accepted` | Verification passed with 0 blocking findings. Attempt counter resets cleanly. | `false` |\n| `repair_needed` | New or changing findings remain, and attempt count is below `max_attempts`. Agent may retry. | `false` |\n| `blocked` | Stall detected: the exact same sorted finding-signature hash repeated `stall_threshold` consecutive times. | `true` |\n| `exhausted` | Attempt count reached `max_attempts` without passing verification. | `true` |\nWhen `needs_human: true` is raised:\n- Both `spechatch_verify` and `spechatch_context` surface the escalation state (`repair_loop`) so the agent stops looping and escalates to a human.\n- The Live Spec Board displays a `needs_human` badge on the affected spec card."
+        },
+        {
+          "heading": "3.2 Global & Per-Spec Limits",
+          "level": 3,
+          "anchor": "#32-global-per-spec-limits",
+          "url": "https://spechatch.dev/guides/harness-engineering/#32-global-per-spec-limits",
+          "content": "Configure repository-wide defaults in `spechatch.project.yml`:\nverify:\nmax_attempts: 5        # Maximum consecutive failed verify attempts before 'exhausted'\nstall_threshold: 2     # Consecutive identical finding-signature hashes before 'blocked'\nOverride limits for an individual high-complexity or high-risk spec in its frontmatter:\nlimits:\nmax_attempts: 3\nstall_threshold: 2"
+        },
+        {
+          "heading": "3.3 One-Command Human Review Package (spechatch understand --review-package)",
+          "level": 3,
+          "anchor": "#33-one-command-human-review-package-spechatch-understand-review-package",
+          "url": "https://spechatch.dev/guides/harness-engineering/#33-one-command-human-review-package-spechatch-understand-review-package",
+          "content": "When an agent reaches a human checkpoint (`approved`, `done`) or escalates with `needs_human: true`, reviewers don't need to dig across 6 files to understand what happened. Generate a single self-contained review bundle:\n# Print Markdown review package to stdout\nspechatch understand 000136 --review-package\n# Emit machine-readable JSON (for PR comments, CI summaries, or dashboards)\nspechatch understand 000136 --review-package --json\n# Write the review package to a file\nspechatch understand 000136 --review-package -o review-000136.md\nThe review package aggregates:\n1. Spec intent, status, target version, and BDD Acceptance Criteria progress (`checked / total`).\n2. Linked test targets and latest verification / repair-loop state (`status`, `attempts`, `needs_human`, last findings).\n3. Upstream dependency health (`upstream_hashes` / `needs_revalidation`).\n4. Relevant active `DEC-*` architectural decisions and scoped `LL-*` lessons learned.\n5. Current Git branch and diff summary.\n---"
+        },
+        {
+          "heading": "4. Complete spechatch.project.yml Configuration",
+          "level": 2,
+          "anchor": "#4-complete-spechatchprojectyml-configuration",
+          "url": "https://spechatch.dev/guides/harness-engineering/#4-complete-spechatchprojectyml-configuration",
+          "content": "All three pillars are configured declaratively in `spechatch.project.yml` (with safe defaults if omitted):\npaths:\nspecs_dir: specs\ndecisions_dir: specs/decisions\nlessons_dir: specs/lessons         # Pillar 1: LL-* storage directory\ncounters:\nlesson:\ncounter: lesson\nprefix: LL-\nstart: 1\npad: 4                           # Produces LL-0001, LL-0002, ...\nstep: 1\nverify:\nlive_spec_drift: false\nstrict_scope: false\nlint_tests: true\ninvalidation_depth: direct         # Pillar 2: direct | transitive\nblock_stale_done: false            # Pillar 2: true hard-fails verify on stale 'done' specs\nmax_attempts: 5                    # Pillar 3: repair loop retry cap\nstall_threshold: 2                 # Pillar 3: identical-finding stall threshold\n---"
+        },
+        {
+          "heading": "5. Multi-Developer Concurrency & Dogfooding (000137, DEC-0001, LL-0001)",
+          "level": 2,
+          "anchor": "#5-multi-developer-concurrency-dogfooding-000137-dec-0001-ll-0001",
+          "url": "https://spechatch.dev/guides/harness-engineering/#5-multi-developer-concurrency-dogfooding-000137-dec-0001-ll-0001",
+          "content": "All three Harness Engineering pillars are dogfooded directly inside the `spechatch` repository and stress-tested under concurrent multi-developer load:\n- `DEC-0001` (`specs/decisions/DEC-0001-...md`) mandates that every Incubator, MCP, and Live Board feature is covered in `tests/test_concurrent_mcp_incubator_simulation.py` across SQLite, PostgreSQL, MySQL, and MariaDB in CI — verifying concurrent `LL-*` upserts, JUnit `matched_lessons`, `revise` → `spec.needs_revalidation` SSE delivery, and `repair_loop` escalation under parallel sessions.\n- `LL-0001` (`specs/lessons/LL-0001-...md`) ensures `spechatch.project.yml` is always updated in lockstep whenever new `ProjectConfig` fields are introduced.\n---"
+        },
+        {
+          "heading": "Related Guides",
+          "level": 2,
+          "anchor": "#related-guides",
+          "url": "https://spechatch.dev/guides/harness-engineering/#related-guides",
+          "content": "- Architectural Decision Registry — `DEC-*` decisions, rejected alternatives, and anti-rot guards\n- Truth-Driven Lifecycle Engineering (TDLE) — Anti-fake-green test linting and SHA-256 `spechatch attest` Truth Bundles\n- AI Agents & Native MCP — `spechatch_context`, `spechatch_verify`, `spechatch_test_run`, and bundled skills (`spechatch-lessons`, `spechatch-decisions`)\n- Complete CLI Reference — Full flag reference for `spechatch lessons`, `spechatch revalidate`, and `spechatch understand --review-package`"
         }
       ]
     },
@@ -647,6 +774,84 @@
           "anchor": "#next-steps",
           "url": "https://spechatch.dev/guides/prevent-ai-coding-agent-drift/#next-steps",
           "content": "- Explore Truth-Driven Lifecycle Engineering (TDLE) for anti-fake-green linting and SHA-256 release attestations.\n- Set up the Architectural Decision Registry for `DEC-*` records.\n- Follow Getting Started to install the pre-commit hook in your repository."
+        }
+      ]
+    },
+    {
+      "slug": "harness-engineering-beyond-prompting",
+      "title": "Harness Engineering: Why Prompting Alone Fails AI Coding Teams",
+      "url": "https://spechatch.dev/guides/harness-engineering-beyond-prompting/",
+      "summary": "Move beyond fragile prompts and bloated instruction files. Learn how deterministic harness engineering—compounding memory, selective invalidation, and bounded repair loops—keeps AI coding agents reliable at team scale.",
+      "sections": [
+        {
+          "heading": "Harness Engineering: Why Prompting Alone Fails AI Coding Teams",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/guides/harness-engineering-beyond-prompting/",
+          "content": "Early AI coding workflows revolved around prompt engineering: tweaking wording, pasting more context, and stuffing ever-longer checklists into `CLAUDE.md`, `.cursorrules`, or `AGENTS.md`. That works for a single developer prototyping a greenfield script—and breaks down fast once a real team ships with AI agents week after week.\nThe reason is structural: prompts are advisory, not enforceable. When models compact context, start a fresh session, or edit a multi-file codebase, prose instructions degrade quietly. Production teams are shifting from prompt crafting to harness engineering—wrapping AI coding agents in deterministic, Git-native feedback loops that enforce memory, dependency hygiene, and retry bounds outside the model."
+        },
+        {
+          "heading": "1. Where prompting alone hits a ceiling",
+          "level": 2,
+          "anchor": "#1-where-prompting-alone-hits-a-ceiling",
+          "url": "https://spechatch.dev/guides/harness-engineering-beyond-prompting/#1-where-prompting-alone-hits-a-ceiling",
+          "content": "Even with frontier models, prompt-only workflows repeatedly fail in three predictable ways:\n- Session amnesia and prompt bloat: Every time an agent hits a subtle bug (a MySQL migration quirk, a flaky fixture, a rejected library), teams append another paragraph to a global rules file. Within weeks, the rules file is thousands of tokens long, mostly irrelevant to the current file, and routinely ignored.\n- Silent upstream drift: When a shared API contract or spec changes after merge, downstream features that were built against the old contract keep passing stale unit tests—until production breaks.\n- Unbounded retry loops: When verification fails, an autonomous agent will happily re-edit the same function 10 times, burning tokens and context while producing the exact same error signature over and over."
+        },
+        {
+          "heading": "2. Prompt Engineering vs. Harness Engineering",
+          "level": 2,
+          "anchor": "#2-prompt-engineering-vs-harness-engineering",
+          "url": "https://spechatch.dev/guides/harness-engineering-beyond-prompting/#2-prompt-engineering-vs-harness-engineering",
+          "content": "| Dimension | Prompt Engineering | Deterministic Harness Engineering |\n| Memory across sessions | Global prose files that grow until ignored | File-scoped `LL-*` lessons and `DEC-*` decisions injected only when relevant |\n| Test failure recovery | Agent guesses from raw stack traces | JUnit `error_signature` automatically matches past `LL-*` fixes |\n| Dependency changes | Manual re-audit or silent drift | SHA-256 `upstream_hashes` surgically flag only stale `depends_on:` specs |\n| Retry behavior | Ad-hoc loops until user hits Ctrl+C | Deterministic `max_attempts` + `stall_threshold` raising `needs_human` |\n| Human handoff | Reviewer digs through chat logs and diffs | One-command `--review-package` bundling intent, ACs, diff, and loop state |"
+        },
+        {
+          "heading": "3. Primitive 1: Compounding, file-scoped memory",
+          "level": 2,
+          "anchor": "#3-primitive-1-compounding-file-scoped-memory",
+          "url": "https://spechatch.dev/guides/harness-engineering-beyond-prompting/#3-primitive-1-compounding-file-scoped-memory",
+          "content": "A real engineering harness learns from mistakes without turning your system prompt into a 10-page wiki.\nIn SpecHatch, teams separate architectural choices (`DEC-*`) from operational lessons (`LL-*`). Each lesson is a small Git-tracked Markdown file under `specs/lessons/` scoped to specific path globs and an optional `error_signature` regex:\nspechatch lessons add \\\n--title \"Avoid server_default on MySQL TEXT columns in Alembic migrations\" \\\n--severity high \\\n--scope \"src/spechatch/incubator/migrations/**\" \\\n--error-signature \"BLOB, TEXT, GEOMETRY or JSON column.*can't have a default value\"\nTwo things happen automatically from that point on:\n1. Scoped injection: When an agent calls `spechatch_context`, it receives only the active `LL-*` lessons and `DEC-*` decisions relevant to the files it is touching.\n2. Failure-triggered recall: When `spechatch test run` parses JUnit XML failures, any failing stack trace matching `error_signature` surfaces the exact lesson in `matched_lessons`—so the agent fixes the root cause on the first try."
+        },
+        {
+          "heading": "4. Primitive 2: Selective upstream invalidation",
+          "level": 2,
+          "anchor": "#4-primitive-2-selective-upstream-invalidation",
+          "url": "https://spechatch.dev/guides/harness-engineering-beyond-prompting/#4-primitive-2-selective-upstream-invalidation",
+          "content": "In multi-spec repositories, specs build on each other via `depends_on:`. Re-verifying the entire repository after every post-merge revision is too slow, while ignoring downstream specs guarantees drift.\nSpecHatch tracks SHA-256 content fingerprints (`upstream_hashes`) on every `depends_on:` edge. When an upstream spec is revised (`spechatch revise`), SpecHatch deterministically computes which downstream specs are now stale (`needs_revalidation`)—either immediate dependents (`invalidation_depth: direct`) or the full chain (`transitive`)—without touching unrelated work:\n# Inspect stale downstream specs across verify, ROADMAP.md, and the Live Board\nspechatch verify\n# Re-snapshot upstream hashes after confirming downstream compatibility\nspechatch revalidate 000136"
+        },
+        {
+          "heading": "5. Primitive 3: Bounded repair loops and human review packages",
+          "level": 2,
+          "anchor": "#5-primitive-3-bounded-repair-loops-and-human-review-packages",
+          "url": "https://spechatch.dev/guides/harness-engineering-beyond-prompting/#5-primitive-3-bounded-repair-loops-and-human-review-packages",
+          "content": "Autonomous agents should retry *productive* fixes and stop immediately when they are stuck.\nSpecHatch maintains a local, gitignored run ledger (`.spechatch/runs/ .json`) that evaluates every `spechatch verify --spec  ` run into four deterministic states:\n- `accepted`: 0 blocking findings; attempt counter resets.\n- `repair_needed`: Findings changed and attempts remain below `max_attempts`.\n- `blocked` (`needs_human: true`): The exact same sorted finding signature repeated `stall_threshold` consecutive times—the agent is spinning in place.\n- `exhausted` (`needs_human: true`): Attempt count reached `max_attempts`.\nWhen `needs_human: true` triggers—or when a spec reaches a human approval checkpoint—a single command produces a complete, review-ready summary:\nspechatch understand 000136 --review-package\nThe reviewer gets the spec's BDD Acceptance Criteria progress, linked tests, repair-loop state, upstream dependency health, active `DEC-*`/`LL-*` context, and Git diff summary in one place."
+        },
+        {
+          "heading": "Does harness engineering replace prompt engineering?",
+          "level": 3,
+          "anchor": "#does-harness-engineering-replace-prompt-engineering",
+          "url": "https://spechatch.dev/guides/harness-engineering-beyond-prompting/#does-harness-engineering-replace-prompt-engineering",
+          "content": "No—clear specifications and acceptance criteria still matter. Harness engineering replaces *fragile prose reminders* with deterministic checks (Git hooks, schema validation, content hashes, JUnit attribution, and bounded retry state) so model compliance does not depend on luck."
+        },
+        {
+          "heading": "Does SpecHatch's harness require extra LLM calls or cloud lock-in?",
+          "level": 3,
+          "anchor": "#does-spechatchs-harness-require-extra-llm-calls-or-cloud-lock-in",
+          "url": "https://spechatch.dev/guides/harness-engineering-beyond-prompting/#does-spechatchs-harness-require-extra-llm-calls-or-cloud-lock-in",
+          "content": "No. Lessons matching, upstream hash invalidation, repair-loop stall detection, and review package generation are 100% deterministic Python/CLI logic with zero LLM calls and work completely offline in Git. The optional Incubator server adds multi-developer sync and a Live Spec Board."
+        },
+        {
+          "heading": "How does this work across Cursor, Claude Code, Codex, and Copilot?",
+          "level": 3,
+          "anchor": "#how-does-this-work-across-cursor-claude-code-codex-and-copilot",
+          "url": "https://spechatch.dev/guides/harness-engineering-beyond-prompting/#how-does-this-work-across-cursor-claude-code-codex-and-copilot",
+          "content": "SpecHatch compiles your rules and skills to 9 IDEs (`spechatch agents compile`) and exposes the same deterministic harness over its native 11-tool MCP server (`spechatch mcp`), so every developer and agent shares the exact same guardrails."
+        },
+        {
+          "heading": "Next steps",
+          "level": 2,
+          "anchor": "#next-steps",
+          "url": "https://spechatch.dev/guides/harness-engineering-beyond-prompting/#next-steps",
+          "content": "- Read the complete technical guide: Harness Engineering in SpecHatch.\n- Combine with Prevent AI Coding Agent Drift in Git and Truth-Driven Lifecycle Engineering (TDLE).\n- Set up **Architectural Decision Registry (`DEC-*`)** alongside `LL-*` lessons."
         }
       ]
     },
@@ -1537,7 +1742,7 @@
           "level": 2,
           "anchor": "#2-paths-directory-file-locations",
           "url": "https://spechatch.dev/guides/project-config-reference/#2-paths-directory-file-locations",
-          "content": "Controls where `spechatch` reads and writes specs, constitution, roadmap, and custom template overrides.\n| Key | Type | Default | Description |\n| `paths.specs_dir` | `str` | `\"specs\"` | Root directory where all specifications live. |\n| `paths.decisions_dir` | `str \\| null` | `\"specs/decisions\"` | Directory where standalone architectural decision documents (`DEC-0001- .md`) live (defaults to ` /decisions` when omitted). |\n| `paths.constitution_file` | `str` | `\"specs/constitution.md\"` | Path to the project constitution generated by `spechatch constitute` and exposed via `spechatch://constitution`. |\n| `paths.roadmap_file` | `str` | `\"specs/ROADMAP.md\"` | Path to the deterministic roadmap written by `spechatch roadmap sync`. |\n| `paths.templates_dir` | `str` | `\".spechatch/templates\"` | Optional directory of custom Markdown template overrides (checked before built-in localized templates by both `spechatch new` and `spechatch inspect`). |\n| `paths.kinds` | `dict[str, str]` | See below | Maps each spec `kind` to its subfolder relative to `paths.specs_dir` (`\".\"` places specs directly under `specs_dir`). |\nDefault `paths.kinds`:\npaths:\nspecs_dir: specs\nconstitution_file: specs/constitution.md\nroadmap_file: specs/ROADMAP.md\ntemplates_dir: .spechatch/templates\nkinds:\nepic: epics\nspec: .\nbugfix: bugfixes\nhotfix: hotfixes\nbrainstorm: brainstorms\nnice-to-have: nice-to-have\ncode-review: reviews\n---"
+          "content": "Controls where `spechatch` reads and writes specs, constitution, roadmap, and custom template overrides.\n| Key | Type | Default | Description |\n| `paths.specs_dir` | `str` | `\"specs\"` | Root directory where all specifications live. |\n| `paths.decisions_dir` | `str \\| null` | `\"specs/decisions\"` | Directory where standalone architectural decision documents (`DEC-0001- .md`) live (defaults to ` /decisions` when omitted). |\n| `paths.lessons_dir` | `str \\| null` | `\"specs/lessons\"` | Directory where standalone retrospective lessons learned (`LL-0001- .md`) live (defaults to ` /lessons` when omitted). |\n| `paths.constitution_file` | `str` | `\"specs/constitution.md\"` | Path to the project constitution generated by `spechatch constitute` and exposed via `spechatch://constitution`. |\n| `paths.roadmap_file` | `str` | `\"specs/ROADMAP.md\"` | Path to the deterministic roadmap written by `spechatch roadmap sync`. |\n| `paths.templates_dir` | `str` | `\".spechatch/templates\"` | Optional directory of custom Markdown template overrides (checked before built-in localized templates by both `spechatch new` and `spechatch inspect`). |\n| `paths.kinds` | `dict[str, str]` | See below | Maps each spec `kind` to its subfolder relative to `paths.specs_dir` (`\".\"` places specs directly under `specs_dir`). |\nDefault `paths.kinds`:\npaths:\nspecs_dir: specs\nconstitution_file: specs/constitution.md\nroadmap_file: specs/ROADMAP.md\ntemplates_dir: .spechatch/templates\nkinds:\nepic: epics\nspec: .\nbugfix: bugfixes\nhotfix: hotfixes\nbrainstorm: brainstorms\nnice-to-have: nice-to-have\ncode-review: reviews\n---"
         },
         {
           "heading": "3. artifacts — Per-Kind File Layouts",
@@ -1628,7 +1833,7 @@
           "level": 2,
           "anchor": "#12-complete-annotated-example",
           "url": "https://spechatch.dev/guides/project-config-reference/#12-complete-annotated-example",
-          "content": "schema_version: 1\nproject: acme-platform\nsecret_prefix: ACME_PLATFORM\nlocale: en-US\nmode: strict\npaths:\nspecs_dir: specs\nconstitution_file: specs/constitution.md\nroadmap_file: specs/ROADMAP.md\ntemplates_dir: .spechatch/templates\nkinds:\nepic: epics\nspec: .\nbugfix: bugfixes\nhotfix: hotfixes\nbrainstorm: brainstorms\nnice-to-have: nice-to-have\ncode-review: reviews\nartifacts:\nspec: [specification.md, plan.md, tasks.md]\nepic: [EPIC.md]\nbugfix: [single]\nhotfix: [single]\nbrainstorm: [single]\nnice-to-have: [single]\ncode-review: [single]\ncounters:\nglobal: { prefix: \"\", start: 1, pad: 6, step: 1 }\nepic: { counter: epic, prefix: \"E-\", start: 1, pad: 4, step: 1 }\nspec: { counter: global }\nbugfix: { counter: bugfix, prefix: \"BUG-\", start: 1, pad: 4, step: 1 }\nhotfix: { counter: hotfix, prefix: \"HF-\", start: 1, pad: 4, step: 1 }\nbrainstorm: { counter: brainstorm, prefix: \"BS-\", start: 1, pad: 4, step: 1 }\nnice-to-have: { counter: nice-to-have, prefix: \"NTH-\", start: 1, pad: 4, step: 1 }\ncode-review: { counter: code-review, prefix: \"CR-\", start: 1, pad: 4, step: 1 }\ntests:\nrequired: [epic, spec, bugfix, hotfix, code-review]\noptional: [brainstorm, nice-to-have]\nrunners:\npytest:\ncommand: \"uv run pytest {targets} --junitxml={report}\"\nweb-vitest:\ncommand: \"pnpm --dir apps/web exec vitest run {targets} --reporter=junit --outputFile={report}\"\nstatuses:\ndefault: draft\ndefinitions:\ndraft: { category: open }\nclarified: { category: open, requires_no_ambiguity: true }\napproved: { category: open, requires_human_approval: true }\nin_progress: { category: active }\nin_review: { category: active }\nblocked: { category: active }\ndone: { category: complete, requires_test: true, requires_human_approval: true }\ndeferred: { category: closed }\nabandoned: { category: closed }\nwont_fix: { category: closed }\nhooks:\nafter-spec:\n- command: \"spechatch roadmap sync\"\nagents:\ntargets: [antigravity, cursor, claude, codex, copilot]\nskills: [spechatch-driven-development, spechatch-context, spechatch-sync-cursor]\nrule_packs: [spechatch-core, python-uv]\npack_dirs: [.spechatch/packs]\ncommands:\nstrict: true\nentrypoints:\n- name: make\nfile: Makefile\ninvoke: make\nforbid_raw: [pytest, ruff, mypy]\ntargets:\ntest: { description: \"Run test suite\" }\ncheck: { description: \"Run full quality gate\", require_confirmation: true }\nsecurity:\nfail_on: high\nscanners:\nruff-security:\ncommand: \"uv run ruff check --select S --output-format json\"\nformat: ruff-json\nseverity: medium\ntimeout_seconds: 120\nverify:\nlive_spec_drift: false   # opt-in living_spec_drift & spec_scope_creep checks (default: false)\nstrict_scope: false      # elevate spec_scope_creep warnings to errors (default: false)\nlint_tests: false        # opt-in polyglot anti-fake-green test linting (Python, JS/TS, Go, Rust, PHP)\ntrackers:                  # optional external tracker shorthand templates for `spechatch link`\njira:\nbase_url: \"https://acme.atlassian.net/browse/{ref}\"\nref_pattern: \"^[A-Z][A-Z0-9_]+-\\\\d+$\"   # optional; sensible defaults per provider\nlinear:\nbase_url: \"https://linear.app/acme/issue/{ref}\"\n---"
+          "content": "schema_version: 1\nproject: acme-platform\nsecret_prefix: ACME_PLATFORM\nlocale: en-US\nmode: strict\npaths:\nspecs_dir: specs\nconstitution_file: specs/constitution.md\nroadmap_file: specs/ROADMAP.md\ntemplates_dir: .spechatch/templates\nkinds:\nepic: epics\nspec: .\nbugfix: bugfixes\nhotfix: hotfixes\nbrainstorm: brainstorms\nnice-to-have: nice-to-have\ncode-review: reviews\nartifacts:\nspec: [specification.md, plan.md, tasks.md]\nepic: [EPIC.md]\nbugfix: [single]\nhotfix: [single]\nbrainstorm: [single]\nnice-to-have: [single]\ncode-review: [single]\ncounters:\nglobal: { prefix: \"\", start: 1, pad: 6, step: 1 }\nepic: { counter: epic, prefix: \"E-\", start: 1, pad: 4, step: 1 }\nspec: { counter: global }\nbugfix: { counter: bugfix, prefix: \"BUG-\", start: 1, pad: 4, step: 1 }\nhotfix: { counter: hotfix, prefix: \"HF-\", start: 1, pad: 4, step: 1 }\nbrainstorm: { counter: brainstorm, prefix: \"BS-\", start: 1, pad: 4, step: 1 }\nnice-to-have: { counter: nice-to-have, prefix: \"NTH-\", start: 1, pad: 4, step: 1 }\ncode-review: { counter: code-review, prefix: \"CR-\", start: 1, pad: 4, step: 1 }\ntests:\nrequired: [epic, spec, bugfix, hotfix, code-review]\noptional: [brainstorm, nice-to-have]\nrunners:\npytest:\ncommand: \"uv run pytest {targets} --junitxml={report}\"\nweb-vitest:\ncommand: \"pnpm --dir apps/web exec vitest run {targets} --reporter=junit --outputFile={report}\"\nstatuses:\ndefault: draft\ndefinitions:\ndraft: { category: open }\nclarified: { category: open, requires_no_ambiguity: true }\napproved: { category: open, requires_human_approval: true }\nin_progress: { category: active }\nin_review: { category: active }\nblocked: { category: active }\ndone: { category: complete, requires_test: true, requires_human_approval: true }\ndeferred: { category: closed }\nabandoned: { category: closed }\nwont_fix: { category: closed }\nhooks:\nafter-spec:\n- command: \"spechatch roadmap sync\"\nagents:\ntargets: [antigravity, cursor, claude, codex, copilot]\nskills: [spechatch-driven-development, spechatch-context, spechatch-sync-cursor]\nrule_packs: [spechatch-core, python-uv]\npack_dirs: [.spechatch/packs]\ncommands:\nstrict: true\nentrypoints:\n- name: make\nfile: Makefile\ninvoke: make\nforbid_raw: [pytest, ruff, mypy]\ntargets:\ntest: { description: \"Run test suite\" }\ncheck: { description: \"Run full quality gate\", require_confirmation: true }\nsecurity:\nfail_on: high\nscanners:\nruff-security:\ncommand: \"uv run ruff check --select S --output-format json\"\nformat: ruff-json\nseverity: medium\ntimeout_seconds: 120\nverify:\nlive_spec_drift: false   # opt-in living_spec_drift & spec_scope_creep checks (default: false)\nstrict_scope: false      # elevate spec_scope_creep warnings to errors (default: false)\nlint_tests: false        # opt-in polyglot anti-fake-green test linting (Python, JS/TS, Go, Rust, PHP)\ninvalidation_depth: direct  # upstream depends_on staleness depth: 'direct' (default) or 'transitive'\nblock_stale_done: false  # block transitioning stale specs to 'done' until `spechatch revalidate` (default: false)\nmax_attempts: 5          # max bounded repair loop attempts before verdict='exhausted' (default: 5)\nstall_threshold: 2       # consecutive stalled attempts before verdict='blocked' / needs_human (default: 2)\ntrackers:                  # optional external tracker shorthand templates for `spechatch link`\njira:\nbase_url: \"https://acme.atlassian.net/browse/{ref}\"\nref_pattern: \"^[A-Z][A-Z0-9_]+-\\\\d+$\"   # optional; sensible defaults per provider\nlinear:\nbase_url: \"https://linear.app/acme/issue/{ref}\"\n---"
         },
         {
           "heading": "Environment Variables (SPECHATCH_*)",
@@ -1664,7 +1869,7 @@
           "level": 2,
           "anchor": "#commands-index",
           "url": "https://spechatch.dev/guides/cli-reference/#commands-index",
-          "content": "- Local SDD Commands: `agents` · `ask` · `attest` · `board` · `changelog` · `ci` · `clarify` · `completion` · `config` · `constitute` · `create` · `decisions` · `doctor` · `hatch` · `init` · `inspect` · `install-hooks` · `link` · `man` · `mcp` · `new` · `promote` · `resolve` · `roadmap` · `rules` · `sandbox` · `search` · `secret` · `security` · `setup` · `skills` · `status` · `step` · `test` · `transition` · `understand` · `verify` · `version`\n- Incubator & Team Commands (optional): `admin` · `approve` · `bootstrap` · `claim` · `context` · `epic` · `healthcheck` · `incubator` · `ping` · `revise` · `serve` · `sync` · `webhook`\n---"
+          "content": "- Local SDD Commands: `agents` · `ask` · `attest` · `board` · `changelog` · `ci` · `clarify` · `completion` · `config` · `constitute` · `create` · `decisions` · `doctor` · `hatch` · `init` · `inspect` · `install-hooks` · `lessons` · `link` · `man` · `mcp` · `new` · `promote` · `resolve` · `revalidate` · `roadmap` · `rules` · `sandbox` · `search` · `secret` · `security` · `setup` · `skills` · `status` · `step` · `test` · `transition` · `understand` · `verify` · `version`\n- Incubator & Team Commands (optional): `admin` · `approve` · `bootstrap` · `claim` · `context` · `epic` · `healthcheck` · `incubator` · `ping` · `revise` · `serve` · `sync` · `webhook`\n---"
         },
         {
           "heading": "spechatch admin",
@@ -2122,6 +2327,48 @@
           "content": "Install or uninstall a managed .git/hooks/pre-commit shim (supporting both standard repositories and git worktrees) that runs 'spechatch verify --staged' before every commit.\nspechatch install-hooks [--force] [--uninstall]\n| Argument / Option | Description |\n| `--force` | Overwrite an existing unmanaged pre-commit hook. |\n| `--uninstall` | Remove the managed pre-commit hook. |\nExamples:\n# Install the managed pre-commit verification hook.\nspechatch install-hooks\n# Remove the managed pre-commit hook cleanly.\nspechatch install-hooks --uninstall\nRelevant Files:\n- `.git/hooks/pre-commit` — Managed pre-commit hook script.\nExit Codes: `0` Command succeeded. · `1` Configuration error, validation failure, or runtime error.\nSee also: `spechatch verify`, `spechatch test`\n---"
         },
         {
+          "heading": "spechatch lessons",
+          "level": 2,
+          "anchor": "#spechatch-lessons",
+          "url": "https://spechatch.dev/guides/cli-reference/#spechatch-lessons",
+          "content": "Manage Git-first retrospective Lessons Learned memory (paths.lessons_dir, default specs/lessons/LL-0001- .md). Capture real codebase gotchas, root causes, and prevention guardrails scoped to file globs so spechatch_context, spechatch search, spechatch verify, specs/ROADMAP.md, and the Live Spec Board surface them automatically. Promote recurring lessons into .agents/rules/ or DEC-* decisions (requiring explicit confirmation or --yes).\nspechatch lessons"
+        },
+        {
+          "heading": "spechatch lessons add",
+          "level": 3,
+          "anchor": "#spechatch-lessons-add",
+          "url": "https://spechatch.dev/guides/cli-reference/#spechatch-lessons-add",
+          "content": "Record a new retrospective lesson learned (LL-*).\nspechatch lessons add [--title TITLE] [--severity {low|medium|high|critical}] [--source-spec SPEC_ID] [--scope GLOB] [--tag TAG] [--error-signature ERROR_SIGNATURE] [--what-happened WHAT_HAPPENED] [--root-cause ROOT_CAUSE] [--prevention PREVENTION] [--verification VERIFICATION] [--author AUTHOR] [--json] [--remote] [--local]\n| Argument / Option | Description |\n| `--title` `TITLE` | *(required)* Concise lesson title. |\n| `--severity` `low`/`medium`/`high`/`critical` | Lesson severity (default: medium). |\n| `--source-spec` `SPEC_ID` | Originating spec, bugfix, or hotfix ID (e.g. HF-0027). |\n| `--scope` `GLOB` | Repo-relative path or glob where this lesson applies (repeatable). |\n| `--tag` `TAG` | Categorization tag (repeatable). |\n| `--error-signature` `ERROR_SIGNATURE` | Optional substring or 're: ' error signature for JUnit matching. |\n| `--what-happened` `WHAT_HAPPENED` | Summary of the incident/gotcha. |\n| `--root-cause` `ROOT_CAUSE` | Technical root cause. |\n| `--prevention` `PREVENTION` | Concrete guardrail or pattern. |\n| `--verification` `VERIFICATION` | Test or check verifying the fix. |\n| `--author` `AUTHOR` | Author handle. |\n| `--json` | Output created lesson as JSON. |\n| `--remote` | Sync lesson to the Incubator server. |\n| `--local` | Keep lesson local only (skip Incubator auto-sync). |"
+        },
+        {
+          "heading": "spechatch lessons list",
+          "level": 3,
+          "anchor": "#spechatch-lessons-list",
+          "url": "https://spechatch.dev/guides/cli-reference/#spechatch-lessons-list",
+          "content": "List lessons learned (defaults to active only).\nspechatch lessons list [--status {active|promoted|retired|all}] [--severity {low|medium|high|critical}] [--tag TAG] [--path PATH] [--json]\n| Argument / Option | Description |\n| `--status` `active`/`promoted`/`retired`/`all` | Filter by lesson status (default: active). |\n| `--severity` `low`/`medium`/`high`/`critical` | Filter by lesson severity. |\n| `--tag` `TAG` | Filter by tag. |\n| `--path` `PATH` | Show lessons whose scope matches PATH. |\n| `--json` | Output matching lessons as JSON. |"
+        },
+        {
+          "heading": "spechatch lessons promote",
+          "level": 3,
+          "anchor": "#spechatch-lessons-promote",
+          "url": "https://spechatch.dev/guides/cli-reference/#spechatch-lessons-promote",
+          "content": "Promote a recurring lesson to an .agents/rules/ rule or DEC-* decision.\nspechatch lessons promote   [--to {rule|decision}] [--yes] [--json] [--remote] [--local]\n| Argument / Option | Description |\n| `LL_ID` | Lesson ID (e.g. LL-0001). |\n| `--to` `rule`/`decision` | *(required)* Promotion target: 'rule' (.agents/rules/) or 'decision' (DEC-*). |\n| `--yes` | Confirm writing the promoted rule or decision non-interactively. |\n| `--json` | Output promoted lesson metadata as JSON. |\n| `--remote` | Sync lesson to the Incubator server. |\n| `--local` | Keep lesson local only (skip Incubator auto-sync). |"
+        },
+        {
+          "heading": "spechatch lessons retire",
+          "level": 3,
+          "anchor": "#spechatch-lessons-retire",
+          "url": "https://spechatch.dev/guides/cli-reference/#spechatch-lessons-retire",
+          "content": "Retire an obsolete lesson learned.\nspechatch lessons retire   [--reason REASON] [--json] [--remote] [--local]\n| Argument / Option | Description |\n| `LL_ID` | Lesson ID (e.g. LL-0001). |\n| `--reason` `REASON` | Optional retirement reason. |\n| `--json` | Output retired lesson as JSON. |\n| `--remote` | Sync lesson to the Incubator server. |\n| `--local` | Keep lesson local only (skip Incubator auto-sync). |"
+        },
+        {
+          "heading": "spechatch lessons show",
+          "level": 3,
+          "anchor": "#spechatch-lessons-show",
+          "url": "https://spechatch.dev/guides/cli-reference/#spechatch-lessons-show",
+          "content": "Display full details and body for a lesson learned.\nspechatch lessons show   [--json]\n| Argument / Option | Description |\n| `LL_ID` | Lesson ID (e.g. LL-0001). |\n| `--json` | Output lesson details as JSON. |\nExamples:\n# List all active lessons learned across the repository.\nspechatch lessons list\n# List active lessons whose scope matches a specific file.\nspechatch lessons list --path src/spechatch/incubator/database.py --json\n# Record a new scoped retrospective lesson (LL-0001).\nspechatch lessons add --title \"Publish SSE strictly after DB commit\" --severity high --source-spec HF-0027 --scope \"src/spechatch/incubator/\"\n# Display full metadata and body sections for a lesson.\nspechatch lessons show LL-0001\n# Promote a recurring lesson into an .agents/rules/ rule file.\nspechatch lessons promote LL-0001 --to rule --yes\n# Retire an obsolete lesson so it is no longer surfaced.\nspechatch lessons retire LL-0001 --reason \"Legacy code removed\"\nRelevant Files:**\n- `specs/lessons/LL-*.md` — Standalone retrospective lesson documents (default).\n- `.spechatch/templates/lesson.md` — Optional project-specific lesson Markdown template.\nExit Codes: `0` Lesson command succeeded. · `1` Unknown lesson ID, invalid error_signature regex, missing confirmation, or validation error.\nSee also: `spechatch decisions`, `spechatch search`, `spechatch verify`, `spechatch roadmap`, `spechatch board`\n---"
+        },
+        {
           "heading": "spechatch link",
           "level": 2,
           "anchor": "#spechatch-link",
@@ -2190,6 +2437,13 @@
           "anchor": "#spechatch-resolve",
           "url": "https://spechatch.dev/guides/cli-reference/#spechatch-resolve",
           "content": "Deterministically resolve post-merge SDD conflicts in standalone or multi-branch repositories: renumbers duplicate spec IDs (keeping the earliest or --keep spec), regenerates conflicted specs/ROADMAP.md, and reports any spec files containing unresolved prose Git conflict markers without touching them.\nspechatch resolve [--dry-run] [--keep PATH] [--json]\n| Argument / Option | Description |\n| `--dry-run` | Preview planned renumbering and roadmap regeneration without writing files. |\n| `--keep` `PATH` | Spec path that should retain its original ID when resolving a duplicate (repeatable). |\n| `--json` | Emit machine-readable JSON resolution report. |\nExamples:\n# Preview planned duplicate ID renumbering and roadmap regeneration.\nspechatch resolve --dry-run\n# Resolve duplicate ID 000005 while keeping specs/000005-search on 000005.\nspechatch resolve --keep specs/000005-search\nRelevant Files:\n- `specs/ROADMAP.md` — Regenerated cleanly when conflicted or drifted.\nExit Codes: `0` Repository is clean or all duplicate ID and roadmap conflicts were resolved. · `1` Unresolved prose Git conflict markers remain in spec files, or config error.\nSee also: `spechatch roadmap`, `spechatch verify`, `spechatch sync`\n---"
+        },
+        {
+          "heading": "spechatch revalidate",
+          "level": 2,
+          "anchor": "#spechatch-revalidate",
+          "url": "https://spechatch.dev/guides/cli-reference/#spechatch-revalidate",
+          "content": "Refresh recorded `upstream_hashes` in downstream spec YAML frontmatter after reviewing changes to upstream `depends_on:` specs. Clears `needs_revalidation` warnings in `spechatch verify`, `spechatch_context`, `specs/ROADMAP.md`, and the Live Spec Board without modifying unrelated branches.\nspechatch revalidate [SPEC_ID] [--all-stale] [--json]\n| Argument / Option | Description |\n| `SPEC_ID` | Spec ID(s) to revalidate (e.g. 000042). |\n| `--all-stale` | Revalidate all specs currently flagged as needing revalidation. |\n| `--json` | Output revalidated spec IDs and refreshed hashes as JSON. |\nExamples:\n# Refresh upstream_hashes on spec 000042 and sync specs/ROADMAP.md.\nspechatch revalidate 000042\n# Refresh all specs currently flagged as stale and print JSON summary.\nspechatch revalidate --all-stale --json\nRelevant Files:\n- `specs//specification.md` — Downstream spec YAML frontmatter (`upstream_hashes`).\nExit Codes: `0` Revalidation succeeded. · `1` Unknown spec ID or invalid frontmatter.\nSee also:** `spechatch revise`, `spechatch verify`, `spechatch roadmap`, `spechatch board`\n---"
         },
         {
           "heading": "spechatch revise",
@@ -2483,7 +2737,7 @@
           "level": 2,
           "anchor": "#spechatch-understand",
           "url": "https://spechatch.dev/guides/cli-reference/#spechatch-understand",
-          "content": "Deterministic, zero-LLM comprehension report explaining what was actually implemented for a spec, epic (with automatic child-spec roll-up), bugfix, or hotfix. Combines spec artifacts, BDD Acceptance Criteria, Git commits and diff stats, extracted code surfaces (endpoints, CLI commands, models, public symbols), and linked test counts. Supports both engineering (`--audience technical`) and stakeholder (`--audience non-technical`) briefs in text, Markdown, or JSON.\nspechatch understand   [--audience {technical|non-technical}] [--format {text|markdown|json}] [--no-git]\n| Argument / Option | Description |\n| `spec_id` | Spec, epic, bugfix, or hotfix ID to explain (e.g. 000090, E-0006, BUG-0015). |\n| `--audience` `technical`/`non-technical` | Target audience for the explanation (default: technical). |\n| `--format` `text`/`markdown`/`json` | Output format (default: text). |\n| `--no-git` | Skip Git commit history inspection. |\nExamples:\n# Show a technical breakdown of what was implemented for BUG-0015.\nspechatch understand BUG-0015\n# Generate a plain-English stakeholder brief rolling up all child specs in E-0006.\nspechatch understand E-0006 --audience non-technical\n# Emit the full structured evidence bundle as JSON for AI agent consumption.\nspechatch understand 000090 --format json\n# Render a shareable Markdown summary without inspecting Git history.\nspechatch understand 000090 --format markdown --no-git\nExit Codes: `0` Comprehension report generated successfully. · `1` Spec ID not found or repository is not initialized.\nSee also: `spechatch inspect`, `spechatch hatch`, `spechatch roadmap`, `spechatch status`\n---"
+          "content": "Deterministic, zero-LLM comprehension report explaining what was actually implemented for a spec, epic (with automatic child-spec roll-up), bugfix, or hotfix. Combines spec artifacts, BDD Acceptance Criteria, Git commits and diff stats, extracted code surfaces (endpoints, CLI commands, models, public symbols), and linked test counts. Supports both engineering (`--audience technical`) and stakeholder (`--audience non-technical`) briefs in text, Markdown, or JSON.\nspechatch understand   [--audience {technical|non-technical}] [--format {text|markdown|json}] [--no-git] [--review-package] [--json] [--output FILE]\n| Argument / Option | Description |\n| `spec_id` | Spec, epic, bugfix, or hotfix ID to explain (e.g. 000090, E-0006, BUG-0015). |\n| `--audience` `technical`/`non-technical` | Target audience for the explanation (default: technical). |\n| `--format` `text`/`markdown`/`json` | Output format (default: text). |\n| `--no-git` | Skip Git commit history inspection. |\n| `--review-package` | Generate a deterministic Human Review Package for an in_review checkpoint. |\n| `--json` | Output JSON (shortcut for --format json when using --review-package). |\n| `-o`, `--output` `FILE` | Write the Human Review Package to FILE instead of stdout. |\nExamples:\n# Show a technical breakdown of what was implemented for BUG-0015.\nspechatch understand BUG-0015\n# Generate a plain-English stakeholder brief rolling up all child specs in E-0006.\nspechatch understand E-0006 --audience non-technical\n# Emit the full structured evidence bundle as JSON for AI agent consumption.\nspechatch understand 000090 --format json\n# Render a shareable Markdown summary without inspecting Git history.\nspechatch understand 000090 --format markdown --no-git\nExit Codes: `0` Comprehension report generated successfully. · `1` Spec ID not found or repository is not initialized.\nSee also: `spechatch inspect`, `spechatch hatch`, `spechatch roadmap`, `spechatch status`\n---"
         },
         {
           "heading": "spechatch verify",
