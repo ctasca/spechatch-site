@@ -4,6 +4,9 @@ description: "Distribuisci l'Incubator FastAPI multi-progetto con PostgreSQL/Neo
 ---
 L'**Incubator** è un server opzionale stateless basato su FastAPI + SQLModel + Alembic che coordina più sviluppatori, repository e agenti AI attorno a un unico database autorevole (**Neon PostgreSQL**, **MySQL 8+ / MariaDB 10.6+** o **SQLite**).
 
+<video controls loop muted playsinline preload="metadata" style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+  <source src="/clips/live-spec-board.mp4" type="video/mp4" />
+</video>
 
 ---
 

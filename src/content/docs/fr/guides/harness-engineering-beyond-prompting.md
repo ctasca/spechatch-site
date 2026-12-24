@@ -25,6 +25,10 @@ Même avec des modèles de pointe, les flux purement basés sur les prompts éch
 | **Gestion des tentatives** | Boucles ad-hoc jusqu'à Ctrl+C | `max_attempts` + `stall_threshold` déterministes avec escalade `needs_human` |
 | **Passage de relais humain** | Le relecteur fouille les chats et les diffs | `--review-package` en une commande regroupant intention, ACs, diff et état de boucle |
 
+<video controls loop muted playsinline preload="metadata" style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+  <source src="/clips/live-spec-board.mp4" type="video/mp4" />
+</video>
+
 ## 3. Primitive 1 : Mémoire cumulative ciblée par fichiers
 
 Un véritable harness d'ingénierie capitalise sur les erreurs **sans** transformer votre prompt système en wiki de 10 pages.

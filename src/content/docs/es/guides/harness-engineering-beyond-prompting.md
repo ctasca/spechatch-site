@@ -25,6 +25,10 @@ Incluso con modelos de frontera, los flujos basados solo en prompts fallan de tr
 | **Comportamiento de reintentos** | Bucles ad-hoc hasta que el usuario pulsa Ctrl+C | `max_attempts` + `stall_threshold` deterministas con escalado `needs_human` |
 | **Entrega a revisión humana** | El revisor bucea entre chats y diffs | `--review-package` en un comando con propósito, ACs, diff y estado del bucle |
 
+<video controls loop muted playsinline preload="metadata" style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+  <source src="/clips/live-spec-board.mp4" type="video/mp4" />
+</video>
+
 ## 3. Primitiva 1: Memoria acumulativa ligada a archivos
 
 Un buen harness de ingeniería aprende de los errores **sin** convertir tu system prompt en una wiki de 10 páginas.

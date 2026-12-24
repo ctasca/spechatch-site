@@ -25,6 +25,10 @@ Even with frontier models, prompt-only workflows repeatedly fail in three predic
 | **Retry behavior** | Ad-hoc loops until user hits Ctrl+C | Deterministic `max_attempts` + `stall_threshold` raising `needs_human` |
 | **Human handoff** | Reviewer digs through chat logs and diffs | One-command `--review-package` bundling intent, ACs, diff, and loop state |
 
+<video controls loop muted playsinline preload="metadata" style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+  <source src="/clips/live-spec-board.mp4" type="video/mp4" />
+</video>
+
 ## 3. Primitive 1: Compounding, file-scoped memory
 
 A real engineering harness learns from mistakes **without** turning your system prompt into a 10-page wiki.

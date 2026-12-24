@@ -25,6 +25,10 @@ Anche con i modelli più avanzati, i flussi basati solo sui prompt falliscono in
 | **Gestione dei tentativi** | Loop ad-hoc finché l'utente preme Ctrl+C | `max_attempts` + `stall_threshold` deterministici con escalation `needs_human` |
 | **Passaggio all'umano** | Il revisore scava tra chat log e diff | `--review-package` in un comando con intento, AC, diff e stato del loop |
 
+<video controls loop muted playsinline preload="metadata" style="width: 100%; border-radius: 10px; margin: 1rem 0;">
+  <source src="/clips/live-spec-board.mp4" type="video/mp4" />
+</video>
+
 ## 3. Primitiva 1: Memoria cumulativa scoped ai file
 
 Un vero harness ingegneristico impara dagli errori **senza** trasformare il system prompt in un manuale da 10 pagine.
