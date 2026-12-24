@@ -1,6 +1,6 @@
 ---
-title: "Harness Engineering: perché il solo prompting fallisce nei team con agenti AI"
-description: "Supera prompt fragili e file di istruzioni gonfi. Scopri come l'harness engineering deterministico—memoria cumulativa, invalidazione selettiva e repair loop limitati—rende affidabili gli agenti AI su scala di team."
+title: "Harness Engineering: oltre il prompting per team AI"
+description: "Supera i prompt fragili: scopri come memoria cumulativa, invalidazione selettiva e repair loop limitati rendono affidabili gli agenti AI in team."
 ---
 
 I primi flussi di lavoro con agenti AI ruotavano attorno al **prompt engineering**: rifinire le frasi, incollare più contesto e aggiungere liste sempre più lunghe in `CLAUDE.md`, `.cursorrules` o `AGENTS.md`. Funziona per un singolo sviluppatore su un prototipo, ma si rompe rapidamente quando un team spedisce codice con agenti AI settimana dopo settimana.

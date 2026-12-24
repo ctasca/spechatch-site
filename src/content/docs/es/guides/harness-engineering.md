@@ -1,6 +1,6 @@
 ---
-title: "Harness Engineering (Lecciones, Invalidación y Bucles de Reparación)"
-description: "Lecciones aprendidas LL-* con coincidencia JUnit error_signature, invalidación selectiva upstream en depends_on:, bucles de reparación acotados, detección de bloqueos y --review-package."
+title: "Harness Engineering en SpecHatch"
+description: "Lecciones LL-* con coincidencia JUnit, invalidación selectiva en depends_on:, bucles acotados, detección de bloqueos y --review-package en SpecHatch."
 ---
 > *"El prompting pone en marcha a un agente. Un harness determinista mantiene a un equipo de agentes preciso, acotado y acumulando conocimiento durante meses."*
 

@@ -1,6 +1,6 @@
 ---
-title: "Harness Engineering (Lessons, Invalidation & Repair Loops)"
-description: "Compounding LL-* lessons learned with JUnit error_signature matching, selective upstream invalidation on depends_on:, bounded repair loops, stall detection, and --review-package."
+title: "Harness Engineering in SpecHatch"
+description: "Compounding LL-* lessons with JUnit error matching, selective depends_on invalidation, bounded repair loops, stall detection, and --review-package."
 ---
 > *"Prompting gets an agent started. A deterministic harness keeps a team of agents accurate, bounded, and compounding over months."*
 

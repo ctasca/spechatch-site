@@ -3,7 +3,7 @@
   "spechatch_version": "0.125.4",
   "locale": "en",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-24T10:28:24.351Z",
+  "generated_at": "2026-12-24T12:00:30.700Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
@@ -17,7 +17,7 @@
       "slug": "methodology-and-philosophy",
       "title": "Methodology & Philosophy",
       "url": "https://spechatch.dev/guides/methodology-and-philosophy/",
-      "summary": "Why Spec-Driven Development (specdriven.ai + TDD + BDD) keeps humans and AI coding agents synchronized.",
+      "summary": "Why Spec-Driven Development (SDD + TDD + BDD) keeps engineering teams and AI coding agents synchronized in Git without specification drift.",
       "sections": [
         {
           "heading": "Methodology & Philosophy",
@@ -284,12 +284,12 @@
     },
     {
       "slug": "harness-engineering",
-      "title": "Harness Engineering (Lessons, Invalidation & Repair Loops)",
+      "title": "Harness Engineering in SpecHatch",
       "url": "https://spechatch.dev/guides/harness-engineering/",
-      "summary": "Compounding LL-* lessons learned with JUnit error_signature matching, selective upstream invalidation on depends_on:, bounded repair loops, stall detection, and --review-package.",
+      "summary": "Compounding LL-* lessons with JUnit error matching, selective depends_on invalidation, bounded repair loops, stall detection, and --review-package.",
       "sections": [
         {
-          "heading": "Harness Engineering (Lessons, Invalidation & Repair Loops)",
+          "heading": "Harness Engineering in SpecHatch",
           "level": 1,
           "anchor": "",
           "url": "https://spechatch.dev/guides/harness-engineering/",
@@ -779,12 +779,12 @@
     },
     {
       "slug": "harness-engineering-beyond-prompting",
-      "title": "Harness Engineering: Why Prompting Alone Fails AI Coding Teams",
+      "title": "Harness Engineering: Beyond Prompting for AI Teams",
       "url": "https://spechatch.dev/guides/harness-engineering-beyond-prompting/",
-      "summary": "Move beyond fragile prompts and bloated instruction files. Learn how deterministic harness engineering—compounding memory, selective invalidation, and bounded repair loops—keeps AI coding agents reliable at team scale.",
+      "summary": "Move beyond fragile prompts. Learn how deterministic harness engineering—memory, selective invalidation, and bounded repair loops—scales AI teams.",
       "sections": [
         {
-          "heading": "Harness Engineering: Why Prompting Alone Fails AI Coding Teams",
+          "heading": "Harness Engineering: Beyond Prompting for AI Teams",
           "level": 1,
           "anchor": "",
           "url": "https://spechatch.dev/guides/harness-engineering-beyond-prompting/",
@@ -986,7 +986,7 @@
       "slug": "ai-agents-and-mcp",
       "title": "AI Agents & Native MCP",
       "url": "https://spechatch.dev/guides/ai-agents-and-mcp/",
-      "summary": "Browse and sync 43 bundled packs (24 skills + 19 rule packs) across Antigravity, Cursor, Claude Code, Codex, and Copilot, build custom packs, configure sandboxes, and connect MCP.",
+      "summary": "Sync 43 bundled skill and rule packs across Antigravity, Cursor, Claude Code, Codex, and Copilot, build custom packs, and connect native MCP.",
       "sections": [
         {
           "heading": "AI Agents & Native MCP",
@@ -1424,7 +1424,7 @@
       "slug": "incubator-setup",
       "title": "Incubator Server Setup",
       "url": "https://spechatch.dev/guides/incubator-setup/",
-      "summary": "Deploy the multi-project FastAPI Incubator with PostgreSQL/Neon, MySQL/MariaDB, SQLite, or Docker and bootstrap RBAC.",
+      "summary": "Deploy the multi-project FastAPI Incubator server with PostgreSQL/Neon, MySQL/MariaDB, SQLite, or Docker, bootstrap RBAC, and stream live SSE.",
       "sections": [
         {
           "heading": "Incubator Server Setup",

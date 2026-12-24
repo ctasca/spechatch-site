@@ -1,6 +1,6 @@
 ---
-title: "Harness Engineering: Why Prompting Alone Fails AI Coding Teams"
-description: "Move beyond fragile prompts and bloated instruction files. Learn how deterministic harness engineering—compounding memory, selective invalidation, and bounded repair loops—keeps AI coding agents reliable at team scale."
+title: "Harness Engineering: Beyond Prompting for AI Teams"
+description: "Move beyond fragile prompts. Learn how deterministic harness engineering—memory, selective invalidation, and bounded repair loops—scales AI teams."
 ---
 
 Early AI coding workflows revolved around **prompt engineering**: tweaking wording, pasting more context, and stuffing ever-longer checklists into `CLAUDE.md`, `.cursorrules`, or `AGENTS.md`. That works for a single developer prototyping a greenfield script—and breaks down fast once a real team ships with AI agents week after week.

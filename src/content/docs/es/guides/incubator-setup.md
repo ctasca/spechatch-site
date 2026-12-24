@@ -1,6 +1,6 @@
 ---
 title: "Configuración del servidor Incubator"
-description: "Despliega el Incubator FastAPI multiproyecto con PostgreSQL/Neon, MySQL/MariaDB, SQLite o Docker e inicializa RBAC."
+description: "Despliega el servidor Incubator FastAPI multiproyecto con PostgreSQL/Neon, MySQL/MariaDB, SQLite o Docker, inicializa RBAC y transmite eventos SSE."
 ---
 El **Incubator** es un servidor opcional y sin estado basado en FastAPI + SQLModel + Alembic que coordina a múltiples desarrolladores, repositorios y agentes de IA en torno a una única base de datos autoritativa (**Neon PostgreSQL**, **MySQL 8+ / MariaDB 10.6+** o **SQLite**).
 

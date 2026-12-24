@@ -1,6 +1,6 @@
 ---
-title: "Harness Engineering : pourquoi le prompting seul échoue pour les équipes d'agents IA"
-description: "Dépassez les prompts fragiles et les fichiers d'instructions surchargés. Découvrez comment le harness engineering déterministe—mémoire cumulative, invalidation sélective et boucles bornées—fiabilise les agents IA à l'échelle d'une équipe."
+title: "Harness Engineering : au-delà du prompting IA"
+description: "Dépassez les prompts fragiles : mémoire cumulative, invalidation sélective et boucles de réparation bornées pour fiabiliser vos agents IA en équipe."
 ---
 
 Les premiers flux de travail avec des agents IA reposaient sur le **prompt engineering** : affiner la formulation, coller plus de contexte et empiler des règles toujours plus longues dans `CLAUDE.md`, `.cursorrules` ou `AGENTS.md`. Cela fonctionne pour un prototype individuel, mais s'effondre vite lorsqu'une équipe livre en production semaine après semaine.

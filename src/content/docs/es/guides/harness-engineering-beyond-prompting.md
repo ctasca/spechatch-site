@@ -1,6 +1,6 @@
 ---
-title: "Harness Engineering: por qué el prompting por sí solo falla en equipos con agentes de IA"
-description: "Supera prompts frágiles y archivos de instrucciones inflados. Aprende cómo el harness engineering determinista—memoria acumulativa, invalidación selectiva y bucles acotados—mantiene fiables a los agentes de IA a escala de equipo."
+title: "Harness Engineering: más allá del prompting con IA"
+description: "Supera los prompts frágiles: descubre cómo la memoria acumulativa, la invalidación selectiva y los bucles acotados escalan equipos con agentes IA."
 ---
 
 Los primeros flujos de desarrollo con agentes de IA giraban en torno al **prompt engineering**: ajustar redacciones, pegar más contexto y añadir listas cada vez más largas en `CLAUDE.md`, `.cursorrules` o `AGENTS.md`. Eso funciona para un desarrollador en un prototipo, pero se rompe rápidamente cuando un equipo real entrega código con agentes de IA semana tras semana.

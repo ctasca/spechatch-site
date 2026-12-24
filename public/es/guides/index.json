@@ -3,7 +3,7 @@
   "spechatch_version": "0.125.4",
   "locale": "es",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-24T10:28:24.351Z",
+  "generated_at": "2026-12-24T12:00:30.700Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
@@ -228,12 +228,12 @@
     },
     {
       "slug": "harness-engineering",
-      "title": "Harness Engineering (Lecciones, Invalidación y Bucles de Reparación)",
+      "title": "Harness Engineering en SpecHatch",
       "url": "https://spechatch.dev/es/guides/harness-engineering/",
-      "summary": "Lecciones aprendidas LL-* con coincidencia JUnit error_signature, invalidación selectiva upstream en depends_on:, bucles de reparación acotados, detección de bloqueos y --review-package.",
+      "summary": "Lecciones LL-* con coincidencia JUnit, invalidación selectiva en depends_on:, bucles acotados, detección de bloqueos y --review-package en SpecHatch.",
       "sections": [
         {
-          "heading": "Harness Engineering (Lecciones, Invalidación y Bucles de Reparación)",
+          "heading": "Harness Engineering en SpecHatch",
           "level": 1,
           "anchor": "",
           "url": "https://spechatch.dev/es/guides/harness-engineering/",
@@ -709,12 +709,12 @@
     },
     {
       "slug": "harness-engineering-beyond-prompting",
-      "title": "Harness Engineering: por qué el prompting por sí solo falla en equipos con agentes de IA",
+      "title": "Harness Engineering: más allá del prompting con IA",
       "url": "https://spechatch.dev/es/guides/harness-engineering-beyond-prompting/",
-      "summary": "Supera prompts frágiles y archivos de instrucciones inflados. Aprende cómo el harness engineering determinista—memoria acumulativa, invalidación selectiva y bucles acotados—mantiene fiables a los agentes de IA a escala de equipo.",
+      "summary": "Supera los prompts frágiles: descubre cómo la memoria acumulativa, la invalidación selectiva y los bucles acotados escalan equipos con agentes IA.",
       "sections": [
         {
-          "heading": "Harness Engineering: por qué el prompting por sí solo falla en equipos con agentes de IA",
+          "heading": "Harness Engineering: más allá del prompting con IA",
           "level": 1,
           "anchor": "",
           "url": "https://spechatch.dev/es/guides/harness-engineering-beyond-prompting/",
@@ -853,7 +853,7 @@
       "slug": "ai-agents-and-mcp",
       "title": "Agentes de IA y MCP nativo",
       "url": "https://spechatch.dev/es/guides/ai-agents-and-mcp/",
-      "summary": "Sincroniza 43 paquetes integrados (24 habilidades + 19 paquetes de reglas) en Antigravity, Cursor, Claude Code, Codex y Copilot, crea paquetes propios, configura sandboxes y conecta MCP.",
+      "summary": "Sincroniza 43 paquetes de skills y reglas en Antigravity, Cursor, Claude Code, Codex y Copilot, crea paquetes propios y conecta el servidor MCP nativo.",
       "sections": [
         {
           "heading": "Agentes de IA y MCP nativo",
@@ -1249,7 +1249,7 @@
       "slug": "incubator-setup",
       "title": "Configuración del servidor Incubator",
       "url": "https://spechatch.dev/es/guides/incubator-setup/",
-      "summary": "Despliega el Incubator FastAPI multiproyecto con PostgreSQL/Neon, MySQL/MariaDB, SQLite o Docker e inicializa RBAC.",
+      "summary": "Despliega el servidor Incubator FastAPI multiproyecto con PostgreSQL/Neon, MySQL/MariaDB, SQLite o Docker, inicializa RBAC y transmite eventos SSE.",
       "sections": [
         {
           "heading": "Configuración del servidor Incubator",

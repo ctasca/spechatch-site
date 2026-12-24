@@ -3,7 +3,7 @@
   "spechatch_version": "0.125.4",
   "locale": "it",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-24T10:28:24.351Z",
+  "generated_at": "2026-12-24T12:00:30.700Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
@@ -17,7 +17,7 @@
       "slug": "methodology-and-philosophy",
       "title": "Metodologia e filosofia",
       "url": "https://spechatch.dev/it/guides/methodology-and-philosophy/",
-      "summary": "Perché lo Spec-Driven Development (specdriven.ai + TDD + BDD) mantiene sincronizzati umani e agenti di coding AI.",
+      "summary": "Perché lo Spec-Driven Development (SDD + TDD + BDD) mantiene sincronizzati i team di sviluppo e gli agenti AI in Git senza deriva delle specifiche.",
       "sections": [
         {
           "heading": "Metodologia e filosofia",
@@ -228,12 +228,12 @@
     },
     {
       "slug": "harness-engineering",
-      "title": "Harness Engineering (Lezioni, Invalidazione e Repair Loop)",
+      "title": "Harness Engineering in SpecHatch",
       "url": "https://spechatch.dev/it/guides/harness-engineering/",
-      "summary": "Lezioni apprese LL-* con matching JUnit error_signature, invalidazione selettiva upstream su depends_on:, repair loop limitati, rilevamento stalli e --review-package.",
+      "summary": "Lezioni LL-* con matching JUnit, invalidazione selettiva su depends_on:, repair loop limitati, rilevamento stalli e --review-package in SpecHatch.",
       "sections": [
         {
-          "heading": "Harness Engineering (Lezioni, Invalidazione e Repair Loop)",
+          "heading": "Harness Engineering in SpecHatch",
           "level": 1,
           "anchor": "",
           "url": "https://spechatch.dev/it/guides/harness-engineering/",
@@ -709,12 +709,12 @@
     },
     {
       "slug": "harness-engineering-beyond-prompting",
-      "title": "Harness Engineering: perché il solo prompting fallisce nei team con agenti AI",
+      "title": "Harness Engineering: oltre il prompting per team AI",
       "url": "https://spechatch.dev/it/guides/harness-engineering-beyond-prompting/",
-      "summary": "Supera prompt fragili e file di istruzioni gonfi. Scopri come l'harness engineering deterministico—memoria cumulativa, invalidazione selettiva e repair loop limitati—rende affidabili gli agenti AI su scala di team.",
+      "summary": "Supera i prompt fragili: scopri come memoria cumulativa, invalidazione selettiva e repair loop limitati rendono affidabili gli agenti AI in team.",
       "sections": [
         {
-          "heading": "Harness Engineering: perché il solo prompting fallisce nei team con agenti AI",
+          "heading": "Harness Engineering: oltre il prompting per team AI",
           "level": 1,
           "anchor": "",
           "url": "https://spechatch.dev/it/guides/harness-engineering-beyond-prompting/",
@@ -853,7 +853,7 @@
       "slug": "ai-agents-and-mcp",
       "title": "Agenti AI e MCP nativo",
       "url": "https://spechatch.dev/it/guides/ai-agents-and-mcp/",
-      "summary": "Sincronizza 43 pack integrati (24 skill + 19 rule pack) su Antigravity, Cursor, Claude Code, Codex e Copilot, crea pack personalizzati, configura sandbox e collega MCP.",
+      "summary": "Sincronizza 43 pack di skill e regole su Antigravity, Cursor, Claude Code, Codex e Copilot, crea pack personalizzati e connetti il server MCP nativo.",
       "sections": [
         {
           "heading": "Agenti AI e MCP nativo",

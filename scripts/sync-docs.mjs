@@ -53,7 +53,7 @@ const GUIDES = [
     file: 'methodology-and-philosophy.md',
     title: 'Methodology & Philosophy',
     description:
-      'Why Spec-Driven Development (specdriven.ai + TDD + BDD) keeps humans and AI coding agents synchronized.',
+      'Why Spec-Driven Development (SDD + TDD + BDD) keeps engineering teams and AI coding agents synchronized in Git without specification drift.',
   },
   {
     file: 'truth-driven-lifecycle-engineering.md',
@@ -63,9 +63,9 @@ const GUIDES = [
   },
   {
     file: 'harness-engineering.md',
-    title: 'Harness Engineering (Lessons, Invalidation & Repair Loops)',
+    title: 'Harness Engineering in SpecHatch',
     description:
-      'Compounding LL-* lessons learned with JUnit error_signature matching, selective upstream invalidation on depends_on:, bounded repair loops, stall detection, and --review-package.',
+      'Compounding LL-* lessons with JUnit error matching, selective depends_on invalidation, bounded repair loops, stall detection, and --review-package.',
   },
   {
     file: 'external-spec-linking.md',
@@ -95,7 +95,7 @@ const GUIDES = [
     file: 'ai-agents-and-mcp.md',
     title: 'AI Agents & Native MCP',
     description:
-      'Browse and sync 43 bundled packs (24 skills + 19 rule packs) across Antigravity, Cursor, Claude Code, Codex, and Copilot, build custom packs, configure sandboxes, and connect MCP.',
+      'Sync 43 bundled skill and rule packs across Antigravity, Cursor, Claude Code, Codex, and Copilot, build custom packs, and connect native MCP.',
   },
   {
     file: 'agent-security-and-prompt-injection.md',
@@ -113,7 +113,7 @@ const GUIDES = [
     file: 'incubator-setup.md',
     title: 'Incubator Server Setup',
     description:
-      'Deploy the multi-project FastAPI Incubator with PostgreSQL/Neon, MySQL/MariaDB, SQLite, or Docker and bootstrap RBAC.',
+      'Deploy the multi-project FastAPI Incubator server with PostgreSQL/Neon, MySQL/MariaDB, SQLite, or Docker, bootstrap RBAC, and stream live SSE.',
   },
   {
     file: 'cloud-deployment-guide.md',

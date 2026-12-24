@@ -1,6 +1,6 @@
 ---
 title: "Methodology & Philosophy"
-description: "Why Spec-Driven Development (specdriven.ai + TDD + BDD) keeps humans and AI coding agents synchronized."
+description: "Why Spec-Driven Development (SDD + TDD + BDD) keeps engineering teams and AI coding agents synchronized in Git without specification drift."
 ---
 `spechatch` is not just a CLI or a database — it is an opinionated engineering workflow built on the Spec-Driven Development (SDD) methodology defined at **[specdriven.ai](https://specdriven.ai/)**, combined with **Test-Driven Development (TDD)** and **Behavior-Driven Development (BDD)** for modern human + AI agent teams.
 

@@ -1,6 +1,6 @@
 ---
 title: "AI Agents & Native MCP"
-description: "Browse and sync 43 bundled packs (24 skills + 19 rule packs) across Antigravity, Cursor, Claude Code, Codex, and Copilot, build custom packs, configure sandboxes, and connect MCP."
+description: "Sync 43 bundled skill and rule packs across Antigravity, Cursor, Claude Code, Codex, and Copilot, build custom packs, and connect native MCP."
 ---
 `spechatch` treats AI coding agents as first-class teammates by combining **versioned skills & rule packs** (synced across 5 IDEs) with a **native Model Context Protocol (MCP) server** exposing 11 SDD tools and 3 live resources.
 
