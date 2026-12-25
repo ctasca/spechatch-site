@@ -10,13 +10,13 @@
 ## Guides
 
 - [Méthodologie & Philosophie](https://spechatch.dev/fr/guides/methodology-and-philosophy/): Pourquoi le développement piloté par les spécifications (specdriven.ai + TDD + BDD) maintient les humains et les agents IA de codage synchronisés.
-- [SDD face au Vibe Coding avec l'IA](https://spechatch.dev/fr/guides/spec-driven-development-vs-vibe-coding/): Comparaison entre Spec-Driven Development (SDD) et vibe coding : quand utiliser chaque approche, limites des chats et adoption légère du SDD.
+- [SDD face au Vibe Coding avec l'IA](https://spechatch.dev/fr/guides/spec-driven-development-vs-vibe-coding/): Comparaison technique entre Spec-Driven Development (SDD) et vibe coding par prompts : quand chaque approche fonctionne, pourquoi la semaine deux casse et comment adopter le SDD.
 - [Ingénierie Guidée par la Vérité (TDLE)](https://spechatch.dev/fr/guides/truth-driven-lifecycle-engineering/): Linting statique anti-fake-green (Python, JS/TS, Go, Rust, PHP), portée --staged/--diff et Release Truth Bundles SHA-256 (spechatch attest).
 - [Harness Engineering dans SpecHatch](https://spechatch.dev/fr/guides/harness-engineering/): Leçons LL-* avec matching JUnit, invalidation sélective sur depends_on:, boucles bornées, détection de blocage et --review-package dans SpecHatch.
 - [Premiers pas (SDD en local)](https://spechatch.dev/fr/guides/getting-started/): Installez spechatch, analysez votre dépôt, rédigez et promouvez des spécifications, synchronisez ROADMAP.md, incrémentez les versions et générez CHANGELOG.md.
 - [Guide complet étape par étape](https://spechatch.dev/fr/guides/step-by-step-guide/): Parcours en 8 étapes : de l’installation, autocomplétion shell, blueprints, spechatch config et MCP jusqu’à une fonctionnalité vérifiée et livrée.
-- [Synchroniser Cursor, Claude et Copilot](https://spechatch.dev/fr/guides/sync-cursor-claude-copilot-rules/): Ne maintenez plus CLAUDE.md, .cursor/rules/ et Copilot à la main. Consolidez vos règles IA dans Git et compilez-les vers 9 IDE.
-- [Éviter la dérive des agents IA dans Git](https://spechatch.dev/fr/guides/prevent-ai-coding-agent-drift/): Empêchez les agents IA d'inventer des exigences, de casser des specs terminées ou de simuler des tests verts grâce à des contrôles Git locaux.
+- [Synchroniser Cursor, Claude Code et Copilot](https://spechatch.dev/fr/guides/sync-cursor-claude-copilot-rules/): Ne maintenez plus CLAUDE.md, .cursor/rules/, AGENTS.md et Copilot à la main. Consolidez vos règles IA dans Git et compilez-les de façon déterministe vers 9 IDE.
+- [Éviter la dérive des agents IA dans Git](https://spechatch.dev/fr/guides/prevent-ai-coding-agent-drift/): Empêchez les agents IA d'inventer des exigences, de casser des specs terminées, de contourner votre Makefile ou de simuler des tests verts grâce à des contrôles Git et CI déterministes.
 - [Harness Engineering : au-delà du prompting IA](https://spechatch.dev/fr/guides/harness-engineering-beyond-prompting/): Dépassez les prompts fragiles : mémoire cumulative, invalidation sélective et boucles de réparation bornées pour fiabiliser vos agents IA en équipe.
 - [Liaison Externe des Spécifications](https://spechatch.dev/fr/guides/external-spec-linking/): Reliez vos spécifications à 13 trackers (Jira, GitHub Issues/PR, Linear, GitLab, Azure DevOps) avec frontmatter hors-ligne, lookup Incubator et webhooks.
 - [Agents IA & MCP natif](https://spechatch.dev/fr/guides/ai-agents-and-mcp/): Synchronisez 47 packs de skills et règles sur Antigravity, Cursor, Claude Code, Codex et Copilot, créez vos packs et connectez le serveur MCP natif.
@@ -28,6 +28,7 @@
 - [Webhooks et Notifications](https://spechatch.dev/fr/guides/webhooks-and-notifications/): Diffusez des alertes signées HMAC-SHA256 (cycle de vie, régressions, versions) vers Slack, Discord, Microsoft Teams ou des endpoints personnalisés.
 - [Référence spechatch.project.yml](https://spechatch.dev/fr/guides/project-config-reference/): Référence spechatch.project.yml : chemins, compteurs, lanceurs de tests (Python, JS, React, PHP, Rust), hooks, agents, commandes et sécurité.
 - [Référence CLI complète](https://spechatch.dev/fr/guides/cli-reference/): Référence complète de chaque commande CLI spechatch, sous-commande, option, exemple, fichier et code de sortie (générée depuis spechatch man).
+- [Comparatif des outils de Spec-Driven Development : SpecHatch vs. GitHub Spec Kit vs. Kiro vs. OpenSpec](https://spechatch.dev/fr/guides/spec-driven-development-tools-compared/): Comparaison technique honnête entre SpecHatch, GitHub Spec Kit, AWS Kiro et OpenSpec : vérification offline, serveurs MCP, attribution des tests, compilateur multi-IDE et tableau temps réel.
 
 ## Documentation dans d’autres langues
 

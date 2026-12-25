@@ -1,52 +1,38 @@
 ---
 title: "Éviter la dérive des agents IA dans Git"
-description: "Empêchez les agents IA d'inventer des exigences, de casser des specs terminées ou de simuler des tests verts grâce à des contrôles Git locaux."
+description: "Empêchez les agents IA d'inventer des exigences, de casser des specs terminées, de contourner votre Makefile ou de simuler des tests verts grâce à des contrôles Git et CI déterministes."
 ---
 
-Les agents de codage IA écrivent du code rapidement, mais sans garde-fous mécaniques ils introduisent une dérive : exigences devinées sur des prompts ambigus, régressions sur des fonctionnalités terminées, tests ignorés ou faussement verts et perte de mémoire d'architecture entre sessions.
+Sans garde-fous mécaniques, les agents IA introduisent quatre types de dérive : dérive d'exigences liée aux prompts ambigus, dérive de périmètre sur des specs déjà livrées, tests faux-verts (`assert True` ou stubs vides) et oubli des décisions d'architecture ou du `Makefile`.
 
-SpecHatch prévient ces problèmes avec des vérifications locales dans Git.
+**SpecHatch bloque ces quatre dérives de façon déterministe dans Git et CI**, sans aucune clé API LLM.
 
-## 1. Bloquer le code tant qu'il reste des ambiguïtés
-
-Les questions ouvertes dans `specs/SPEC-0001/specification.md` portent le marqueur `[NEEDS CLARIFICATION]`. Avant d'implémenter :
+## 1. Bloquer le code tant que les ambiguïtés persistent
 
 ```bash
-spechatch verify
+spechatch clarify 000001
+spechatch inspect 000001
 ```
 
-S'il reste des marqueurs ouverts, la vérification échoue. Les agents connectés via MCP peuvent appeler `spechatch_clarify` pour demander validation à un humain.
-
-## 2. Protéger les specs terminées et fichiers gouvernés
+## 2. Protéger les specs livrées, décisions `DEC-*` et leçons `LL-*`
 
 ```bash
-spechatch verify --staged
+spechatch verify --staged --lint-tests
+spechatch verify --diff origin/main --lint-tests
 ```
 
-Si les modifications indexées touchent des fichiers liés à une spec terminée ou à une décision d'architecture active (`DEC-*`), SpecHatch vous alerte avant le commit.
+SpecHatch signale toute modification de fichiers gouvernés par `DEC-*` ou `LL-*`, analyse les tests Python, JS/TS, Go, Rust et PHP par AST pour bloquer les assertions vides, et relie les rapports JUnit (`spechatch test run`) directement au **Live Spec Board**.
 
-## 3. Repérer les tests ignorés ou faussement verts
-
-SpecHatch propose un linting statique des tests (Python, JavaScript/TypeScript, Go, Rust, PHP) et exige l'exécution réelle des tests liés (`executed_count > 0`) :
+## 3. Mémoire institutionnelle et hooks pré-commit
 
 ```bash
-spechatch verify --lint-tests --staged
+spechatch decisions add --choice "Store discounts in integer basis points" --rejected "Floating-point percentages" --reason "Avoid IEEE-754 drift" --scope "src/billing/**"
+spechatch lessons add --title "Reject expired promo codes at UTC midnight" --severity high --scope "src/billing/**" --error-signature "PromoExpiredError"
+spechatch install-hooks
+spechatch retro --since 14d
 ```
 
-## 4. Conserver la mémoire d'architecture entre sessions
+## Étapes suivantes
 
-```bash
-spechatch decisions add -i
-```
-
-Via `spechatch mcp`, `spechatch_context` injecte automatiquement uniquement les décisions **`active`** dans chaque nouvelle session IA.
-
-## 5. Limiter les agents aux commandes canoniques
-
-Déclarez vos cibles approuvées (`Makefile` ou `justfile`) dans `spechatch.project.yml` pour éviter les commandes shell arbitraires.
-
-## Pour aller plus loin
-
-- [Ingénierie Guidée par la Vérité (TDLE)](/fr/guides/truth-driven-lifecycle-engineering/)
-- [Décisions d'Architecture](/fr/guides/architectural-decisions/)
-- [Démarrage rapide](/fr/guides/getting-started/)
+- Consultez [Outils SDD comparés](/fr/guides/spec-driven-development-tools-compared/).
+- Explorez [TDLE](/fr/guides/truth-driven-lifecycle-engineering/) et [Décisions d'Architecture](/fr/guides/architectural-decisions/).

@@ -175,6 +175,15 @@ if (document.readyState === 'loading') {
           },
           items: [
             {
+              label: 'SDD Tools Compared: SpecHatch vs. Spec Kit vs. Kiro vs. OpenSpec',
+              translations: {
+                it: 'Strumenti SDD a confronto: SpecHatch, Spec Kit, Kiro, OpenSpec',
+                es: 'Herramientas SDD comparadas: SpecHatch, Spec Kit, Kiro, OpenSpec',
+                fr: 'Outils SDD comparés : SpecHatch, Spec Kit, Kiro, OpenSpec',
+              },
+              slug: 'guides/spec-driven-development-tools-compared',
+            },
+            {
               label: 'Spec-Driven Development vs. Vibe Coding',
               translations: {
                 it: 'SDD e Vibe Coding a confronto',

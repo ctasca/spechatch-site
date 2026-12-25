@@ -1,48 +1,41 @@
 ---
-title: "Synchroniser Cursor, Claude et Copilot"
-description: "Ne maintenez plus CLAUDE.md, .cursor/rules/ et Copilot à la main. Consolidez vos règles IA dans Git et compilez-les vers 9 IDE."
+title: "Synchroniser Cursor, Claude Code et Copilot"
+description: "Ne maintenez plus CLAUDE.md, .cursor/rules/, AGENTS.md et Copilot à la main. Consolidez vos règles IA dans Git et compilez-les de façon déterministe vers 9 IDE."
 ---
 
-Lorsqu'une équipe utilise plusieurs éditeurs IA, les fichiers d'instructions se multiplient : `.cursor/rules/` pour Cursor, `CLAUDE.md` pour Claude Code, `.github/copilot-instructions.md` pour GitHub Copilot, `AGENTS.md` pour Codex, ainsi que Windsurf, Antigravity, Cline, Roo Code et Continue.
+Dès qu'une équipe combine Cursor (`.cursor/rules/*.mdc`), Claude Code (`CLAUDE.md`), GitHub Copilot (`.github/copilot-instructions.md`), Codex (`AGENTS.md`), Antigravity, Windsurf, Cline, Roo Code et Continue, les fichiers d'instructions divergent en quelques semaines.
 
-En quelques semaines, ces fichiers divergent et les assistants IA suivent des règles contradictoires.
+Le **Compilateur Universel d'Agents** de SpecHatch remplace ces fichiers dispersés par une source canonique unique dans Git, avec détection de prompt injection et contrôle CI.
 
-## Étape 1 : Importer vos règles existantes
+## Matrice de compilation pour 9 IDE IA
+
+| Éditeur / Agent | Cible compilée | Format |
+| --- | --- | --- |
+| **Cursor** | `.cursor/rules/*.mdc` | Règles MDC avec frontmatter |
+| **Claude Code** | `CLAUDE.md` + `.claude/skills/` | Markdown + skills |
+| **OpenAI Codex** | `AGENTS.md` + `.agents/skills/` | Standard AGENTS |
+| **GitHub Copilot** | `.github/copilot-instructions.md` | Instructions dépôt |
+| **Antigravity** | `.agents/rules/` + `.agents/skills/` | Règles et skills natifs |
+| **Windsurf / Cline / Roo / Continue** | Fichiers natifs dédiés | Règles spécifiques |
+
+## Workflow en 4 étapes
 
 ```bash
+# 1. Importer et dédupliquer les règles existantes
 spechatch agents import --dry-run
 spechatch agents import
-```
 
-SpecHatch normalise et déduplique vos règles existantes dans une source canonique unique sous `.spechatch/agents/rules/` et `.spechatch/agents/skills/`.
+# 2. Ajouter des skills et packs vérifiés
+spechatch agents add spechatch-checkpoint spechatch-lessons tdd-first --sync
 
-## Étape 2 : Écrire les règles une seule fois
-
-Centralisez vos conventions de code et de tests dans `.spechatch/agents/rules/`, ou ajoutez des packs du catalogue intégré :
-
-```bash
-spechatch agents list
-spechatch agents add tdd-first acceptance-criteria --sync
-```
-
-## Étape 3 : Compiler vers les 9 IDE IA
-
-```bash
+# 3. Compiler vers tous les IDE configurés (avec scan de sécurité intégré)
 spechatch agents sync
+
+# 4. Vérifier la synchronisation en pré-commit et CI
+spechatch verify --staged && spechatch security audit
 ```
 
-SpecHatch génère les fichiers natifs pour les 9 éditeurs tout en analysant chaque règle contre l'injection de prompts et les fuites de secrets. Avec `gitignore_targets: true` dans `spechatch.project.yml`, seul `.spechatch/agents/` est commité.
+## Étapes suivantes
 
-## Étape 4 : Détecter la dérive en CI et pre-commit
-
-```bash
-spechatch verify --staged
-```
-
-Si quelqu'un modifie directement un fichier compilé au lieu de la source canonique, `spechatch verify` signale l'écart avant le commit.
-
-## Pour aller plus loin
-
-- [Compilateur Universel d'Agents](/fr/guides/universal-agent-compiler/)
-- [Sécurité des Agents IA et Prompt Injection](/fr/guides/agent-security-and-prompt-injection/)
-- [Agents IA et MCP natif](/fr/guides/ai-agents-and-mcp/)
+- Consultez [Outils SDD comparés](/fr/guides/spec-driven-development-tools-compared/).
+- Lisez [Compilateur Universel d'Agents](/fr/guides/universal-agent-compiler/) et [Sécurité des Agents IA](/fr/guides/agent-security-and-prompt-injection/).

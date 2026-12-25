@@ -1,45 +1,38 @@
 ---
 title: "SDD face au Vibe Coding avec l'IA"
-description: "Comparaison entre Spec-Driven Development (SDD) et vibe coding : quand utiliser chaque approche, limites des chats et adoption légère du SDD."
+description: "Comparaison technique entre Spec-Driven Development (SDD) et vibe coding par prompts : quand chaque approche fonctionne, pourquoi la semaine deux casse et comment adopter le SDD."
 ---
 
-Le *vibe coding* (coder uniquement par prompts dans un chat) est efficace pour les prototypes jetables et les scripts ponctuels. Mais dans un dépôt de production avec plusieurs développeurs ou des API durables, les exigences disparaissent dans des discussions fermées et les refactorings cassent silencieusement des comportements existants.
+Le codage guidé uniquement par prompts — souvent appelé *vibe coding* — fonctionne très bien pour un prototype jetable. Dans un dépôt de production multi-développeurs, le modèle cède dès la deuxième semaine : la fenêtre de chat se réinitialise, les décisions d'architecture disparaissent et les refactors introduisent des régressions silencieuses.
 
-Le **Spec-Driven Development (SDD)** conserve la rapidité des agents IA tout en plaçant une courte spécification versionnée dans Git avant le code.
+Le **Spec-Driven Development (SDD)** conserve la vitesse des agents IA en versionnant de courtes spécifications Markdown dans Git avant d'écrire du code, avec des contrôles déterministes.
 
 ## Comparaison directe
 
-| Critère | Vibe Coding (Prompts) | Spec-Driven Development (SDD) |
+| Dimension | Vibe Coding (prompts seuls) | Spec-Driven Development (SDD) |
 | --- | --- | --- |
 | **Source de vérité** | Historique de chat éphémère | Spécifications Markdown dans Git (`specs/`) |
-| **Ambiguïtés** | L'agent devine | Bloquées par `[NEEDS CLARIFICATION]` |
-| **Critères d'acceptation** | Implicites ou absents | Cases `GIVEN / WHEN / THEN` |
-| **Mémoire d'architecture** | Perdue entre sessions | Décisions `DEC-*` actives via MCP |
-| **Vérification** | Contrôle manuel | Garde-fous anti-dérive + exécution des tests |
-| **Feuille de route & changelog** | Maintenus à la main | Générés automatiquement depuis Git |
+| **Ambiguïtés** | L'agent devine silencieusement | Bloquées par `[NEEDS CLARIFICATION]` |
+| **Critères d'acceptation** | Implicites ou absents | Cases BDD (`GIVEN / WHEN / THEN`) ou EARS |
+| **Mémoire d'architecture** | Perdue entre sessions | Décisions `DEC-*` et leçons `LL-*` via MCP |
+| **Intégrité des tests** | Vérification manuelle | Linting AST (`--lint-tests`) + attribution JUnit |
+| **Commandes projet** | Commandes shell improvisées | Points d'entrée canoniques (`Makefile`, `package.json`) |
+| **Feuille de route** | Maintenue à la main | Générée depuis Git + Live Spec Board |
 
-## Quand le vibe coding convient
-
-- Scripts ponctuels ou prototypes exploratoires jetables.
-- Maquettes rapides d'interface avant de figer le besoin.
-
-## Quand le SDD fait la différence
-
-- **Dépôts multi-développeurs ou multi-agents**, qui nécessitent des périmètres clairs.
-- **Systèmes existants (brownfield)** dont les contrats ne doivent pas régresser.
-- **Livraisons auditables** avec traçabilité de l'exigence jusqu'aux tests et au `CHANGELOG.md`.
-
-## Une boucle SDD légère en pratique
+## Exemple concret avec SpecHatch (zéro clé API LLM)
 
 ```bash
-spechatch init --scan
-spechatch new spec "Rate Limit Public API" --version 0.4.0
-spechatch verify --staged
-spechatch roadmap sync
+spechatch init --scan --auto-packs
+spechatch new spec "Add Promo Discount Codes" --version 0.2.0
+spechatch clarify 000001 && spechatch inspect 000001
+spechatch test run --local
+spechatch verify --staged --lint-tests
+spechatch roadmap sync && spechatch board --local
 ```
 
-## Pour aller plus loin
+Règle simple : **si le code est supprimé vendredi, utilisez le vibe coding. S'il doit être maintenu le mois prochain, écrivez une spec de 5 minutes.**
 
-- [Méthodologie et Philosophie](/fr/guides/methodology-and-philosophy/)
-- [Démarrage rapide](/fr/guides/getting-started/)
-- [Éviter la dérive des agents IA dans Git](/fr/guides/prevent-ai-coding-agent-drift/)
+## Étapes suivantes
+
+- Comparez les outils dans [Outils SDD comparés : SpecHatch, Spec Kit, Kiro, OpenSpec](/fr/guides/spec-driven-development-tools-compared/).
+- Consultez [Démarrage rapide (SDD local)](/fr/guides/getting-started/) et [Éviter la dérive des agents IA dans Git](/fr/guides/prevent-ai-coding-agent-drift/).
