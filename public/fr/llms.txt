@@ -2,7 +2,7 @@
 
 > CLI de développement piloté par spécifications (SDD), serveur MCP natif à 11 outils et serveur Incubator multi-projets pour équipes d'humains et d'agents IA.
 
-- SpecHatch Version: v0.125.4
+- SpecHatch Version: v0.131.1
 - Index structuré des guides (JSON): https://spechatch.dev/fr/guides/index.json
 - GitHub Repository: https://github.com/ctasca/spechatch
 - PyPI Package: https://pypi.org/project/spechatch/
@@ -19,7 +19,7 @@
 - [Éviter la dérive des agents IA dans Git](https://spechatch.dev/fr/guides/prevent-ai-coding-agent-drift/): Empêchez les agents IA d'inventer des exigences, de casser des specs terminées ou de simuler des tests verts grâce à des contrôles Git locaux.
 - [Harness Engineering : au-delà du prompting IA](https://spechatch.dev/fr/guides/harness-engineering-beyond-prompting/): Dépassez les prompts fragiles : mémoire cumulative, invalidation sélective et boucles de réparation bornées pour fiabiliser vos agents IA en équipe.
 - [Liaison Externe des Spécifications](https://spechatch.dev/fr/guides/external-spec-linking/): Reliez vos spécifications à 13 trackers (Jira, GitHub Issues/PR, Linear, GitLab, Azure DevOps) avec frontmatter hors-ligne, lookup Incubator et webhooks.
-- [Agents IA & MCP natif](https://spechatch.dev/fr/guides/ai-agents-and-mcp/): Synchronisez 43 packs de skills et règles sur Antigravity, Cursor, Claude Code, Codex et Copilot, créez vos packs et connectez le serveur MCP natif.
+- [Agents IA & MCP natif](https://spechatch.dev/fr/guides/ai-agents-and-mcp/): Synchronisez 47 packs de skills et règles sur Antigravity, Cursor, Claude Code, Codex et Copilot, créez vos packs et connectez le serveur MCP natif.
 - [Sécurité des Agents IA et Prompt Injection](https://spechatch.dev/fr/guides/agent-security-and-prompt-injection/): Défense en profondeur pour agents IA : détection de prompt injection, Sandbox Policy Compiler multi-IDE, rapports SARIF 2.1.0 et validations humaines.
 - [Registre des Décisions d'Architecture](https://spechatch.dev/fr/guides/architectural-decisions/): Suivez vos décisions d’architecture dans Git (DEC-0001) : assistant ?keyword, garde-fous anti-obsolescence, registre ROADMAP.md et synchro Incubator.
 - [Compilateur d'agents universel](https://spechatch.dev/fr/guides/universal-agent-compiler/): Compilez vos règles et skills d’agents IA depuis une IR canonique vers 9 IDE avec gitignore_targets, import brownfield, drift guard et Org Packs.

@@ -200,4 +200,4 @@ spechatch attest --verify release-truth.json
 ## Pronto per iniziare?
 
 - **[Guida introduttiva (SDD locale)](/it/guides/getting-started/)** — Inizializza il tuo primo repository in 5 minuti.
-- **[Agenti AI e MCP nativo](/it/guides/ai-agents-and-mcp/)** — Sincronizza il catalogo da 43 pack e collega il server MCP a 11 tool.
+- **[Agenti AI e MCP nativo](/it/guides/ai-agents-and-mcp/)** — Sincronizza il catalogo da 47 pack e collega il server MCP a 11 tool.

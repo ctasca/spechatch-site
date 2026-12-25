@@ -4,9 +4,6 @@ description: "Deploy the multi-project FastAPI Incubator server with PostgreSQL/
 ---
 The **Incubator** is an optional, stateless FastAPI + SQLModel + Alembic server that coordinates multiple developers, repositories, and AI agents around one authoritative database (**Neon PostgreSQL**, **MySQL 8+ / MariaDB 10.6+**, or **SQLite**).
 
-<video controls loop muted playsinline preload="metadata" style="width: 100%; border-radius: 10px; margin: 1rem 0;">
-  <source src="/clips/live-spec-board.mp4" type="video/mp4" />
-</video>
 
 ---
 

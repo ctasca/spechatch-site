@@ -95,7 +95,7 @@ const GUIDES = [
     file: 'ai-agents-and-mcp.md',
     title: 'AI Agents & Native MCP',
     description:
-      'Sync 43 bundled skill and rule packs across Antigravity, Cursor, Claude Code, Codex, and Copilot, build custom packs, and connect native MCP.',
+      'Sync 47 bundled skill and rule packs across Antigravity, Cursor, Claude Code, Codex, and Copilot, build custom packs, and connect native MCP.',
   },
   {
     file: 'agent-security-and-prompt-injection.md',

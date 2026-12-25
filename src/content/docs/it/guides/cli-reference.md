@@ -23,7 +23,7 @@ spechatch [--version] [--config PATH] [--lang LOCALE] <command> [options]
 
 ## Indice dei comandi
 
-- **Comandi SDD locali:** [`agents`](#spechatch-agents) · [`ask`](#spechatch-ask) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`decisions`](#spechatch-decisions) · [`doctor`](#spechatch-doctor) · [`hatch`](#spechatch-hatch) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`sandbox`](#spechatch-sandbox) · [`search`](#spechatch-search) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`setup`](#spechatch-setup) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`understand`](#spechatch-understand) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
+- **Comandi SDD locali:** [`agents`](#spechatch-agents) · [`ask`](#spechatch-ask) · [`changelog`](#spechatch-changelog) · [`ci`](#spechatch-ci) · [`clarify`](#spechatch-clarify) · [`completion`](#spechatch-completion) · [`config`](#spechatch-config) · [`constitute`](#spechatch-constitute) · [`create`](#spechatch-create) · [`decisions`](#spechatch-decisions) · [`doctor`](#spechatch-doctor) · [`hatch`](#spechatch-hatch) · [`init`](#spechatch-init) · [`inspect`](#spechatch-inspect) · [`install-hooks`](#spechatch-install-hooks) · [`man`](#spechatch-man) · [`mcp`](#spechatch-mcp) · [`new`](#spechatch-new) · [`promote`](#spechatch-promote) · [`resolve`](#spechatch-resolve) · [`retro`](#spechatch-retro) · [`roadmap`](#spechatch-roadmap) · [`rules`](#spechatch-rules) · [`sandbox`](#spechatch-sandbox) · [`search`](#spechatch-search) · [`secret`](#spechatch-secret) · [`security`](#spechatch-security) · [`setup`](#spechatch-setup) · [`skills`](#spechatch-skills) · [`status`](#spechatch-status) · [`step`](#spechatch-step) · [`test`](#spechatch-test) · [`understand`](#spechatch-understand) · [`verify`](#spechatch-verify) · [`version`](#spechatch-version)
 - **Comandi Incubator e Team (opzionali):** [`admin`](#spechatch-admin) · [`approve`](#spechatch-approve) · [`bootstrap`](#spechatch-bootstrap) · [`claim`](#spechatch-claim) · [`context`](#spechatch-context) · [`epic`](#spechatch-epic) · [`healthcheck`](#spechatch-healthcheck) · [`incubator`](#spechatch-incubator) · [`ping`](#spechatch-ping) · [`revise`](#spechatch-revise) · [`serve`](#spechatch-serve) · [`sync`](#spechatch-sync) · [`webhook`](#spechatch-webhook)
 
 ---
@@ -1928,6 +1928,43 @@ spechatch revise 000012 --summary "Clarify retry policy" --modified "Exponential
 **Codici di uscita:** `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.
 
 **Vedi anche:** [`spechatch approve`](#spechatch-approve), [`spechatch verify`](#spechatch-verify), [`spechatch roadmap`](#spechatch-roadmap)
+
+---
+
+## `spechatch retro`
+
+Genera un report di retrospettiva deterministico e offline-first per sprint, release o epic (Markdown, JSON o testo) dai dati locali del ciclo di vita SDD: delivery e rapporto difetti, punti di attrito (stalli del repair loop, revisioni post-merge `Change Delta`, spec bloccate/obsolete), memoria `DEC-*`/`LL-*` raccolta e difetti privi di lezioni retrospettive.
+
+```bash
+spechatch retro [--since SINCE] [--from DATE_FROM] [--to DATE_TO] [--epic EPIC] [--format {markdown|json|text}] [--output OUTPUT] [--config CONFIG]
+```
+
+| Argomento / Opzione | Descrizione |
+| :--- | :--- |
+| `--since` `SINCE` | Finestra temporale relativa (es. `7d`, `2w`, `1m`). Mutuamente esclusiva con `--from`. |
+| `--from` `DATE_FROM` | Data iniziale (`YYYY-MM-DD`, inclusa). |
+| `--to` `DATE_TO` | Data finale (`YYYY-MM-DD`, inclusa). |
+| `--epic` `EPIC` | Filtra la retrospettiva su un singolo epic ID (es. `E-0009`). |
+| `--format` `markdown`/`json`/`text` | Formato output: `markdown` (default), `json` o `text`. |
+| `-o`, `--output` `OUTPUT` | Scrive il report su file invece che su stdout. |
+| `--config` `CONFIG` | Percorso di `spechatch.project.yml`. |
+
+**Esempi:**
+
+```bash
+# Genera una retrospettiva Markdown degli ultimi 14 giorni.
+spechatch retro --since 14d
+
+# Emette una retrospettiva JSON per l'epic E-0009.
+spechatch retro --epic E-0009 --format json
+
+# Salva la retrospettiva mensile in reports/retro.md.
+spechatch retro --since 1m -o reports/retro.md
+```
+
+**Codici di uscita:** `0` Report generato con successo. · `1` Errore di configurazione o argomenti data/filtro non validi.
+
+**Vedi anche:** [`spechatch roadmap`](#spechatch-roadmap), [`spechatch decisions`](#spechatch-decisions), [`spechatch changelog`](#spechatch-changelog)
 
 ---
 

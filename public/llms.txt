@@ -2,7 +2,7 @@
 
 > Spec-Driven Development (SDD) CLI, Native 11-Tool MCP Server & Multi-Project Incubator Server for human + AI agent teams.
 
-- SpecHatch Version: v0.125.4
+- SpecHatch Version: v0.131.1
 - Structured Guides Index (JSON): https://spechatch.dev/guides/index.json
 - GitHub Repository: https://github.com/ctasca/spechatch
 - PyPI Package: https://pypi.org/project/spechatch/
@@ -19,7 +19,7 @@
 - [Prevent AI Coding Agent Drift in Git](https://spechatch.dev/guides/prevent-ai-coding-agent-drift/): Stop AI coding agents from inventing requirements, breaking completed specs, or faking passing tests. Enforce Git-native drift checks before commit.
 - [Harness Engineering: Beyond Prompting for AI Teams](https://spechatch.dev/guides/harness-engineering-beyond-prompting/): Move beyond fragile prompts. Learn how deterministic harness engineering—memory, selective invalidation, and bounded repair loops—scales AI teams.
 - [External Spec Linking](https://spechatch.dev/guides/external-spec-linking/): Link specs to 13 trackers (Jira, GitHub Issues/PRs, Linear, GitLab, Azure DevOps) with offline frontmatter, Incubator lookup, and spec.linked webhooks.
-- [AI Agents & Native MCP](https://spechatch.dev/guides/ai-agents-and-mcp/): Sync 43 bundled skill and rule packs across Antigravity, Cursor, Claude Code, Codex, and Copilot, build custom packs, and connect native MCP.
+- [AI Agents & Native MCP](https://spechatch.dev/guides/ai-agents-and-mcp/): Sync 47 bundled skill and rule packs across Antigravity, Cursor, Claude Code, Codex, and Copilot, build custom packs, and connect native MCP.
 - [AI Agent Security & Prompt-Injection Defense](https://spechatch.dev/guides/agent-security-and-prompt-injection/): Defense-in-depth for AI coding agents: prompt-injection scanning, cross-IDE Sandbox Policy Compiler, SARIF 2.1.0 reports, and human-only approvals.
 - [Architectural Decision Registry](https://spechatch.dev/guides/architectural-decisions/): Git-first Architectural Decision Memory (DEC-0001): standalone records, interactive wizard, Incubator sync, ROADMAP.md table, and anti-rot verification.
 - [Universal Agent Compiler](https://spechatch.dev/guides/universal-agent-compiler/): Compile AI agent rules and skills from one canonical IR to 9 IDEs with gitignore_targets, brownfield import, drift guard, and Org Pack Registry.
