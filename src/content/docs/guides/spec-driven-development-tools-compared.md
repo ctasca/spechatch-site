@@ -14,7 +14,7 @@ This guide compares all four honestly so you can pick the right fit for your cod
 - **Choose [GitHub Spec Kit](https://github.com/github/spec-kit)** if you want a lightweight, agent-agnostic slash-command starter workflow (`/specify`, `/plan`, `/tasks`) backed by GitHub's ecosystem with minimal setup.
 - **Choose [Kiro](https://kiro.dev)** if you want a full, AWS-backed AI IDE (Code OSS / VS Code fork) with native EARS-syntax specs, steering files, and event-driven IDE hooks built directly into the editor UI.
 - **Choose [OpenSpec](https://openspec.dev)** if you want a low-friction, brownfield-friendly Node/npm CLI using fluid *delta specs* (`openspec/changes/`) across 30+ AI assistants without rigid phase gates.
-- **Choose SpecHatch** if you want **deterministic, zero-LLM-API-key enforcement** in Git and CI—combining strict drift verification, fake-green test linting (`--lint-tests`), JUnit test-to-spec attribution, institutional memory (`DEC-*` decisions & auto-matched `LL-*` lessons), a 9-IDE rule compiler, an 11-tool MCP server, and a real-time **Live Spec Board & Dependency Graph**.
+- **Choose SpecHatch** if you want **deterministic, zero-LLM-API-key enforcement** that scales from **solo offline Git workflows** to **real-time multi-developer & multi-agent team collaboration** via the self-hosted **Incubator server**—combining strict drift verification, fake-green test linting (`--lint-tests`), JUnit test-to-spec attribution, institutional memory (`DEC-*` & `LL-*`), a 9-IDE rule compiler, an 11-tool MCP server, and a **Live Spec Board & Dependency Graph**.
 
 ---
 
@@ -34,7 +34,8 @@ This guide compares all four honestly so you can pick the right fit for your cod
 | **Lessons Learned (`LL-*`) & Retro** | **Yes** — auto-matched on `error_signature` + `spechatch retro` | No | No | No |
 | **Canonical command entrypoints** | **Yes** — enforces `Makefile`/`Justfile`/`package.json` & forbids raw binaries | No | IDE Hooks (`.kiro/hooks/`) | Custom schemas (`config.yaml`) |
 | **Native MCP server** | **Yes** — production 11-tool (`full`) / 5-tool (`core`) stdio MCP | Experimental local stdio MCP | Consumes MCP servers as a client | Skill-based (no dedicated MCP server) |
-| **Live Spec Board & Dependency Graph** | **Yes** (`spechatch board --local` or multi-dev Incubator SSE) | No | Built-in IDE spec panel | No |
+| **Solo vs. Team Collaboration** | **Both:** 100% offline solo mode **+** self-hosted **Incubator** server (real-time leases, shared SSE board, multi-dev test ledger, webhooks) | Solo / Git PRs only | Solo IDE / Git PRs only | Solo / Git PRs (beta cross-repo planning store) |
+| **Live Spec Board & Dependency Graph** | **Yes** (`spechatch board --local` or multi-dev Incubator SSE with per-user test spinners) | No | Built-in IDE spec panel | No |
 | **Cryptographic release attestation** | **Yes** (`spechatch attest` SHA-256 truth bundle) | No | No | No |
 
 ---
@@ -99,6 +100,20 @@ This guide compares all four honestly so you can pick the right fit for your cod
 **Trade-offs:**
 - **More structured than a pure prompt kit:** Because SpecHatch enforces strict frontmatter, BDD/EARS acceptance criteria, and human checkpoints (`approved`, `done`), it is overkill for throwaway weekend prototypes (where plain chat or a lighter starter kit is faster).
 - **Optional team server:** While 100% of core SDD works offline in Git, multi-developer real-time leases and shared SSE boards require running the self-hosted Incubator (`spechatch serve`).
+
+---
+
+## Solo Development vs. Team Collaboration (The Incubator Advantage)
+
+Most SDD tools—including GitHub Spec Kit, Kiro, and OpenSpec—are designed primarily for a **single developer working in a single local checkout**. When a team of 5–50 engineers (plus parallel AI agents) works on the same repository, Git pull requests alone do not tell you *who is actively implementing spec `000042` right now*, *whose regression test suite is currently running*, or *which completed spec just regressed on another branch*.
+
+SpecHatch is designed to cover **both worlds without lock-in**:
+
+- **Solo & Offline Mode (zero server):** Run every SDD and TDLE command (`init`, `new`, `clarify`, `inspect`, `verify --staged --lint-tests`, `test run --local`, `board --local`, `attest`, `retro`) directly against Git with zero infrastructure.
+- **Team Mode (self-hosted Incubator server via `spechatch serve`):** Deploy a lightweight FastAPI server backed by **SQLite, PostgreSQL, MySQL, or MariaDB** (locally, in Docker, or on Cloud Run) to unlock real-time team collaboration:
+  - **Active Spec Leases:** Developers and AI agents see who currently holds a lease on each spec before starting parallel work, preventing duplicate effort and merge collisions.
+  - **Real-Time Live Spec Board (SSE):** Every status transition, test run, per-user test/regression spinner, `DEC-*` decision, and `LL-*` lesson streams live to the entire team's browser—with zero polling overhead.
+  - **Shared Test Health & Institutional Memory:** Centralized JUnit pass/fail/regression history per spec, org-wide `LL-*` lessons, project-scoped API keys, and Slack / Microsoft Teams / generic webhooks.
 
 ---
 

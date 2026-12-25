@@ -12,7 +12,7 @@ En 2026, quatre outils dominent l'écosystème SDD : **SpecHatch**, **GitHub Spe
 - **Choisissez [GitHub Spec Kit](https://github.com/github/spec-kit)** si vous cherchez un workflow léger par commandes slash (`/specify`, `/plan`, `/tasks`), agnostique de l'agent et proche de l'écosystème GitHub.
 - **Choisissez [Kiro](https://kiro.dev)** si vous souhaitez un IDE IA complet (fork VS Code / Code OSS par AWS) avec spécifications EARS, fichiers *steering* et *hooks* intégrés à l'éditeur.
 - **Choisissez [OpenSpec](https://openspec.dev)** si vous préférez une CLI Node/npm minimaliste pour projets brownfield basée sur des *delta specs* (`openspec/changes/`) compatible avec plus de 30 assistants IA.
-- **Choisissez SpecHatch** si vous voulez une **vérification déterministe sans clé API LLM** dans Git et CI : contrôle de dérive strict, détection de tests faux-verts (`--lint-tests`), attribution des tests JUnit par spécification, mémoire institutionnelle (`DEC-*` et leçons `LL-*` auto-associées), compilateur pour 9 IDE, serveur MCP à 11 outils et **Live Spec Board & Dependency Graph**.
+- **Choisissez SpecHatch** si vous voulez une **vérification déterministe sans clé API LLM** qui passe du **développement solo offline dans Git** à la **collaboration d'équipe en temps réel** via le serveur auto-hébergé **Incubator** — avec anti-dérive, `--lint-tests`, attribution JUnit, `DEC-*`/`LL-*`, compilateur 9 IDE, MCP 11 outils et **Live Spec Board & Dependency Graph**.
 
 ---
 
@@ -32,7 +32,8 @@ En 2026, quatre outils dominent l'écosystème SDD : **SpecHatch**, **GitHub Spe
 | **Leçons apprises (`LL-*`) & Rétro** | **Oui** — correspondance `error_signature` + `spechatch retro` | Non | Non | Non |
 | **Points d'entrée canoniques** | **Oui** — impose `Makefile`/`Justfile`/`package.json` | Non | IDE Hooks (`.kiro/hooks/`) | Schémas custom (`config.yaml`) |
 | **Serveur MCP natif** | **Oui** — 11 outils (`full`) / 5 outils (`core`) stdio | MCP local expérimental | Client MCP | Basé sur skills |
-| **Live Spec Board & Graphe** | **Oui** (`spechatch board --local` ou Incubator SSE) | Non | Panneau specs intégré | Non |
+| **Solo vs. Collaboration d'Équipe** | **Les deux :** mode solo 100% offline **+** serveur auto-hébergé **Incubator** (baux actifs, tableau SSE partagé, historique tests multi-dev, webhooks) | Solo / PR Git | IDE solo / PR Git | Solo / PR Git (cross-repo bêta) |
+| **Live Spec Board & Graphe** | **Oui** (`spechatch board --local` ou Incubator SSE avec indicateurs de tests par utilisateur) | Non | Panneau specs intégré | Non |
 | **Attestation cryptographique** | **Oui** (`spechatch attest` bundle SHA-256) | Non | Non | Non |
 
 ---
@@ -58,6 +59,15 @@ CLI Node/npm open source (`@fission-ai/openspec`) conçue autour des *delta spec
 CLI Python offline-first, serveur MCP à 11 outils et serveur optionnel **Incubator** conçus pour le **SDD** et l'**Ingénierie de Cycle de Vie Guidée par la Vérité (TDLE)**.
 - **Points forts :** contrôles déterministes sans clé API (`clarify`, `verify --staged --lint-tests`, `security audit`, `attest`, `retro`), attribution JUnit par spec, décisions `DEC-*` et leçons `LL-*` auto-associées, compilateur pour 9 IDE et **Live Spec Board & Dependency Graph**.
 - **Compromis :** plus structuré qu'un simple kit de prompts (superflu pour un script jetable) ; la synchronisation temps réel multi-développeurs nécessite l'Incubator auto-hébergé (`spechatch serve`).
+
+---
+
+## Développement Solo vs. Collaboration d'Équipe (Serveur Incubator)
+
+GitHub Spec Kit, Kiro et OpenSpec sont avant tout conçus pour un **développeur seul en local**, où la coordination d'équipe repose uniquement sur les Pull Requests Git. SpecHatch couvre **les deux modes** :
+
+- **Mode Solo (zéro serveur) :** toute la CLI et `spechatch board --local` fonctionnent 100% hors ligne dans Git.
+- **Mode Équipe (`spechatch serve` — Incubator auto-hébergé sur SQLite, PostgreSQL, MySQL ou MariaDB) :** ajoute des **baux actifs sur les specs** pour éviter les collisions entre développeurs et agents en parallèle, un **Live Spec Board temps réel (SSE)** avec indicateurs de tests par utilisateur, un registre JUnit partagé, des décisions `DEC-*`, des leçons `LL-*` inter-dépôts et des webhooks (Slack / Teams).
 
 ---
 

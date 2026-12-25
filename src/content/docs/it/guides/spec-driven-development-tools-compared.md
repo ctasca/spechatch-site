@@ -12,7 +12,7 @@ Nel 2026 quattro strumenti dominano lo spazio SDD: **SpecHatch**, **GitHub Spec 
 - **Scegli [GitHub Spec Kit](https://github.com/github/spec-kit)** se cerchi un workflow leggero a comandi slash (`/specify`, `/plan`, `/tasks`) agnostico rispetto all'agente, legato all'ecosistema GitHub.
 - **Scegli [Kiro](https://kiro.dev)** se vuoi un IDE AI completo (fork VS Code / Code OSS di AWS) con specifiche in sintassi EARS, file *steering* e *hooks* nativi nell'editor.
 - **Scegli [OpenSpec](https://openspec.dev)** se preferisci una CLI Node/npm leggerissima per repository brownfield basata su *delta spec* (`openspec/changes/`) su oltre 30 assistenti AI senza gate rigidi.
-- **Scegli SpecHatch** se vuoi **verifiche deterministiche senza API key LLM** in Git e CI: anti-drift rigoroso, rilevamento test falsi-verdi (`--lint-tests`), attribuzione test JUnit per specifica, memoria istituzionale (`DEC-*` e lezioni `LL-*` auto-abbinate), compilatore per 9 IDE, server MCP a 11 tool e **Live Spec Board & Dependency Graph**.
+- **Scegli SpecHatch** se vuoi **verifiche deterministiche senza API key LLM** che scalano dallo **sviluppo solo offline in Git** alla **collaborazione di team in tempo reale** tramite il server self-hosted **Incubator** — con anti-drift, `--lint-tests`, attribuzione JUnit, `DEC-*`/`LL-*`, compilatore per 9 IDE, server MCP a 11 tool e **Live Spec Board & Dependency Graph**.
 
 ---
 
@@ -32,7 +32,8 @@ Nel 2026 quattro strumenti dominano lo spazio SDD: **SpecHatch**, **GitHub Spec 
 | **Lezioni Apprese (`LL-*`) & Retro** | **Sì** — auto-match su `error_signature` + `spechatch retro` | No | No | No |
 | **Entrypoint canonici** | **Sì** — impone `Makefile`/`Justfile`/`package.json` | No | IDE Hooks (`.kiro/hooks/`) | Schemi custom (`config.yaml`) |
 | **Server MCP nativo** | **Sì** — 11 tool (`full`) / 5 tool (`core`) stdio | MCP locale sperimentale | Client MCP | Basato su skill |
-| **Live Spec Board & Grafo** | **Sì** (`spechatch board --local` o Incubator SSE) | No | Pannello spec integrato nell'IDE | No |
+| **Sviluppo Solo vs. Team** | **Entrambi:** modalità solo offline 100% **+** server self-hosted **Incubator** (lease attivi, board SSE condivisa, storico test multi-dev, webhook) | Solo / PR Git | Solo IDE / PR Git | Solo / PR Git (cross-repo beta) |
+| **Live Spec Board & Grafo** | **Sì** (`spechatch board --local` o Incubator SSE con spinner test per utente) | No | Pannello spec integrato nell'IDE | No |
 | **Attestazione crittografica** | **Sì** (`spechatch attest` bundle SHA-256) | No | No | No |
 
 ---
@@ -58,6 +59,15 @@ CLI open source Node/npm (`@fission-ai/openspec`) pensata per repository esisten
 CLI Python offline-first, server MCP a 11 tool e server opzionale **Incubator** progettati per **SDD** e **Truth-Driven Lifecycle Engineering (TDLE)**.
 - **Punti di forza:** verifiche deterministiche senza API key (`clarify`, `verify --staged --lint-tests`, `security audit`, `attest`, `retro`), attribuzione JUnit per specifica, decisioni `DEC-*` e lezioni `LL-*` auto-abbinate agli errori, compilatore per 9 IDE AI e **Live Spec Board & Dependency Graph**.
 - **Limiti:** più strutturato di un semplice kit di prompt (eccessivo per prototipi usa-e-getta); il coordinamento multi-sviluppatore in tempo reale richiede l'Incubator self-hosted (`spechatch serve`).
+
+---
+
+## Sviluppo Solo vs. Collaborazione di Team (Server Incubator)
+
+GitHub Spec Kit, Kiro e OpenSpec sono pensati soprattutto per uno **sviluppatore singolo in locale**: il coordinamento tra più persone passa solo dalle Pull Request Git. SpecHatch copre **entrambi gli scenari**:
+
+- **Modalità Solo (zero server):** tutta la CLI e `spechatch board --local` funzionano 100% offline in Git.
+- **Modalità Team (`spechatch serve` — Incubator self-hosted su SQLite, PostgreSQL, MySQL o MariaDB):** aggiunge **lease attivi sulle specifiche** per evitare conflitti tra sviluppatori e agenti in parallelo, **Live Spec Board in tempo reale via SSE** con spinner dei test per utente, registro condiviso di test JUnit, decisioni `DEC-*`, lezioni `LL-*` org-wide e notifiche webhook (Slack / Teams).
 
 ---
 
