@@ -3,7 +3,7 @@
   "spechatch_version": "0.131.1",
   "locale": "fr",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-25T14:05:34.125Z",
+  "generated_at": "2026-12-25T14:31:59.112Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
@@ -2535,7 +2535,7 @@
           "level": 1,
           "anchor": "",
           "url": "https://spechatch.dev/fr/guides/spec-driven-development-tools-compared/",
-          "content": "Le Spec-Driven Development (SDD) s'est imposé comme l'antidote standard au *vibe coding* fragile basé uniquement sur le chat. Au lieu de laisser un agent IA improviser à partir de prompts éphémères, le SDD versionne des spécifications Markdown dans Git avant d'écrire du code.\nEn 2026, quatre outils dominent l'écosystème SDD : SpecHatch, GitHub Spec Kit, Kiro (AWS) et OpenSpec (Fission AI). Ils partagent la même conviction — *l'intention appartient à Git, pas à l'historique du chat* — mais font des compromis très différents sur le contrôle déterministe, le verrouillage IDE, les tests et la visibilité d'équipe."
+          "content": "Le Spec-Driven Development (SDD) s'est imposé comme l'antidote standard au *vibe coding* fragile basé uniquement sur le chat. Au lieu de laisser un agent IA improviser à partir de prompts éphémères, le SDD versionne des spécifications Markdown dans Git avant d'écrire du code.\nCe guide compare honnêtement SpecHatch, GitHub Spec Kit, Kiro (AWS) et OpenSpec (Fission AI) pour vous aider à choisir l'outil le plus adapté à votre dépôt."
         },
         {
           "heading": "Guide de choix rapide (TL;DR)",

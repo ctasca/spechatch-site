@@ -5,9 +5,7 @@ description: "An honest engineering comparison of SpecHatch, GitHub Spec Kit, AW
 
 **Spec-Driven Development (SDD)** has quickly become the standard antidote to fragile, chat-only "vibe coding." Instead of letting an AI coding agent improvise from ephemeral prompts, SDD puts versioned Markdown specifications in Git before implementation begins.
 
-In 2026, four tools dominate the SDD conversation: **SpecHatch**, **GitHub Spec Kit**, **Kiro (by AWS)**, and **OpenSpec (by Fission AI)**. They share a core belief—*intent belongs in version-controlled files, not chat history*—but they make very different architectural trade-offs around enforcement, IDE lock-in, testing, and team visibility.
-
-This guide compares all four honestly so you can pick the right fit for your codebase.
+This guide compares **SpecHatch**, **GitHub Spec Kit**, **Kiro (by AWS)**, and **OpenSpec (by Fission AI)** honestly so you can pick the right fit for your codebase.
 
 ## Quick Decision Guide (TL;DR)
 
