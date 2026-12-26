@@ -1,5 +1,5 @@
 ---
-title: "Comparatif des outils de Spec-Driven Development : SpecHatch vs. GitHub Spec Kit vs. Kiro vs. OpenSpec"
+title: "Outils SDD : Spec Kit, Kiro et OpenSpec"
 description: "Comparaison technique honnête entre SpecHatch, GitHub Spec Kit, AWS Kiro et OpenSpec : vérification offline, serveurs MCP, attribution des tests, compilateur multi-IDE et tableau temps réel."
 ---
 

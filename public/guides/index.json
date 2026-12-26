@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "spechatch_version": "0.131.1",
+  "spechatch_version": "0.134.1",
   "locale": "en",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-25T14:31:59.112Z",
+  "generated_at": "2026-12-26T12:34:25.590Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
     "es": "https://spechatch.dev/es/guides/index.json",
     "fr": "https://spechatch.dev/fr/guides/index.json"
   },
-  "guide_count": 20,
-  "section_count": 412,
+  "guide_count": 22,
+  "section_count": 434,
   "guides": [
     {
       "slug": "methodology-and-philosophy",
@@ -1945,7 +1945,7 @@
           "level": 2,
           "anchor": "#12-complete-annotated-example",
           "url": "https://spechatch.dev/guides/project-config-reference/#12-complete-annotated-example",
-          "content": "schema_version: 1\nproject: acme-platform\nsecret_prefix: ACME_PLATFORM\nlocale: en-US\nmode: strict\npaths:\nspecs_dir: specs\nconstitution_file: specs/constitution.md\nroadmap_file: specs/ROADMAP.md\ntemplates_dir: .spechatch/templates\nkinds:\nepic: epics\nspec: .\nbugfix: bugfixes\nhotfix: hotfixes\nbrainstorm: brainstorms\nnice-to-have: nice-to-have\ncode-review: reviews\nartifacts:\nspec: [specification.md, plan.md, tasks.md]\nepic: [EPIC.md]\nbugfix: [single]\nhotfix: [single]\nbrainstorm: [single]\nnice-to-have: [single]\ncode-review: [single]\ncounters:\nglobal: { prefix: \"\", start: 1, pad: 6, step: 1 }\nepic: { counter: epic, prefix: \"E-\", start: 1, pad: 4, step: 1 }\nspec: { counter: global }\nbugfix: { counter: bugfix, prefix: \"BUG-\", start: 1, pad: 4, step: 1 }\nhotfix: { counter: hotfix, prefix: \"HF-\", start: 1, pad: 4, step: 1 }\nbrainstorm: { counter: brainstorm, prefix: \"BS-\", start: 1, pad: 4, step: 1 }\nnice-to-have: { counter: nice-to-have, prefix: \"NTH-\", start: 1, pad: 4, step: 1 }\ncode-review: { counter: code-review, prefix: \"CR-\", start: 1, pad: 4, step: 1 }\ntests:\nrequired: [epic, spec, bugfix, hotfix, code-review]\noptional: [brainstorm, nice-to-have]\nrunners:\npytest:\ncommand: \"uv run pytest {targets} --junitxml={report}\"\nweb-vitest:\ncommand: \"pnpm --dir apps/web exec vitest run {targets} --reporter=junit --outputFile={report}\"\nstatuses:\ndefault: draft\ndefinitions:\ndraft: { category: open }\nclarified: { category: open, requires_no_ambiguity: true }\napproved: { category: open, requires_human_approval: true }\nin_progress: { category: active }\nin_review: { category: active }\nblocked: { category: active }\ndone: { category: complete, requires_test: true, requires_human_approval: true }\ndeferred: { category: closed }\nabandoned: { category: closed }\nwont_fix: { category: closed }\nhooks:\nafter-spec:\n- command: \"spechatch roadmap sync\"\nagents:\ntargets: [antigravity, cursor, claude, codex, copilot]\nskills: [spechatch-driven-development, spechatch-context, spechatch-sync-cursor]\nrule_packs: [spechatch-core, python-uv]\npack_dirs: [.spechatch/packs]\ncommands:\nstrict: true\nentrypoints:\n- name: make\nfile: Makefile\ninvoke: make\nforbid_raw: [pytest, ruff, mypy]\ntargets:\ntest: { description: \"Run test suite\" }\ncheck: { description: \"Run full quality gate\", require_confirmation: true }\nsecurity:\nfail_on: high\nscanners:\nruff-security:\ncommand: \"uv run ruff check --select S --output-format json\"\nformat: ruff-json\nseverity: medium\ntimeout_seconds: 120\nverify:\nlive_spec_drift: false   # opt-in living_spec_drift & spec_scope_creep checks (default: false)\nstrict_scope: false      # elevate spec_scope_creep warnings to errors (default: false)\nlint_tests: false        # opt-in polyglot anti-fake-green test linting (Python, JS/TS, Go, Rust, PHP)\ninvalidation_depth: direct  # upstream depends_on staleness depth: 'direct' (default) or 'transitive'\nblock_stale_done: false  # block transitioning stale specs to 'done' until `spechatch revalidate` (default: false)\nmax_attempts: 5          # max bounded repair loop attempts before verdict='exhausted' (default: 5)\nstall_threshold: 2       # consecutive stalled attempts before verdict='blocked' / needs_human (default: 2)\ntrackers:                  # optional external tracker shorthand templates for `spechatch link`\njira:\nbase_url: \"https://acme.atlassian.net/browse/{ref}\"\nref_pattern: \"^[A-Z][A-Z0-9_]+-\\\\d+$\"   # optional; sensible defaults per provider\nlinear:\nbase_url: \"https://linear.app/acme/issue/{ref}\"\n---"
+          "content": "schema_version: 1\nproject: acme-platform\nsecret_prefix: ACME_PLATFORM\nlocale: en-US\nmode: strict\npaths:\nspecs_dir: specs\nconstitution_file: specs/constitution.md\nroadmap_file: specs/ROADMAP.md\ntemplates_dir: .spechatch/templates\nkinds:\nepic: epics\nspec: .\nbugfix: bugfixes\nhotfix: hotfixes\nbrainstorm: brainstorms\nnice-to-have: nice-to-have\ncode-review: reviews\nartifacts:\nspec: [specification.md, plan.md, tasks.md]\nepic: [EPIC.md]\nbugfix: [single]\nhotfix: [single]\nbrainstorm: [single]\nnice-to-have: [single]\ncode-review: [single]\ncounters:\nglobal: { prefix: \"\", start: 1, pad: 6, step: 1 }\nepic: { counter: epic, prefix: \"E-\", start: 1, pad: 4, step: 1 }\nspec: { counter: global }\nbugfix: { counter: bugfix, prefix: \"BUG-\", start: 1, pad: 4, step: 1 }\nhotfix: { counter: hotfix, prefix: \"HF-\", start: 1, pad: 4, step: 1 }\nbrainstorm: { counter: brainstorm, prefix: \"BS-\", start: 1, pad: 4, step: 1 }\nnice-to-have: { counter: nice-to-have, prefix: \"NTH-\", start: 1, pad: 4, step: 1 }\ncode-review: { counter: code-review, prefix: \"CR-\", start: 1, pad: 4, step: 1 }\ntests:\nrequired: [epic, spec, bugfix, hotfix, code-review]\noptional: [brainstorm, nice-to-have]\nrunners:\npytest:\ncommand: \"uv run pytest {targets} --junitxml={report}\"\nweb-vitest:\ncommand: \"pnpm --dir apps/web exec vitest run {targets} --reporter=junit --outputFile={report}\"\nstatuses:\ndefault: draft\ndefinitions:\ndraft: { category: open }\nclarified: { category: open, requires_no_ambiguity: true }\napproved: { category: open, requires_human_approval: true }\nin_progress: { category: active }\nin_review: { category: active }\nblocked: { category: active }\ndone: { category: complete, requires_test: true, requires_human_approval: true }\ndeferred: { category: closed }\nabandoned: { category: closed }\nwont_fix: { category: closed }\nhooks:\nafter-spec:\n- command: \"spechatch roadmap sync\"\nagents:\ntargets: [antigravity, cursor, claude, codex, copilot]\nskills: [spechatch-driven-development, spechatch-context, spechatch-sync-cursor]\nrule_packs: [spechatch-core, python-uv]\npack_dirs: [.spechatch/packs]\ncommands:\nstrict: true\nentrypoints:\n- name: make\nfile: Makefile\ninvoke: make\nforbid_raw: [pytest, ruff, mypy]\ntargets:\ntest: { description: \"Run test suite\" }\ncheck: { description: \"Run full quality gate\", require_confirmation: true }\nsecurity:\nfail_on: high\nscanners:\nruff-security:\ncommand: \"uv run ruff check --select S --output-format json\"\nformat: ruff-json\nseverity: medium\ntimeout_seconds: 120\nverify:\nlive_spec_drift: false   # opt-in living_spec_drift & spec_scope_creep checks (default: false)\nstrict_scope: false      # elevate spec_scope_creep warnings to errors (default: false)\nlint_tests: false        # opt-in polyglot anti-fake-green test linting (Python, JS/TS, Go, Rust, PHP)\ninvalidation_depth: direct  # upstream depends_on staleness depth: 'direct' (default) or 'transitive'\nblock_stale_done: false  # block transitioning stale specs to 'done' until `spechatch revalidate` (default: false)\nmax_attempts: 5          # max bounded repair loop attempts before verdict='exhausted' (default: 5)\nstall_threshold: 2       # consecutive stalled attempts before verdict='blocked' / needs_human (default: 2)\ngit:                       # optional defaults for `spechatch git pr`\ndefault_base_branch: main                     # primary / release base branch (fallback for --to-branch)\ndefault_merge_branch: develop                 # Gitflow integration branch (feature -> develop, develop -> main; null for trunk-based)\ndefault_from_branch: null                     # null = current HEAD branch\npr_template: .github/PULL_REQUEST_TEMPLATE.md # any repo-relative PR template path\ninclude_diff_stat: true                       # include Git diffstat summary in Changes\ninclude_spec_ac: true                         # include spec AC-* progress counts\nauto_check_checklist: true                    # auto-check `- [x]` checklist items (override via --no-auto-check)\ntrackers:                  # optional external tracker shorthand templates for `spechatch link`\njira:\nbase_url: \"https://acme.atlassian.net/browse/{ref}\"\nref_pattern: \"^[A-Z][A-Z0-9_]+-\\\\d+$\"   # optional; sensible defaults per provider\nlinear:\nbase_url: \"https://linear.app/acme/issue/{ref}\"\n---"
         },
         {
           "heading": "Environment Variables (SPECHATCH_*)",
@@ -1981,7 +1981,7 @@
           "level": 2,
           "anchor": "#commands-index",
           "url": "https://spechatch.dev/guides/cli-reference/#commands-index",
-          "content": "- Local SDD Commands: `agents` · `ask` · `attest` · `board` · `changelog` · `ci` · `clarify` · `completion` · `config` · `constitute` · `create` · `decisions` · `doctor` · `hatch` · `init` · `inspect` · `install-hooks` · `lessons` · `link` · `man` · `mcp` · `new` · `promote` · `resolve` · `retro` · `revalidate` · `roadmap` · `rules` · `sandbox` · `search` · `secret` · `security` · `setup` · `skills` · `status` · `step` · `test` · `transition` · `understand` · `verify` · `version`\n- Incubator & Team Commands (optional): `admin` · `approve` · `bootstrap` · `claim` · `context` · `epic` · `healthcheck` · `incubator` · `ping` · `revise` · `serve` · `sync` · `webhook`\n---"
+          "content": "- Local SDD Commands: `agents` · `ask` · `attest` · `board` · `changelog` · `ci` · `clarify` · `completion` · `config` · `constitute` · `create` · `decisions` · `doctor` · `estimate` · `git` · `hatch` · `init` · `inspect` · `install-hooks` · `lessons` · `link` · `man` · `mcp` · `new` · `promote` · `resolve` · `retro` · `revalidate` · `roadmap` · `rules` · `sandbox` · `search` · `secret` · `security` · `setup` · `skills` · `status` · `step` · `test` · `transition` · `understand` · `verify` · `version`\n- Incubator & Team Commands (optional): `admin` · `approve` · `bootstrap` · `claim` · `context` · `epic` · `healthcheck` · `incubator` · `ping` · `revise` · `serve` · `sync` · `webhook`\n---"
         },
         {
           "heading": "spechatch admin",
@@ -2353,6 +2353,27 @@
           "anchor": "#spechatch-epic-status",
           "url": "https://spechatch.dev/guides/cli-reference/#spechatch-epic-status",
           "content": "Show dynamic progress roll-up for an epic.\nspechatch epic status   [--remote] [--local]\n| Argument / Option | Description |\n| `epic_id` | Epic ID (e.g. E-0001). |\n| `--remote` | Query live epic progress from the Incubator server. |\n| `--local` | Compute epic progress locally even when SPECHATCH_INCUBATOR_AUTO_SYNC=true. |\nExamples:\n# Display roll-up progress and derived status for epic E-0001.\nspechatch epic status E-0001\n# List child specs whose upstream depends_on are complete and have no active lease.\nspechatch epic next E-0001\nExit Codes: `0` Command succeeded. · `1` Configuration error, validation failure, or runtime error.\nSee also: `spechatch context`, `spechatch claim`, `spechatch new`\n---"
+        },
+        {
+          "heading": "spechatch estimate",
+          "level": 2,
+          "anchor": "#spechatch-estimate",
+          "url": "https://spechatch.dev/guides/cli-reference/#spechatch-estimate",
+          "content": "Offline-first Fibonacci complexity estimation helper for specs, epics, bugfixes, and hotfixes. Supports setting strict Fibonacci cards (1, 2, 3, 5, 8, 13, 21) with split warnings at >= 13, rolling up `[N]` task tags from `tasks.md` via `--from-tasks`, clearing estimates, and listing shipped calibration anchors for Human-AI Planning Poker (`spechatch-planning-poker`).\nspechatch estimate   [points] [--from-tasks] [--clear] [--no-sync] [--json] [--config CONFIG]\n| Argument / Option | Description |\n| `target` | Spec/epic ID (e.g. '000145'), 'calibrate', or 'clear'. |\n| `points` | Fibonacci complexity card (1, 2, 3, 5, 8, 13, 21), or spec ID when target is 'clear'. |\n| `--from-tasks` | Sum optional [N] Fibonacci task tags from tasks.md and round up to the nearest Fibonacci card. |\n| `--clear` | Remove the estimate field from the target spec's frontmatter. |\n| `--no-sync` | Skip automatic specs/ROADMAP.md regeneration after updating the estimate. |\n| `--json` | Emit structured JSON output. |\n| `--config` `CONFIG` | Path to spechatch.project.yml (default: spechatch.project.yml). |\nExamples:\n# Assign a 5-point Fibonacci complexity estimate to spec 000145 and sync ROADMAP.md.\nspechatch estimate 000145 5\n# Sum `[N]` task point tags in tasks.md and persist the nearest Fibonacci card.\nspechatch estimate 000145 --from-tasks\n# List completed estimated specs grouped by Fibonacci card as Planning Poker anchors.\nspechatch estimate calibrate --json\n# Remove the `estimate:` field from spec 000145 frontmatter.\nspechatch estimate clear 000145\nRelevant Files:\n- `specs/ROADMAP.md` — Conditionally displays a localized Points column when estimates exist.\nExit Codes: `0` Estimate updated, cleared, or calibration anchors printed successfully. · `1` Invalid Fibonacci card, missing spec, no task point tags, or config error.\nSee also: `spechatch roadmap`, `spechatch retro`, `spechatch skills`\n---"
+        },
+        {
+          "heading": "spechatch git",
+          "level": 2,
+          "anchor": "#spechatch-git",
+          "url": "https://spechatch.dev/guides/cli-reference/#spechatch-git",
+          "content": "Offline-first Git workflow helpers grounded in local SpecHatch metadata. Currently provides `spechatch git pr` to generate deterministic, template-backed Pull Request titles and ready-to-paste Markdown descriptions from a Git branch range (`--from-branch` -> `--to-branch`) using either `{{placeholder}}` templates or plain Markdown templates such as `.github/PULL_REQUEST_TEMPLATE.md`.\nspechatch git"
+        },
+        {
+          "heading": "spechatch git pr",
+          "level": 3,
+          "anchor": "#spechatch-git-pr",
+          "url": "https://spechatch.dev/guides/cli-reference/#spechatch-git-pr",
+          "content": "Generate a deterministic PR title and template-driven PR description from a Git branch range.\nspechatch git pr [--title] [--description] [--from-branch FROM_BRANCH] [--to-branch TO_BRANCH] [--template TEMPLATE] [--no-auto-check] [--output OUTPUT] [--json] [--lang LANG] [--config CONFIG]\n| Argument / Option | Description |\n| `--title` | Output only the suggested PR title (when omitted along with --description, outputs both). |\n| `--description` | Output only the rendered PR description Markdown (when omitted along with --title, outputs both). |\n| `--from-branch` `FROM_BRANCH` | Source branch or Git ref (default: git.default_from_branch or current HEAD branch). |\n| `--to-branch` `TO_BRANCH` | Target base branch or Git ref (default: git.default_merge_branch for feature branches, git.default_base_branch from merge branch, or auto-detected). |\n| `--template` `TEMPLATE` | Path to a PR description template file (overrides git.pr_template). |\n| `--no-auto-check` | Keep template checklist items unchecked (- [ ]) instead of auto-checking (- [x]). |\n| `-o`, `--output` `OUTPUT` | Write the generated PR output to a UTF-8 file instead of stdout. |\n| `--json` | Emit structured JSON output instead of Markdown/text. |\n| `--lang` `LANG` | Locale override for the built-in fallback PR template (e.g. en-US, it-IT, es-ES, fr-FR, de-DE). |\n| `--config` `CONFIG` | Path to spechatch.project.yml (default: spechatch.project.yml). |\nExamples:\n# Output both the suggested PR title and ready-to-paste description for the current branch into the configured base branch.\nspechatch git pr\n# Generate only the Markdown PR description for a release PR from develop into main.\nspechatch git pr --description --from-branch develop --to-branch main\n# Output only the single-line PR title (pipe-friendly across macOS, Linux, and Windows).\nspechatch git pr --title\n# Render using a custom template and write UTF-8 Markdown to pr.md.\nspechatch git pr --description --template .spechatch/templates/release-pr.md -o pr.md\nRelevant Files:\n- `spechatch.project.yml` — Optional `git:` defaults (default_base_branch, default_merge_branch, pr_template, auto_check_checklist).\n- `.github/PULL_REQUEST_TEMPLATE.md` — Auto-discovered default Markdown PR template when configured or present.\nExit Codes: `0` PR title and/or description generated successfully. · `1` Not a Git repository, invalid branch/ref, missing template, or config error.\nSee also: `spechatch verify`, `spechatch roadmap`, `spechatch changelog`, `spechatch link`\n---"
         },
         {
           "heading": "spechatch hatch",
@@ -2945,13 +2966,162 @@
       ]
     },
     {
+      "slug": "bundled-skills-and-rules",
+      "title": "Bundled AI Skills & Rule Packs Guide",
+      "url": "https://spechatch.dev/guides/bundled-skills-and-rules/",
+      "summary": "Complete reference to all 30 bundled SpecHatch AI skills and 19 rule packs: what each one does, how to install and sync them across IDEs, and how to use them daily.",
+      "sections": [
+        {
+          "heading": "Bundled AI Skills & Rule Packs Guide",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/guides/bundled-skills-and-rules/",
+          "content": "SpecHatch ships with 30 bundled AI skills and 19 bundled rule packs — all localized across 5 languages (`en-US`, `it-IT`, `es-ES`, `fr-FR`, `de-DE`), 100% offline-first, and synchronized across your configured AI IDEs (`antigravity`, `cursor`, `claude`, `codex`, `copilot`, and more) from a single `spechatch.project.yml` file.\nInstead of copying fragile prompt templates between repositories, you declare which skills and rule packs your team uses and let `spechatch agents sync` keep every IDE aligned."
+        },
+        {
+          "heading": "1. Browse the Built-In Catalog",
+          "level": 3,
+          "anchor": "#1-browse-the-built-in-catalog",
+          "url": "https://spechatch.dev/guides/bundled-skills-and-rules/#1-browse-the-built-in-catalog",
+          "content": "# List all bundled skills and rule packs\nspechatch skills list\nspechatch rules list\n# Filter by tier (core, methodology, tooling)\nspechatch skills list --tier methodology\nspechatch rules list --tier tooling"
+        },
+        {
+          "heading": "2. Add or Remove Skills & Rule Packs",
+          "level": 3,
+          "anchor": "#2-add-or-remove-skills-rule-packs",
+          "url": "https://spechatch.dev/guides/bundled-skills-and-rules/#2-add-or-remove-skills-rule-packs",
+          "content": "# Add optional methodology skills (e.g., Planning Poker, BDD, DDD)\nspechatch skills add spechatch-planning-poker spechatch-bdd-testing\n# Add optional methodology & language rule packs\nspechatch rules add conventional-commits tdd-first python-uv\n# Remove a pack you no longer need\nspechatch skills remove spechatch-bdd-testing\nEvery `add` / `remove` updates `spechatch.project.yml` and automatically syncs the generated files into your configured IDE targets."
+        },
+        {
+          "heading": "3. Sync Manually Across All Configured IDEs",
+          "level": 3,
+          "anchor": "#3-sync-manually-across-all-configured-ides",
+          "url": "https://spechatch.dev/guides/bundled-skills-and-rules/#3-sync-manually-across-all-configured-ides",
+          "content": "# Materialize managed skills and rules across all configured targets\nspechatch agents sync\n# spechatch.project.yml\nagents:\ntargets:\n- antigravity\n- cursor\n- claude\nskills:\n- spechatch-driven-development\n- spechatch-checkpoint\n- spechatch-pull-request\n- spechatch-planning-poker\nrule_packs:\n- spechatch-core\n- acceptance-criteria\n- python-uv\n---"
+        },
+        {
+          "heading": "Core Skills (18)",
+          "level": 2,
+          "anchor": "#core-skills-18",
+          "url": "https://spechatch.dev/guides/bundled-skills-and-rules/#core-skills-18",
+          "content": "Core skills power day-to-day Spec-Driven Development, verification, institutional memory, and release readiness. Invoke them via slash commands (e.g., `/spechatch-checkpoint`, `/spechatch-review`, `/spechatch-pull-request`) or by asking your AI agent directly.\n| Skill | What It Does | Grounded In |\n| `spechatch-driven-development` | Full end-to-end SDD workflow: constitution, decisions, specify, clarify, inspect, plan, tasks, verify, and sync. | `spechatch new`, `clarify`, `verify`, `roadmap sync` |\n| `spechatch-context` | Start-of-session SDD orientation: loads constitution, active specs, `DEC-*`, `LL-*`, and Git branch state. | `spechatch_context` / `spechatch status` |\n| `spechatch-checkpoint` | All-in-one readiness check: SDD context, workflow alignment, MCP + Incubator health, and Git branch check. | `spechatch_context`, `spechatch_doctor` |\n| `spechatch-understand` | Explains what was actually implemented for any spec, epic, bugfix, or hotfix (technical or non-technical). | `spechatch understand  ` |\n| `spechatch-roadmap-summarize` | Generates audience-tailored sprint, release, or executive summaries (with optional webhook delivery). | `spechatch roadmap summarize` |\n| `spechatch-decisions` | Queries, records, supersedes, or deprecates Architectural Decisions (`DEC-*`) and rejected alternatives. | `spechatch decisions` |\n| `spechatch-lessons` | Captures, queries, retires, and promotes file-scoped retrospective Lessons Learned (`LL-*`). | `spechatch lessons` |\n| `spechatch-retro` | Runs evidence-based sprint, release, or epic retrospectives and converts findings into `LL-*` / `DEC-*`. | `spechatch retro` |\n| `spechatch-pull-request` | Generates deterministic, template-backed PR titles and ready-to-paste Markdown descriptions. | `spechatch git pr` |\n| `spechatch-ask` | Answers SpecHatch CLI, config, and workflow questions grounded in official `spechatch.dev/guides`. | `spechatch ask` |\n| `spechatch-search` | Deterministic BM25 search across local specs, epics, bugfixes, decisions, and lessons. | `spechatch search` |\n| `spechatch-link-spec` | Links specs to Jira, GitHub, GitLab, Linear, Notion, and 13+ providers with reverse lookups. | `spechatch link` |\n| `spechatch-release` | Runs the full TDLE release gate: `verify --lint-tests`, test attribution, security audit, SemVer, and `attest`. | `spechatch attest`, `verify`, `version` |\n| `spechatch-review` | Performs spec-grounded PR/diff review against BDD `AC-*`, active `DEC-*`, and anti-fake-green checks. | `spechatch verify --diff --lint-tests` |\n| `spechatch-security` | Runs defense-in-depth security audit, SARIF scans, IDE sandbox preview, and token hygiene checks. | `spechatch security audit/scan`, `sandbox` |\n| `spechatch-triage` | Disciplined bugfix/hotfix workflow: search prior context, failing regression test first, fix, and attribute. | `spechatch new bugfix/hotfix`, `test run` |\n| `spechatch-onboard` | Gives a new teammate or brownfield repo a 5-minute read-only SDD tour. | `spechatch setup summarize`, `hatch --dry-run` |\n| `spechatch-sync-cursor` | Keeps `.agents/rules/*.md` synchronized with `.cursor/rules/*.mdc` mirrors. | `spechatch rules sync` |\n---"
+        },
+        {
+          "heading": "Optional Methodology Skills (12)",
+          "level": 2,
+          "anchor": "#optional-methodology-skills-12",
+          "url": "https://spechatch.dev/guides/bundled-skills-and-rules/#optional-methodology-skills-12",
+          "content": "Install only the methodology skills that match how your team works (`spechatch skills add  `):\n| Skill | What It Does |\n| `spechatch-planning-poker` | Interactive Human-AI Agile Planning Poker using strict Fibonacci cards (`1, 2, 3, 5, 8, 13, 21, ?`) with blind reveal, divergence debate, and persistence via `spechatch estimate`. |\n| `spechatch-bdd-testing` | Framework-agnostic BDD/Gherkin workflow translating spec `AC-*` into reusable `.feature` files and composable step definitions. |\n| `spechatch-domain-driven-design` | Strategic & Tactical DDD: Event Storming, Ubiquitous Language, Bounded Contexts, Aggregates, Value Objects, and Domain Events. |\n| `spechatch-architecture-design` | Evaluates architectural trade-offs (ADR-style), module boundaries, and pragmatic design patterns in `plan.md`. |\n| `spechatch-hatch` | Brownfield SDD onboarding: discover code surfaces with `spechatch hatch --dry-run`, scaffold draft specs, and clarify. |\n| `spechatch-blueprint` | Greenfield & major-initiative architecture blueprinting via `spechatch create blueprint` and Epic/Spec decomposition. |\n| `spechatch-code-review` | Structured spec-to-diff code review checklist (correctness, edge cases, contracts, coverage). |\n| `spechatch-bug-triage` | Root-cause defect workflow (reproduce, isolate invariant, failing regression test, minimal fix). |\n| `spechatch-safe-refactor` | Behavior-preserving refactoring with characterization tests and small verified steps. |\n| `spechatch-security-review` | Security review checklist covering secrets, authn/authz, input validation, and dependency exposure. |\n| `spechatch-semver` | Semantic Versioning (`PATCH` / `MINOR` / `MAJOR`) bump workflow and synchronized manifest updates. |\n| `spechatch-accessibility-audit` | WCAG 2.1 AA audit checklist (semantics, keyboard focus, ARIA, contrast, reduced motion). |\n---"
+        },
+        {
+          "heading": "Bundled Rule Packs (19)",
+          "level": 2,
+          "anchor": "#bundled-rule-packs-19",
+          "url": "https://spechatch.dev/guides/bundled-skills-and-rules/#bundled-rule-packs-19",
+          "content": "Rule packs are persistent, always-on guardrails injected into `.agents/rules/` (and compiled to Cursor, Claude Code, Copilot, Windsurf, etc.)."
+        },
+        {
+          "heading": "Core Rule Packs (4)",
+          "level": 3,
+          "anchor": "#core-rule-packs-4",
+          "url": "https://spechatch.dev/guides/bundled-skills-and-rules/#core-rule-packs-4",
+          "content": "- `spechatch-core` — Spec-first workflow, roadmap registration, and Incubator lifecycle enforcement.\n- `gitflow` — Never implement directly on protected default branches; branch via GitFlow and Conventional Commits.\n- `quality-gate` — Enforce canonical lint, typecheck, and test entrypoints before committing.\n- `release` — Synchronize SemVer version bumps across project manifests before release commits."
+        },
+        {
+          "heading": "Methodology Rule Packs (11)",
+          "level": 3,
+          "anchor": "#methodology-rule-packs-11",
+          "url": "https://spechatch.dev/guides/bundled-skills-and-rules/#methodology-rule-packs-11",
+          "content": "- `acceptance-criteria` — Require numbered BDD `GIVEN / WHEN / THEN` `AC-*` checkboxes across specs, epics, bugfixes, and hotfixes.\n- `conventional-commits` — Atomic commits formatted with Conventional Commits and explicit breaking-change markers.\n- `tdd-first` — Write failing automated tests before production code; never delete or weaken assertions.\n- `security-hygiene` — Zero hardcoded secrets, parameterized queries, input validation, and secret redaction.\n- `sql-migrations` — Forward-only/reversible database migrations; never mutate already-applied migrations.\n- `docs-sync` — Keep `README.md`, `.env.example`, and CLI/API docs synchronized in the same PR.\n- `always-bump-semver` — Trigger `spechatch-semver` before every commit so manifests stay synchronized.\n- `clean-code` — Small single-responsibility functions, guard clauses, clear naming, zero dead code.\n- `design-patterns` — SOLID principles, composition over inheritance, and pragmatic KISS/YAGNI patterns.\n- `accessibility` — WCAG 2.1 AA UI guardrails (semantic HTML, keyboard focus, labels, contrast, valid ARIA).\n- `domain-driven-design` — Ubiquitous Language, Bounded Contexts/ACLs, small Aggregates by ID, immutable Value Objects."
+        },
+        {
+          "heading": "Language & Tooling Rule Packs (4)",
+          "level": 3,
+          "anchor": "#language-tooling-rule-packs-4",
+          "url": "https://spechatch.dev/guides/bundled-skills-and-rules/#language-tooling-rule-packs-4",
+          "content": "- `python-uv` — Modern Python + `uv` discipline (`uv run` / `uv add`, strict typing, `ruff` / `mypy`).\n- `typescript-strict` — Strict TypeScript (`noImplicitAny`, `strictNullChecks`, explicit domain types, lockfile hygiene).\n- `go-standard` — Idiomatic Go (`gofmt`, `go vet`, explicit `%w` error wrapping, table-driven tests).\n- `rust-cargo` — Idiomatic Rust (`cargo fmt`, `clippy -D warnings`, `?` propagation over `.unwrap()`).\n---"
+        },
+        {
+          "heading": "Daily Usage Pattern",
+          "level": 2,
+          "anchor": "#daily-usage-pattern",
+          "url": "https://spechatch.dev/guides/bundled-skills-and-rules/#daily-usage-pattern",
+          "content": "A typical SpecHatch session uses just 4 slash commands:\n1. Start of session: `/spechatch-checkpoint` — loads constitution, active specs, `DEC-*`, `LL-*`, MCP health, and Git branch.\n2. Before coding: `/spechatch-planning-poker` — plays a quick blind-reveal Fibonacci round to surface hidden constraints before writing code.\n3. Implementation: `/spechatch-driven-development` — executes Specify → Clarify → Plan → Tasks → Implement → Verify with human checkpoints.\n4. Before PR & after sprint: `/spechatch-pull-request` generates a ready-to-paste PR description from your template, and `/spechatch-retro` turns delivery friction into durable `LL-*` lessons.\nSee also: Retrospectives & AI Planning Poker Guide · Universal Agent Compiler"
+        }
+      ]
+    },
+    {
+      "slug": "retrospectives-and-planning-poker",
+      "title": "Retrospectives & AI Planning Poker Guide",
+      "url": "https://spechatch.dev/guides/retrospectives-and-planning-poker/",
+      "summary": "Close the Spec-Driven Development loop with Human-AI Fibonacci Planning Poker (spechatch estimate), Live Board point pills, and evidence-based retrospectives (spechatch retro).",
+      "sections": [
+        {
+          "heading": "Retrospectives & AI Planning Poker Guide",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/guides/retrospectives-and-planning-poker/",
+          "content": "Most AI coding workflows stop the moment a PR merges. SpecHatch closes the full engineering feedback loop with two complementary, 100% offline-first capabilities:\n1. Before implementation — Human-AI Agile Planning Poker (`spechatch estimate` + `/spechatch-planning-poker`): Surfaces hidden architectural constraints, blast radius, and scope risks using strict Fibonacci complexity cards (`1, 2, 3, 5, 8, 13, 21, ?`).\n2. After delivery — Evidence-Based Retrospectives (`spechatch retro` + `/spechatch-retro`): Measures objective delivery velocity, correlates estimated points against actual friction (repair-loop stalls, post-merge revisions, defect rates), and turns defects into durable `LL-*` lessons and `DEC-*` decisions.\n---"
+        },
+        {
+          "heading": "1. Why Human-AI Planning Poker Works in SDD",
+          "level": 2,
+          "anchor": "#1-why-human-ai-planning-poker-works-in-sdd",
+          "url": "https://spechatch.dev/guides/retrospectives-and-planning-poker/#1-why-human-ai-planning-poker-works-in-sdd",
+          "content": "In AI-assisted development, hour-based estimates (\"2 hours\", \"1.5 days\") are noisy and meaningless. What actually predicts risk and rework is complexity, ambiguity, blast radius, and verification surface.\nClassic Agile Planning Poker solves this through anti-anchoring blind reveal:\n1. Calibrate against shipped reality: The agent runs `spechatch estimate calibrate --json` to pull recently shipped specs as reference anchors (e.g., what a `1`, `3`, and `8` actually looked like in your repo).\n2. Analyze quietly: The agent reads `specification.md`, `plan.md`, `tasks.md`, counts BDD `AC-*` items, and checks active `DEC-*` decisions and `LL-*` lessons — forming its own card *without* revealing it first.\n3. Human picks first: You choose your Fibonacci card (`1, 2, 3, 5, 8, 13, 21`, or `?` if the spec still needs `spechatch clarify`).\n4. Reveal & debate divergences: The real value happens when the two cards differ. If you play `3` and the agent plays `5` or `8`, it might have spotted a `DEC-*` concurrency requirement, an `LL-*` gotcha, or a strict schema budget you hadn't factored in. If consensus lands at `13` or `21`, SpecHatch automatically warns you to split the spec into smaller atomic specs before writing code."
+        },
+        {
+          "heading": "Why Splitting >= 13 Specs Saves Real Tokens",
+          "level": 3,
+          "anchor": "#why-splitting-13-specs-saves-real-tokens",
+          "url": "https://spechatch.dev/guides/retrospectives-and-planning-poker/#why-splitting-13-specs-saves-real-tokens",
+          "content": "In agentic coding, token usage scales super-linearly with complexity: every extra module read into context gets re-sent on every subsequent turn, and larger specs trigger more lint/typecheck/test retry loops. Splitting a `13`-point spec into two or three `3`/`5`-point atomic specs (run in clean or compacted sessions) almost always uses significantly fewer total tokens — and produces fewer regressions — than pushing one giant spec through a bloated context window. Playing `?` and running `spechatch clarify` first prevents burning exploration tokens on ambiguous requirements.\n---"
+        },
+        {
+          "heading": "2. Persisting Estimates with spechatch estimate",
+          "level": 2,
+          "anchor": "#2-persisting-estimates-with-spechatch-estimate",
+          "url": "https://spechatch.dev/guides/retrospectives-and-planning-poker/#2-persisting-estimates-with-spechatch-estimate",
+          "content": "Enable the optional `methodology` skill once:\nspechatch skills add spechatch-planning-poker\nPersist estimates deterministically from the CLI (zero hand-editing YAML):\n# Assign a strict Fibonacci card (1, 2, 3, 5, 8, 13, 21) and sync ROADMAP.md\nspechatch estimate NTH-0005 5\n# Or annotate tasks in tasks.md like `- [ ] T1 — Schema [2]` and roll them up\nspechatch estimate 000145 --from-tasks\n# List shipped calibration anchors grouped by Fibonacci card\nspechatch estimate calibrate --json\n# Clear an estimate\nspechatch estimate clear NTH-0005"
+        },
+        {
+          "heading": "Automatic Visibility in ROADMAP.md & Live Spec Board",
+          "level": 3,
+          "anchor": "#automatic-visibility-in-roadmapmd-live-spec-board",
+          "url": "https://spechatch.dev/guides/retrospectives-and-planning-poker/#automatic-visibility-in-roadmapmd-live-spec-board",
+          "content": "- `specs/ROADMAP.md`: Automatically adds a localized `Points` column (only when at least one spec has an estimate) and rolls up child spec points onto parent Epics.\n- Live Spec Board (`--local` & Incubator): Displays a compact indigo `5 pts` pill on estimated cards, shows `Estimate` in the slide-over drawer, and sums child points on Epic cards — broadcasting updates live over SSE.\n---"
+        },
+        {
+          "heading": "3. Closing the Loop with spechatch retro",
+          "level": 2,
+          "anchor": "#3-closing-the-loop-with-spechatch-retro",
+          "url": "https://spechatch.dev/guides/retrospectives-and-planning-poker/#3-closing-the-loop-with-spechatch-retro",
+          "content": "Traditional retrospectives rely on vague memory. `spechatch retro` computes a deterministic, offline-first retrospective directly from your Git SDD artifacts:\n# Last 14 days as Markdown\nspechatch retro --since 14d\n# Scoped to a single Epic as structured JSON\nspechatch retro --epic E-0011 --format json\n# Custom date window written to a file\nspechatch retro --from 2026-12-01 --to 2026-12-31 -o reports/retro.md"
+        },
+        {
+          "heading": "What spechatch retro Measures",
+          "level": 3,
+          "anchor": "#what-spechatch-retro-measures",
+          "url": "https://spechatch.dev/guides/retrospectives-and-planning-poker/#what-spechatch-retro-measures",
+          "content": "1. Delivery & Defect Mix: Shipped specs, epics, bugfixes, hotfixes, and objective defect ratio (`(bugfixes + hotfixes) / shipped`).\n2. Velocity & Fibonacci Calibration: Total Fibonacci points delivered plus a per-point-tier calibration table comparing estimated size against average repair-loop attempts, stall rate, and post-merge `Change Delta` revision rate. If your `8`-point specs stall twice as often as your `3`-point specs, you have hard data to split smaller.\n3. Friction Hotspots: Flags repair-loop stalls (`blocked`/`exhausted`), post-merge `Change Delta` revisions, currently blocked specs, and stale upstream dependencies (`needs_revalidation`).\n4. Institutional Memory Gaps: Lists `DEC-*` decisions and `LL-*` lessons captured in the window — and explicitly calls out `defects_without_lessons` (shipped `BUG-*` or `HF-*` items that haven't been turned into a reusable `LL-*` lesson yet).\n---"
+        },
+        {
+          "heading": "4. Putting Both Skills Together (/spechatch-planning-poker + /spechatch-retro)",
+          "level": 2,
+          "anchor": "#4-putting-both-skills-together-spechatch-planning-poker-spechatch-retro",
+          "url": "https://spechatch.dev/guides/retrospectives-and-planning-poker/#4-putting-both-skills-together-spechatch-planning-poker-spechatch-retro",
+          "content": "1. Plan: Run `/spechatch-planning-poker` on upcoming specs or epics to calibrate complexity, catch hidden `DEC-*`/`LL-*` constraints early, and split oversized `>= 13` specs.\n2. Deliver: Implement via `/spechatch-driven-development` and watch point progress and test health live on `spechatch board`.\n3. Reflect & Compound: At the end of a sprint, release, or epic, run `/spechatch-retro`. Review velocity calibration and friction hotspots, then convert any unaddressed defects into scoped `LL-*` lessons (`spechatch lessons add`) so the very next Planning Poker session starts smarter than the last.\nSee also: Bundled AI Skills & Rule Packs Guide · Architectural Decisions"
+        }
+      ]
+    },
+    {
       "slug": "spec-driven-development-tools-compared",
-      "title": "Spec-Driven Development Tools Compared: SpecHatch vs. GitHub Spec Kit vs. Kiro vs. OpenSpec",
+      "title": "SDD Tools Compared: Spec Kit, Kiro & OpenSpec",
       "url": "https://spechatch.dev/guides/spec-driven-development-tools-compared/",
       "summary": "An honest engineering comparison of SpecHatch, GitHub Spec Kit, AWS Kiro, and OpenSpec: offline enforcement, MCP servers, test attribution, multi-IDE sync, and live boards.",
       "sections": [
         {
-          "heading": "Spec-Driven Development Tools Compared: SpecHatch vs. GitHub Spec Kit vs. Kiro vs. OpenSpec",
+          "heading": "SDD Tools Compared: Spec Kit, Kiro & OpenSpec",
           "level": 1,
           "anchor": "",
           "url": "https://spechatch.dev/guides/spec-driven-development-tools-compared/",

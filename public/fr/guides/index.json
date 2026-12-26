@@ -1,17 +1,17 @@
 {
   "schema_version": 1,
-  "spechatch_version": "0.131.1",
+  "spechatch_version": "0.134.1",
   "locale": "fr",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-25T14:31:59.112Z",
+  "generated_at": "2026-12-26T12:34:25.590Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
     "es": "https://spechatch.dev/es/guides/index.json",
     "fr": "https://spechatch.dev/fr/guides/index.json"
   },
-  "guide_count": 20,
-  "section_count": 347,
+  "guide_count": 22,
+  "section_count": 357,
   "guides": [
     {
       "slug": "methodology-and-philosophy",
@@ -2525,13 +2525,99 @@
       ]
     },
     {
+      "slug": "bundled-skills-and-rules",
+      "title": "Guide des Skills et Rule Packs intégrés",
+      "url": "https://spechatch.dev/fr/guides/bundled-skills-and-rules/",
+      "summary": "Référence complète des 30 skills IA et 19 rule packs intégrés à SpecHatch : rôle de chacun, installation, synchronisation multi-IDE et usage quotidien.",
+      "sections": [
+        {
+          "heading": "Guide des Skills et Rule Packs intégrés",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/fr/guides/bundled-skills-and-rules/",
+          "content": "SpecHatch embarque 30 skills IA et 19 rule packs prêts à l'emploi — traduits en 5 langues (`en-US`, `it-IT`, `es-ES`, `fr-FR`, `de-DE`), 100 % offline-first et synchronisés dans tous vos IDE IA (`antigravity`, `cursor`, `claude`, `codex`, `copilot`, etc.) depuis `spechatch.project.yml`."
+        },
+        {
+          "heading": "Installer, lister et synchroniser",
+          "level": 2,
+          "anchor": "#installer-lister-et-synchroniser",
+          "url": "https://spechatch.dev/fr/guides/bundled-skills-and-rules/#installer-lister-et-synchroniser",
+          "content": "# Lister tous les skills et rule packs disponibles\nspechatch skills list\nspechatch rules list\n# Ajouter des skills de méthodologie optionnels (ex. Planning Poker, BDD, DDD)\nspechatch skills add spechatch-planning-poker spechatch-bdd-testing\n# Ajouter des rule packs de méthodologie et langage\nspechatch rules add conventional-commits tdd-first python-uv\n# Synchroniser tous les IDE configurés\nspechatch agents sync"
+        },
+        {
+          "heading": "Skills Core (18)",
+          "level": 2,
+          "anchor": "#skills-core-18",
+          "url": "https://spechatch.dev/fr/guides/bundled-skills-and-rules/#skills-core-18",
+          "content": "- `spechatch-driven-development` — Workflow SDD complet (Specify → Clarify → Plan → Tasks → Verify → Sync).\n- `spechatch-context` et `spechatch-checkpoint` — Orientation de début de session, santé MCP/Incubator et état de branche Git.\n- `spechatch-understand` — Explique ce qui a été réellement implémenté pour toute spec, épopée, bugfix ou hotfix.\n- `spechatch-roadmap-summarize` — Synthèses sprint, release ou direction avec diffusion webhook optionnelle.\n- `spechatch-decisions` et `spechatch-lessons` — Mémoire durable : Décisions Architecturales (`DEC-*`) et Leçons Apprises (`LL-*`).\n- `spechatch-retro` — Rétrospectives factuelles basées sur `spechatch retro`.\n- `spechatch-pull-request` — Titres et descriptions PR déterministes générés depuis votre modèle (`spechatch git pr`).\n- `spechatch-ask` et `spechatch-search` — Réponses sourcées depuis les guides officiels et recherche BM25 locale.\n- `spechatch-link-spec`, `spechatch-release`, `spechatch-review`, `spechatch-security`, `spechatch-triage`, `spechatch-onboard`, `spechatch-sync-cursor`."
+        },
+        {
+          "heading": "Skills de Méthodologie Optionnels (12)",
+          "level": 2,
+          "anchor": "#skills-de-méthodologie-optionnels-12",
+          "url": "https://spechatch.dev/fr/guides/bundled-skills-and-rules/#skills-de-méthodologie-optionnels-12",
+          "content": "Installez uniquement ceux qui correspondent à votre équipe (`spechatch skills add  `) :\n- `spechatch-planning-poker` — Planning Poker Agile Humain-IA en Fibonacci strict (`1, 2, 3, 5, 8, 13, 21, ?`), révélation à l'aveugle et sauvegarde via `spechatch estimate`.\n- `spechatch-bdd-testing`, `spechatch-domain-driven-design`, `spechatch-architecture-design` — BDD/Gherkin, DDD stratégique/tactique et ADR.\n- `spechatch-hatch` et `spechatch-blueprint` — Onboarding brownfield et architecture greenfield.\n- `spechatch-code-review`, `spechatch-bug-triage`, `spechatch-safe-refactor`, `spechatch-security-review`, `spechatch-semver`, `spechatch-accessibility-audit`."
+        },
+        {
+          "heading": "Rule Packs intégrés (19)",
+          "level": 2,
+          "anchor": "#rule-packs-intégrés-19",
+          "url": "https://spechatch.dev/fr/guides/bundled-skills-and-rules/#rule-packs-intégrés-19",
+          "content": "- Core (4) : `spechatch-core`, `gitflow`, `quality-gate`, `release`.\n- Méthodologie (11) : `acceptance-criteria`, `conventional-commits`, `tdd-first`, `security-hygiene`, `sql-migrations`, `docs-sync`, `always-bump-semver`, `clean-code`, `design-patterns`, `accessibility`, `domain-driven-design`.\n- Langages & Outillage (4) : `python-uv`, `typescript-strict`, `go-standard`, `rust-cargo`.\nVoir aussi : Guide Rétrospectives et Planning Poker IA · Compilateur Universel d'Agents"
+        }
+      ]
+    },
+    {
+      "slug": "retrospectives-and-planning-poker",
+      "title": "Guide Rétrospectives et Planning Poker IA",
+      "url": "https://spechatch.dev/fr/guides/retrospectives-and-planning-poker/",
+      "summary": "Bouclez le cycle SDD avec le Planning Poker Fibonacci Humain-IA (spechatch estimate), les badges Live Board et les rétrospectives factuelles (spechatch retro).",
+      "sections": [
+        {
+          "heading": "Guide Rétrospectives et Planning Poker IA",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/fr/guides/retrospectives-and-planning-poker/",
+          "content": "SpecHatch boucle le cycle d'apprentissage du Spec-Driven Development grâce à deux outils complémentaires, 100 % offline-first :\n1. Avant de coder — Planning Poker Humain-IA (`spechatch estimate` + `/spechatch-planning-poker`) : Révèle les contraintes cachées (`DEC-*`, `LL-*`) et les risques de périmètre via des cartes Fibonacci strictes (`1, 2, 3, 5, 8, 13, 21, ?`).\n2. Après livraison — Rétrospectives Factuelles (`spechatch retro` + `/spechatch-retro`) : Mesure la vélocité réelle, calibre les estimations face aux frictions (boucles de réparation, révisions post-merge, défauts) et transforme les incidents en leçons `LL-*`."
+        },
+        {
+          "heading": "1. Planning Poker Humain-IA sans biais d'ancrage",
+          "level": 2,
+          "anchor": "#1-planning-poker-humain-ia-sans-biais-dancrage",
+          "url": "https://spechatch.dev/fr/guides/retrospectives-and-planning-poker/#1-planning-poker-humain-ia-sans-biais-dancrage",
+          "content": "1. L'agent charge des repères livrés via `spechatch estimate calibrate --json`.\n2. Il analyse en silence `specification.md`, `plan.md`, `tasks.md`, `AC-*`, `DEC-*` et `LL-*` et choisit sa carte face cachée.\n3. Il vous demande votre carte Fibonacci en premier, puis révèle la sienne avec justification ; à `>= 13`, SpecHatch recommande de découper la spec."
+        },
+        {
+          "heading": "Pourquoi découper les specs >= 13 économise de vrais tokens",
+          "level": 3,
+          "anchor": "#pourquoi-découper-les-specs-13-économise-de-vrais-tokens",
+          "url": "https://spechatch.dev/fr/guides/retrospectives-and-planning-poker/#pourquoi-découper-les-specs-13-économise-de-vrais-tokens",
+          "content": "En développement agentique, la consommation de tokens croît de façon super-linéaire avec la complexité : chaque fichier lu reste renvoyé à chaque tour et les grosses specs multiplient les boucles de correction. Découper une spec de `13` points en deux ou trois specs atomiques de `3`/`5` points (exécutées dans des sessions propres) consomme presque toujours beaucoup moins de tokens au total — avec moins de régressions — qu'une seule session surchargée. Jouer `?` et lancer `spechatch clarify` évite aussi de brûler des tokens sur des besoins ambigus."
+        },
+        {
+          "heading": "2. Enregistrer les estimations avec spechatch estimate",
+          "level": 2,
+          "anchor": "#2-enregistrer-les-estimations-avec-spechatch-estimate",
+          "url": "https://spechatch.dev/fr/guides/retrospectives-and-planning-poker/#2-enregistrer-les-estimations-avec-spechatch-estimate",
+          "content": "spechatch skills add spechatch-planning-poker\nspechatch estimate NTH-0005 5\nspechatch estimate 000145 --from-tasks\nspechatch estimate calibrate --json\nLes estimations apparaissent dans la colonne `Points` de `specs/ROADMAP.md` (avec agrégation sur les Épopées) et sous forme de badge `5 pts` sur la Live Spec Board."
+        },
+        {
+          "heading": "3. Boucler la boucle avec spechatch retro",
+          "level": 2,
+          "anchor": "#3-boucler-la-boucle-avec-spechatch-retro",
+          "url": "https://spechatch.dev/fr/guides/retrospectives-and-planning-poker/#3-boucler-la-boucle-avec-spechatch-retro",
+          "content": "spechatch retro --since 14d\nspechatch retro --epic E-0011 --format json\n`spechatch retro` synthétise livraisons et taux de défauts, vélocité et calibration Fibonacci (tentatives de réparation, blocages et révisions `Change Delta` par palier de points), points de friction et `defects_without_lessons` pour capturer des leçons `LL-*` durables.\nVoir aussi : Guide des Skills et Rule Packs intégrés · Décisions d'Architecture"
+        }
+      ]
+    },
+    {
       "slug": "spec-driven-development-tools-compared",
-      "title": "Comparatif des outils de Spec-Driven Development : SpecHatch vs. GitHub Spec Kit vs. Kiro vs. OpenSpec",
+      "title": "Outils SDD : Spec Kit, Kiro et OpenSpec",
       "url": "https://spechatch.dev/fr/guides/spec-driven-development-tools-compared/",
       "summary": "Comparaison technique honnête entre SpecHatch, GitHub Spec Kit, AWS Kiro et OpenSpec : vérification offline, serveurs MCP, attribution des tests, compilateur multi-IDE et tableau temps réel.",
       "sections": [
         {
-          "heading": "Comparatif des outils de Spec-Driven Development : SpecHatch vs. GitHub Spec Kit vs. Kiro vs. OpenSpec",
+          "heading": "Outils SDD : Spec Kit, Kiro et OpenSpec",
           "level": 1,
           "anchor": "",
           "url": "https://spechatch.dev/fr/guides/spec-driven-development-tools-compared/",

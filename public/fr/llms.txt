@@ -2,7 +2,7 @@
 
 > CLI de développement piloté par spécifications (SDD), serveur MCP natif à 11 outils et serveur Incubator multi-projets pour équipes d'humains et d'agents IA.
 
-- SpecHatch Version: v0.131.1
+- SpecHatch Version: v0.134.1
 - Index structuré des guides (JSON): https://spechatch.dev/fr/guides/index.json
 - GitHub Repository: https://github.com/ctasca/spechatch
 - PyPI Package: https://pypi.org/project/spechatch/
@@ -28,7 +28,9 @@
 - [Webhooks et Notifications](https://spechatch.dev/fr/guides/webhooks-and-notifications/): Diffusez des alertes signées HMAC-SHA256 (cycle de vie, régressions, versions) vers Slack, Discord, Microsoft Teams ou des endpoints personnalisés.
 - [Référence spechatch.project.yml](https://spechatch.dev/fr/guides/project-config-reference/): Référence spechatch.project.yml : chemins, compteurs, lanceurs de tests (Python, JS, React, PHP, Rust), hooks, agents, commandes et sécurité.
 - [Référence CLI complète](https://spechatch.dev/fr/guides/cli-reference/): Référence complète de chaque commande CLI spechatch, sous-commande, option, exemple, fichier et code de sortie (générée depuis spechatch man).
-- [Comparatif des outils de Spec-Driven Development : SpecHatch vs. GitHub Spec Kit vs. Kiro vs. OpenSpec](https://spechatch.dev/fr/guides/spec-driven-development-tools-compared/): Comparaison technique honnête entre SpecHatch, GitHub Spec Kit, AWS Kiro et OpenSpec : vérification offline, serveurs MCP, attribution des tests, compilateur multi-IDE et tableau temps réel.
+- [Guide des Skills et Rule Packs intégrés](https://spechatch.dev/fr/guides/bundled-skills-and-rules/): Référence complète des 30 skills IA et 19 rule packs intégrés à SpecHatch : rôle de chacun, installation, synchronisation multi-IDE et usage quotidien.
+- [Guide Rétrospectives et Planning Poker IA](https://spechatch.dev/fr/guides/retrospectives-and-planning-poker/): Bouclez le cycle SDD avec le Planning Poker Fibonacci Humain-IA (spechatch estimate), les badges Live Board et les rétrospectives factuelles (spechatch retro).
+- [Outils SDD : Spec Kit, Kiro et OpenSpec](https://spechatch.dev/fr/guides/spec-driven-development-tools-compared/): Comparaison technique honnête entre SpecHatch, GitHub Spec Kit, AWS Kiro et OpenSpec : vérification offline, serveurs MCP, attribution des tests, compilateur multi-IDE et tableau temps réel.
 
 ## Documentation dans d’autres langues
 

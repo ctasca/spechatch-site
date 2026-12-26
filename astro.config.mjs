@@ -239,6 +239,24 @@ if (document.readyState === 'loading') {
               slug: 'guides/ai-agents-and-mcp',
             },
             {
+              label: 'Bundled Skills & Rule Packs',
+              translations: {
+                it: 'Skill e Rule Pack integrati',
+                es: 'Skills y Rule Packs incluidos',
+                fr: 'Skills et Rule Packs intégrés',
+              },
+              slug: 'guides/bundled-skills-and-rules',
+            },
+            {
+              label: 'Retrospectives & Planning Poker',
+              translations: {
+                it: 'Retrospettive e Planning Poker',
+                es: 'Retrospectivas y Planning Poker',
+                fr: 'Rétrospectives et Planning Poker',
+              },
+              slug: 'guides/retrospectives-and-planning-poker',
+            },
+            {
               label: 'AI Agent Security & Prompt Injection',
               translations: {
                 it: 'Sicurezza Agenti AI e Prompt Injection',
