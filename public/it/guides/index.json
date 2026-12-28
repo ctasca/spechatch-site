@@ -3,7 +3,7 @@
   "spechatch_version": "0.134.1",
   "locale": "it",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-28T16:37:08.519Z",
+  "generated_at": "2026-12-28T16:39:12.535Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
@@ -11,7 +11,7 @@
     "fr": "https://spechatch.dev/fr/guides/index.json"
   },
   "guide_count": 23,
-  "section_count": 385,
+  "section_count": 386,
   "guides": [
     {
       "slug": "methodology-and-philosophy",
@@ -258,6 +258,13 @@
           "anchor": "#migrare-da-github-spec-kit-specify-a-spechatch",
           "url": "https://spechatch.dev/it/guides/spechatch-vs-github-spec-kit/#migrare-da-github-spec-kit-specify-a-spechatch",
           "content": "La migrazione richiede pochi minuti e non modifica il codice applicativo:\nspechatch init --scan\nspechatch constitute --scan\nspechatch agents import --dry-run\nspechatch agents import\nspechatch hatch --dry-run\nspechatch install-hooks\nCopia i principi da `.specify/memory/constitution.md` in `specs/constitution.md`, importa le regole IDE esistenti e usa `spechatch hatch` per generare le spec di base dai moduli esistenti."
+        },
+        {
+          "heading": "Quando SpecHatch è eccessivo (compromessi)",
+          "level": 3,
+          "anchor": "#quando-spechatch-è-eccessivo-compromessi",
+          "url": "https://spechatch.dev/it/guides/spechatch-vs-github-spec-kit/#quando-spechatch-è-eccessivo-compromessi",
+          "content": "SpecHatch è un progetto open-source indipendente con una community più piccola rispetto al toolkit ufficiale di GitHub, e il suo frontmatter YAML rigoroso insieme ai gate di verifica aggiunge una struttura concreta. Se stai costruendo un prototipo veloce, uno script usa-e-getta o un piccolo repository personale in cui ti bastano template Markdown leggeri senza configurazione, GitHub Spec Kit è più semplice e rapido per iniziare."
         },
         {
           "heading": "Prossimi passi",

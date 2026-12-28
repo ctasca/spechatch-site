@@ -145,6 +145,10 @@ Because both tools store plain Markdown in Git, migrating an existing repository
 - **Pick GitHub Spec Kit** if you want a minimal, low-ceremony MIT starter kit backed by GitHub, you primarily work solo or with a single AI assistant, and you prefer prompt-guided workflows without strict pre-commit/CI enforcement.
 - **Pick SpecHatch** if you are shipping production software with multiple developers or AI editors and need **mechanical enforcement**: zero-LLM-key drift checks, fake-green test linting, JUnit-to-spec attribution, canonical `Makefile`/`justfile` entrypoints, scoped ADRs (`DEC-*`) and Lessons (`LL-*`), a 9-IDE rule compiler, and an optional Live Spec Board.
 
+### Where SpecHatch is overkill (trade-offs)
+
+SpecHatch is an independent open-source project with a smaller community than GitHub's official toolkit, and its strict YAML frontmatter, verification gates, and lifecycle statuses add real structure. If you are building a weekend prototype, a one-off script, or a small solo repo where you just want lightweight Markdown templates with zero configuration ceremony, **GitHub Spec Kit is simpler and faster to start with**.
+
 ### Ready to try SpecHatch locally?
 
 Start 100% offline in any Git repository—no server or LLM API key required:

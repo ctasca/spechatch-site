@@ -3,7 +3,7 @@
   "spechatch_version": "0.134.1",
   "locale": "fr",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-28T16:37:08.519Z",
+  "generated_at": "2026-12-28T16:39:12.535Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
@@ -11,7 +11,7 @@
     "fr": "https://spechatch.dev/fr/guides/index.json"
   },
   "guide_count": 23,
-  "section_count": 373,
+  "section_count": 374,
   "guides": [
     {
       "slug": "methodology-and-philosophy",
@@ -230,6 +230,13 @@
           "anchor": "#migrer-de-github-spec-kit-specify-vers-spechatch",
           "url": "https://spechatch.dev/fr/guides/spechatch-vs-github-spec-kit/#migrer-de-github-spec-kit-specify-vers-spechatch",
           "content": "La migration prend quelques minutes sans modifier le code applicatif :\nspechatch init --scan\nspechatch constitute --scan\nspechatch agents import --dry-run\nspechatch agents import\nspechatch hatch --dry-run\nspechatch install-hooks\nCopiez vos principes de `.specify/memory/constitution.md` dans `specs/constitution.md`, importez vos règles d'éditeurs existantes puis utilisez `spechatch hatch` pour amorcer les specs de vos modules existants."
+        },
+        {
+          "heading": "Quand SpecHatch est surdimensionné (compromis)",
+          "level": 3,
+          "anchor": "#quand-spechatch-est-surdimensionné-compromis",
+          "url": "https://spechatch.dev/fr/guides/spechatch-vs-github-spec-kit/#quand-spechatch-est-surdimensionné-compromis",
+          "content": "SpecHatch est un projet open-source indépendant avec une communauté plus restreinte que le toolkit officiel de GitHub, et son frontmatter YAML strict ainsi que ses contrôles de vérification ajoutent une vraie structure. Si vous construisez un prototype rapide, un script ponctuel ou un petit dépôt personnel où de simples modèles Markdown sans configuration suffisent, GitHub Spec Kit est plus simple et plus rapide à adopter."
         },
         {
           "heading": "Pour aller plus loin",

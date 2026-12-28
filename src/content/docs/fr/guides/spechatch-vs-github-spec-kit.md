@@ -79,6 +79,10 @@ spechatch install-hooks
 
 Copiez vos principes de `.specify/memory/constitution.md` dans `specs/constitution.md`, importez vos règles d'éditeurs existantes puis utilisez `spechatch hatch` pour amorcer les specs de vos modules existants.
 
+### Quand SpecHatch est surdimensionné (compromis)
+
+SpecHatch est un projet open-source indépendant avec une communauté plus restreinte que le toolkit officiel de GitHub, et son frontmatter YAML strict ainsi que ses contrôles de vérification ajoutent une vraie structure. Si vous construisez un prototype rapide, un script ponctuel ou un petit dépôt personnel où de simples modèles Markdown sans configuration suffisent, **GitHub Spec Kit est plus simple et plus rapide à adopter**.
+
 ## Pour aller plus loin
 
 - [Démarrage rapide (SDD local)](/fr/guides/getting-started/) — Installez SpecHatch et vérifiez votre première spec en 5 minutes.
