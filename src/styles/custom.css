@@ -175,6 +175,29 @@
   margin-top: 0.75rem;
 }
 
+.sh-trust-strip {
+  margin: 1.25rem 0 2rem !important;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--sl-color-hairline-shade);
+  border-radius: 8px;
+  background: var(--sl-color-bg-nav);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--sl-color-gray-2);
+}
+
+.sh-trust-strip p {
+  margin: 0 !important;
+}
+
+.sh-trust-strip p + p {
+  margin-top: 0.45rem !important;
+}
+
+.sh-trust-strip strong {
+  color: var(--sl-color-white);
+}
+
 .sh-related {
   margin: 2.5rem 0 1.5rem;
   padding-top: 1.5rem;

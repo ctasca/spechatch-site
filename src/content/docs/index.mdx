@@ -60,7 +60,7 @@ import { Tabs, TabItem } from '@astrojs/starlight/components';
 
 AI coding assistants make it fast to produce code, but requirements disappear into chat threads, editor rules diverge across teammates, and refactors quietly break earlier behavior.
 
-SpecHatch is an open-source, local-first Python CLI that turns Markdown specifications in your Git repository into a verifiable engineering workflow. You define what to build and how to test it before implementation starts; SpecHatch checks for open ambiguities, verifies that linked tests actually run, compiles one set of AI rules across your team's editors, and keeps `ROADMAP.md` and `CHANGELOG.md` up to date automatically.
+SpecHatch is an open-source, local-first Python CLI for Git repositories. You write short Markdown specs and acceptance criteria before coding starts. SpecHatch catches open ambiguities and verifies that linked tests actually run. It also compiles one rule set across your editors and keeps `ROADMAP.md` and `CHANGELOG.md` updated automatically.
 
 ## See it in action
 
@@ -116,7 +116,7 @@ spechatch roadmap sync
   </div>
   <div class="sh-item">
     <h3>Preventing silent spec and test drift</h3>
-    <p>Verify staged changes against completed specs, flag fake-green or skipped tests across Python, JS/TS, Go, Rust, and PHP, and ensure agents only invoke your approved build and test entrypoints.</p>
+    <p>Verify staged changes against completed specs and flag fake-green or skipped tests across Python, JS/TS, Go, Rust, and PHP. Ensure agents only invoke your approved build and test entrypoints.</p>
   </div>
   <div class="sh-item">
     <h3>Recording architectural decisions (ADRs)</h3>
@@ -128,7 +128,7 @@ spechatch roadmap sync
   </div>
   <div class="sh-item">
     <h3>Scaling from solo repos to teams</h3>
-    <p>Start 100% locally in Git with no server required. When multiple developers and agents work in parallel, deploy the optional FastAPI Incubator for shared spec IDs, work leases, CI test tracking, and Slack, Discord, or Teams alerts.</p>
+    <p>Start 100% locally in Git with no server required. For parallel teams and agents, add the optional FastAPI Incubator for shared spec IDs, work leases, CI test tracking, and Slack, Discord, or Teams alerts.</p>
   </div>
 </div>
 
@@ -155,6 +155,11 @@ Requires Python 3.11+.
     ```
   </TabItem>
 </Tabs>
+
+<div class="sh-trust-strip not-content">
+  <p><strong>At a glance:</strong> Open-source (<a href="https://github.com/ctasca/spechatch/blob/main/LICENSE">MIT License</a>) · Python 3.11+ · <strong>9</strong> AI IDEs · <strong>30</strong> bundled skills &amp; <strong>19</strong> rule packs · <strong>11</strong> MCP tools · <strong>5</strong> test-linting languages.</p>
+  <p>Maintained by <a href="https://github.com/ctasca/spechatch">ctasca/spechatch</a> (<a href="https://pypi.org/project/spechatch/">PyPI</a>) and built and dogfooded with SpecHatch itself.</p>
+</div>
 
 ## Documentation
 
