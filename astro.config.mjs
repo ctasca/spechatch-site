@@ -190,6 +190,15 @@ if (document.readyState === 'loading') {
               slug: 'guides/spec-driven-development-vs-vibe-coding',
             },
             {
+              label: 'SpecHatch vs GitHub Spec Kit',
+              translations: {
+                it: 'SpecHatch vs GitHub Spec Kit',
+                es: 'SpecHatch vs GitHub Spec Kit',
+                fr: 'SpecHatch vs GitHub Spec Kit',
+              },
+              slug: 'guides/spechatch-vs-github-spec-kit',
+            },
+            {
               label: 'Sync Cursor, Claude Code & Copilot Rules',
               translations: {
                 it: 'Sincronizza regole Cursor, Claude e Copilot',

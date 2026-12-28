@@ -3,15 +3,15 @@
   "spechatch_version": "0.134.1",
   "locale": "it",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-28T13:02:31.334Z",
+  "generated_at": "2026-12-28T16:37:08.519Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
     "es": "https://spechatch.dev/es/guides/index.json",
     "fr": "https://spechatch.dev/fr/guides/index.json"
   },
-  "guide_count": 22,
-  "section_count": 375,
+  "guide_count": 23,
+  "section_count": 385,
   "guides": [
     {
       "slug": "methodology-and-philosophy",
@@ -187,6 +187,84 @@
           "anchor": "#prossimi-passi",
           "url": "https://spechatch.dev/it/guides/spec-driven-development-vs-vibe-coding/#prossimi-passi",
           "content": "- Leggi Strumenti SDD a confronto: SpecHatch, Spec Kit, Kiro, OpenSpec.\n- Approfondisci Metodologia e Filosofia e Guida introduttiva.\n- Scopri come Prevenire la deriva degli agenti AI in Git."
+        }
+      ]
+    },
+    {
+      "slug": "spechatch-vs-github-spec-kit",
+      "title": "SpecHatch vs GitHub Spec Kit: confronto",
+      "url": "https://spechatch.dev/it/guides/spechatch-vs-github-spec-kit/",
+      "summary": "Confronto tecnico tra SpecHatch e GitHub Spec Kit: verifiche offline, server MCP, attribuzione test JUnit, compilatore 9 IDE e migrazione.",
+      "sections": [
+        {
+          "heading": "SpecHatch vs GitHub Spec Kit: confronto",
+          "level": 1,
+          "anchor": "",
+          "url": "https://spechatch.dev/it/guides/spechatch-vs-github-spec-kit/",
+          "content": "Trasparenza e aggiornamento: Questo confronto è pubblicato dal team di SpecHatch. Tutti i dettagli su GitHub Spec Kit sono verificati dalla documentazione pubblica (github.com/github/spec-kit e speckit.org) a dicembre 2026. Entrambi i progetti sono open-source con licenza MIT.\nSpecHatch e GitHub Spec Kit condividono lo stesso principio di fondo: abbandonare il coding improvvisato in chat e salvare specifiche Markdown versionate in Git prima che un agente AI scriva codice di produzione.\nLa differenza sta in ciò che accade dopo la bozza della specifica. GitHub Spec Kit (`specify`) è uno starter kit leggero guidato da comandi slash e affiancato da un server MCP locale (`specify mcp`). SpecHatch (`spechatch`) aggiunge sopra le specifiche Git un motore deterministico di verifica pre-commit e CI: linting AST anti-fake-green dei test, attribuzione JUnit per singola spec, Decisioni Architetturali (`DEC-*`), Lezioni Apprese (`LL-*`) collegate agli stack trace, compilatore per 9 IDE AI e un server Incubator self-hosted opzionale per team in parallelo."
+        },
+        {
+          "heading": "Verdetto rapido",
+          "level": 2,
+          "anchor": "#verdetto-rapido",
+          "url": "https://spechatch.dev/it/guides/spechatch-vs-github-spec-kit/#verdetto-rapido",
+          "content": "- Scegli GitHub Spec Kit se cerchi lo starter kit MIT più leggero possibile con comandi slash intuitivi (`/speckit.constitution`, `/speckit.specify`, `/speckit.plan`, `/speckit.tasks`, `/speckit.implement`), supporto GitHub e un workflow guidato dai prompt.\n- Scegli SpecHatch se vuoi guardrail deterministici senza chiavi API LLM identici in locale e in CI: blocco dei marker `[NEEDS CLARIFICATION]`, linting anti-fake-green (`verify --lint-tests`), attribuzione test JUnit per spec, comandi canonici `Makefile`/`justfile`, compilatore di regole per 9 IDE e una Live Spec Board opzionale per più sviluppatori e agenti.\n---"
+        },
+        {
+          "heading": "Matrice di confronto",
+          "level": 2,
+          "anchor": "#matrice-di-confronto",
+          "url": "https://spechatch.dev/it/guides/spechatch-vs-github-spec-kit/#matrice-di-confronto",
+          "content": "| Capacità | SpecHatch (`spechatch`) | GitHub Spec Kit (`specify`) |\n| Licenza e prezzo *(dicembre 2026)* | MIT — Gratuito e open source (core 100% locale; Incubator self-hosted opzionale) | MIT — Gratuito e open source |\n| Runtime e installazione | Python 3.11+ (`uv tool install spechatch` / `pip`) | Python (`uv tool install specify-cli --from git+https://github.com/github/spec-kit.git`) |\n| Specifiche in Git | `specs/ - /` (`specification.md`, `plan.md`, `tasks.md`) + frontmatter YAML validato | Template Markdown in `.specify/` (`constitution`, `spec`, `plan`, `tasks`) |\n| Verifica CLI senza API LLM | Sì — Tutti i gate (`clarify`, `inspect`, `verify`, `test run`, `attest`) sono deterministici | Parziale — Lo scaffolding CLI è locale; i controlli di fase dipendono dall'LLM dell'IDE |\n| Server MCP nativo | Sì — Server stdio a 11 tool (`full`) / 5 tool (`core`) (`spechatch mcp`) | Sì — Server stdio locale (`specify mcp`) per artefatti e comandi |\n| Gate anti-ambiguità | Sì — Blocco deterministico su `[NEEDS CLARIFICATION]` (`clarify` + `verify`) | Parziale — Flusso `/speckit.clarify` guidato dall'LLM |\n| Linting anti-fake-green dei test | Sì — Linter AST poliglotta (`verify --lint-tests`: Python, JS/TS, Go, Rust, PHP) | No |\n| Attribuzione JUnit per spec | Sì — Mappa pass/fail reali su ogni singola spec (`spechatch test run`) | No |\n| Rilevamento deriva live | Sì — `verify --staged` / `--diff` intercetta modifiche non revisionate a spec completate | No |\n| **Decisioni Architetturali (`DEC-*`) | Sì — Mirate per glob di file, avvisi pre-commit, iniezione MCP solo delle decisioni attive | Parziale — Singolo file di costituzione (`.specify/memory/constitution.md`) |\n| Lezioni Apprese (`LL-*`) e Retro | Sì — Matching automatico sugli errori di test + `spechatch retro` | No |\n| Compilatore multi-IDE | Sì — Compila da un'unica sorgente verso 9 IDE AI con security gate anti prompt-injection | Parziale — Genera template per assistente al momento di `specify init` |\n| Comandi canonici | Sì — Impone `Makefile` / `justfile` e vieta binari grezzi | No |\n| Coordinamento team e Board live | Sì — `spechatch board --local` + Incubator FastAPI opzionale (ID atomici, lease TTL, SSE, RBAC, webhook) | Parziale — Solo branch e pull request Git |\n| Attestazione crittografica release | Sì** — Bundle SHA-256 (`spechatch attest`) | No |\n---"
+        },
+        {
+          "heading": "1. Workflow guidato dai prompt vs. verifica deterministica",
+          "level": 3,
+          "anchor": "#1-workflow-guidato-dai-prompt-vs-verifica-deterministica",
+          "url": "https://spechatch.dev/it/guides/spechatch-vs-github-spec-kit/#1-workflow-guidato-dai-prompt-vs-verifica-deterministica",
+          "content": "GitHub Spec Kit guida bene l'agente AI durante la stesura tramite comandi slash (`/speckit.constitution`, `/speckit.specify`, `/speckit.plan`, `/speckit.tasks`, `/speckit.implement`). Resta però dipendente dalla disciplina del modello: non esegue un motore deterministico in pre-commit o CI che blocchi assert vuoti (`assert True`), modifiche non revisionate a spec completate o marker di ambiguità aperti.\nSpecHatch trasforma le specifiche Markdown in contratti verificabili meccanicamente. `spechatch verify --staged --lint-tests` gira in pochi millisecondi senza chiamate LLM e fallisce in modo deterministico se restano marker `[NEEDS CLARIFICATION]`, se un test collegato è mancante o finto verde, o se le regole IDE compilate sono andate in deriva."
+        },
+        {
+          "heading": "2. Server MCP nativi (specify mcp vs. spechatch mcp)",
+          "level": 3,
+          "anchor": "#2-server-mcp-nativi-specify-mcp-vs-spechatch-mcp",
+          "url": "https://spechatch.dev/it/guides/spechatch-vs-github-spec-kit/#2-server-mcp-nativi-specify-mcp-vs-spechatch-mcp",
+          "content": "Entrambi offrono un server MCP stdio locale. `specify mcp` espone artefatti e comandi del progetto `.specify/`. `spechatch mcp` espone un ciclo di vita completo a 11 tool (o profilo compatto `core` a 5 tool) per allocare ID atomici, chiarire ambiguità, eseguire e attribuire suite JUnit, verificare la deriva e sincronizzare roadmap e Live Spec Board rispettando i gate di approvazione esclusivamente umani."
+        },
+        {
+          "heading": "3. Regole multi-IDE e sicurezza",
+          "level": 3,
+          "anchor": "#3-regole-multi-ide-e-sicurezza",
+          "url": "https://spechatch.dev/it/guides/spechatch-vs-github-spec-kit/#3-regole-multi-ide-e-sicurezza",
+          "content": "Se il team usa contemporaneamente Cursor, Claude Code, GitHub Copilot, Codex, Windsurf e Antigravity, mantenere allineati i file di regole a mano genera deriva costante. Il Compilatore Universale di Agenti di SpecHatch compila da un'unica sorgente verso 9 IDE AI, supporta `gitignore_targets: true` per mantenere pulite le PR e scansiona ogni regola contro prompt injection e segreti esposti prima di scrivere su disco."
+        },
+        {
+          "heading": "4. Memoria istituzionale (DEC-* e LL-*)",
+          "level": 3,
+          "anchor": "#4-memoria-istituzionale-dec-e-ll",
+          "url": "https://spechatch.dev/it/guides/spechatch-vs-github-spec-kit/#4-memoria-istituzionale-dec-e-ll",
+          "content": "Oltre a `specs/constitution.md`, SpecHatch mantiene **Decisioni Architetturali (`DEC-*`) legate a glob di file (iniettate via MCP solo se `active`) e Lezioni Apprese (`LL-*`)** abbinate automaticamente agli errori dei test falliti (`error_signature`), evitando che gli agenti ripetano errori già risolti."
+        },
+        {
+          "heading": "5. Dal lavoro in singolo al team in parallelo",
+          "level": 3,
+          "anchor": "#5-dal-lavoro-in-singolo-al-team-in-parallelo",
+          "url": "https://spechatch.dev/it/guides/spechatch-vs-github-spec-kit/#5-dal-lavoro-in-singolo-al-team-in-parallelo",
+          "content": "Entrambi funzionano al 100% in locale su Git. Quando più sviluppatori e agenti lavorano in parallelo sullo stesso repository, l'Incubator FastAPI opzionale di SpecHatch aggiunge ID atomici cross-branch, lease TTL per evitare conflitti sulla stessa spec, API key separate (`human`, `agent`, `ci`) e notifiche Slack/Discord/Teams.\n---"
+        },
+        {
+          "heading": "Migrare da GitHub Spec Kit (.specify/) a SpecHatch",
+          "level": 2,
+          "anchor": "#migrare-da-github-spec-kit-specify-a-spechatch",
+          "url": "https://spechatch.dev/it/guides/spechatch-vs-github-spec-kit/#migrare-da-github-spec-kit-specify-a-spechatch",
+          "content": "La migrazione richiede pochi minuti e non modifica il codice applicativo:\nspechatch init --scan\nspechatch constitute --scan\nspechatch agents import --dry-run\nspechatch agents import\nspechatch hatch --dry-run\nspechatch install-hooks\nCopia i principi da `.specify/memory/constitution.md` in `specs/constitution.md`, importa le regole IDE esistenti e usa `spechatch hatch` per generare le spec di base dai moduli esistenti."
+        },
+        {
+          "heading": "Prossimi passi",
+          "level": 2,
+          "anchor": "#prossimi-passi",
+          "url": "https://spechatch.dev/it/guides/spechatch-vs-github-spec-kit/#prossimi-passi",
+          "content": "- Guida introduttiva (SDD locale) — Installa SpecHatch e verifica la tua prima spec in 5 minuti.\n- Strumenti SDD: Spec Kit, Kiro e OpenSpec — Confronto completo a 4 strumenti.\n- Previeni la deriva degli agenti AI in Git — Scopri come funziona `verify --staged --lint-tests`."
         }
       ]
     },

@@ -80,6 +80,7 @@ const LOCALES = [
 const CANONICAL_ORDER = [
   'methodology-and-philosophy',
   'spec-driven-development-vs-vibe-coding',
+  'spechatch-vs-github-spec-kit',
   'truth-driven-lifecycle-engineering',
   'harness-engineering',
   'getting-started',

@@ -101,6 +101,62 @@ const homeJsonLd =
       })
     : null;
 
+const guideSlugMatch = pathname.match(/\/guides\/([^/]+)\/?$/);
+const guideSlug = guideSlugMatch ? guideSlugMatch[1] : null;
+
+const comparisonTools: Record<
+  string,
+  { name: string; url: string; applicationCategory: string; operatingSystem: string; price?: string }[]
+> = {
+  'spechatch-vs-github-spec-kit': [
+    {
+      name: 'SpecHatch',
+      url: 'https://spechatch.dev/',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'macOS, Linux, Windows',
+      price: '0',
+    },
+    {
+      name: 'GitHub Spec Kit',
+      url: 'https://github.com/github/spec-kit',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'macOS, Linux, Windows',
+      price: '0',
+    },
+  ],
+  'spec-driven-development-tools-compared': [
+    {
+      name: 'SpecHatch',
+      url: 'https://spechatch.dev/',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'macOS, Linux, Windows',
+      price: '0',
+    },
+    {
+      name: 'GitHub Spec Kit',
+      url: 'https://github.com/github/spec-kit',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'macOS, Linux, Windows',
+      price: '0',
+    },
+    {
+      name: 'Kiro (AWS)',
+      url: 'https://kiro.dev/',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'macOS, Linux, Windows',
+    },
+    {
+      name: 'OpenSpec',
+      url: 'https://openspec.dev/',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'macOS, Linux, Windows',
+      price: '0',
+    },
+  ],
+};
+
+const comparedItems = guideSlug ? comparisonTools[guideSlug] : undefined;
+
 const guideJsonLd =
   isGuide && entry
     ? JSON.stringify({
@@ -157,6 +213,35 @@ const guideJsonLd =
               },
             ],
           },
+          ...(comparedItems
+            ? [
+                {
+                  '@type': 'ItemList',
+                  name: entry.data.title,
+                  numberOfItems: comparedItems.length,
+                  itemListElement: comparedItems.map((tool, idx) => ({
+                    '@type': 'ListItem',
+                    position: idx + 1,
+                    item: {
+                      '@type': 'SoftwareApplication',
+                      name: tool.name,
+                      url: tool.url,
+                      applicationCategory: tool.applicationCategory,
+                      operatingSystem: tool.operatingSystem,
+                      ...(tool.price !== undefined
+                        ? {
+                            offers: {
+                              '@type': 'Offer',
+                              price: tool.price,
+                              priceCurrency: 'USD',
+                            },
+                          }
+                        : {}),
+                    },
+                  })),
+                },
+              ]
+            : []),
         ],
       })
     : null;

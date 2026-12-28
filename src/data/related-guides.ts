@@ -88,8 +88,8 @@ export const RELATED_GUIDES: Record<string, string[]> = {
   ],
   'spec-driven-development-vs-vibe-coding': [
     'spec-driven-development-tools-compared',
+    'spechatch-vs-github-spec-kit',
     'methodology-and-philosophy',
-    'getting-started',
   ],
   'bundled-skills-and-rules': [
     'ai-agents-and-mcp',
@@ -112,8 +112,13 @@ export const RELATED_GUIDES: Record<string, string[]> = {
     'webhooks-and-notifications',
   ],
   'spec-driven-development-tools-compared': [
+    'spechatch-vs-github-spec-kit',
     'spec-driven-development-vs-vibe-coding',
     'methodology-and-philosophy',
+  ],
+  'spechatch-vs-github-spec-kit': [
+    'spec-driven-development-tools-compared',
     'getting-started',
+    'prevent-ai-coding-agent-drift',
   ],
 };

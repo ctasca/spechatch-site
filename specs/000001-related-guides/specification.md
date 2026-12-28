@@ -67,3 +67,10 @@ Provide deterministic, localized 3-guide cross-link recommendations (RELATED_GUI
 
 ### Modified
 - Rebalance RELATED_GUIDES so bundled-skills-and-rules, retrospectives-and-planning-poker, spec-driven-development-tools-compared, and harness-engineering-beyond-prompting each receive >= 2 inbound links.
+
+## Revision 3 — Change Delta (2026-12-28 17:30)
+
+**Summary:** Add spechatch-vs-github-spec-kit to RELATED_GUIDES with inbound links (per spec 000007).
+
+### Added
+- Add spechatch-vs-github-spec-kit entry to RELATED_GUIDES with >= 2 inbound links from comparison guides.

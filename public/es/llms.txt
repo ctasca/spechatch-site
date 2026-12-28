@@ -11,6 +11,7 @@
 
 - [Metodología y filosofía](https://spechatch.dev/es/guides/methodology-and-philosophy/): Por qué el Desarrollo Guiado por Especificaciones (specdriven.ai + TDD + BDD) mantiene sincronizados a humanos y agentes de programación de IA.
 - [SDD frente a Vibe Coding con IA](https://spechatch.dev/es/guides/spec-driven-development-vs-vibe-coding/): Comparativa entre Spec-Driven Development (SDD) y vibe coding por prompts: cuándo funciona cada enfoque, dónde falla el chat y cómo adoptar SDD.
+- [SpecHatch vs GitHub Spec Kit: comparativa](https://spechatch.dev/es/guides/spechatch-vs-github-spec-kit/): Comparativa entre SpecHatch y GitHub Spec Kit: verificación offline, servidores MCP, atribución de tests JUnit, compilador 9 IDEs y migración.
 - [Ingeniería Guiada por la Verdad (TDLE)](https://spechatch.dev/es/guides/truth-driven-lifecycle-engineering/): Linting estático anti-fake-green (Python, JS/TS, Go, Rust, PHP), alcance --staged/--diff y Release Truth Bundles SHA-256 (spechatch attest).
 - [Harness Engineering en SpecHatch](https://spechatch.dev/es/guides/harness-engineering/): Lecciones LL-* con coincidencia JUnit, invalidación selectiva en depends_on:, bucles acotados, detección de bloqueos y --review-package en SpecHatch.
 - [Primeros pasos (SDD local)](https://spechatch.dev/es/guides/getting-started/): Instala spechatch, escanea tu repositorio, redacta y promueve especificaciones, sincroniza ROADMAP.md, incrementa versiones y genera CHANGELOG.md.

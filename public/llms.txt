@@ -11,6 +11,7 @@
 
 - [Methodology & Philosophy](https://spechatch.dev/guides/methodology-and-philosophy/): Why Spec-Driven Development (SDD + TDD + BDD) keeps engineering teams and AI coding agents synchronized in Git without specification drift.
 - [Spec-Driven Development vs. Vibe Coding](https://spechatch.dev/guides/spec-driven-development-vs-vibe-coding/): An engineering comparison of Spec-Driven Development (SDD) and prompt-driven vibe coding: when each works, where chat prompts fail, real Git workflows, and FAQ.
+- [SpecHatch vs GitHub Spec Kit (2026)](https://spechatch.dev/guides/spechatch-vs-github-spec-kit/): Honest engineering comparison of SpecHatch and GitHub Spec Kit: offline enforcement, MCP servers, test attribution, 9-IDE sync, and migration.
 - [Truth-Driven Lifecycle Engineering (TDLE)](https://spechatch.dev/guides/truth-driven-lifecycle-engineering/): Polyglot anti-fake-green static test linting (Python, JS/TS, Go, Rust, PHP), --staged/--diff scoping, and SHA-256 Release Truth Bundles (spechatch attest).
 - [Harness Engineering in SpecHatch](https://spechatch.dev/guides/harness-engineering/): Compounding LL-* lessons with JUnit error matching, selective depends_on invalidation, bounded repair loops, stall detection, and --review-package.
 - [Getting Started (Local SDD)](https://spechatch.dev/guides/getting-started/): Install spechatch, scan your repository, author & promote specs, sync ROADMAP.md, bump versions, and generate CHANGELOG.md.
