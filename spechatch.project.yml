@@ -1,0 +1,243 @@
+# spechatch.project.yml (repo root; override path via SPECHATCH_CONFIG)
+schema_version: 1
+project: spechatch-site
+secret_prefix: SPECHATCH_SITE
+locale: en-US
+mode: strict
+paths:
+  specs_dir: specs
+  decisions_dir: specs/decisions
+  constitution_file: specs/constitution.md
+  roadmap_file: specs/ROADMAP.md
+  templates_dir: .spechatch/templates
+  kinds:
+    epic: epics
+    spec: .
+    bugfix: bugfixes
+    hotfix: hotfixes
+    brainstorm: brainstorms
+    nice-to-have: nice-to-have
+    code-review: reviews
+artifacts:
+  spec:
+  - specification.md
+  - plan.md
+  - tasks.md
+  epic:
+  - EPIC.md
+  bugfix:
+  - single
+  hotfix:
+  - single
+  brainstorm:
+  - single
+  nice-to-have:
+  - single
+  code-review:
+  - single
+counters:
+  global:
+    prefix: ''
+    start: 1
+    pad: 6
+    step: 1
+  epic:
+    counter: epic
+    prefix: E-
+    start: 1
+    pad: 4
+    step: 1
+  spec:
+    counter: global
+  bugfix:
+    counter: bugfix
+    prefix: BUG-
+    start: 1
+    pad: 4
+    step: 1
+  hotfix:
+    counter: hotfix
+    prefix: HF-
+    start: 1
+    pad: 4
+    step: 1
+  brainstorm:
+    counter: brainstorm
+    prefix: BS-
+    start: 1
+    pad: 4
+    step: 1
+  nice-to-have:
+    counter: nice-to-have
+    prefix: NTH-
+    start: 1
+    pad: 4
+    step: 1
+  code-review:
+    counter: code-review
+    prefix: CR-
+    start: 1
+    pad: 4
+    step: 1
+  decision:
+    counter: decision
+    prefix: DEC-
+    start: 1
+    pad: 4
+    step: 1
+  lesson:
+    counter: lesson
+    prefix: LL-
+    start: 1
+    pad: 4
+    step: 1
+tests:
+  required:
+  - epic
+  - spec
+  - bugfix
+  - hotfix
+  - code-review
+  optional:
+  - brainstorm
+  - nice-to-have
+  runners:
+    node:
+      command: "node --test --test-reporter=junit --test-reporter-destination={report} {targets}"
+statuses:
+  default: draft
+  definitions:
+    draft:
+      category: open
+      requires_test: false
+      requires_no_ambiguity: false
+      requires_human_approval: false
+    clarified:
+      category: open
+      requires_test: false
+      requires_no_ambiguity: true
+      requires_human_approval: false
+    approved:
+      category: open
+      requires_test: false
+      requires_no_ambiguity: false
+      requires_human_approval: true
+    in_progress:
+      category: active
+      requires_test: false
+      requires_no_ambiguity: false
+      requires_human_approval: false
+    in_review:
+      category: active
+      requires_test: false
+      requires_no_ambiguity: false
+      requires_human_approval: false
+    blocked:
+      category: active
+      requires_test: false
+      requires_no_ambiguity: false
+      requires_human_approval: false
+    done:
+      category: complete
+      requires_test: true
+      requires_no_ambiguity: false
+      requires_human_approval: true
+    deferred:
+      category: closed
+      requires_test: false
+      requires_no_ambiguity: false
+      requires_human_approval: false
+    abandoned:
+      category: closed
+      requires_test: false
+      requires_no_ambiguity: false
+      requires_human_approval: false
+    wont_fix:
+      category: closed
+      requires_test: false
+      requires_no_ambiguity: false
+      requires_human_approval: false
+  transitions: {}
+  by_kind: {}
+hooks:
+  before-spec: []
+  after-spec: []
+agents:
+  targets:
+  - antigravity
+  skills:
+  - spechatch-driven-development
+  - spechatch-context
+  - spechatch-checkpoint
+  - spechatch-sync-cursor
+  - spechatch-understand
+  - spechatch-roadmap-summarize
+  - spechatch-decisions
+  - spechatch-ask
+  - spechatch-search
+  - spechatch-link-spec
+  - spechatch-release
+  - spechatch-review
+  - spechatch-security
+  - spechatch-triage
+  - spechatch-onboard
+  - spechatch-hatch
+  rule_packs:
+  - spechatch-core
+  pack_dirs:
+  - .spechatch/packs
+  marketplaces: []
+  compiler:
+    enabled: false
+    source_dir: .spechatch/agents
+    gitignore_targets: false
+    security_gate: true
+commands:
+  strict: true
+  entrypoints:
+  - name: make
+    file: Makefile
+    invoke: make
+    forbid_raw:
+    - node
+    targets:
+      test:
+        description: Run automated Node test suite
+        require_confirmation: false
+      build:
+        description: Build static Astro site and search indexes
+        require_confirmation: false
+security:
+  fail_on: high
+  scanners: {}
+sandbox:
+  enabled: false
+  fail_if_unavailable: true
+  writable_paths:
+  - .
+  deny_read:
+  - ~/.config/spechatch/secrets.env
+  - .env
+  - .env.*
+  - ~/.ssh
+  - ~/.aws
+  deny_write: []
+  network:
+    mode: none
+    allowed_domains: []
+  deny_env_vars: []
+  allowed_executables: []
+  targets: []
+verify:
+  live_spec_drift: false
+  strict_scope: false
+  lint_tests: false
+  invalidation_depth: direct
+  block_stale_done: false
+  max_attempts: 5
+  stall_threshold: 2
+git:
+  include_diff_stat: true
+  include_spec_ac: true
+  auto_check_checklist: true
+trackers: {}

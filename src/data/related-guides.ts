@@ -91,4 +91,29 @@ export const RELATED_GUIDES: Record<string, string[]> = {
     'getting-started',
     'prevent-ai-coding-agent-drift',
   ],
+  'bundled-skills-and-rules': [
+    'ai-agents-and-mcp',
+    'universal-agent-compiler',
+    'sync-cursor-claude-copilot-rules',
+  ],
+  'harness-engineering': [
+    'harness-engineering-beyond-prompting',
+    'truth-driven-lifecycle-engineering',
+    'prevent-ai-coding-agent-drift',
+  ],
+  'harness-engineering-beyond-prompting': [
+    'harness-engineering',
+    'methodology-and-philosophy',
+    'spec-driven-development-vs-vibe-coding',
+  ],
+  'retrospectives-and-planning-poker': [
+    'incubator-setup',
+    'architectural-decisions',
+    'webhooks-and-notifications',
+  ],
+  'spec-driven-development-tools-compared': [
+    'spec-driven-development-vs-vibe-coding',
+    'methodology-and-philosophy',
+    'getting-started',
+  ],
 };
