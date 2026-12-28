@@ -57,3 +57,13 @@ Provide deterministic, localized 3-guide cross-link recommendations (RELATED_GUI
   **A (2026-12-28):** Provide deterministic, localized 3-guide cross-link recommendations (RELATED_GUIDES) and section headings (RELATED_HEADINGS) for src/components/Footer.astro so every guide page across en, it, es, and fr strengthens internal SEO linking and lowers crawl depth without editing synced Markdown guides.
 - **Q:** No matching test files were discovered; add automated test coverage.
   **A (2026-12-28):** Add automated Node test coverage verifying that every guide in src/content/docs/guides/ has 3 unique valid slugs in RELATED_GUIDES (no self-links) and all 4 locales exist in RELATED_HEADINGS.
+
+## Revision 2 — Change Delta (2026-12-28 14:01)
+
+**Summary:** Enforce zero inbound-orphan guides and rebalance inbound links for newer guides (per spec 000005).
+
+### Added
+- Require every active guide slug to have at least 1 inbound reference in RELATED_GUIDES (zero orphan guides).
+
+### Modified
+- Rebalance RELATED_GUIDES so bundled-skills-and-rules, retrospectives-and-planning-poker, spec-driven-development-tools-compared, and harness-engineering-beyond-prompting each receive >= 2 inbound links.

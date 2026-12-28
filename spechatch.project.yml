@@ -185,6 +185,7 @@ agents:
   - seo
   - seo-competitor-pages
   - seo-page
+  - seo-content
   rule_packs:
   - spechatch-core
   pack_dirs:

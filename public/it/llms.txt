@@ -28,8 +28,8 @@
 - [Webhook e notifiche](https://spechatch.dev/it/guides/webhooks-and-notifications/): Invia notifiche firmate HMAC-SHA256 su ciclo di vita, regressioni e aggiornamenti di versione a Slack, Discord, Microsoft Teams o endpoint personalizzati.
 - [Riferimento spechatch.project.yml](https://spechatch.dev/it/guides/project-config-reference/): Riferimento per spechatch.project.yml: path, contatori, test runner multi-linguaggio (Python, JS, React, PHP, Rust), hook, agenti e sicurezza.
 - [Riferimento CLI completo](https://spechatch.dev/it/guides/cli-reference/): Riferimento esaustivo di ogni comando CLI di spechatch, sottocomando annidato, flag, esempio, file e codice di uscita (generato da spechatch man --markdown).
-- [Guida a Skill e Rule Pack integrati](https://spechatch.dev/it/guides/bundled-skills-and-rules/): Guida completa alle 30 skill AI e ai 19 rule pack integrati in SpecHatch: cosa fanno, come installarli e sincronizzarli su più IDE e come usarli ogni giorno.
-- [Guida a Retrospettive e Planning Poker AI](https://spechatch.dev/it/guides/retrospectives-and-planning-poker/): Chiudi il ciclo SDD con Planning Poker Fibonacci Umano-AI (spechatch estimate), badge Live Board e retrospettive basate su evidenze (spechatch retro).
+- [Guida a Skill e Rule Pack integrati](https://spechatch.dev/it/guides/bundled-skills-and-rules/): Riferimento ai 30 skill AI e 19 rule pack integrati in SpecHatch: ruolo di ciascuno, installazione, sync multi-IDE e uso quotidiano.
+- [Retrospettive e Planning Poker AI](https://spechatch.dev/it/guides/retrospectives-and-planning-poker/): Chiudi il ciclo SDD con Planning Poker Fibonacci Umano-AI (spechatch estimate), badge Live Board e retrospettive basate su evidenze (spechatch retro).
 - [Strumenti SDD: Spec Kit, Kiro e OpenSpec](https://spechatch.dev/it/guides/spec-driven-development-tools-compared/): Confronto tecnico tra SpecHatch, GitHub Spec Kit, AWS Kiro e OpenSpec: verifiche offline, MCP, attribuzione test, compilatore multi-IDE e board live.
 
 ## Documentazione in altre lingue

@@ -46,4 +46,19 @@ describe('000001 — Related Guides', () => {
   it('returns undefined for unknown guide slugs so Footer omits the related block', () => {
     assert.equal(RELATED_GUIDES['non-existent-guide-slug'], undefined);
   });
+
+  it('ensures every active guide slug receives at least 1 inbound reference in RELATED_GUIDES', () => {
+    const allSlugs = getGuideSlugs();
+    const inboundCounts = new Map(allSlugs.map((s) => [s, 0]));
+    for (const targets of Object.values(RELATED_GUIDES)) {
+      for (const target of targets) {
+        if (inboundCounts.has(target)) {
+          inboundCounts.set(target, inboundCounts.get(target) + 1);
+        }
+      }
+    }
+    for (const [slug, count] of inboundCounts.entries()) {
+      assert.ok(count >= 1, `orphan guide "${slug}" has 0 inbound links in RELATED_GUIDES`);
+    }
+  });
 });

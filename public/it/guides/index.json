@@ -3,7 +3,7 @@
   "spechatch_version": "0.134.1",
   "locale": "it",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-28T12:29:45.776Z",
+  "generated_at": "2026-12-28T13:02:31.334Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
@@ -11,7 +11,7 @@
     "fr": "https://spechatch.dev/fr/guides/index.json"
   },
   "guide_count": 22,
-  "section_count": 366,
+  "section_count": 375,
   "guides": [
     {
       "slug": "methodology-and-philosophy",
@@ -2591,85 +2591,148 @@
       "slug": "bundled-skills-and-rules",
       "title": "Guida a Skill e Rule Pack integrati",
       "url": "https://spechatch.dev/it/guides/bundled-skills-and-rules/",
-      "summary": "Guida completa alle 30 skill AI e ai 19 rule pack integrati in SpecHatch: cosa fanno, come installarli e sincronizzarli su più IDE e come usarli ogni giorno.",
+      "summary": "Riferimento ai 30 skill AI e 19 rule pack integrati in SpecHatch: ruolo di ciascuno, installazione, sync multi-IDE e uso quotidiano.",
       "sections": [
         {
           "heading": "Guida a Skill e Rule Pack integrati",
           "level": 1,
           "anchor": "",
           "url": "https://spechatch.dev/it/guides/bundled-skills-and-rules/",
-          "content": "SpecHatch include 30 skill AI e 19 rule pack pronti all'uso — tutti tradotti in 5 lingue (`en-US`, `it-IT`, `es-ES`, `fr-FR`, `de-DE`), 100% offline-first e sincronizzati automaticamente sui tuoi IDE AI (`antigravity`, `cursor`, `claude`, `codex`, `copilot` e altri) da un unico `spechatch.project.yml`."
+          "content": "SpecHatch include 30 skill AI e 19 rule pack pronti all'uso — localizzati in 5 lingue (`en-US`, `it-IT`, `es-ES`, `fr-FR`, `de-DE`), 100% offline-first e sincronizzati su tutti i tuoi IDE AI configurati (`antigravity`, `cursor`, `claude`, `codex`, `copilot` e altri) a partire da un singolo file `spechatch.project.yml`.\nInvece di copiare template di prompt fragili tra repository diversi, dichiari quali skill e rule pack adotta il tuo team e lasci che `spechatch agents sync` mantenga ogni editor allineato."
         },
         {
-          "heading": "Come installare, elencare e sincronizzare",
-          "level": 2,
-          "anchor": "#come-installare-elencare-e-sincronizzare",
-          "url": "https://spechatch.dev/it/guides/bundled-skills-and-rules/#come-installare-elencare-e-sincronizzare",
-          "content": "# Elenca tutte le skill e i rule pack disponibili\nspechatch skills list\nspechatch rules list\n# Installa skill opzionali di metodologia (es. Planning Poker, BDD, DDD)\nspechatch skills add spechatch-planning-poker spechatch-bdd-testing\n# Installa rule pack di metodologia e linguaggio\nspechatch rules add conventional-commits tdd-first python-uv\n# Sincronizza i file gestiti su tutti gli IDE configurati\nspechatch agents sync"
+          "heading": "1. Esplora il catalogo integrato",
+          "level": 3,
+          "anchor": "#1-esplora-il-catalogo-integrato",
+          "url": "https://spechatch.dev/it/guides/bundled-skills-and-rules/#1-esplora-il-catalogo-integrato",
+          "content": "# Elenca tutti gli skill e i rule pack disponibili\nspechatch skills list\nspechatch rules list\n# Filtra per livello (core, methodology, tooling)\nspechatch skills list --tier methodology\nspechatch rules list --tier tooling"
+        },
+        {
+          "heading": "2. Aggiungi o rimuovi skill e rule pack",
+          "level": 3,
+          "anchor": "#2-aggiungi-o-rimuovi-skill-e-rule-pack",
+          "url": "https://spechatch.dev/it/guides/bundled-skills-and-rules/#2-aggiungi-o-rimuovi-skill-e-rule-pack",
+          "content": "# Aggiungi skill di metodologia opzionali (es. Planning Poker, BDD, DDD)\nspechatch skills add spechatch-planning-poker spechatch-bdd-testing\n# Aggiungi rule pack di metodologia e linguaggio\nspechatch rules add conventional-commits tdd-first python-uv\n# Rimuovi un pack non più necessario\nspechatch skills remove spechatch-bdd-testing\nOgni comando `add` / `remove` aggiorna `spechatch.project.yml` e sincronizza automaticamente i file generati nei target IDE configurati."
+        },
+        {
+          "heading": "3. Sincronizza manualmente tutti gli IDE configurati",
+          "level": 3,
+          "anchor": "#3-sincronizza-manualmente-tutti-gli-ide-configurati",
+          "url": "https://spechatch.dev/it/guides/bundled-skills-and-rules/#3-sincronizza-manualmente-tutti-gli-ide-configurati",
+          "content": "# Materializza skill e regole gestite su tutte le destinazioni configurate\nspechatch agents sync\n# spechatch.project.yml\nagents:\ntargets:\n- antigravity\n- cursor\n- claude\nskills:\n- spechatch-driven-development\n- spechatch-checkpoint\n- spechatch-pull-request\n- spechatch-planning-poker\nrule_packs:\n- spechatch-core\n- acceptance-criteria\n- python-uv\n---"
         },
         {
           "heading": "Skill Core (18)",
           "level": 2,
           "anchor": "#skill-core-18",
           "url": "https://spechatch.dev/it/guides/bundled-skills-and-rules/#skill-core-18",
-          "content": "Le skill core governano lo sviluppo Spec-Driven quotidiano, le verifiche, la memoria architetturale e i rilasci:\n- `spechatch-driven-development` — Flusso SDD end-to-end (Specify → Clarify → Plan → Tasks → Verify → Sync).\n- `spechatch-context` e `spechatch-checkpoint` — Orientamento iniziale di sessione, verifica salute MCP/Incubator e stato branch Git.\n- `spechatch-understand` — Spiega cosa è stato implementato per qualsiasi spec, epic, bugfix o hotfix (pubblico tecnico o stakeholder).\n- `spechatch-roadmap-summarize` — Riepiloghi di sprint, release o executive con invio opzionale via webhook.\n- `spechatch-decisions` e `spechatch-lessons` — Gestione della memoria duratura: Decisioni Architetturali (`DEC-*`) e Lessons Learned (`LL-*`).\n- `spechatch-retro` — Retrospettive di sprint, release o epic basate su evidenze reali (`spechatch retro`).\n- `spechatch-pull-request` — Genera titoli e descrizioni PR deterministici dal template del repository (`spechatch git pr`).\n- `spechatch-ask` e `spechatch-search` — Risposte grounded sulle guide ufficiali (`spechatch ask`) e ricerca BM25 locale.\n- `spechatch-link-spec` — Collega le spec a Jira, GitHub, GitLab, Linear, Notion e oltre 13 provider.\n- `spechatch-release`, `spechatch-review`, `spechatch-security`, `spechatch-triage`, `spechatch-onboard`, `spechatch-sync-cursor` — Quality gate TDLE, code review basata su spec, audit di sicurezza/sandbox, triage bug, onboarding in 5 minuti e mirroring Cursor."
+          "content": "Gli skill Core guidano lo Spec-Driven Development quotidiano: verifica, memoria istituzionale e preparazione dei rilasci. Invocali tramite comandi slash (es. `/spechatch-checkpoint`, `/spechatch-review`, `/spechatch-pull-request`) oppure chiedendo direttamente al tuo agente AI.\n| Skill | Cosa fa | Ancorato in |\n| `spechatch-driven-development` | Workflow SDD completo: costituzione, decisioni, specifica, chiarificazione, ispezione, piano, task, verifica e sincronizzazione. | `spechatch new`, `clarify`, `verify`, `roadmap sync` |\n| `spechatch-context` | Orientamento SDD di inizio sessione: carica costituzione, spec attive, `DEC-*`, `LL-*` e stato del branch Git. | `spechatch_context` / `spechatch status` |\n| `spechatch-checkpoint` | Controllo completo di prontezza: contesto SDD, allineamento workflow, salute MCP + Incubator e verifica branch Git. | `spechatch_context`, `spechatch_doctor` |\n| `spechatch-understand` | Spiega cosa è stato effettivamente implementato per qualsiasi spec, epic, bugfix o hotfix (taglio tecnico o divulgativo). | `spechatch understand  ` |\n| `spechatch-roadmap-summarize` | Genera riepiloghi sprint, release o esecutivi su misura per il pubblico (con invio webhook opzionale). | `spechatch roadmap summarize` |\n| `spechatch-decisions` | Interroga, registra, sostituisce o depreca le Decisioni Architetturali (`DEC-*`) e le alternative scartate. | `spechatch decisions` |\n| `spechatch-lessons` | Cattura, interroga, ritira e promuove Lezioni Apprese (`LL-*`) mirate per percorso file. | `spechatch lessons` |\n| `spechatch-retro` | Conduce retrospettive basate su evidenze (sprint, release o epic) e trasforma i riscontri in `LL-*` o `DEC-*`. | `spechatch retro` |\n| `spechatch-pull-request` | Genera titoli PR deterministici e descrizioni Markdown pronte da incollare a partire dal tuo template. | `spechatch git pr` |\n| `spechatch-ask` | Risponde a domande su CLI, configurazione e workflow SpecHatch basandosi sulle guide ufficiali `spechatch.dev/guides`. | `spechatch ask` |\n| `spechatch-search` | Ricerca BM25 deterministica su spec locali, epic, bugfix, decisioni e lezioni. | `spechatch search` |\n| `spechatch-link-spec` | Collega le spec a Jira, GitHub, GitLab, Linear, Notion e oltre 13 provider con lookup inverso. | `spechatch link` |\n| `spechatch-release` | Esegue l'intero gate di rilascio TDLE: `verify --lint-tests`, attribuzione test, audit sicurezza, SemVer e `attest`. | `spechatch attest`, `verify`, `version` |\n| `spechatch-review` | Esegue una review PR/diff ancorata alla spec contro criteri BDD `AC-*`, `DEC-*` attive e controlli anti-fake-green. | `spechatch verify --diff --lint-tests` |\n| `spechatch-security` | Esegue audit di sicurezza in profondità, scansioni SARIF, anteprima sandbox IDE e igiene dei token. | `spechatch security audit/scan`, `sandbox` |\n| `spechatch-triage` | Workflow disciplinato bugfix/hotfix: cerca contesto pregresso, scrivi prima un test di regressione in rosso, correggi e attribuisci. | `spechatch new bugfix/hotfix`, `test run` |\n| `spechatch-onboard` | Offre a un nuovo collega o a un repository brownfield un tour SDD in sola lettura di 5 minuti. | `spechatch setup summarize`, `hatch --dry-run` |\n| `spechatch-sync-cursor` | Mantiene `.agents/rules/*.md` sincronizzato con i mirror `.cursor/rules/*.mdc`. | `spechatch rules sync` |\n---"
         },
         {
-          "heading": "Skill Opzionali di Metodologia (12)",
+          "heading": "Skill di Metodologia Opzionali (12)",
           "level": 2,
-          "anchor": "#skill-opzionali-di-metodologia-12",
-          "url": "https://spechatch.dev/it/guides/bundled-skills-and-rules/#skill-opzionali-di-metodologia-12",
-          "content": "Installabili singolarmente con `spechatch skills add  `:\n- `spechatch-planning-poker` — Planning Poker Agile Umano-AI con carte di Fibonacci (`1, 2, 3, 5, 8, 13, 21, ?`), rivelazione cieca e salvataggio con `spechatch estimate`.\n- `spechatch-bdd-testing`, `spechatch-domain-driven-design`, `spechatch-architecture-design` — BDD/Gherkin, DDD strategico/tattico e ADR.\n- `spechatch-hatch` e `spechatch-blueprint` — Onboarding brownfield e blueprint architetturali greenfield.\n- `spechatch-code-review`, `spechatch-bug-triage`, `spechatch-safe-refactor`, `spechatch-security-review`, `spechatch-semver`, `spechatch-accessibility-audit` — Checklist operative pronte all'uso."
+          "anchor": "#skill-di-metodologia-opzionali-12",
+          "url": "https://spechatch.dev/it/guides/bundled-skills-and-rules/#skill-di-metodologia-opzionali-12",
+          "content": "Installa solo gli skill di metodologia che rispecchiano il modo di lavorare del tuo team (`spechatch skills add  `):\n| Skill | Cosa fa |\n| `spechatch-planning-poker` | Planning Poker Agile Umano-AI interattivo con carte Fibonacci rigide (`1, 2, 3, 5, 8, 13, 21, ?`), rivelazione al buio, discussione degli scostamenti e salvataggio via `spechatch estimate`. |\n| `spechatch-bdd-testing` | Workflow BDD/Gherkin agnostico che traduce gli `AC-*` della spec in file `.feature` riutilizzabili e step definition componibili. |\n| `spechatch-domain-driven-design` | DDD strategico e tattico: Event Storming, Ubiquitous Language, Bounded Context, Aggregate, Value Object e Domain Event. |\n| `spechatch-architecture-design` | Valuta compromessi architetturali (stile ADR), confini di modulo e pattern pragmatici dentro `plan.md`. |\n| `spechatch-hatch` | Onboarding SDD brownfield: scopre le superfici di codice con `spechatch hatch --dry-run`, genera bozze di spec e guida la chiarificazione. |\n| `spechatch-blueprint` | Blueprinting architetturale greenfield e grandi iniziative tramite `spechatch create blueprint` e scomposizione in Epic/Spec. |\n| `spechatch-code-review` | Checklist strutturata di code review spec-verso-diff (correttezza, casi limite, contratti, copertura). |\n| `spechatch-bug-triage` | Workflow di root-cause analysis (riproduci, isola l'invariante, test di regressione in rosso, fix minimale). |\n| `spechatch-safe-refactor` | Refactoring a comportamento invariato con test di caratterizzazione e piccoli passi verificati. |\n| `spechatch-security-review` | Checklist di security review su segreti, autenticazione/autorizzazione, validazione input ed esposizione dipendenze. |\n| `spechatch-semver` | Workflow di incremento Semantic Versioning (`PATCH` / `MINOR` / `MAJOR`) e aggiornamento sincronizzato dei manifesti. |\n| `spechatch-accessibility-audit` | Checklist di audit WCAG 2.1 AA (semantica HTML, focus tastiera, ARIA, contrasto, riduzione animazioni). |\n---"
         },
         {
           "heading": "Rule Pack integrati (19)",
           "level": 2,
           "anchor": "#rule-pack-integrati-19",
           "url": "https://spechatch.dev/it/guides/bundled-skills-and-rules/#rule-pack-integrati-19",
-          "content": "- Core (4): `spechatch-core`, `gitflow`, `quality-gate`, `release`.\n- Metodologia (11): `acceptance-criteria`, `conventional-commits`, `tdd-first`, `security-hygiene`, `sql-migrations`, `docs-sync`, `always-bump-semver`, `clean-code`, `design-patterns`, `accessibility`, `domain-driven-design`.\n- Linguaggi & Tooling (4): `python-uv`, `typescript-strict`, `go-standard`, `rust-cargo`.\nVedi anche: Guida a Retrospettive e Planning Poker AI · Compilatore Universale di Agenti"
+          "content": "I rule pack sono guardrail persistenti iniettati in `.agents/rules/` e compilati verso Cursor, Claude Code, Copilot, Windsurf, Codex e gli altri IDE supportati."
+        },
+        {
+          "heading": "Rule Pack Core (4)",
+          "level": 3,
+          "anchor": "#rule-pack-core-4",
+          "url": "https://spechatch.dev/it/guides/bundled-skills-and-rules/#rule-pack-core-4",
+          "content": "- `spechatch-core` — Workflow spec-first, registrazione nella roadmap e rispetto del ciclo di vita Incubator.\n- `gitflow` — Mai implementare direttamente sui branch protetti; lavora su branch GitFlow con Conventional Commits.\n- `quality-gate` — Impone l'esecuzione dei target canonici di lint, typecheck e test prima di ogni commit.\n- `release` — Sincronizza gli incrementi di versione SemVer su tutti i manifesti del progetto prima dei commit di rilascio."
+        },
+        {
+          "heading": "Rule Pack Metodologia (11)",
+          "level": 3,
+          "anchor": "#rule-pack-metodologia-11",
+          "url": "https://spechatch.dev/it/guides/bundled-skills-and-rules/#rule-pack-metodologia-11",
+          "content": "- `acceptance-criteria` — Richiede checkbox BDD `GIVEN / WHEN / THEN` numerati `AC-*` in spec, epic, bugfix e hotfix.\n- `conventional-commits` — Commit atomici in formato Conventional Commits con marcatori espliciti per breaking change.\n- `tdd-first` — Scrivi prima test automatizzati in rosso rispetto al codice di produzione; mai eliminare o indebolire asserzioni.\n- `security-hygiene` — Zero segreti hardcoded, query parametrizzate, validazione degli input e redazione dei segreti.\n- `sql-migrations` — Migrazioni database forward-only o reversibili; mai modificare migrazioni già applicate.\n- `docs-sync` — Mantieni `README.md`, `.env.example` e documentazione CLI/API sincronizzati nella stessa PR.\n- `always-bump-semver` — Attiva `spechatch-semver` prima di ogni commit per tenere allineati i manifesti.\n- `clean-code` — Funzioni brevi a responsabilità singola, guard clause, nomi chiari e zero codice morto.\n- `design-patterns` — Principi SOLID, composizione invece di ereditarietà e pragmatismo KISS/YAGNI.\n- `accessibility` — Guardrail UI WCAG 2.1 AA (HTML semantico, focus tastiera, etichette, contrasto, ARIA valido).\n- `domain-driven-design` — Ubiquitous Language, Bounded Context/ACL, Aggregate piccoli riferiti per ID e Value Object immutabili."
+        },
+        {
+          "heading": "Rule Pack Linguaggi e Tooling (4)",
+          "level": 3,
+          "anchor": "#rule-pack-linguaggi-e-tooling-4",
+          "url": "https://spechatch.dev/it/guides/bundled-skills-and-rules/#rule-pack-linguaggi-e-tooling-4",
+          "content": "- `python-uv` — Disciplina Python moderno + `uv` (`uv run` / `uv add`, tipizzazione rigorosa, `ruff` / `mypy`).\n- `typescript-strict` — TypeScript strict (`noImplicitAny`, `strictNullChecks`, tipi di dominio espliciti, igiene del lockfile).\n- `go-standard` — Go idiomatico (`gofmt`, `go vet`, wrapping esplicito `%w`, table-driven test).\n- `rust-cargo` — Rust idiomatico (`cargo fmt`, `clippy -D warnings`, propagazione `?` al posto di `.unwrap()`).\n---"
+        },
+        {
+          "heading": "Flusso quotidiano consigliato",
+          "level": 2,
+          "anchor": "#flusso-quotidiano-consigliato",
+          "url": "https://spechatch.dev/it/guides/bundled-skills-and-rules/#flusso-quotidiano-consigliato",
+          "content": "Una sessione SpecHatch tipica ruota attorno a 4 comandi slash:\n1. Inizio sessione: `/spechatch-checkpoint` — carica costituzione, spec attive, `DEC-*`, `LL-*`, salute MCP e branch Git.\n2. Prima di programmare: `/spechatch-planning-poker` — esegue un rapido turno Fibonacci al buio per far emergere vincoli nascosti prima di scrivere codice.\n3. Implementazione: `/spechatch-driven-development` — guida Specify → Clarify → Plan → Tasks → Implement → Verify con checkpoint umani.\n4. Prima della PR e fine sprint: `/spechatch-pull-request` genera una descrizione PR pronta dal tuo template, e `/spechatch-retro` trasforma gli attriti di consegna in lezioni `LL-*` durature.\nVedi anche: Retrospettive e Planning Poker AI · Compilatore Universale di Agenti"
         }
       ]
     },
     {
       "slug": "retrospectives-and-planning-poker",
-      "title": "Guida a Retrospettive e Planning Poker AI",
+      "title": "Retrospettive e Planning Poker AI",
       "url": "https://spechatch.dev/it/guides/retrospectives-and-planning-poker/",
       "summary": "Chiudi il ciclo SDD con Planning Poker Fibonacci Umano-AI (spechatch estimate), badge Live Board e retrospettive basate su evidenze (spechatch retro).",
       "sections": [
         {
-          "heading": "Guida a Retrospettive e Planning Poker AI",
+          "heading": "Retrospettive e Planning Poker AI",
           "level": 1,
           "anchor": "",
           "url": "https://spechatch.dev/it/guides/retrospectives-and-planning-poker/",
-          "content": "Gran parte dei workflow AI si ferma al merge della PR. SpecHatch chiude il ciclo di apprendimento con due strumenti complementari, 100% offline-first:\n1. Prima di scrivere codice — Planning Poker Umano-AI (`spechatch estimate` + `/spechatch-planning-poker`): Fa emergere vincoli nascosti (`DEC-*`, `LL-*`) e rischi di scope usando carte di Fibonacci (`1, 2, 3, 5, 8, 13, 21, ?`).\n2. Dopo il rilascio — Retrospettive Basate su Evidenze (`spechatch retro` + `/spechatch-retro`): Misura la delivery reale, correla i punti stimati agli attriti effettivi (stalli del repair loop, revisioni post-merge, difetti) e trasforma gli imprevisti in `LL-*` duraturi."
+          "content": "La maggior parte dei flussi di coding AI si ferma nell'istante in cui viene fatto il merge di una PR. SpecHatch chiude l'intero ciclo di feedback ingegneristico con due funzionalità complementari e 100% offline-first:\n1. Prima dell'implementazione — Planning Poker Agile Umano-AI (`spechatch estimate` + `/spechatch-planning-poker`): Fa emergere vincoli architetturali nascosti, blast radius e rischi di scope tramite carte di complessità Fibonacci rigide (`1, 2, 3, 5, 8, 13, 21, ?`).\n2. Dopo il rilascio — Retrospettive Basate su Evidenze (`spechatch retro` + `/spechatch-retro`): Misura la velocità oggettiva di consegna, correla i punti stimati agli attriti reali (stalli del repair-loop, revisioni post-merge, tasso di difetti) e trasforma i bug in lezioni `LL-*` e decisioni `DEC-*` durature.\n---"
         },
         {
-          "heading": "1. Planning Poker Umano-AI senza bias di ancoraggio",
+          "heading": "1. Perché il Planning Poker Umano-AI funziona nell'SDD",
           "level": 2,
-          "anchor": "#1-planning-poker-umano-ai-senza-bias-di-ancoraggio",
-          "url": "https://spechatch.dev/it/guides/retrospectives-and-planning-poker/#1-planning-poker-umano-ai-senza-bias-di-ancoraggio",
-          "content": "Nello sviluppo assistito da AI, stimare in \"ore\" è rumoroso; stimare la complessità relativa e l'impatto con Fibonacci è molto più affidabile:\n1. L'agente carica le ancore storiche con `spechatch estimate calibrate --json`.\n2. Analizza silenziosamente `specification.md`, `plan.md`, `tasks.md`, `AC-*`, `DEC-*` e `LL-*` scegliendo la propria carta a faccia in giù.\n3. Chiede prima a te la carta Fibonacci (`1, 2, 3, 5, 8, 13, 21, ?`).\n4. Rivela la propria carta con motivazione puntuale: le divergenze fanno emergere vincoli dimenticati o semplificazioni possibili. Con consenso `>= 13`, SpecHatch suggerisce automaticamente di dividere la spec."
+          "anchor": "#1-perché-il-planning-poker-umano-ai-funziona-nellsdd",
+          "url": "https://spechatch.dev/it/guides/retrospectives-and-planning-poker/#1-perché-il-planning-poker-umano-ai-funziona-nellsdd",
+          "content": "Nello sviluppo assistito da AI, le stime in ore (\"2 ore\", \"1,5 giorni\") sono rumorose e poco affidabili. Ciò che predice davvero rischi e rilavorazioni sono complessità, ambiguità, blast radius e superficie di verifica.\nIl Planning Poker Agile risolve il problema con la rivelazione al buio anti-ancoraggio:\n1. Calibrazione sulla storia reale: L'agente esegue `spechatch estimate calibrate --json` per recuperare spec già rilasciate come ancore di riferimento (es. com'era davvero una `1`, una `3` e una `8` nel tuo repository).\n2. Analisi silenziosa: L'agente legge `specification.md`, `plan.md`, `tasks.md`, conta gli `AC-*` BDD e verifica `DEC-*` e `LL-*` attive, scegliendo la propria carta *senza* rivelarla in anticipo.\n3. L'umano sceglie per primo: Scegli la tua carta Fibonacci (`1, 2, 3, 5, 8, 13, 21`, oppure `?` se la spec richiede ancora `spechatch clarify`).\n4. Rivelazione e confronto sugli scostamenti: Il vero valore emerge quando le due carte differiscono. Se giochi `3` e l'agente gioca `5` o `8`, potrebbe aver individuato un vincolo `DEC-*` di concorrenza, un'insidia `LL-*` o un vincolo di schema che non avevi considerato. Se il consenso cade su `13` o `21`, SpecHatch ti avvisa automaticamente di dividere la spec in spec atomiche più piccole prima di scrivere codice."
         },
         {
           "heading": "Perché dividere le spec >= 13 fa risparmiare token reali",
           "level": 3,
           "anchor": "#perché-dividere-le-spec-13-fa-risparmiare-token-reali",
           "url": "https://spechatch.dev/it/guides/retrospectives-and-planning-poker/#perché-dividere-le-spec-13-fa-risparmiare-token-reali",
-          "content": "Nello sviluppo agentico il consumo di token cresce in modo super-lineare rispetto alla complessità: ogni file letto resta nel contesto a ogni turno successivo e le spec grandi generano più cicli di retry. Dividere una spec da `13` punti in due o tre spec atomiche da `3`/`5` punti (eseguite in sessioni pulite) consuma quasi sempre molti meno token totali — con meno regressioni — rispetto a un'unica sessione enorme. Giocare `?` ed eseguire prima `spechatch clarify` evita inoltre di sprecare token su requisiti ambigui."
+          "content": "Nel coding agentico il consumo di token cresce in modo super-lineare rispetto alla complessità: ogni modulo extra letto nel contesto viene reinviato a ogni turno successivo e le spec più grandi innescano più cicli di retry su lint, typecheck e test. Dividere una spec da `13` punti in due o tre spec atomiche da `3`/`5` punti (eseguite in sessioni pulite o compattate) consuma quasi sempre molti meno token complessivi e produce meno regressioni. Giocare `?` ed eseguire `spechatch clarify` prima evita di bruciare token di esplorazione su requisiti ambigui.\n---"
         },
         {
           "heading": "2. Salvare le stime con spechatch estimate",
           "level": 2,
           "anchor": "#2-salvare-le-stime-con-spechatch-estimate",
           "url": "https://spechatch.dev/it/guides/retrospectives-and-planning-poker/#2-salvare-le-stime-con-spechatch-estimate",
-          "content": "spechatch skills add spechatch-planning-poker\nspechatch estimate NTH-0005 5\nspechatch estimate 000145 --from-tasks\nspechatch estimate calibrate --json\nLe stime compaiono automaticamente nella colonna `Punti` di `specs/ROADMAP.md` (con roll-up sugli Epic) e come badge `5 pts` sulle card della Live Spec Board (`--local` e Incubator)."
+          "content": "Abilita una sola volta lo skill opzionale di metodologia:\nspechatch skills add spechatch-planning-poker\nPersisti le stime in modo deterministico da CLI (senza modificare YAML a mano):\n# Assegna una carta Fibonacci rigida (1, 2, 3, 5, 8, 13, 21) e sincronizza ROADMAP.md\nspechatch estimate NTH-0005 5\n# Oppure annota i task in tasks.md come `- [ ] T1 — Schema [2]` e fai il rollup\nspechatch estimate 000145 --from-tasks\n# Elenca le ancore di calibrazione già rilasciate raggruppate per carta Fibonacci\nspechatch estimate calibrate --json\n# Rimuovi una stima\nspechatch estimate clear NTH-0005"
+        },
+        {
+          "heading": "Visibilità automatica in ROADMAP.md e Live Spec Board",
+          "level": 3,
+          "anchor": "#visibilità-automatica-in-roadmapmd-e-live-spec-board",
+          "url": "https://spechatch.dev/it/guides/retrospectives-and-planning-poker/#visibilità-automatica-in-roadmapmd-e-live-spec-board",
+          "content": "- `specs/ROADMAP.md`: Aggiunge automaticamente la colonna localizzata `Points` (solo quando almeno una spec ha una stima) e somma i punti delle spec figlie sulle Epic padre.\n- Live Spec Board (`--local` e Incubator): Mostra un badge indaco compatto `5 pts` sulle card stimate, visualizza `Estimate` nel cassetto laterale e somma i punti figli sulle card Epic, trasmettendo gli aggiornamenti in tempo reale via SSE.\n---"
         },
         {
           "heading": "3. Chiudere il ciclo con spechatch retro",
           "level": 2,
           "anchor": "#3-chiudere-il-ciclo-con-spechatch-retro",
           "url": "https://spechatch.dev/it/guides/retrospectives-and-planning-poker/#3-chiudere-il-ciclo-con-spechatch-retro",
-          "content": "spechatch retro --since 14d\nspechatch retro --epic E-0011 --format json\n`spechatch retro` aggrega automaticamente:\n- Delivery & Defect Ratio: spec, epic, bugfix e hotfix rilasciati.\n- Velocity & Calibrazione Fibonacci: punti consegnati e tabella per fascia di punti (tentativi medi di repair loop, tasso di stallo, tasso di revisioni post-merge `Change Delta`).\n- Hotspot di attrito e Lacune di memoria: evidenzia `defects_without_lessons` per trasformare ogni `BUG-*`/`HF-*` in una lezione `LL-*` riutilizzabile.\nVedi anche: Guida a Skill e Rule Pack integrati · Decisioni Architetturali"
+          "content": "Le retrospettive tradizionali si basano su ricordi vaghi. `spechatch retro` calcola una retrospettiva deterministica e offline-first direttamente dagli artefatti SDD in Git:\n# Ultimi 14 giorni in Markdown\nspechatch retro --since 14d\n# Limitata a una singola Epic in JSON strutturato\nspechatch retro --epic E-0011 --format json\n# Finestra temporale personalizzata salvata su file\nspechatch retro --from 2026-12-01 --to 2026-12-31 -o reports/retro.md"
+        },
+        {
+          "heading": "Cosa misura spechatch retro",
+          "level": 3,
+          "anchor": "#cosa-misura-spechatch-retro",
+          "url": "https://spechatch.dev/it/guides/retrospectives-and-planning-poker/#cosa-misura-spechatch-retro",
+          "content": "1. Consegna e mix di difetti: Spec, epic, bugfix e hotfix rilasciati insieme al rapporto oggettivo di difetti (`(bugfixes + hotfixes) / shipped`).\n2. Velocità e calibrazione Fibonacci: Punti Fibonacci totali consegnati e tabella di calibrazione per fascia di punti che confronta la taglia stimata con media dei tentativi di repair-loop, tasso di stallo e tasso di revisione `Change Delta` post-merge. Se le spec da `8` punti si bloccano il doppio rispetto a quelle da `3`, hai dati oggettivi per spezzare prima.\n3. Punti caldi di attrito: Evidenzia gli stalli del repair-loop (`blocked`/`exhausted`), le revisioni `Change Delta` post-merge, le spec bloccate e le dipendenze a monte obsolete (`needs_revalidation`).\n4. Lacune nella memoria istituzionale: Elenca le decisioni `DEC-*` e le lezioni `LL-*` catturate nel periodo e segnala esplicitamente `defects_without_lessons` (cioè `BUG-*` o `HF-*` rilasciati ma non ancora trasformati in una lezione `LL-*` riutilizzabile).\n---"
+        },
+        {
+          "heading": "4. Usare i due skill insieme (/spechatch-planning-poker + /spechatch-retro)",
+          "level": 2,
+          "anchor": "#4-usare-i-due-skill-insieme-spechatch-planning-poker-spechatch-retro",
+          "url": "https://spechatch.dev/it/guides/retrospectives-and-planning-poker/#4-usare-i-due-skill-insieme-spechatch-planning-poker-spechatch-retro",
+          "content": "1. Pianifica: Esegui `/spechatch-planning-poker` sulle prossime spec o epic per calibrare la complessità, scoprire vincoli `DEC-*`/`LL-*` in anticipo e dividere le spec `>= 13`.\n2. Consegna: Implementa con `/spechatch-driven-development` e monitora avanzamento punti e stato dei test in diretta su `spechatch board`.\n3. Rifletti e consolida: A fine sprint, release o epic esegui `/spechatch-retro`. Analizza la calibrazione della velocità e gli attriti, poi converti i difetti ricorrenti in lezioni `LL-*` (`spechatch lessons add`) così la sessione di Planning Poker successiva partirà già più consapevole.\nVedi anche: Guida a Skill e Rule Pack integrati · Decisioni Architetturali"
         }
       ]
     },

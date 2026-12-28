@@ -5,3 +5,15 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.shields.io https://github.com https://raw.githubusercontent.com https://glama.ai https://m8ven.ai; media-src 'self'; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+
+/guides/index.json
+  X-Robots-Tag: noindex
+
+/it/guides/index.json
+  X-Robots-Tag: noindex
+
+/es/guides/index.json
+  X-Robots-Tag: noindex
+
+/fr/guides/index.json
+  X-Robots-Tag: noindex
