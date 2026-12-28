@@ -63,7 +63,18 @@ const guidesLabels: Record<string, string> = {
   fr: 'Guides',
 };
 
+const ogImageAltLabels: Record<string, string> = {
+  en: 'SpecHatch — Spec-Driven Development, versioned in Git',
+  it: 'SpecHatch — Spec-Driven Development, versionato in Git',
+  es: 'SpecHatch — Spec-Driven Development, versionado en Git',
+  fr: 'SpecHatch — Spec-Driven Development, versionné dans Git',
+};
+
+const ogImageAlt = ogImageAltLabels[lang] || ogImageAltLabels.en;
 const homeUrl = locale ? `${siteOrigin}/${locale}/` : `${siteOrigin}/`;
+const pageTitle = entry?.data.title ? `${entry.data.title} | SpecHatch` : 'SpecHatch';
+const pageDesc = entry?.data.description || '';
+const dateModified = resolveDateModified(pathname);
 
 const homeJsonLd =
   isHome && entry
@@ -100,7 +111,12 @@ const guideJsonLd =
             headline: entry.data.title,
             description: entry.data.description,
             inLanguage: lang,
-            dateModified: resolveDateModified(pathname),
+            datePublished: dateModified,
+            dateModified,
+            about: [
+              { '@type': 'Thing', name: 'Spec-Driven Development' },
+              { '@type': 'Thing', name: 'AI Coding Agents' },
+            ],
             url: canonicalUrl,
             image: `${siteOrigin}/og-card.png`,
             author: {
@@ -147,5 +163,8 @@ const guideJsonLd =
 ---
 
 <Default {...Astro.props}><slot /></Default>
+<meta property="og:image:alt" content={ogImageAlt} />
+{isGuide && entry && <meta name="twitter:title" content={pageTitle} />}
+{isGuide && pageDesc && <meta name="twitter:description" content={pageDesc} />}
 {homeJsonLd && <script type="application/ld+json" set:html={homeJsonLd} />}
 {guideJsonLd && <script type="application/ld+json" set:html={guideJsonLd} />}

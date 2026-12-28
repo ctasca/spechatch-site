@@ -57,3 +57,14 @@ Astro build integration (seoMediaIntegration) that injects exact PNG width, heig
   **A (2026-12-28):** Astro build integration (seoMediaIntegration) that injects exact PNG width, height, loading="lazy", and decoding="async" onto /images/*.png <img> tags in built HTML during astro:build:done to prevent CLS and improve Core Web Vitals without legacy remark/rehype dependencies.
 - **Q:** No matching test files were discovered; add automated test coverage.
   **A (2026-12-28):** Add automated Node test coverage for PNG IHDR dimension parsing, HTML attribute injection idempotency, preservation of existing attributes, and graceful handling of missing or non-PNG files.
+
+## Revision 2 — Change Delta (2026-12-28 13:49)
+
+**Summary:** Support WebP dimension parsing and eager/high-priority loading on the first /images/ image per page (per spec 000004).
+
+### Added
+- Support WebP (VP8/VP8L/VP8X) header dimension parsing alongside PNG IHDR.
+- Inject loading="eager" and fetchpriority="high" on the first /images/ content image per page for LCP.
+
+### Modified
+- Apply loading="lazy" only to the 2nd+ /images/ image per page instead of the first above-the-fold image.

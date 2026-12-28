@@ -67,10 +67,6 @@ export default defineConfig({
         },
         {
           tag: 'meta',
-          attrs: { property: 'og:image:alt', content: 'SpecHatch — Spec-Driven Development, versioned in Git' },
-        },
-        {
-          tag: 'meta',
           attrs: { name: 'twitter:card', content: 'summary_large_image' },
         },
         {

@@ -12,7 +12,7 @@ function readExpectedPngDims(filePath) {
 }
 
 describe('000002 — Seo Media Integration', () => {
-  it('AC-1: injects exact PNG width/height, loading="lazy", and decoding="async" idempotently', () => {
+  it('AC-1: marks first /images/ image eager+fetchpriority=high, subsequent lazy, with exact dims idempotently', () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'spechatch-seo-media-'));
     try {
       const sampleImg = path.resolve(process.cwd(), 'public', 'images', 'spec-example.png');
@@ -21,7 +21,8 @@ describe('000002 — Seo Media Integration', () => {
       const htmlPath = path.join(tmpDir, 'index.html');
       const initialHtml = [
         '<html><body>',
-        '<img src="/images/spec-example.png" alt="Example spec">',
+        '<img src="/images/spec-example.png" alt="First LCP spec">',
+        '<img src="/images/spec-example.png" alt="Second lazy spec">',
         '<img src="/images/spec-example.png" alt="Already sized" width="100" height="50" loading="eager" decoding="sync">',
         '</body></html>',
       ].join('\n');
@@ -35,7 +36,13 @@ describe('000002 — Seo Media Integration', () => {
       assert.match(
         afterFirst,
         new RegExp(
-          `<img src="/images/spec-example\\.png" alt="Example spec" width="${expected.width}" height="${expected.height}" loading="lazy" decoding="async">`,
+          `<img src="/images/spec-example\\.png" alt="First LCP spec" width="${expected.width}" height="${expected.height}" loading="eager" fetchpriority="high" decoding="async">`,
+        ),
+      );
+      assert.match(
+        afterFirst,
+        new RegExp(
+          `<img src="/images/spec-example\\.png" alt="Second lazy spec" width="${expected.width}" height="${expected.height}" loading="lazy" decoding="async">`,
         ),
       );
       assert.ok(
@@ -70,7 +77,7 @@ describe('000002 — Seo Media Integration', () => {
       const out = fs.readFileSync(htmlPath, 'utf8');
       assert.equal(
         out,
-        '<img src="/images/does-not-exist.png" alt="Missing" loading="lazy" decoding="async"><img src="/og-card.png" alt="Other">',
+        '<img src="/images/does-not-exist.png" alt="Missing" loading="eager" fetchpriority="high" decoding="async"><img src="/og-card.png" alt="Other">',
       );
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });

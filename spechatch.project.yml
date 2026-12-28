@@ -183,6 +183,8 @@ agents:
   - spechatch-onboard
   - spechatch-hatch
   - seo
+  - seo-competitor-pages
+  - seo-page
   rule_packs:
   - spechatch-core
   pack_dirs:
