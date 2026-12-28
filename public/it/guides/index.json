@@ -3,7 +3,7 @@
   "spechatch_version": "0.134.1",
   "locale": "it",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-26T12:34:25.590Z",
+  "generated_at": "2026-12-28T12:29:45.776Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
@@ -130,7 +130,7 @@
       "slug": "spec-driven-development-vs-vibe-coding",
       "title": "SDD e Vibe Coding a confronto",
       "url": "https://spechatch.dev/it/guides/spec-driven-development-vs-vibe-coding/",
-      "summary": "Confronto tecnico tra Spec-Driven Development (SDD) e vibe coding basato su prompt: quando funziona ciascun approccio, perché la chat cede alla settimana due e come adottare l'SDD.",
+      "summary": "Confronto tra Spec-Driven Development (SDD) e vibe coding basato su prompt: quando funziona ciascun approccio, limiti della chat e adozione SDD.",
       "sections": [
         {
           "heading": "SDD e Vibe Coding a confronto",
@@ -242,12 +242,12 @@
     },
     {
       "slug": "harness-engineering",
-      "title": "Harness Engineering in SpecHatch",
+      "title": "Harness Engineering con SpecHatch",
       "url": "https://spechatch.dev/it/guides/harness-engineering/",
       "summary": "Lezioni LL-* con matching JUnit, invalidazione selettiva su depends_on:, repair loop limitati, rilevamento stalli e --review-package in SpecHatch.",
       "sections": [
         {
-          "heading": "Harness Engineering in SpecHatch",
+          "heading": "Harness Engineering con SpecHatch",
           "level": 1,
           "anchor": "",
           "url": "https://spechatch.dev/it/guides/harness-engineering/",
@@ -675,7 +675,7 @@
       "slug": "prevent-ai-coding-agent-drift",
       "title": "Previeni la deriva degli agenti AI in Git",
       "url": "https://spechatch.dev/it/guides/prevent-ai-coding-agent-drift/",
-      "summary": "Impedisci agli agenti AI di inventare requisiti, rompere specifiche completate, aggirare il Makefile o simulare test verdi con controlli deterministici in Git e CI.",
+      "summary": "Impedisci agli agenti AI di inventare requisiti, rompere specifiche completate o simulare test verdi con controlli deterministici in Git e CI.",
       "sections": [
         {
           "heading": "Previeni la deriva degli agenti AI in Git",
@@ -730,12 +730,12 @@
     },
     {
       "slug": "harness-engineering-beyond-prompting",
-      "title": "Harness Engineering: oltre il prompting per team AI",
+      "title": "Harness Engineering: oltre il prompting",
       "url": "https://spechatch.dev/it/guides/harness-engineering-beyond-prompting/",
       "summary": "Supera i prompt fragili: scopri come memoria cumulativa, invalidazione selettiva e repair loop limitati rendono affidabili gli agenti AI in team.",
       "sections": [
         {
-          "heading": "Harness Engineering: oltre il prompting per team AI",
+          "heading": "Harness Engineering: oltre il prompting",
           "level": 1,
           "anchor": "",
           "url": "https://spechatch.dev/it/guides/harness-engineering-beyond-prompting/",
@@ -2634,7 +2634,7 @@
       "slug": "retrospectives-and-planning-poker",
       "title": "Guida a Retrospettive e Planning Poker AI",
       "url": "https://spechatch.dev/it/guides/retrospectives-and-planning-poker/",
-      "summary": "Chiudi il ciclo dello Spec-Driven Development con Planning Poker Fibonacci Umano-AI (spechatch estimate), badge Live Board e retrospettive basate su evidenze (spechatch retro).",
+      "summary": "Chiudi il ciclo SDD con Planning Poker Fibonacci Umano-AI (spechatch estimate), badge Live Board e retrospettive basate su evidenze (spechatch retro).",
       "sections": [
         {
           "heading": "Guida a Retrospettive e Planning Poker AI",
@@ -2677,7 +2677,7 @@
       "slug": "spec-driven-development-tools-compared",
       "title": "Strumenti SDD: Spec Kit, Kiro e OpenSpec",
       "url": "https://spechatch.dev/it/guides/spec-driven-development-tools-compared/",
-      "summary": "Confronto tecnico onesto tra SpecHatch, GitHub Spec Kit, AWS Kiro e OpenSpec: verifiche offline, server MCP, attribuzione test, compilatore multi-IDE e board live.",
+      "summary": "Confronto tecnico tra SpecHatch, GitHub Spec Kit, AWS Kiro e OpenSpec: verifiche offline, MCP, attribuzione test, compilatore multi-IDE e board live.",
       "sections": [
         {
           "heading": "Strumenti SDD: Spec Kit, Kiro e OpenSpec",

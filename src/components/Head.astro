@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Default from '@astrojs/starlight/components/Head.astro';
 
 const route = Astro.locals.starlightRoute;
@@ -9,6 +11,43 @@ const pathname = Astro.url.pathname;
 const siteOrigin = 'https://spechatch.dev';
 const canonicalUrl = new URL(pathname, siteOrigin).toString();
 const isGuide = pathname.includes('/guides/');
+const isHome = pathname === '/' || /^\/(it|es|fr)\/?$/.test(pathname);
+
+let softwareVersion: string | undefined;
+let fallbackDate = new Date().toISOString();
+try {
+  const meta = JSON.parse(
+    fs.readFileSync(path.resolve(process.cwd(), 'docs-version.json'), 'utf8'),
+  );
+  if (typeof meta.spechatch_version === 'string' && meta.spechatch_version.trim()) {
+    softwareVersion = meta.spechatch_version.trim();
+  }
+  if (typeof meta.synced_at === 'string' && !Number.isNaN(Date.parse(meta.synced_at))) {
+    fallbackDate = new Date(meta.synced_at).toISOString();
+  }
+} catch {
+  // Ignore missing docs-version.json
+}
+
+function resolveDateModified(urlPath: string): string {
+  const docsDir = path.resolve(process.cwd(), 'src', 'content', 'docs');
+  const trimmed = urlPath.replace(/^\/+|\/+$/g, '');
+  const candidates = trimmed
+    ? [
+        path.join(docsDir, `${trimmed}.md`),
+        path.join(docsDir, `${trimmed}.mdx`),
+        path.join(docsDir, trimmed, 'index.mdx'),
+      ]
+    : [path.join(docsDir, 'index.mdx')];
+  for (const c of candidates) {
+    try {
+      if (fs.existsSync(c)) return fs.statSync(c).mtime.toISOString();
+    } catch {
+      // Ignore stat errors
+    }
+  }
+  return fallbackDate;
+}
 
 const homeLabels: Record<string, string> = {
   en: 'Home',
@@ -26,6 +65,31 @@ const guidesLabels: Record<string, string> = {
 
 const homeUrl = locale ? `${siteOrigin}/${locale}/` : `${siteOrigin}/`;
 
+const homeJsonLd =
+  isHome && entry
+    ? JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'SpecHatch',
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'macOS, Linux, Windows',
+        programmingLanguage: 'Python',
+        ...(softwareVersion ? { softwareVersion } : {}),
+        url: canonicalUrl,
+        codeRepository: 'https://github.com/ctasca/spechatch',
+        sameAs: [
+          'https://github.com/ctasca/spechatch',
+          'https://pypi.org/project/spechatch/',
+        ],
+        description: entry.data.description,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+      })
+    : null;
+
 const guideJsonLd =
   isGuide && entry
     ? JSON.stringify({
@@ -36,6 +100,7 @@ const guideJsonLd =
             headline: entry.data.title,
             description: entry.data.description,
             inLanguage: lang,
+            dateModified: resolveDateModified(pathname),
             url: canonicalUrl,
             image: `${siteOrigin}/og-card.png`,
             author: {
@@ -82,4 +147,5 @@ const guideJsonLd =
 ---
 
 <Default {...Astro.props}><slot /></Default>
+{homeJsonLd && <script type="application/ld+json" set:html={homeJsonLd} />}
 {guideJsonLd && <script type="application/ld+json" set:html={guideJsonLd} />}

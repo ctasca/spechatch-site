@@ -1,6 +1,6 @@
 ---
 title: "Previeni la deriva degli agenti AI in Git"
-description: "Impedisci agli agenti AI di inventare requisiti, rompere specifiche completate, aggirare il Makefile o simulare test verdi con controlli deterministici in Git e CI."
+description: "Impedisci agli agenti AI di inventare requisiti, rompere specifiche completate o simulare test verdi con controlli deterministici in Git e CI."
 ---
 
 Gli agenti AI scrivono codice velocemente, ma senza controlli meccanici introducono quattro forme ricorrenti di deriva (*drift*):

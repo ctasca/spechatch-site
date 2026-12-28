@@ -1,6 +1,6 @@
 ---
 title: "Bundled AI Skills & Rule Packs Guide"
-description: "Complete reference to all 30 bundled SpecHatch AI skills and 19 rule packs: what each one does, how to install and sync them across IDEs, and how to use them daily."
+description: "Reference for all 30 bundled SpecHatch AI skills and 19 rule packs: what each does, how to install and sync across IDEs, and daily usage."
 ---
 
 SpecHatch ships with **30 bundled AI skills** and **19 bundled rule packs** — all localized across **5 languages** (`en-US`, `it-IT`, `es-ES`, `fr-FR`, `de-DE`), 100% offline-first, and synchronized across your configured AI IDEs (`antigravity`, `cursor`, `claude`, `codex`, `copilot`, and more) from a single `spechatch.project.yml` file.

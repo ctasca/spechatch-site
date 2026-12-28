@@ -1,6 +1,6 @@
 ---
 title: "Guía de Retrospectivas y Planning Poker IA"
-description: "Cierra el ciclo SDD con Planning Poker Fibonacci Humano-IA (spechatch estimate), insignias en el Live Board y retrospectivas basadas en evidencia (spechatch retro)."
+description: "Cierra el ciclo SDD con Planning Poker Fibonacci Humano-IA (spechatch estimate), Live Board y retrospectivas basadas en evidencia (spechatch retro)."
 ---
 
 SpecHatch cierra el ciclo completo de ingeniería en Spec-Driven Development con dos herramientas complementarias 100% offline-first:

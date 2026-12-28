@@ -1,5 +1,5 @@
 ---
-title: "Harness Engineering: oltre il prompting per team AI"
+title: "Harness Engineering: oltre il prompting"
 description: "Supera i prompt fragili: scopri come memoria cumulativa, invalidazione selettiva e repair loop limitati rendono affidabili gli agenti AI in team."
 ---
 

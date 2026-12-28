@@ -3,7 +3,7 @@
   "spechatch_version": "0.134.1",
   "locale": "en",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-26T12:34:25.590Z",
+  "generated_at": "2026-12-28T12:29:45.776Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
@@ -709,7 +709,7 @@
       "slug": "sync-cursor-claude-copilot-rules",
       "title": "Sync Cursor, Claude Code & Copilot Rules",
       "url": "https://spechatch.dev/guides/sync-cursor-claude-copilot-rules/",
-      "summary": "Stop maintaining CLAUDE.md, .cursor/rules/, AGENTS.md, and Copilot instructions by hand. Consolidate AI coding rules into one Git source and compile deterministically to 9 IDEs.",
+      "summary": "Stop maintaining CLAUDE.md, .cursor/rules/, AGENTS.md, and Copilot instructions by hand. Consolidate AI rules in Git and compile to 9 IDEs.",
       "sections": [
         {
           "heading": "Sync Cursor, Claude Code & Copilot Rules",
@@ -801,7 +801,7 @@
       "slug": "prevent-ai-coding-agent-drift",
       "title": "Prevent AI Coding Agent Drift in Git",
       "url": "https://spechatch.dev/guides/prevent-ai-coding-agent-drift/",
-      "summary": "Stop AI coding agents from inventing requirements, breaking completed specs, bypassing your Makefile, or faking passing tests. Enforce Git-native drift checks locally and in CI.",
+      "summary": "Stop AI coding agents from inventing requirements, breaking completed specs, or faking passing tests with deterministic Git and CI drift checks.",
       "sections": [
         {
           "heading": "Prevent AI Coding Agent Drift in Git",
@@ -891,12 +891,12 @@
     },
     {
       "slug": "harness-engineering-beyond-prompting",
-      "title": "Harness Engineering: Beyond Prompting for AI Teams",
+      "title": "Harness Engineering: Beyond Prompting",
       "url": "https://spechatch.dev/guides/harness-engineering-beyond-prompting/",
       "summary": "Move beyond fragile prompts. Learn how deterministic harness engineering—memory, selective invalidation, and bounded repair loops—scales AI teams.",
       "sections": [
         {
-          "heading": "Harness Engineering: Beyond Prompting for AI Teams",
+          "heading": "Harness Engineering: Beyond Prompting",
           "level": 1,
           "anchor": "",
           "url": "https://spechatch.dev/guides/harness-engineering-beyond-prompting/",
@@ -2969,7 +2969,7 @@
       "slug": "bundled-skills-and-rules",
       "title": "Bundled AI Skills & Rule Packs Guide",
       "url": "https://spechatch.dev/guides/bundled-skills-and-rules/",
-      "summary": "Complete reference to all 30 bundled SpecHatch AI skills and 19 rule packs: what each one does, how to install and sync them across IDEs, and how to use them daily.",
+      "summary": "Reference for all 30 bundled SpecHatch AI skills and 19 rule packs: what each does, how to install and sync across IDEs, and daily usage.",
       "sections": [
         {
           "heading": "Bundled AI Skills & Rule Packs Guide",
@@ -3054,7 +3054,7 @@
       "slug": "retrospectives-and-planning-poker",
       "title": "Retrospectives & AI Planning Poker Guide",
       "url": "https://spechatch.dev/guides/retrospectives-and-planning-poker/",
-      "summary": "Close the Spec-Driven Development loop with Human-AI Fibonacci Planning Poker (spechatch estimate), Live Board point pills, and evidence-based retrospectives (spechatch retro).",
+      "summary": "Close the SDD loop with Human-AI Fibonacci Planning Poker (spechatch estimate), Live Board point pills, and evidence-based retrospectives.",
       "sections": [
         {
           "heading": "Retrospectives & AI Planning Poker Guide",
@@ -3118,7 +3118,7 @@
       "slug": "spec-driven-development-tools-compared",
       "title": "SDD Tools Compared: Spec Kit, Kiro & OpenSpec",
       "url": "https://spechatch.dev/guides/spec-driven-development-tools-compared/",
-      "summary": "An honest engineering comparison of SpecHatch, GitHub Spec Kit, AWS Kiro, and OpenSpec: offline enforcement, MCP servers, test attribution, multi-IDE sync, and live boards.",
+      "summary": "Engineering comparison of SpecHatch, GitHub Spec Kit, AWS Kiro, and OpenSpec: offline verification, MCP servers, test attribution, and multi-IDE sync.",
       "sections": [
         {
           "heading": "SDD Tools Compared: Spec Kit, Kiro & OpenSpec",

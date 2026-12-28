@@ -1,6 +1,6 @@
 ---
 title: "SDD face au Vibe Coding avec l'IA"
-description: "Comparaison technique entre Spec-Driven Development (SDD) et vibe coding par prompts : quand chaque approche fonctionne, pourquoi la semaine deux casse et comment adopter le SDD."
+description: "Comparaison entre Spec-Driven Development (SDD) et vibe coding par prompts : quand chaque approche convient, limites du chat et adoption du SDD."
 ---
 
 Le codage guidé uniquement par prompts — souvent appelé *vibe coding* — fonctionne très bien pour un prototype jetable. Dans un dépôt de production multi-développeurs, le modèle cède dès la deuxième semaine : la fenêtre de chat se réinitialise, les décisions d'architecture disparaissent et les refactors introduisent des régressions silencieuses.

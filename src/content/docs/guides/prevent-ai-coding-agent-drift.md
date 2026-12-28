@@ -1,6 +1,6 @@
 ---
 title: "Prevent AI Coding Agent Drift in Git"
-description: "Stop AI coding agents from inventing requirements, breaking completed specs, bypassing your Makefile, or faking passing tests. Enforce Git-native drift checks locally and in CI."
+description: "Stop AI coding agents from inventing requirements, breaking completed specs, or faking passing tests with deterministic Git and CI drift checks."
 ---
 
 AI coding agents are remarkably fast at generating code, but without mechanical guardrails they introduce four predictable types of drift as a codebase grows:

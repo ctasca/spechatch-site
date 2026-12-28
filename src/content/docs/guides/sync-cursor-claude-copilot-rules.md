@@ -1,6 +1,6 @@
 ---
 title: "Sync Cursor, Claude Code & Copilot Rules"
-description: "Stop maintaining CLAUDE.md, .cursor/rules/, AGENTS.md, and Copilot instructions by hand. Consolidate AI coding rules into one Git source and compile deterministically to 9 IDEs."
+description: "Stop maintaining CLAUDE.md, .cursor/rules/, AGENTS.md, and Copilot instructions by hand. Consolidate AI rules in Git and compile to 9 IDEs."
 ---
 
 When an engineering team uses more than one AI coding editor, instruction files multiply fast: `.cursor/rules/*.mdc` for Cursor, `CLAUDE.md` for Claude Code, `.github/copilot-instructions.md` for GitHub Copilot, `AGENTS.md` for OpenAI Codex, plus separate formats for Windsurf, Antigravity, Cline, Roo Code, and Continue.

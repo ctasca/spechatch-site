@@ -1,6 +1,6 @@
 ---
 title: "Retrospectives & AI Planning Poker Guide"
-description: "Close the Spec-Driven Development loop with Human-AI Fibonacci Planning Poker (spechatch estimate), Live Board point pills, and evidence-based retrospectives (spechatch retro)."
+description: "Close the SDD loop with Human-AI Fibonacci Planning Poker (spechatch estimate), Live Board point pills, and evidence-based retrospectives."
 ---
 
 Most AI coding workflows stop the moment a PR merges. SpecHatch closes the full engineering feedback loop with two complementary, 100% offline-first capabilities:

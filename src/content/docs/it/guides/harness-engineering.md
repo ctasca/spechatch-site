@@ -1,5 +1,5 @@
 ---
-title: "Harness Engineering in SpecHatch"
+title: "Harness Engineering con SpecHatch"
 description: "Lezioni LL-* con matching JUnit, invalidazione selettiva su depends_on:, repair loop limitati, rilevamento stalli e --review-package in SpecHatch."
 ---
 > *"Il prompting fa partire un agente. Un harness deterministico mantiene un team di agenti preciso, entro limiti sicuri e capace di accumulare conoscenza nel tempo."*

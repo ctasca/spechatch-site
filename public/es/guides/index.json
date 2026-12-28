@@ -3,7 +3,7 @@
   "spechatch_version": "0.134.1",
   "locale": "es",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-26T12:34:25.590Z",
+  "generated_at": "2026-12-28T12:29:45.776Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
@@ -130,7 +130,7 @@
       "slug": "spec-driven-development-vs-vibe-coding",
       "title": "SDD frente a Vibe Coding con IA",
       "url": "https://spechatch.dev/es/guides/spec-driven-development-vs-vibe-coding/",
-      "summary": "Comparativa técnica entre Spec-Driven Development (SDD) y vibe coding guiado por prompts: cuándo funciona cada enfoque, por qué falla la semana dos y cómo adoptar SDD.",
+      "summary": "Comparativa entre Spec-Driven Development (SDD) y vibe coding por prompts: cuándo funciona cada enfoque, dónde falla el chat y cómo adoptar SDD.",
       "sections": [
         {
           "heading": "SDD frente a Vibe Coding con IA",
@@ -633,7 +633,7 @@
       "slug": "prevent-ai-coding-agent-drift",
       "title": "Evita la deriva de agentes de IA en Git",
       "url": "https://spechatch.dev/es/guides/prevent-ai-coding-agent-drift/",
-      "summary": "Impide que los agentes de IA inventen requisitos, rompan specs completadas, ignoren tu Makefile o simulen tests verdes con verificaciones deterministas en Git y CI.",
+      "summary": "Impide que los agentes de IA inventen requisitos, rompan specs completadas o simulen tests verdes con controles deterministas en Git y CI.",
       "sections": [
         {
           "heading": "Evita la deriva de agentes de IA en Git",
@@ -674,12 +674,12 @@
     },
     {
       "slug": "harness-engineering-beyond-prompting",
-      "title": "Harness Engineering: más allá del prompting con IA",
+      "title": "Harness Engineering: más allá del prompting",
       "url": "https://spechatch.dev/es/guides/harness-engineering-beyond-prompting/",
       "summary": "Supera los prompts frágiles: descubre cómo la memoria acumulativa, la invalidación selectiva y los bucles acotados escalan equipos con agentes IA.",
       "sections": [
         {
-          "heading": "Harness Engineering: más allá del prompting con IA",
+          "heading": "Harness Engineering: más allá del prompting",
           "level": 1,
           "anchor": "",
           "url": "https://spechatch.dev/es/guides/harness-engineering-beyond-prompting/",
@@ -2578,7 +2578,7 @@
       "slug": "retrospectives-and-planning-poker",
       "title": "Guía de Retrospectivas y Planning Poker IA",
       "url": "https://spechatch.dev/es/guides/retrospectives-and-planning-poker/",
-      "summary": "Cierra el ciclo SDD con Planning Poker Fibonacci Humano-IA (spechatch estimate), insignias en el Live Board y retrospectivas basadas en evidencia (spechatch retro).",
+      "summary": "Cierra el ciclo SDD con Planning Poker Fibonacci Humano-IA (spechatch estimate), Live Board y retrospectivas basadas en evidencia (spechatch retro).",
       "sections": [
         {
           "heading": "Guía de Retrospectivas y Planning Poker IA",
@@ -2621,7 +2621,7 @@
       "slug": "spec-driven-development-tools-compared",
       "title": "Herramientas SDD: Spec Kit, Kiro y OpenSpec",
       "url": "https://spechatch.dev/es/guides/spec-driven-development-tools-compared/",
-      "summary": "Comparativa técnica honesta entre SpecHatch, GitHub Spec Kit, AWS Kiro y OpenSpec: verificación offline, servidores MCP, atribución de tests, compilador multi-IDE y tablero en vivo.",
+      "summary": "Comparativa entre SpecHatch, GitHub Spec Kit, AWS Kiro y OpenSpec: verificación offline, MCP, atribución de tests, compilador multi-IDE y board.",
       "sections": [
         {
           "heading": "Herramientas SDD: Spec Kit, Kiro y OpenSpec",

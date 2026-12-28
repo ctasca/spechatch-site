@@ -1,6 +1,6 @@
 ---
 title: "Éviter la dérive des agents IA dans Git"
-description: "Empêchez les agents IA d'inventer des exigences, de casser des specs terminées, de contourner votre Makefile ou de simuler des tests verts grâce à des contrôles Git et CI déterministes."
+description: "Empêchez les agents IA d'inventer des exigences, casser des specs terminées ou simuler des tests verts grâce à des contrôles Git et CI déterministes."
 ---
 
 Sans garde-fous mécaniques, les agents IA introduisent quatre types de dérive : dérive d'exigences liée aux prompts ambigus, dérive de périmètre sur des specs déjà livrées, tests faux-verts (`assert True` ou stubs vides) et oubli des décisions d'architecture ou du `Makefile`.

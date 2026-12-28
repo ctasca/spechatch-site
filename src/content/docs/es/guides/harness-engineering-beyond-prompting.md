@@ -1,5 +1,5 @@
 ---
-title: "Harness Engineering: más allá del prompting con IA"
+title: "Harness Engineering: más allá del prompting"
 description: "Supera los prompts frágiles: descubre cómo la memoria acumulativa, la invalidación selectiva y los bucles acotados escalan equipos con agentes IA."
 ---
 

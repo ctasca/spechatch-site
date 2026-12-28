@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import seoMediaIntegration from './src/integrations/seo-media.mjs';
+import sitemapLastmodIntegration from './src/integrations/sitemap-lastmod.mjs';
 
 const docsMeta = JSON.parse(fs.readFileSync(new URL('./docs-version.json', import.meta.url), 'utf8'));
 const SPECHATCH_VERSION = docsMeta.spechatch_version || '0.0.0';
@@ -370,5 +371,6 @@ if (document.readyState === 'loading') {
         },
       ],
     }),
+    sitemapLastmodIntegration(),
   ],
 });

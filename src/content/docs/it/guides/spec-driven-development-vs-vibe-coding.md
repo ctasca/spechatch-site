@@ -1,6 +1,6 @@
 ---
 title: "SDD e Vibe Coding a confronto"
-description: "Confronto tecnico tra Spec-Driven Development (SDD) e vibe coding basato su prompt: quando funziona ciascun approccio, perché la chat cede alla settimana due e come adottare l'SDD."
+description: "Confronto tra Spec-Driven Development (SDD) e vibe coding basato su prompt: quando funziona ciascun approccio, limiti della chat e adozione SDD."
 ---
 
 La programmazione guidata solo dai prompt — spesso chiamata *vibe coding* — funziona bene per prototipi usa-e-getta, script rapidi ed esperimenti individuali. Descrivi ciò che vuoi in chat, accetti il diff e iteri finché il risultato sembra corretto.

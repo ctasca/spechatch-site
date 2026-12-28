@@ -1,6 +1,6 @@
 ---
 title: "Evita la deriva de agentes de IA en Git"
-description: "Impide que los agentes de IA inventen requisitos, rompan specs completadas, ignoren tu Makefile o simulen tests verdes con verificaciones deterministas en Git y CI."
+description: "Impide que los agentes de IA inventen requisitos, rompan specs completadas o simulen tests verdes con controles deterministas en Git y CI."
 ---
 
 Sin controles mecánicos, los agentes de IA introducen cuatro tipos de deriva (*drift*): deriva de requisitos por prompts ambiguos, deriva de alcance sobre specs ya completadas, tests falsos-verdes (`assert True` o cuerpos vacíos) y olvido de decisiones arquitectónicas y comandos del `Makefile`.

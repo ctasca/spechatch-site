@@ -1,5 +1,5 @@
 ---
-title: "Harness Engineering: Beyond Prompting for AI Teams"
+title: "Harness Engineering: Beyond Prompting"
 description: "Move beyond fragile prompts. Learn how deterministic harness engineering—memory, selective invalidation, and bounded repair loops—scales AI teams."
 ---
 

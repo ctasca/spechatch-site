@@ -1,6 +1,6 @@
 ---
 title: "Outils SDD : Spec Kit, Kiro et OpenSpec"
-description: "Comparaison technique honnête entre SpecHatch, GitHub Spec Kit, AWS Kiro et OpenSpec : vérification offline, serveurs MCP, attribution des tests, compilateur multi-IDE et tableau temps réel."
+description: "Comparaison entre SpecHatch, GitHub Spec Kit, AWS Kiro et OpenSpec : vérification offline, MCP, attribution des tests, compilateur multi-IDE et board."
 ---
 
 Le **Spec-Driven Development (SDD)** s'est imposé comme l'antidote standard au *vibe coding* fragile basé uniquement sur le chat. Au lieu de laisser un agent IA improviser à partir de prompts éphémères, le SDD versionne des spécifications Markdown dans Git avant d'écrire du code.

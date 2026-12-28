@@ -1,6 +1,6 @@
 ---
 title: "Guida a Retrospettive e Planning Poker AI"
-description: "Chiudi il ciclo dello Spec-Driven Development con Planning Poker Fibonacci Umano-AI (spechatch estimate), badge Live Board e retrospettive basate su evidenze (spechatch retro)."
+description: "Chiudi il ciclo SDD con Planning Poker Fibonacci Umano-AI (spechatch estimate), badge Live Board e retrospettive basate su evidenze (spechatch retro)."
 ---
 
 Gran parte dei workflow AI si ferma al merge della PR. SpecHatch chiude il ciclo di apprendimento con due strumenti complementari, 100% offline-first:
