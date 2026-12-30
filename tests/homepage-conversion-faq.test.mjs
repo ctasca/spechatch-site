@@ -106,8 +106,12 @@ describe('000008 — Homepage Messaging, Conversion, Trust Signals, and FAQ', ()
       assert.ok(stripMatch, `missing .sh-trust-strip on ${locale}`);
       assert.ok(stripMatch[1].includes('Carlo Tasca'), `missing maintainer attribution on ${locale}`);
       assert.ok(
-        stripMatch[1].includes('https://github.com/ctasca/spechatch/discussions'),
-        `missing GitHub Discussions contact link on ${locale}`,
+        stripMatch[1].includes('https://github.com/ctasca/spechatch/issues'),
+        `missing GitHub Issues contact link on ${locale}`,
+      );
+      assert.ok(
+        !stripMatch[1].includes('/discussions'),
+        `broken GitHub Discussions link should not appear on ${locale}`,
       );
       assert.ok(
         stripMatch[1].includes('https://github.com/ctasca/spechatch/blob/main/specs/ROADMAP.md'),
