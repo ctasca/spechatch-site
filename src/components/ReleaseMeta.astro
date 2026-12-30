@@ -1,0 +1,79 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+interface Props {
+  lang?: 'en' | 'it' | 'es' | 'fr';
+}
+
+const { lang = 'en' } = Astro.props;
+
+const LOCALE_MAP: Record<string, string> = {
+  en: 'en-US',
+  it: 'it-IT',
+  es: 'es-ES',
+  fr: 'fr-FR',
+};
+
+const LABELS: Record<string, { latest: string; released: string; changelog: string }> = {
+  en: { latest: 'Latest release:', released: 'updated', changelog: 'View releases' },
+  it: { latest: 'Ultima release:', released: 'aggiornata il', changelog: 'Vedi release' },
+  es: { latest: 'Última versión:', released: 'actualizada el', changelog: 'Ver versiones' },
+  fr: { latest: 'Dernière version :', released: 'mise à jour le', changelog: 'Voir les versions' },
+};
+
+let version: string | null = null;
+let isoDate: string | null = null;
+let formattedDate: string | null = null;
+
+try {
+  const raw = fs.readFileSync(path.resolve(process.cwd(), 'docs-version.json'), 'utf8');
+  const meta = JSON.parse(raw);
+  if (typeof meta.spechatch_version === 'string' && meta.spechatch_version.trim()) {
+    version = meta.spechatch_version.trim();
+  }
+  if (typeof meta.synced_at === 'string' && !Number.isNaN(Date.parse(meta.synced_at))) {
+    const dt = new Date(meta.synced_at);
+    isoDate = dt.toISOString();
+    formattedDate = new Intl.DateTimeFormat(LOCALE_MAP[lang] || 'en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+      timeZone: 'UTC',
+    }).format(dt);
+  }
+} catch {
+  // Gracefully omit release metadata if docs-version.json is missing or invalid.
+}
+
+const labels = LABELS[lang] || LABELS.en;
+---
+
+{
+  version && (
+    <p class="sh-release-meta not-content">
+      <strong>{labels.latest}</strong>{' '}
+      <a
+        href="https://github.com/ctasca/spechatch/releases"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <code>v{version}</code>
+      </a>
+      {formattedDate && isoDate && (
+        <>
+          {' '}
+          &middot; {labels.released} <time datetime={isoDate}>{formattedDate}</time>
+        </>
+      )}{' '}
+      &middot;{' '}
+      <a
+        href="https://github.com/ctasca/spechatch/releases"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {labels.changelog}
+      </a>
+    </p>
+  )
+}

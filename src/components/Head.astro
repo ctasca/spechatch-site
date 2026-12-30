@@ -86,18 +86,166 @@ const homeJsonLd =
         operatingSystem: 'macOS, Linux, Windows',
         programmingLanguage: 'Python',
         ...(softwareVersion ? { softwareVersion } : {}),
+        dateModified,
         url: canonicalUrl,
         codeRepository: 'https://github.com/ctasca/spechatch',
         sameAs: [
           'https://github.com/ctasca/spechatch',
           'https://pypi.org/project/spechatch/',
         ],
+        author: {
+          '@type': 'Person',
+          name: 'Carlo Tasca',
+          url: 'https://www.linkedin.com/in/carlo-tasca',
+          sameAs: [
+            'https://github.com/ctasca',
+            'https://www.linkedin.com/in/carlo-tasca',
+          ],
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: 'SpecHatch',
+          url: `${siteOrigin}/`,
+          logo: `${siteOrigin}/apple-touch-icon.png`,
+        },
         description: entry.data.description,
         offers: {
           '@type': 'Offer',
           price: '0',
           priceCurrency: 'USD',
         },
+      })
+    : null;
+
+const homeOrgJsonLd =
+  isHome && entry
+    ? JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: 'SpecHatch',
+        url: `${siteOrigin}/`,
+        logo: `${siteOrigin}/apple-touch-icon.png`,
+        founder: {
+          '@type': 'Person',
+          name: 'Carlo Tasca',
+          url: 'https://www.linkedin.com/in/carlo-tasca',
+          sameAs: [
+            'https://github.com/ctasca',
+            'https://www.linkedin.com/in/carlo-tasca',
+          ],
+        },
+        sameAs: [
+          'https://github.com/ctasca/spechatch',
+          'https://pypi.org/project/spechatch/',
+          'https://www.linkedin.com/in/carlo-tasca',
+        ],
+      })
+    : null;
+
+const HOME_FAQS: Record<string, { q: string; a: string }[]> = {
+  en: [
+    {
+      q: 'Does SpecHatch send my code anywhere?',
+      a: 'No. SpecHatch runs 100% locally in your Git repository and never uploads your source code or prompts to any third-party cloud. Even the optional Incubator server is self-hosted on your own infrastructure.',
+    },
+    {
+      q: 'How long does setup take?',
+      a: 'About one minute. Install the CLI with uv or pipx and run spechatch init --scan. It detects your languages, test runner, and Makefile targets automatically.',
+    },
+    {
+      q: 'Can I stop using it without lock-in?',
+      a: 'Yes. Every spec, decision record, roadmap, and compiled IDE rule is plain Markdown or YAML in Git. If you uninstall SpecHatch, your repository and docs remain completely readable and functional.',
+    },
+    {
+      q: 'Does it work with my AI editor?',
+      a: 'SpecHatch compiles rules and skills to 9 AI editors: Cursor, Claude Code, GitHub Copilot, Codex, Windsurf, Antigravity, Cline, Roo Code, and Continue. Any MCP-compatible client can also connect directly to its 11-tool MCP server.',
+    },
+    {
+      q: 'What does it add to my repository?',
+      a: 'It adds spechatch.project.yml, a specs/ directory (constitution, specs, decisions, roadmap), and compiled editor rule files for the IDEs you enable. You can optionally gitignore compiled targets via gitignore_targets: true.',
+    },
+  ],
+  it: [
+    {
+      q: 'SpecHatch invia il mio codice da qualche parte?',
+      a: 'No. SpecHatch gira al 100% in locale nel tuo repository Git e non carica mai codice sorgente o prompt su alcun cloud esterno. Anche il server Incubator opzionale è self-hosted sulla tua infrastruttura.',
+    },
+    {
+      q: 'Quanto tempo richiede la configurazione?',
+      a: 'Circa un minuto. Installa la CLI con uv o pipx ed esegui spechatch init --scan. Rileva automaticamente linguaggi, test runner e target del Makefile.',
+    },
+    {
+      q: 'Posso smettere di usarlo senza lock-in?',
+      a: 'Sì. Ogni specifica, decisione architetturale, roadmap e regola compilata è semplice Markdown o YAML in Git. Se disinstalli SpecHatch, il repository e la documentazione restano completamente leggibili e funzionanti.',
+    },
+    {
+      q: 'Funziona con il mio editor AI?',
+      a: 'SpecHatch compila regole e skill per 9 editor AI: Cursor, Claude Code, GitHub Copilot, Codex, Windsurf, Antigravity, Cline, Roo Code e Continue. Qualsiasi client MCP può anche collegarsi direttamente al suo server MCP a 11 tool.',
+    },
+    {
+      q: 'Cosa aggiunge al mio repository?',
+      a: 'Aggiunge spechatch.project.yml, una cartella specs/ (costituzione, specifiche, decisioni, roadmap) e i file di regole compilati per gli IDE abilitati. Puoi opzionalmente ignorare i target compilati con gitignore_targets: true.',
+    },
+  ],
+  es: [
+    {
+      q: '¿SpecHatch envía mi código a algún lugar?',
+      a: 'No. SpecHatch se ejecuta 100% en local dentro de tu repositorio Git y nunca sube código fuente ni prompts a ninguna nube externa. Incluso el servidor Incubator opcional se autoaloja en tu propia infraestructura.',
+    },
+    {
+      q: '¿Cuánto tiempo lleva configurarlo?',
+      a: 'Alrededor de un minuto. Instala la CLI con uv o pipx y ejecuta spechatch init --scan. Detecta automáticamente tus lenguajes, ejecutor de pruebas y objetivos de Makefile.',
+    },
+    {
+      q: '¿Puedo dejar de usarlo sin ataduras?',
+      a: 'Sí. Cada especificación, decisión arquitectónica, roadmap y regla compilada es Markdown o YAML plano en Git. Si desinstalas SpecHatch, tu repositorio y tu documentación siguen siendo totalmente legibles y funcionales.',
+    },
+    {
+      q: '¿Funciona con mi editor de IA?',
+      a: 'SpecHatch compila reglas y skills para 9 editores de IA: Cursor, Claude Code, GitHub Copilot, Codex, Windsurf, Antigravity, Cline, Roo Code y Continue. Cualquier cliente MCP también puede conectarse directamente a su servidor MCP de 11 herramientas.',
+    },
+    {
+      q: '¿Qué añade a mi repositorio?',
+      a: 'Añade spechatch.project.yml, un directorio specs/ (constitución, specs, decisiones, roadmap) y los archivos de reglas compilados para los IDEs que actives. Opcionalmente puedes ignorar los destinos compilados con gitignore_targets: true.',
+    },
+  ],
+  fr: [
+    {
+      q: 'SpecHatch envoie-t-il mon code quelque part ?',
+      a: "Non. SpecHatch s'exécute à 100 % en local dans votre dépôt Git et n'envoie jamais votre code source ni vos prompts vers un cloud tiers. Même le serveur Incubator optionnel est auto-hébergé sur votre propre infrastructure.",
+    },
+    {
+      q: "Combien de temps prend l'installation ?",
+      a: "Environ une minute. Installez la CLI avec uv ou pipx puis lancez spechatch init --scan. Il détecte automatiquement vos langages, lanceurs de tests et cibles Makefile.",
+    },
+    {
+      q: "Puis-je arrêter de l'utiliser sans verrouillage ?",
+      a: "Oui. Chaque spécification, décision d'architecture, feuille de route et règle compilée est du simple Markdown ou YAML dans Git. Si vous désinstallez SpecHatch, votre dépôt et votre documentation restent entièrement lisibles et fonctionnels.",
+    },
+    {
+      q: 'Fonctionne-t-il avec mon éditeur IA ?',
+      a: 'SpecHatch compile les règles et skills pour 9 éditeurs IA : Cursor, Claude Code, GitHub Copilot, Codex, Windsurf, Antigravity, Cline, Roo Code et Continue. Tout client compatible MCP peut aussi se connecter directement à son serveur MCP à 11 outils.',
+    },
+    {
+      q: "Qu'ajoute-t-il à mon dépôt ?",
+      a: 'Il ajoute spechatch.project.yml, un dossier specs/ (constitution, specs, décisions, feuille de route) et les fichiers de règles compilés pour les IDE activés. Vous pouvez ignorer les cibles compilées via gitignore_targets: true.',
+    },
+  ],
+};
+
+const homeFaqJsonLd =
+  isHome && entry
+    ? JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: (HOME_FAQS[lang] || HOME_FAQS.en).map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a,
+          },
+        })),
       })
     : null;
 
@@ -252,4 +400,6 @@ const guideJsonLd =
 {isGuide && entry && <meta name="twitter:title" content={pageTitle} />}
 {isGuide && pageDesc && <meta name="twitter:description" content={pageDesc} />}
 {homeJsonLd && <script type="application/ld+json" set:html={homeJsonLd} />}
+{homeOrgJsonLd && <script type="application/ld+json" set:html={homeOrgJsonLd} />}
+{homeFaqJsonLd && <script type="application/ld+json" set:html={homeFaqJsonLd} />}
 {guideJsonLd && <script type="application/ld+json" set:html={guideJsonLd} />}

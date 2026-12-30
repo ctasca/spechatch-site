@@ -1,5 +1,5 @@
 ---
-title: Spec-Driven Development, versionato in Git
+title: Mantieni gli agenti di coding AI allineati alle spec in Git
 description: CLI open-source Spec-Driven Development per Git. Scrivi specifiche prima del codice, sincronizza 9 IDE AI, collega via MCP e previeni la deriva.
 template: splash
 head:
@@ -34,8 +34,8 @@ head:
       name: twitter:description
       content: CLI open-source Spec-Driven Development per Git. Scrivi specifiche prima del codice, sincronizza 9 IDE AI, collega via MCP e previeni la deriva.
 hero:
-  title: 'Spec-Driven Development, versionato in Git'
-  tagline: Scrivi specifiche Markdown e criteri di accettazione prima di programmare. SpecHatch mantiene allineati codice, test, decisioni architetturali e agenti AI.
+  title: 'Mantieni gli agenti di coding AI allineati alle spec in Git'
+  tagline: Spec-Driven Development in Git. Scrivi specifiche Markdown prima del codice, sincronizza le regole su 9 editor AI e intercetta la deriva di spec e test prima del commit.
   image:
     file: ../../../assets/spechatch-logo.svg
     alt: Logo SpecHatch
@@ -47,7 +47,7 @@ hero:
     - text: Come funziona l'SDD
       link: /it/guides/methodology-and-philosophy/
       icon: open-book
-      variant: secondary
+      variant: minimal
     - text: GitHub
       link: https://github.com/ctasca/spechatch
       icon: external
@@ -55,12 +55,36 @@ hero:
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
+import ReleaseMeta from '../../../components/ReleaseMeta.astro';
 
-## Cosa fa SpecHatch
+<div class="sh-audience not-content">
+  <strong>Per chi è pensato:</strong> Sviluppatori singoli e team di ingegneria che usano Cursor, Claude Code, GitHub Copilot, Codex o Antigravity su repository Git.
+</div>
 
-Gli assistenti di coding AI rendono veloce produrre codice, ma i requisiti si perdono nelle chat, le regole degli editor divergono tra i membri del team e i refactor rompono silenziosamente comportamenti precedenti.
+## Cosa fa SpecHatch?
 
-SpecHatch è una CLI Python open-source e local-first che trasforma le specifiche Markdown nel tuo repository Git in un flusso di ingegneria verificabile. Definisci cosa costruire e come testarlo prima di iniziare a scrivere codice; SpecHatch segnala ambiguità aperte, verifica che i test collegati vengano eseguiti davvero, compila un unico set di regole AI per gli editor del team e aggiorna automaticamente `ROADMAP.md` e `CHANGELOG.md`.
+Gli assistenti di coding AI producono codice velocemente. Senza struttura, i requisiti spariscono nelle chat, le regole degli editor divergono e i refactor rompono silenziosamente comportamenti precedenti.
+
+SpecHatch è una CLI Python open-source e local-first per Git. Scrivi brevi specifiche Markdown e criteri di accettazione prima di programmare. A differenza di file di regole gestiti a mano o kit basati solo sui prompt, SpecHatch verifica i commit in staging rispetto alle specifiche, controlla che i test collegati vengano eseguiti davvero, compila un unico set di regole su 9 editor e aggiorna automaticamente `ROADMAP.md` e `CHANGELOG.md`.
+
+<div class="sh-before-after not-content">
+  <div class="sh-ba-card">
+    <span class="sh-ba-label">Prima · Regole manuali e prompt in chat</span>
+    <ul>
+      <li>I requisiti restano in chat effimere e vanno fuori allineamento alla seconda settimana.</li>
+      <li>File separati come <code>CLAUDE.md</code>, <code>.cursor/rules/</code> e Copilot divergono tra i colleghi.</li>
+      <li>Test saltati o vuoti passano in CI senza che nessuno se ne accorga.</li>
+    </ul>
+  </div>
+  <div class="sh-ba-card sh-ba-card--after">
+    <span class="sh-ba-label">Dopo · SpecHatch in Git</span>
+    <ul>
+      <li>Specifiche Markdown versionate e decisioni <code>DEC-*</code> vivono in Git accanto al codice.</li>
+      <li>Una sola fonte canonica di regole viene compilata in modo pulito su 9 editor AI.</li>
+      <li><code>spechatch verify --staged</code> blocca ambiguità, deriva e test falsi-verdi.</li>
+    </ul>
+  </div>
+</div>
 
 ## Guardalo in azione
 
@@ -70,7 +94,7 @@ Osserva un agente AI creare una specifica via MCP, attraversare i checkpoint di 
   <source src="/clips/live-spec-board.mp4" type="video/mp4" />
 </video>
 
-## Come funziona
+## Come funziona SpecHatch?
 
 <div class="sh-steps">
   <div class="sh-step">
@@ -103,7 +127,12 @@ spechatch verify --staged
 spechatch roadmap sync
 ```
 
-## A cosa serve
+<div class="sh-mid-cta not-content">
+  <p><strong>Pronto a provarlo in locale?</strong> Configura SpecHatch nel tuo repository Git in pochi minuti—senza account né server.</p>
+  <a class="sh-mid-cta-btn" href="/it/guides/getting-started/">Inizia subito &rarr;</a>
+</div>
+
+## A cosa serve SpecHatch?
 
 <div class="sh-grid">
   <div class="sh-item">
@@ -128,13 +157,15 @@ spechatch roadmap sync
   </div>
   <div class="sh-item">
     <h3>Scalare da repository singolo a team</h3>
-    <p>Inizia al 100% in locale su Git senza alcun server. Quando più sviluppatori e agenti lavorano in parallelo, aggiungi il server FastAPI Incubator opzionale per ID condivisi, lease di lavoro, tracciamento test CI e notifiche Slack, Discord o Teams.</p>
+    <p>Inizia al 100% in locale su Git senza alcun server. Per team in parallelo, aggiungi il server FastAPI Incubator opzionale per ID condivisi, lease di lavoro, tracciamento test CI e notifiche Slack, Discord o Teams. Sia la CLI sia il server Incubator sono gratuiti con licenza MIT.</p>
   </div>
 </div>
 
 ## Installazione
 
-Richiede Python 3.11+.
+Richiede Python 3.11+. $0 — gratuito e open-source con Licenza MIT, incluso il server self-hosted Incubator.
+
+<ReleaseMeta lang="it" />
 
 <Tabs>
   <TabItem label="uv (Consigliato)">
@@ -157,8 +188,33 @@ Richiede Python 3.11+.
 </Tabs>
 
 <div class="sh-trust-strip not-content">
-  <p><strong>In sintesi:</strong> Open-source (<a href="https://github.com/ctasca/spechatch/blob/main/LICENSE">Licenza MIT</a>) · Python 3.11+ · <strong>9</strong> IDE AI · <strong>30</strong> skill inclusi e <strong>19</strong> rule pack · <strong>11</strong> tool MCP · <strong>5</strong> linguaggi per il test linting.</p>
-  <p>Mantenuto da <a href="https://github.com/ctasca/spechatch">ctasca/spechatch</a> (<a href="https://pypi.org/project/spechatch/">PyPI</a>) e sviluppato in dogfooding con SpecHatch stesso.</p>
+  <p><strong>In sintesi:</strong> Gratuito e open-source (<a href="https://github.com/ctasca/spechatch/blob/main/LICENSE">Licenza MIT</a>, incluso il server Incubator) · Python 3.11+ · <strong>9</strong> IDE AI · <strong>30</strong> skill inclusi e <strong>19</strong> rule pack · <strong>11</strong> tool MCP · <strong>5</strong> linguaggi per il test linting.</p>
+  <p><strong>Chi lo sviluppa:</strong> Creato e mantenuto da <a href="https://www.linkedin.com/in/carlo-tasca">Carlo Tasca</a> su <a href="https://github.com/ctasca/spechatch">ctasca/spechatch</a> (<a href="https://pypi.org/project/spechatch/">PyPI</a>). Sviluppato in dogfooding con SpecHatch stesso—esplora <a href="https://github.com/ctasca/spechatch/blob/main/specs/ROADMAP.md">specs/ROADMAP.md</a> e le <a href="https://github.com/ctasca/spechatch/releases">GitHub Releases</a>. Domande o feedback? Apri un thread su <a href="https://github.com/ctasca/spechatch/discussions">GitHub Discussions</a> o <a href="https://github.com/ctasca/spechatch/issues">GitHub Issues</a>.</p>
+</div>
+
+## Domande frequenti
+
+<div class="sh-faq not-content">
+  <details>
+    <summary>SpecHatch invia il mio codice da qualche parte?</summary>
+    <p>No. SpecHatch gira al 100% in locale nel tuo repository Git e non carica mai codice sorgente o prompt su alcun cloud esterno. Anche il server Incubator opzionale è self-hosted sulla tua infrastruttura.</p>
+  </details>
+  <details>
+    <summary>Quanto tempo richiede la configurazione?</summary>
+    <p>Circa un minuto. Installa la CLI con <code>uv</code> o <code>pipx</code> ed esegui <code>spechatch init --scan</code>. Rileva automaticamente linguaggi, test runner e target del Makefile.</p>
+  </details>
+  <details>
+    <summary>Posso smettere di usarlo senza lock-in?</summary>
+    <p>Sì. Ogni specifica, decisione architetturale, roadmap e regola compilata è semplice Markdown o YAML in Git. Se disinstalli SpecHatch, il repository e la documentazione restano completamente leggibili e funzionanti.</p>
+  </details>
+  <details>
+    <summary>Funziona con il mio editor AI?</summary>
+    <p>SpecHatch compila regole e skill per 9 editor AI: Cursor, Claude Code, GitHub Copilot, Codex, Windsurf, Antigravity, Cline, Roo Code e Continue. Qualsiasi client MCP può anche collegarsi direttamente al suo server MCP a 11 tool.</p>
+  </details>
+  <details>
+    <summary>Cosa aggiunge al mio repository?</summary>
+    <p>Aggiunge <code>spechatch.project.yml</code>, una cartella <code>specs/</code> (costituzione, specifiche, decisioni, roadmap) e i file di regole compilati per gli IDE abilitati. Puoi opzionalmente ignorare i target compilati con <code>gitignore_targets: true</code>.</p>
+  </details>
 </div>
 
 ## Documentazione
