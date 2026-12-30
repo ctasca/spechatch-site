@@ -67,6 +67,7 @@ Controlla dove `spechatch` legge e scrive spec, constitution, roadmap e override
 | `paths.lessons_dir` | `str \| null` | `"specs/lessons"` | Directory in cui risiedono le lezioni apprese retrospettive standalone (`LL-0001-<slug>.md`; predefinito `<paths.specs_dir>/lessons`). |
 | `paths.constitution_file` | `str` | `"specs/constitution.md"` | Percorso della constitution di progetto generata da `spechatch constitute` ed esposta tramite `spechatch://constitution`. |
 | `paths.roadmap_file` | `str` | `"specs/ROADMAP.md"` | Percorso della roadmap deterministica scritta da `spechatch roadmap sync`. |
+| `paths.changelog_file` | `str` | `"CHANGELOG.md"` | Percorso del file Keep a Changelog scritto da `spechatch changelog` e dalla sincronizzazione automatica opt-in (`changelog.auto_sync`). |
 | `paths.templates_dir` | `str` | `".spechatch/templates"` | Directory opzionale per override di template Markdown personalizzati (controllata prima dei template localizzati integrati sia da `spechatch new` sia da `spechatch inspect`). |
 | `paths.kinds` | `dict[str, str]` | Vedi sotto | Mappa ogni `kind` di spec alla relativa sottocartella rispetto a `paths.specs_dir` (`"."` posiziona le spec direttamente dentro `specs_dir`). |
 
@@ -77,6 +78,7 @@ paths:
   specs_dir: specs
   constitution_file: specs/constitution.md
   roadmap_file: specs/ROADMAP.md
+  changelog_file: CHANGELOG.md
   templates_dir: .spechatch/templates
   kinds:
     epic: epics
@@ -468,7 +470,7 @@ Definisce una policy di sandbox opt-in e zero-token compilata da `spechatch sand
 | `sandbox.enabled` | `bool` | `false` | Interruttore opt-in per `spechatch sandbox compile`. |
 | `sandbox.fail_if_unavailable` | `bool` | `true` | Richiede fallimento rigoroso se le primitive sandbox OS non sono disponibili (usato da Claude Code). |
 | `sandbox.writable_paths` | `list[str]` | `["."]` | Percorsi scrivibili all'interno della sandbox. |
-| `sandbox.deny_read` | `list[str]` | `["~/.config/spechatch/secrets.env", ".env", ".env.*", "~/.ssh", "~/.aws"]` | Percorsi/glob negati in lettura agli agenti (compilati in `.claude/settings.json` e `.aiignore`). |
+| `sandbox.deny_read` | `list[str]` | `["~/.config/spechatch/.env", ".spechatch/.env", ".env", ".env.*", "~/.ssh", "~/.aws"]` | Percorsi/glob negati in lettura agli agenti (compilati in `.claude/settings.json` e `.aiignore`). |
 | `sandbox.deny_write` | `list[str]` | `[]` | Percorsi/glob negati esplicitamente in scrittura. |
 | `sandbox.network.mode` | `"none" \| "allowlist" \| "full"` | `"none"` | Policy di rete in uscita per i comandi shell in sandbox. |
 | `sandbox.network.allowed_domains` | `list[str]` | `[]` | Hostname consentiti quando `sandbox.network.mode` è `"allowlist"`. |
@@ -482,7 +484,8 @@ sandbox:
   fail_if_unavailable: true
   writable_paths: ["."]
   deny_read:
-    - "~/.config/spechatch/secrets.env"
+    - "~/.config/spechatch/.env"
+    - ".spechatch/.env"
     - ".env"
     - ".env.*"
     - "~/.ssh"
@@ -491,6 +494,21 @@ sandbox:
     mode: allowlist
     allowed_domains: [pypi.org, github.com]
   targets: [claude-code, cursor, codex, jetbrains, vscode]
+```
+
+---
+
+## 11b. `changelog` — Sincronizzazione automatica opt-in di `CHANGELOG.md`
+
+Controlla se `spechatch roadmap sync` e `spechatch version bump` (oltre agli strumenti MCP `spechatch_roadmap_sync` e `spechatch_version`) rigenerano automaticamente `paths.changelog_file` e se `spechatch verify` segnala la deriva del changelog (`changelog_drift`).
+
+| Chiave | Tipo | Predefinito | Descrizione |
+| :--- | :--- | :--- | :--- |
+| `changelog.auto_sync` | `bool` | `false` | Quando `true`, `roadmap sync` e `version bump` rigenerano `paths.changelog_file` (sovrascrivibile per invocazione con `--changelog` / `--no-changelog`) e `spechatch verify` segnala i changelog obsoleti (`changelog_drift`). |
+
+```yaml
+changelog:
+  auto_sync: true
 ```
 
 ---
@@ -508,6 +526,7 @@ paths:
   specs_dir: specs
   constitution_file: specs/constitution.md
   roadmap_file: specs/ROADMAP.md
+  changelog_file: CHANGELOG.md
   templates_dir: .spechatch/templates
   kinds:
     epic: epics

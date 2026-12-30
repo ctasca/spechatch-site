@@ -2015,7 +2015,7 @@ spechatch roadmap summarize [--audience {engineering|stakeholders}] [--format {m
 Escribe el archivo de roadmap de forma determinista.
 
 ```bash
-spechatch roadmap sync [--dry-run] [--remote] [--local] [--prune]
+spechatch roadmap sync [--dry-run] [--remote] [--local] [--prune] [--changelog] [--no-changelog]
 ```
 
 | Argumento / Opción | Descripción |
@@ -2024,6 +2024,8 @@ spechatch roadmap sync [--dry-run] [--remote] [--local] [--prune]
 | `--remote` | También inserta/actualiza todas las especificaciones locales en el registro de base de datos del incubator. |
 | `--local` | Actualiza solo el ROADMAP.md local, incluso cuando SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
 | `--prune` | Elimina filas huérfanas de especificaciones en el Incubator y reconcilia SpecCounters para coincidir con Git (requiere --remote o auto-sync). |
+| `--changelog` | Regenera también paths.changelog_file a partir de las especificaciones completadas (sobrescribe changelog.auto_sync). |
+| `--no-changelog` | Omite la regeneración automática de CHANGELOG.md incluso cuando changelog.auto_sync es true. |
 
 **Ejemplos:**
 
@@ -2826,7 +2828,7 @@ spechatch version [--file PATH] [--remote] [--local] [--json] <bump|show>
 Incrementa y sincroniza la versión en los manifiestos del proyecto (pyproject.toml, package.json, Cargo.toml, VERSION, README.md).
 
 ```bash
-spechatch version bump [target] [--semver] [--calver] [--pre LABEL] [--file PATH] [--remote] [--local] [--dry-run] [--no-lock] [--json]
+spechatch version bump [target] [--semver] [--calver] [--pre LABEL] [--file PATH] [--remote] [--local] [--dry-run] [--no-lock] [--changelog] [--no-changelog] [--json]
 ```
 
 | Argumento / Opción | Descripción |
@@ -2840,6 +2842,8 @@ spechatch version bump [target] [--semver] [--calver] [--pre LABEL] [--file PATH
 | `--local` | Incrementa solo en local incluso cuando SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
 | `--dry-run` | Previsualiza el incremento de versión y los archivos afectados sin modificar el disco. |
 | `--no-lock` | Omite actualizar uv.lock tras actualizar pyproject.toml. |
+| `--changelog` | Regenera también paths.changelog_file a partir de las especificaciones completadas (sobrescribe changelog.auto_sync). |
+| `--no-changelog` | Omite la regeneración automática de CHANGELOG.md incluso cuando changelog.auto_sync es true. |
 | `--json` | Emite un informe de incremento JSON legible por máquina. |
 
 ### `spechatch version show`

@@ -2015,7 +2015,7 @@ spechatch roadmap summarize [--audience {engineering|stakeholders}] [--format {m
 Scrive il file roadmap deterministico.
 
 ```bash
-spechatch roadmap sync [--dry-run] [--remote] [--local] [--prune]
+spechatch roadmap sync [--dry-run] [--remote] [--local] [--prune] [--changelog] [--no-changelog]
 ```
 
 | Argomento / Opzione | Descrizione |
@@ -2024,6 +2024,8 @@ spechatch roadmap sync [--dry-run] [--remote] [--local] [--prune]
 | `--remote` | Fa anche upsert di tutte le spec locali nel ledger del database incubator. |
 | `--local` | Aggiorna solo il ROADMAP.md locale, anche quando SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
 | `--prune` | Elimina le righe spec orfane dell'Incubator e riconcilia gli SpecCounter per allinearli a Git (richiede --remote o auto-sync). |
+| `--changelog` | Rigenera anche paths.changelog_file dalle spec completate (sovrascrive changelog.auto_sync). |
+| `--no-changelog` | Salta la rigenerazione automatica di CHANGELOG.md anche quando changelog.auto_sync è true. |
 
 **Esempi:**
 
@@ -2826,7 +2828,7 @@ spechatch version [--file PATH] [--remote] [--local] [--json] <bump|show>
 Aggiorna e sincronizza la versione nei manifest del progetto (pyproject.toml, package.json, Cargo.toml, VERSION, README.md).
 
 ```bash
-spechatch version bump [target] [--semver] [--calver] [--pre LABEL] [--file PATH] [--remote] [--local] [--dry-run] [--no-lock] [--json]
+spechatch version bump [target] [--semver] [--calver] [--pre LABEL] [--file PATH] [--remote] [--local] [--dry-run] [--no-lock] [--changelog] [--no-changelog] [--json]
 ```
 
 | Argomento / Opzione | Descrizione |
@@ -2840,6 +2842,8 @@ spechatch version bump [target] [--semver] [--calver] [--pre LABEL] [--file PATH
 | `--local` | Aggiorna solo localmente anche quando SPECHATCH_INCUBATOR_AUTO_SYNC=true. |
 | `--dry-run` | Anteprima dell'aggiornamento di versione e dei file interessati senza modificare il disco. |
 | `--no-lock` | Salta l'aggiornamento di uv.lock dopo aver modificato pyproject.toml. |
+| `--changelog` | Rigenera anche paths.changelog_file dalle spec completate (sovrascrive changelog.auto_sync). |
+| `--no-changelog` | Salta la rigenerazione automatica di CHANGELOG.md anche quando changelog.auto_sync è true. |
 | `--json` | Emette il report dell'aggiornamento in JSON leggibile da macchina. |
 
 ### `spechatch version show`

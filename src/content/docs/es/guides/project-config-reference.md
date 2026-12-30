@@ -67,6 +67,7 @@ Controla dónde lee y escribe `spechatch` las especificaciones, la constitución
 | `paths.lessons_dir` | `str \| null` | `"specs/lessons"` | Directorio donde viven las lecciones aprendidas retrospectivas standalone (`LL-0001-<slug>.md`; por defecto `<paths.specs_dir>/lessons`). |
 | `paths.constitution_file` | `str` | `"specs/constitution.md"` | Ruta a la constitución del proyecto generada por `spechatch constitute` y expuesta mediante `spechatch://constitution`. |
 | `paths.roadmap_file` | `str` | `"specs/ROADMAP.md"` | Ruta al roadmap determinista escrito por `spechatch roadmap sync`. |
+| `paths.changelog_file` | `str` | `"CHANGELOG.md"` | Ruta al archivo Keep a Changelog escrito por `spechatch changelog` y la sincronización automática opcional (`changelog.auto_sync`). |
 | `paths.templates_dir` | `str` | `".spechatch/templates"` | Directorio opcional de sobrescrituras de plantillas Markdown personalizadas (consultado antes que las plantillas localizadas integradas tanto por `spechatch new` como por `spechatch inspect`). |
 | `paths.kinds` | `dict[str, str]` | Ver abajo | Asigna cada `kind` de especificación a su subcarpeta relativa a `paths.specs_dir` (`"."` coloca las especificaciones directamente bajo `specs_dir`). |
 
@@ -77,6 +78,7 @@ paths:
   specs_dir: specs
   constitution_file: specs/constitution.md
   roadmap_file: specs/ROADMAP.md
+  changelog_file: CHANGELOG.md
   templates_dir: .spechatch/templates
   kinds:
     epic: epics
@@ -468,7 +470,7 @@ Define una política de sandbox opcional y sin tokens compilada por `spechatch s
 | `sandbox.enabled` | `bool` | `false` | Interruptor opcional para `spechatch sandbox compile`. |
 | `sandbox.fail_if_unavailable` | `bool` | `true` | Exige fallo estricto si las primitivas sandbox del SO no están disponibles (usado por Claude Code). |
 | `sandbox.writable_paths` | `list[str]` | `["."]` | Rutas con permiso de escritura dentro de la sandbox. |
-| `sandbox.deny_read` | `list[str]` | `["~/.config/spechatch/secrets.env", ".env", ".env.*", "~/.ssh", "~/.aws"]` | Rutas/globs bloqueados para lectura (compilados en `.claude/settings.json` y `.aiignore`). |
+| `sandbox.deny_read` | `list[str]` | `["~/.config/spechatch/.env", ".spechatch/.env", ".env", ".env.*", "~/.ssh", "~/.aws"]` | Rutas/globs bloqueados para lectura (compilados en `.claude/settings.json` y `.aiignore`). |
 | `sandbox.deny_write` | `list[str]` | `[]` | Rutas/globs explícitamente bloqueados para escritura. |
 | `sandbox.network.mode` | `"none" \| "allowlist" \| "full"` | `"none"` | Política de red saliente para comandos de shell en sandbox. |
 | `sandbox.network.allowed_domains` | `list[str]` | `[]` | Dominios permitidos cuando `sandbox.network.mode` es `"allowlist"`. |
@@ -482,7 +484,8 @@ sandbox:
   fail_if_unavailable: true
   writable_paths: ["."]
   deny_read:
-    - "~/.config/spechatch/secrets.env"
+    - "~/.config/spechatch/.env"
+    - ".spechatch/.env"
     - ".env"
     - ".env.*"
     - "~/.ssh"
@@ -491,6 +494,21 @@ sandbox:
     mode: allowlist
     allowed_domains: [pypi.org, github.com]
   targets: [claude-code, cursor, codex, jetbrains, vscode]
+```
+
+---
+
+## 11b. `changelog` — Sincronización automática opcional de `CHANGELOG.md`
+
+Controla si `spechatch roadmap sync` y `spechatch version bump` (además de las herramientas MCP `spechatch_roadmap_sync` y `spechatch_version`) regeneran automáticamente `paths.changelog_file` y si `spechatch verify` protege frente a la deriva del changelog (`changelog_drift`).
+
+| Clave | Tipo | Predeterminado | Descripción |
+| :--- | :--- | :--- | :--- |
+| `changelog.auto_sync` | `bool` | `false` | Cuando es `true`, `roadmap sync` y `version bump` regeneran `paths.changelog_file` (sobrescribible en cada invocación con `--changelog` / `--no-changelog`) y `spechatch verify` marca los changelogs desactualizados (`changelog_drift`). |
+
+```yaml
+changelog:
+  auto_sync: true
 ```
 
 ---
@@ -508,6 +526,7 @@ paths:
   specs_dir: specs
   constitution_file: specs/constitution.md
   roadmap_file: specs/ROADMAP.md
+  changelog_file: CHANGELOG.md
   templates_dir: .spechatch/templates
   kinds:
     epic: epics

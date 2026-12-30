@@ -2016,7 +2016,7 @@ spechatch roadmap summarize [--audience {engineering|stakeholders}] [--format {m
 Écrit le fichier de feuille de route déterministe.
 
 ```bash
-spechatch roadmap sync [--dry-run] [--remote] [--local] [--prune]
+spechatch roadmap sync [--dry-run] [--remote] [--local] [--prune] [--changelog] [--no-changelog]
 ```
 
 | Argument / Option | Description |
@@ -2025,6 +2025,8 @@ spechatch roadmap sync [--dry-run] [--remote] [--local] [--prune]
 | `--remote` | Met aussi à jour toutes les spécifications locales dans le registre de la base Incubator. |
 | `--local` | Met à jour uniquement le `ROADMAP.md` local, même lorsque `SPECHATCH_INCUBATOR_AUTO_SYNC=true`. |
 | `--prune` | Élague les lignes de spécifications orphelines dans l'Incubator et réconcilie les `SpecCounters` avec Git (nécessite `--remote` ou auto-sync). |
+| `--changelog` | Régénère aussi `paths.changelog_file` à partir des spécifications terminées (surcharge `changelog.auto_sync`). |
+| `--no-changelog` | Ignore la régénération automatique de `CHANGELOG.md` même lorsque `changelog.auto_sync` vaut `true`. |
 
 **Exemples :**
 
@@ -2827,7 +2829,7 @@ spechatch version [--file PATH] [--remote] [--local] [--json] <bump|show>
 Incrémente et synchronise la version dans tous les manifestes du projet (`pyproject.toml`, `package.json`, `Cargo.toml`, `VERSION`, `README.md`).
 
 ```bash
-spechatch version bump [target] [--semver] [--calver] [--pre LABEL] [--file PATH] [--remote] [--local] [--dry-run] [--no-lock] [--json]
+spechatch version bump [target] [--semver] [--calver] [--pre LABEL] [--file PATH] [--remote] [--local] [--dry-run] [--no-lock] [--changelog] [--no-changelog] [--json]
 ```
 
 | Argument / Option | Description |
@@ -2841,6 +2843,8 @@ spechatch version bump [target] [--semver] [--calver] [--pre LABEL] [--file PATH
 | `--local` | Incrémente uniquement en local même lorsque `SPECHATCH_INCUBATOR_AUTO_SYNC=true`. |
 | `--dry-run` | Prévisualise l'incrémentation de version et les fichiers concernés sans modifier le disque. |
 | `--no-lock` | Ignore le rafraîchissement de `uv.lock` après mise à jour de `pyproject.toml`. |
+| `--changelog` | Régénère aussi `paths.changelog_file` à partir des spécifications terminées (surcharge `changelog.auto_sync`). |
+| `--no-changelog` | Ignore la régénération automatique de `CHANGELOG.md` même lorsque `changelog.auto_sync` vaut `true`. |
 | `--json` | Émet un rapport d'incrémentation JSON lisible par machine. |
 
 ### `spechatch version show`
