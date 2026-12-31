@@ -14,3 +14,9 @@
 | `000006` | [Homepage E-E-A-T Trust Strip, Readability, and AI Citation Readiness](000006-homepage-e-e-a-t-trust-strip-readability-and-ai-citation-rea/specification.md) | `done` | - | - | 3/3 | 2026-12-28 14:12 |
 | `000007` | [SpecHatch vs GitHub Spec Kit Competitor Comparison Page](000007-spechatch-vs-github-spec-kit-competitor-comparison-page/specification.md) | `done` | - | - | 5/5 | 2026-12-28 17:37 |
 | `000008` | [Homepage Messaging, Conversion, Trust Signals, and FAQ](000008-homepage-messaging-conversion-trust-signals-and-faq/specification.md) | `done` | - | - | 5/5 | 2026-12-30 11:48 |
+
+## Architectural Decisions
+
+| ID | Version | Date | Status | Choice | Rejected | Affected Specs | Scope |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| [`DEC-0001`](decisions/DEC-0001-maintain-100-multilingual-guide-and-cli-command.md) | `v0.1.0` | 2026-12-31 | `active` | Maintain 100% multilingual guide and CLI command parity across en, it, es, and fr on every docs sync | English-only docs syncs with deferred manual translations, Unreviewed machine translation at build time | - | `src/content/docs/guides/**`, `src/content/docs/it/guides/**`, … (+4) |

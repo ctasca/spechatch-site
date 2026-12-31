@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "spechatch_version": "0.139.1",
+  "spechatch_version": "0.139.3",
   "locale": "it",
   "site": "https://spechatch.dev",
-  "generated_at": "2026-12-30T10:24:23.082Z",
+  "generated_at": "2026-12-31T10:34:33.916Z",
   "locales": {
     "en": "https://spechatch.dev/guides/index.json",
     "it": "https://spechatch.dev/it/guides/index.json",
@@ -11,7 +11,7 @@
     "fr": "https://spechatch.dev/fr/guides/index.json"
   },
   "guide_count": 23,
-  "section_count": 387,
+  "section_count": 403,
   "guides": [
     {
       "slug": "methodology-and-philosophy",
@@ -1807,7 +1807,7 @@
           "level": 2,
           "anchor": "#indice-dei-comandi",
           "url": "https://spechatch.dev/it/guides/cli-reference/#indice-dei-comandi",
-          "content": "- Comandi SDD locali: `agents` · `ask` · `changelog` · `ci` · `clarify` · `completion` · `config` · `constitute` · `create` · `decisions` · `doctor` · `hatch` · `init` · `inspect` · `install-hooks` · `man` · `mcp` · `new` · `promote` · `resolve` · `retro` · `roadmap` · `rules` · `sandbox` · `search` · `secret` · `security` · `setup` · `skills` · `status` · `step` · `test` · `understand` · `verify` · `version`\n- Comandi Incubator e Team (opzionali): `admin` · `approve` · `bootstrap` · `claim` · `context` · `epic` · `healthcheck` · `incubator` · `ping` · `revise` · `serve` · `sync` · `webhook`\n---"
+          "content": "- Comandi SDD locali: `agents` · `ask` · `attest` · `board` · `changelog` · `ci` · `clarify` · `completion` · `config` · `constitute` · `create` · `decisions` · `doctor` · `estimate` · `git` · `hatch` · `init` · `inspect` · `install-hooks` · `lessons` · `link` · `man` · `mcp` · `new` · `promote` · `resolve` · `retro` · `revalidate` · `roadmap` · `rules` · `sandbox` · `search` · `secret` · `security` · `setup` · `skills` · `status` · `step` · `test` · `transition` · `understand` · `verify` · `version`\n- Comandi Incubator e Team (opzionali): `admin` · `approve` · `bootstrap` · `claim` · `context` · `epic` · `healthcheck` · `incubator` · `ping` · `revise` · `serve` · `sync` · `webhook`\n---"
         },
         {
           "heading": "spechatch admin",
@@ -1934,6 +1934,13 @@
           "anchor": "#spechatch-ask",
           "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-ask",
           "content": "Q&A deterministico senza LLM sulla documentazione ufficiale tramite l'indice localizzato `https://spechatch.dev[/ ]/guides/index.json` (supporta `en-US`, `it-IT`, `es-ES`, `fr-FR` con fallback automatico a `en-US`). Memorizza l'indice in cache locale con validazione ETag e ricade sul manuale integrato `spechatch man` offline o con `--offline`.\nspechatch ask   [--locale LOCALE] [--limit LIMIT] [--json] [--offline] [--no-cache]\n| Argomento / Opzione | Descrizione |\n| `question` | Domanda o parole chiave da cercare nelle guide di `spechatch.dev/guides`. |\n| `--locale` `LOCALE` | Lingua della risposta (predefinito: `en-US`; supporta `en-US`, `it-IT`, `es-ES`, `fr-FR`). |\n| `--limit` `LIMIT` | Numero massimo di sezioni ordinate da restituire (`1`-`20`, predefinito: `5`). |\n| `--json` | Emette output JSON strutturato (usato dalla skill core `spechatch-ask`). |\n| `--offline` | Salta le richieste di rete e cerca nella cache locale o nel manuale integrato. |\n| `--no-cache` | Ignora la cache locale e scarica l'indice aggiornato da `spechatch.dev`. |\nEsempi:\nspechatch ask \"how do I configure sandbox\"\nspechatch ask \"come configurare sandbox\" --locale it-IT\nspechatch ask \"architectural decisions\" --json --limit 3\nspechatch ask \"secret put\" --offline\n---"
+        },
+        {
+          "heading": "spechatch board",
+          "level": 2,
+          "anchor": "#spechatch-board",
+          "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-board",
+          "content": "Apre nel browser la Spec Board & Dependency Graph interattiva ([ Board | Graph | Decisions ]). In modalità Incubator, scambia la tua API key di progetto per un ticket monouso da 30 secondi che imposta un cookie di sessione HttpOnly (senza mai esporre chiavi API negli URL) e trasmette aggiornamenti SSE in tempo reale. Passa `--local` per visualizzare in locale su `127.0.0.1` la stessa board statica zero-XSS senza alcun server.\nspechatch board [--view {board|graph}] [--no-open] [--ttl TTL] [--local] [--port PORT] [--project PROJECT] [--json]\n| Argomento / Opzione | Descrizione |\n| `--view` `board`/`graph` | Vista iniziale da aprire (predefinito: `board`). |\n| `--no-open` | Stampa l'URL di avvio senza aprire automaticamente il browser. |\n| `--ttl` `TTL` | Durata della sessione browser in secondi (300..86400, predefinito: 7200). |\n| `--local` | Serve la Spec Board in locale su `127.0.0.1` senza server Incubator. |\n| `--port` `PORT` | Porta TCP per la modalità `--local` (predefinito: 0 per porta libera automatica). |\n| `--project` `PROJECT` | Sovrascrive lo slug di progetto Incubator di destinazione. |\n| `--json` | Emette output JSON leggibile da macchina. |\nEsempi:\n# Genera un ticket monouso sull'Incubator e apre la Spec Board live.\nspechatch board\n# Stampa un URL monouso che apre direttamente la vista Dependency Graph.\nspechatch board --view graph --no-open --json\n# Avvia in locale su 127.0.0.1 la Spec Board & Dependency Graph interattiva.\nspechatch board --local\nCodici di uscita: `0` URL generato/aperto o server di anteprima locale terminato correttamente. · `1` Configurazione mancante, Incubator non raggiungibile o API key non autorizzata.\nVedi anche: `spechatch status`, `spechatch serve`, `spechatch context`, `spechatch link`\n---"
         },
         {
           "heading": "spechatch bootstrap",
@@ -2167,6 +2174,27 @@
           "content": "Mostra il riepilogo dinamico dell'avanzamento per un epic.\nspechatch epic status   [--remote] [--local]\n| Argomento / Opzione | Descrizione |\n| `epic_id` | ID dell'epic (es. E-0001). |\n| `--remote` | Interroga l'avanzamento live dell'epic dal server Incubator. |\n| `--local` | Calcola l'avanzamento dell'epic in locale anche se SPECHATCH_INCUBATOR_AUTO_SYNC=true. |\nEsempi:\n# Mostra l'avanzamento aggregato e lo stato derivato per l'epic E-0001.\nspechatch epic status E-0001\n# Elenca le spec figlie le cui dipendenze upstream depends_on sono completate e senza lease attivo.\nspechatch epic next E-0001\nCodici di uscita: `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.\nVedi anche: `spechatch context`, `spechatch claim`, `spechatch new`\n---"
         },
         {
+          "heading": "spechatch estimate",
+          "level": 2,
+          "anchor": "#spechatch-estimate",
+          "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-estimate",
+          "content": "Helper offline-first di stima della complessità in Fibonacci per spec, epic, bugfix e hotfix. Supporta carte Fibonacci rigide (`1, 2, 3, 5, 8, 13, 21`) con avvisi di split a `>= 13`, aggregazione dei tag `[N]` da `tasks.md` tramite `--from-tasks`, rimozione delle stime ed elenco di ancore di calibrazione per Human-AI Planning Poker (`spechatch-planning-poker`).\nspechatch estimate   [points] [--from-tasks] [--clear] [--no-sync] [--json] [--config CONFIG]\n| Argomento / Opzione | Descrizione |\n| `target` | ID spec/epic (es. `'000145'`), `'calibrate'` o `'clear'`. |\n| `points` | Carta Fibonacci (1, 2, 3, 5, 8, 13, 21), oppure ID spec quando `target` è `'clear'`. |\n| `--from-tasks` | Somma i tag opzionali `[N]` in `tasks.md` e arrotonda per eccesso alla carta Fibonacci più vicina. |\n| `--clear` | Rimuove il campo `estimate` dal frontmatter della spec di destinazione. |\n| `--no-sync` | Salta la rigenerazione automatica di `specs/ROADMAP.md` dopo l'aggiornamento della stima. |\n| `--json` | Emette output JSON strutturato. |\n| `--config` `CONFIG` | Percorso di `spechatch.project.yml` (predefinito: `spechatch.project.yml`). |\nEsempi:\n# Assegna una stima Fibonacci di 5 punti alla spec 000145 e sincronizza ROADMAP.md.\nspechatch estimate 000145 5\n# Somma i tag `[N]` in tasks.md e salva la carta Fibonacci più vicina.\nspechatch estimate 000145 --from-tasks\n# Elenca le spec completate stimate raggruppate per carta Fibonacci come ancore di Planning Poker.\nspechatch estimate calibrate --json\n# Rimuove il campo `estimate:` dal frontmatter della spec 000145.\nspechatch estimate clear 000145\nFile rilevanti:\n- `specs/ROADMAP.md` — Mostra automaticamente una colonna Punti localizzata quando esistono stime.\nCodici di uscita: `0` Stima aggiornata, rimossa o ancore di calibrazione stampate correttamente. · `1` Carta Fibonacci non valida, spec mancante, nessun tag punti o errore di configurazione.\nVedi anche: `spechatch roadmap`, `spechatch retro`, `spechatch skills`\n---"
+        },
+        {
+          "heading": "spechatch git",
+          "level": 2,
+          "anchor": "#spechatch-git",
+          "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-git",
+          "content": "Helper offline-first per flussi Git basati sui metadati locali di SpecHatch. Attualmente fornisce `spechatch git pr` per generare titoli di Pull Request deterministici e descrizioni Markdown pronte da incollare a partire da un intervallo di branch (`--from-branch` -> `--to-branch`) usando template `{{placeholder}}` o template Markdown come `.github/PULL_REQUEST_TEMPLATE.md`.\nspechatch git"
+        },
+        {
+          "heading": "spechatch git pr",
+          "level": 3,
+          "anchor": "#spechatch-git-pr",
+          "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-git-pr",
+          "content": "Genera un titolo PR deterministico e una descrizione PR basata su template da un intervallo di branch Git.\nspechatch git pr [--title] [--description] [--from-branch FROM_BRANCH] [--to-branch TO_BRANCH] [--template TEMPLATE] [--no-auto-check] [--output OUTPUT] [--json] [--lang LANG] [--config CONFIG]\n| Argomento / Opzione | Descrizione |\n| `--title` | Stampa solo il titolo PR suggerito (se omesso insieme a `--description`, stampa entrambi). |\n| `--description` | Stampa solo la descrizione PR Markdown (se omesso insieme a `--title`, stampa entrambi). |\n| `--from-branch` `FROM_BRANCH` | Branch sorgente o ref Git (predefinito: `git.default_from_branch` o branch HEAD corrente). |\n| `--to-branch` `TO_BRANCH` | Branch base di destinazione o ref Git (predefinito: `git.default_merge_branch`, `git.default_base_branch` o rilevamento automatico). |\n| `--template` `TEMPLATE` | Percorso di un file template PR (sovrascrive `git.pr_template`). |\n| `--no-auto-check` | Mantiene le voci checklist del template non spuntate (`- [ ]`) invece di spuntarle automaticamente (`- [x]`). |\n| `-o`, `--output` `OUTPUT` | Scrive l'output PR generato in un file UTF-8 invece di stdout. |\n| `--json` | Emette output JSON strutturato invece di Markdown/testo. |\n| `--lang` `LANG` | Override del locale per il template PR di fallback integrato (es. `en-US`, `it-IT`, `es-ES`, `fr-FR`, `de-DE`). |\n| `--config` `CONFIG` | Percorso di `spechatch.project.yml` (predefinito: `spechatch.project.yml`). |\nEsempi:\n# Genera sia il titolo PR suggerito sia la descrizione pronta da incollare per il branch corrente.\nspechatch git pr\n# Genera solo la descrizione Markdown per una PR di release da develop a main.\nspechatch git pr --description --from-branch develop --to-branch main\n# Stampa solo il titolo PR su una riga (adatto alle pipe su macOS, Linux e Windows).\nspechatch git pr --title\n# Renderizza usando un template personalizzato e scrive Markdown UTF-8 su pr.md.\nspechatch git pr --description --template .spechatch/templates/release-pr.md -o pr.md\nFile rilevanti:\n- `spechatch.project.yml` — Impostazioni predefinite opzionali `git:` (`default_base_branch`, `default_merge_branch`, `pr_template`, `auto_check_checklist`).\n- `.github/PULL_REQUEST_TEMPLATE.md` — Template Markdown PR predefinito rilevato automaticamente quando presente.\nCodici di uscita: `0` Titolo e/o descrizione PR generati correttamente. · `1` Non è un repository Git, branch/ref non valido, template mancante o errore di configurazione.\nVedi anche: `spechatch verify`, `spechatch roadmap`, `spechatch changelog`, `spechatch link`\n---"
+        },
+        {
           "heading": "spechatch hatch",
           "level": 2,
           "anchor": "#spechatch-hatch",
@@ -2251,6 +2279,76 @@
           "content": "Installa o disinstalla uno shim gestito .git/hooks/pre-commit (supporta sia repository standard sia git worktree) che esegue 'spechatch verify --staged' prima di ogni commit.\nspechatch install-hooks [--force] [--uninstall]\n| Argomento / Opzione | Descrizione |\n| `--force` | Sovrascrive un hook pre-commit non gestito esistente. |\n| `--uninstall` | Rimuove l'hook pre-commit gestito. |\nEsempi:\n# Installa l'hook pre-commit di verifica gestito.\nspechatch install-hooks\n# Rimuove in modo pulito l'hook pre-commit gestito.\nspechatch install-hooks --uninstall\nFile rilevanti:\n- `.git/hooks/pre-commit` — Script hook pre-commit gestito.\nCodici di uscita: `0` Comando riuscito. · `1` Errore di configurazione, validazione fallita o errore a runtime.\nVedi anche: `spechatch verify`, `spechatch test`\n---"
         },
         {
+          "heading": "spechatch lessons",
+          "level": 2,
+          "anchor": "#spechatch-lessons",
+          "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-lessons",
+          "content": "Gestisce la memoria retrospettiva Git-first delle Lessons Learned (`paths.lessons_dir`, predefinito `specs/lessons/LL-0001- .md`). Registra insidie reali del codebase, cause radice e guardrail di prevenzione associati a glob di file così che `spechatch_context`, `spechatch search`, `spechatch verify`, `specs/ROADMAP.md` e la Live Spec Board li mostrino automaticamente. Promuove le lezioni ricorrenti in regole `.agents/rules/` o decisioni `DEC-*` (richiede conferma esplicita o `--yes`).\nspechatch lessons"
+        },
+        {
+          "heading": "spechatch lessons add",
+          "level": 3,
+          "anchor": "#spechatch-lessons-add",
+          "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-lessons-add",
+          "content": "Registra una nuova lezione appresa retrospettiva (`LL-*`).\nspechatch lessons add [--title TITLE] [--severity {low|medium|high|critical}] [--source-spec SPEC_ID] [--scope GLOB] [--tag TAG] [--error-signature ERROR_SIGNATURE] [--what-happened WHAT_HAPPENED] [--root-cause ROOT_CAUSE] [--prevention PREVENTION] [--verification VERIFICATION] [--author AUTHOR] [--json] [--remote] [--local]\n| Argomento / Opzione | Descrizione |\n| `--title` `TITLE` | *(obbligatorio)* Titolo conciso della lezione. |\n| `--severity` `low`/`medium`/`high`/`critical` | Gravità della lezione (predefinito: `medium`). |\n| `--source-spec` `SPEC_ID` | ID della spec, bugfix o hotfix di origine (es. `HF-0027`). |\n| `--scope` `GLOB` | Percorso relativo al repo o glob a cui si applica la lezione (ripetibile). |\n| `--tag` `TAG` | Tag di categorizzazione (ripetibile). |\n| `--error-signature` `ERROR_SIGNATURE` | Sottostringa opzionale o `'re: '` per il matching degli errori JUnit. |\n| `--what-happened` `WHAT_HAPPENED` | Riepilogo dell'incidente o insidia. |\n| `--root-cause` `ROOT_CAUSE` | Causa radice tecnica. |\n| `--prevention` `PREVENTION` | Guardrail o pattern concreto di prevenzione. |\n| `--verification` `VERIFICATION` | Test o controllo che verifica la correzione. |\n| `--author` `AUTHOR` | Handle dell'autore. |\n| `--json` | Restituisce la lezione creata in formato JSON. |\n| `--remote` | Sincronizza la lezione sul server Incubator. |\n| `--local` | Mantiene la lezione solo in locale (salta auto-sync Incubator). |"
+        },
+        {
+          "heading": "spechatch lessons list",
+          "level": 3,
+          "anchor": "#spechatch-lessons-list",
+          "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-lessons-list",
+          "content": "Elenca le lezioni apprese (predefinito: solo attive).\nspechatch lessons list [--status {active|promoted|retired|all}] [--severity {low|medium|high|critical}] [--tag TAG] [--path PATH] [--json]\n| Argomento / Opzione | Descrizione |\n| `--status` `active`/`promoted`/`retired`/`all` | Filtra per stato della lezione (predefinito: `active`). |\n| `--severity` `low`/`medium`/`high`/`critical` | Filtra per gravità. |\n| `--tag` `TAG` | Filtra per tag. |\n| `--path` `PATH` | Mostra le lezioni il cui `scope` corrisponde a `PATH`. |\n| `--json` | Restituisce le lezioni corrispondenti in JSON. |"
+        },
+        {
+          "heading": "spechatch lessons promote",
+          "level": 3,
+          "anchor": "#spechatch-lessons-promote",
+          "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-lessons-promote",
+          "content": "Promuove una lezione ricorrente a regola `.agents/rules/` o decisione `DEC-*`.\nspechatch lessons promote   [--to {rule|decision}] [--yes] [--json] [--remote] [--local]\n| Argomento / Opzione | Descrizione |\n| `LL_ID` | ID lezione (es. `LL-0001`). |\n| `--to` `rule`/`decision` | *(obbligatorio)* Destinazione della promozione: `'rule'` (`.agents/rules/`) o `'decision'` (`DEC-*`). |\n| `--yes` | Conferma in modo non interattivo la scrittura della regola o decisione promossa. |\n| `--json` | Restituisce i metadati della lezione promossa in JSON. |\n| `--remote` | Sincronizza la lezione sul server Incubator. |\n| `--local` | Mantiene la lezione solo in locale (salta auto-sync Incubator). |"
+        },
+        {
+          "heading": "spechatch lessons retire",
+          "level": 3,
+          "anchor": "#spechatch-lessons-retire",
+          "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-lessons-retire",
+          "content": "Ritira una lezione appresa obsoleta.\nspechatch lessons retire   [--reason REASON] [--json] [--remote] [--local]\n| Argomento / Opzione | Descrizione |\n| `LL_ID` | ID lezione (es. `LL-0001`). |\n| `--reason` `REASON` | Motivo opzionale del ritiro. |\n| `--json` | Restituisce la lezione ritirata in JSON. |\n| `--remote` | Sincronizza la lezione sul server Incubator. |\n| `--local` | Mantiene la lezione solo in locale (salta auto-sync Incubator). |"
+        },
+        {
+          "heading": "spechatch lessons show",
+          "level": 3,
+          "anchor": "#spechatch-lessons-show",
+          "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-lessons-show",
+          "content": "Mostra tutti i dettagli e il corpo completo di una lezione appresa.\nspechatch lessons show   [--json]\n| Argomento / Opzione | Descrizione |\n| `LL_ID` | ID lezione (es. `LL-0001`). |\n| `--json` | Restituisce i dettagli della lezione in JSON. |\nEsempi:\n# Elenca tutte le lezioni attive nel repository.\nspechatch lessons list\n# Elenca le lezioni attive il cui scope corrisponde a un file specifico.\nspechatch lessons list --path src/spechatch/incubator/database.py --json\n# Registra una nuova lezione retrospettiva con scope (LL-0001).\nspechatch lessons add --title \"Publish SSE strictly after DB commit\" --severity high --source-spec HF-0027 --scope \"src/spechatch/incubator/\"\n# Mostra metadati completi e corpo di una lezione.\nspechatch lessons show LL-0001\n# Promuove una lezione ricorrente in un file regola .agents/rules/.\nspechatch lessons promote LL-0001 --to rule --yes\n# Ritira una lezione obsoleta affinché non venga più proposta.\nspechatch lessons retire LL-0001 --reason \"Legacy code removed\"\nFile rilevanti:**\n- `specs/lessons/LL-*.md` — Documenti standalone delle lezioni retrospettive (predefinito).\n- `.spechatch/templates/lesson.md` — Template Markdown opzionale per le lezioni del progetto.\nCodici di uscita: `0` Comando completato con successo. · `1` ID lezione sconosciuto, regex `error_signature` non valida, conferma mancante o errore di validazione.\nVedi anche: `spechatch decisions`, `spechatch search`, `spechatch verify`, `spechatch roadmap`, `spechatch board`\n---"
+        },
+        {
+          "heading": "spechatch link",
+          "level": 2,
+          "anchor": "#spechatch-link",
+          "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-link",
+          "content": "Collega una o più specifiche SpecHatch a issue tracker esterni, pull/merge request, GitHub Projects, documenti di design o incident record direttamente nel frontmatter Markdown in Git (`links:`) senza alcuna API key esterna. Rileva automaticamente 13 provider integrati (`jira`, `github`, `gitlab`, `linear`, `azure-devops`, `shortcut`, `bitbucket`, `youtrack`, `confluence`, `notion`, `figma`, `sentry`, `pagerduty`) più URL personalizzati ed espande le abbreviazioni `trackers. .base_url` configurate in `spechatch.project.yml`.\nspechatch link"
+        },
+        {
+          "heading": "spechatch link add",
+          "level": 3,
+          "anchor": "#spechatch-link-add",
+          "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-link-add",
+          "content": "Collega una o più spec a un URL esterno o a un'abbreviazione di tracker configurata.\nspechatch link add   [--provider {azure-devops|bitbucket|confluence|custom|figma|github|gitlab|jira|linear|notion|pagerduty|sentry|shortcut|youtrack}] [--kind {custom|design|doc|incident|issue|mr|pr|project}] [--relation {blocks|fixes|implements|references|tracks}] [--title TITLE] [--remote] [--local] [--json]\n| Argomento / Opzione | Descrizione |\n| `SPEC_ID... URL_OR_REF` | Uno o più ID spec seguiti dall'URL esterno o dalla chiave abbreviata configurata. |\n| `--provider` `azure-devops`/…/`youtrack` | Sovrascrive il provider esterno rilevato (es. `jira`, `github`, `linear`, `custom`). |\n| `--kind` `custom`/…/`project` | Sovrascrive il tipo di link rilevato (`issue`, `pr`, `mr`, `project`, `doc`, `design`, `incident`, `custom`). |\n| `--relation` `blocks`/`fixes`/`implements`/`references`/`tracks` | Relazione semantica rispetto alla spec (predefinito: `tracks`). |\n| `--title` `TITLE` | Titolo leggibile opzionale per il riferimento esterno. |\n| `--remote` | Sincronizza i link aggiunti sul server Incubator configurato. |\n| `--local` | Forza l'aggiornamento solo locale anche quando `SPECHATCH_INCUBATOR_AUTO_SYNC=true`. |\n| `--json` | Emette output JSON leggibile da macchina. |"
+        },
+        {
+          "heading": "spechatch link list",
+          "level": 3,
+          "anchor": "#spechatch-link-list",
+          "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-link-list",
+          "content": "Elenca i link esterni di una spec o esegue una ricerca inversa delle spec per riferimento esterno.\nspechatch link list [spec_id] [--provider {azure-devops|bitbucket|confluence|custom|figma|github|gitlab|jira|linear|notion|pagerduty|sentry|shortcut|youtrack}] [--kind {custom|design|doc|incident|issue|mr|pr|project}] [--ref REF] [--remote] [--local] [--json]\n| Argomento / Opzione | Descrizione |\n| `spec_id` | ID spec opzionale per filtrare (ometti per elencare o cercare su tutte le spec). |\n| `--provider` `azure-devops`/…/`youtrack` | Filtra i link per provider. |\n| `--kind` `custom`/…/`project` | Filtra i link per tipo. |\n| `--ref` `REF` | Ricerca inversa delle spec collegate a uno specifico riferimento esterno (es. `PROJ-123`, `#42`). |\n| `--remote` | Interroga i link su tutti i branch tramite il server Incubator configurato. |\n| `--local` | Interroga solo il frontmatter Git locale (predefinito). |\n| `--json` | Emette output JSON leggibile da macchina. |"
+        },
+        {
+          "heading": "spechatch link remove",
+          "level": 3,
+          "anchor": "#spechatch-link-remove",
+          "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-link-remove",
+          "content": "Rimuove un riferimento esterno collegato (per ref o URL) da una o più spec.\nspechatch link remove   [--remote] [--local] [--json]\n| Argomento / Opzione | Descrizione |\n| `SPEC_ID... REF_OR_URL` | Uno o più ID spec seguiti dal riferimento esterno o URL da rimuovere. |\n| `--remote` | Elimina i link corrispondenti sul server Incubator configurato. |\n| `--local` | Forza la rimozione solo locale anche quando `SPECHATCH_INCUBATOR_AUTO_SYNC=true`. |\n| `--json` | Emette output JSON leggibile da macchina. |\nEsempi:\n# Collega la spec 000042 a una issue GitHub con rilevamento automatico di provider, tipo e ref.\nspechatch link add 000042 https://github.com/acme/app/issues/17\n# Collega due spec contemporaneamente usando un'abbreviazione Jira configurata.\nspechatch link add 000042 000043 PROJ-123 --relation implements\n# Ricerca inversa di tutte le spec locali collegate al ticket Jira PROJ-123.\nspechatch link list --ref PROJ-123\n# Rimuove PROJ-123 dal frontmatter della spec 000042.\nspechatch link remove 000042 PROJ-123\nCodici di uscita: `0` Link aggiunto, rimosso o elencato correttamente. · `1` ID spec sconosciuto, URL non sicuro o abbreviazione tracker non riconosciuta.\nVedi anche: `spechatch new`, `spechatch config`, `spechatch search`, `spechatch roadmap`, `spechatch understand`\n---"
+        },
+        {
           "heading": "spechatch man",
           "level": 2,
           "anchor": "#spechatch-man",
@@ -2291,6 +2389,13 @@
           "anchor": "#spechatch-resolve",
           "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-resolve",
           "content": "Risolve in modo deterministico i conflitti SDD post-merge in repository standalone o multi-branch: rinumera gli ID spec duplicati (mantenendo la spec più vecchia o quella indicata con --keep), rigenera specs/ROADMAP.md in conflitto e segnala eventuali file spec che contengono marker di conflitto Git irrisolti nel testo senza modificarli.\nspechatch resolve [--dry-run] [--keep PATH] [--json]\n| Argomento / Opzione | Descrizione |\n| `--dry-run` | Anteprima della rinumerazione pianificata e della rigenerazione della roadmap senza scrivere file. |\n| `--keep` `PATH` | Percorso della spec che deve mantenere il proprio ID originale nella risoluzione di un duplicato (ripetibile). |\n| `--json` | Emette il report di risoluzione in JSON leggibile da macchina. |\nEsempi:\n# Anteprima della rinumerazione degli ID duplicati e della rigenerazione della roadmap pianificate.\nspechatch resolve --dry-run\n# Risolve l'ID duplicato 000005 mantenendo specs/000005-search su 000005.\nspechatch resolve --keep specs/000005-search\nFile rilevanti:\n- `specs/ROADMAP.md` — Rigenerata in modo pulito quando in conflitto o in deriva.\nCodici di uscita: `0` Repository pulito oppure tutti i conflitti di ID duplicati e roadmap sono stati risolti. · `1` Restano marker di conflitto Git irrisolti nel testo dei file spec, oppure errore di configurazione.\nVedi anche: `spechatch roadmap`, `spechatch verify`, `spechatch sync`\n---"
+        },
+        {
+          "heading": "spechatch revalidate",
+          "level": 2,
+          "anchor": "#spechatch-revalidate",
+          "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-revalidate",
+          "content": "Aggiorna gli `upstream_hashes` registrati nel frontmatter YAML delle spec a valle dopo aver revisionato le modifiche alle spec a monte dichiarate in `depends_on:`. Azzera gli avvisi `needs_revalidation` in `spechatch verify`, `spechatch_context`, `specs/ROADMAP.md` e nella Live Spec Board senza toccare branch non correlati.\nspechatch revalidate [SPEC_ID] [--all-stale] [--json]\n| Argomento / Opzione | Descrizione |\n| `SPEC_ID` | ID delle spec da rivalidare (es. `000042`). |\n| `--all-stale` | Rivalida tutte le spec attualmente contrassegnate come da rivalidare. |\n| `--json` | Restituisce gli ID delle spec rivalidate e gli hash aggiornati in JSON. |\nEsempi:\n# Aggiorna upstream_hashes sulla spec 000042 e sincronizza specs/ROADMAP.md.\nspechatch revalidate 000042\n# Rivalida tutte le spec attualmente obsolete e stampa un riepilogo JSON.\nspechatch revalidate --all-stale --json\nFile rilevanti:\n- `specs//specification.md` — Frontmatter YAML delle spec a valle (`upstream_hashes`).\nCodici di uscita: `0` Rivalidazione completata con successo. · `1` ID spec sconosciuto o frontmatter non valido.\nVedi anche:** `spechatch revise`, `spechatch verify`, `spechatch roadmap`, `spechatch board`\n---"
         },
         {
           "heading": "spechatch revise",
@@ -2578,6 +2683,13 @@
           "anchor": "#spechatch-test",
           "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-test",
           "content": "Valida il frontmatter delle spec, gli artefatti richiesti, i marker di ambiguità Clarify e i percorsi di test collegati non validi; esegue i test runner configurati indipendenti dal linguaggio producendo JUnit XML ('test run'); oppure importa report JUnit XML esistenti ('test ingest') per aggiornare lo stato di salute live delle spec (healthy / regressed) sull'Incubator.\nspechatch test [spec_id] [--run-linked] [--junit JUNIT] [--commit COMMIT] [--branch BRANCH] [--runner RUNNER] [--remote] [--local] [--timeout SECONDS]\n| Argomento / Opzione | Descrizione |\n| `spec_id` | ID opzionale della spec da validare (predefinito: tutte le spec). |\n| `--run-linked` | Esegue anche i comandi di test collegati dichiarati nel frontmatter della spec. |\n| `--junit` `JUNIT` | Percorso file o glob JUnit XML da importare (da usare con 'spechatch test ingest'). |\n| `--commit` `COMMIT` | SHA del commit Git per l'ingest JUnit. |\n| `--branch` `BRANCH` | Nome del branch Git per l'ingest JUnit. |\n| `--runner` `RUNNER` | Nome opzionale di un test runner configurato da eseguire (da usare con 'spechatch test run'). |\n| `--remote` | Invia i risultati di attribuzione JUnit al server incubator. |\n| `--local` | Salta l'ingest remoto dei test anche quando SPECHATCH_INCUBATOR_AUTO_SYNC=true. |\n| `--timeout` `SECONDS` | Timeout HTTP in secondi per l'ingest remoto dei test (sovrascrive SPECHATCH_TIMEOUT; predefinito: 30). |\nEsempi:\n# Valida tutte le spec in paths.specs_dir secondo la modalità di applicazione configurata.\nspechatch test\n# Esegue i tests.runners configurati, attribuisce i risultati JUnit e invia lo stato di salute su Neon.\nspechatch test run --remote\n# Importa un report CI JUnit XML esistente e attribuisce le regressioni alle spec.\nspechatch test ingest --junit report.xml --commit abc1234 --branch main --remote\nCodici di uscita: `0` Tutte le spec validate e tutti i test eseguiti/importati superati. · `1` Validazione fallita, errore/regressione nei test o errore di ingest sull'Incubator.\nVedi anche: `spechatch verify`, `spechatch roadmap`, `spechatch install-hooks`\n---"
+        },
+        {
+          "heading": "spechatch transition",
+          "level": 2,
+          "anchor": "#spechatch-transition",
+          "url": "https://spechatch.dev/it/guides/cli-reference/#spechatch-transition",
+          "content": "Valida e transiziona lo stato di ciclo di vita di una specifica (es. `approved`, `in_progress`, `in_review`, `done`), aggiorna il frontmatter YAML e il timestamp `updated`, rigenera `specs/ROADMAP.md` e sincronizza automaticamente con l'Incubator così che la Live Spec Board sposti la card in tempo reale.\nspechatch transition     [--version VERSION] [--force] [--json] [--remote] [--no-remote]\n| Argomento / Opzione | Descrizione |\n| `SPEC_ID` | ID della spec da transizionare (es. `000124`, `E-0009`, `BUG-0017`). |\n| `STATUS` | Stato di destinazione dichiarato in `spechatch.project.yml` (es. `approved`, `in_progress`, `in_review`, `done`). |\n| `--version` `VERSION` | Versione di rilascio opzionale (es. `0.139.2`) scritta atomicamente insieme allo stato. |\n| `--force` | Sovrascrive i controlli `statuses.transitions` o `requires_no_ambiguity`. |\n| `--json` | Emette output JSON leggibile da macchina. |\n| `--remote` | Aggiorna lo stato sul ledger dell'Incubator. |\n| `--local`, `--no-remote` | Salta l'aggiornamento remoto anche quando `SPECHATCH_INCUBATOR_AUTO_SYNC=true`. |\nEsempi:\n# Transiziona la spec 000124 in in_progress, sincronizza ROADMAP.md e aggiorna l'Incubator.\nspechatch transition 000124 in_progress\n# Transiziona solo in locale senza sincronizzazione remota ed emette output JSON.\nspechatch transition 000124 approved --no-remote --json\n# Sovrascrive i controlli statuses.transitions o requires_no_ambiguity configurati.\nspechatch transition 000124 in_progress --force\nCodici di uscita: `0` Comando completato con successo. · `1` Errore di configurazione, validazione o runtime.\nVedi anche: `spechatch clarify`, `spechatch step`, `spechatch roadmap`, `spechatch board`\n---"
         },
         {
           "heading": "spechatch understand",
