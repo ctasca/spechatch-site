@@ -655,3 +655,6 @@ Consulta [.env.example](https://github.com/ctasca/spechatch/blob/main/.env.examp
 | `SPECHATCH_ADMIN_PASSWORD` | *(sin definir)* | Contraseña del superusuario inicial (hasheada con Argon2id al arrancar). |
 | `SPECHATCH_BOOTSTRAP_API_KEY` | *(sin definir)* | Clave API inicial determinista opcional `shk_...` para el superusuario creado al arrancar. |
 | `SPECHATCH_WEBHOOK_BATCH_THRESHOLD` | `3` | Agrupa `> N` webhooks `spec.regressed` / `spec.recovered` de una sola ingesta JUnit en una única tarjeta resumen (`0` deshabilita la agrupación). |
+| `SPECHATCH_BOARD_SESSION_TTL_SECONDS` | `28800` | TTL predeterminado de la cookie de sesión del Live Spec Board en segundos (`300`–`86400`, predeterminado 8h) cuando no se especifica `--ttl`. |
+| `SPECHATCH_BOARD_SESSION_SLIDING` | `true` | Habilita la renovación deslizante (sliding) con limitación cuando el TTL restante del Live Spec Board cae por debajo del 50%. |
+| `SPECHATCH_BOARD_SESSION_MAX_LIFETIME_SECONDS` | `604800` | Duración máxima absoluta en segundos (`300`–`2592000`, predeterminado 7 días) para sesiones deslizantes del Live Spec Board. |

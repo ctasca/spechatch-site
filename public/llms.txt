@@ -2,7 +2,7 @@
 
 > Spec-Driven Development (SDD) CLI, Native 11-Tool MCP Server & Multi-Project Incubator Server for human + AI agent teams.
 
-- SpecHatch Version: v0.139.3
+- SpecHatch Version: v0.142.1
 - Structured Guides Index (JSON): https://spechatch.dev/guides/index.json
 - GitHub Repository: https://github.com/ctasca/spechatch
 - PyPI Package: https://pypi.org/project/spechatch/
@@ -29,7 +29,7 @@
 - [Webhooks & Notifications](https://spechatch.dev/guides/webhooks-and-notifications/): Stream HMAC-SHA256 signed lifecycle, regression, and version-bump alerts to Slack, Discord, Microsoft Teams, or custom endpoints.
 - [spechatch.project.yml Reference](https://spechatch.dev/guides/project-config-reference/): Reference for spechatch.project.yml: paths, counters, multi-language test runners (Python, JS, React, PHP, Rust), hooks, agents, commands, and security.
 - [Complete CLI Reference](https://spechatch.dev/guides/cli-reference/): Exhaustive reference of every spechatch CLI command, nested subcommand, flag, example, file, and exit code (generated from spechatch man --markdown).
-- [Bundled AI Skills & Rule Packs Guide](https://spechatch.dev/guides/bundled-skills-and-rules/): Reference for all 30 bundled SpecHatch AI skills and 19 rule packs: what each does, how to install and sync across IDEs, and daily usage.
+- [Bundled AI Skills & Rule Packs Guide](https://spechatch.dev/guides/bundled-skills-and-rules/): Reference for all 31 bundled SpecHatch AI skills and 19 rule packs: what each does, how to install and sync across IDEs, and daily usage.
 - [Retrospectives & AI Planning Poker Guide](https://spechatch.dev/guides/retrospectives-and-planning-poker/): Close the SDD loop with Human-AI Fibonacci Planning Poker (spechatch estimate), Live Board point pills, and evidence-based retrospectives.
 - [SDD Tools Compared: Spec Kit, Kiro & OpenSpec](https://spechatch.dev/guides/spec-driven-development-tools-compared/): Engineering comparison of SpecHatch, GitHub Spec Kit, AWS Kiro, and OpenSpec: offline verification, MCP servers, test attribution, and multi-IDE sync.
 

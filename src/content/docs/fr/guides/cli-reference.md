@@ -115,13 +115,18 @@ spechatch agents <add|catalog|check|import|list|market|pull|push|registry|remove
 Active un ou plusieurs skills et règles intégrés dans `spechatch.project.yml`.
 
 ```bash
-spechatch agents add <NAME...> [--sync]
+spechatch agents add <NAME...> [--sync] [--global] [--ide CSV] [--target-dir PATH] [--force] [--dry-run]
 ```
 
 | Argument / Option | Description |
 | :--- | :--- |
 | `NAME` | Nom(s) du ou des skills ou packs de règles à activer. |
 | `--sync` | Génère et synchronise immédiatement les fichiers nouvellement activés. |
+| `--global` | Installe les skills intégrés dans les répertoires globaux utilisateur de vos IDE (sans `spechatch.project.yml` requis). |
+| `--ide` `CSV` | Cibles IDE globales pour `--global` : `auto`, `all`, ou liste séparée par des virgules `antigravity,claude,cursor,codex` (défaut : `auto`). |
+| `--target-dir` `PATH` | Répertoire de destination explicite pour l'installation globale avec `--global`. |
+| `--force` | Écrase les fichiers existants non gérés lors de l'utilisation de `--global`. |
+| `--dry-run` | Prévisualise les installations globales planifiées sans écrire de fichiers. |
 
 ### `spechatch agents catalog`
 
@@ -506,7 +511,7 @@ spechatch changelog --include-unreleased --json
 Génère un workflow de vérification GitHub Actions prêt à l'emploi (`.github/workflows/spechatch-verify.yml`) et produit des rapports de synthèse de PR idempotents en Markdown ou JSON indiquant les spécifications touchées, la progression des critères d'acceptation (AC) et les constats de vérification/dérive.
 
 ```bash
-spechatch ci <init|summary>
+spechatch ci <init|pr-comment|summary>
 ```
 
 ### `spechatch ci init`
@@ -527,6 +532,25 @@ spechatch ci init [--provider {github}] [--path PATH] [--branches CSV] [--python
 | `--no-pr-comment` | Omet l'étape de commentaire de synthèse PR idempotent et la permission `pull-requests: write`. |
 | `--force` | Écrase un fichier de workflow existant. |
 | `--dry-run` | Affiche le workflow généré sur stdout sans écrire sur le disque. |
+
+### `spechatch ci pr-comment`
+
+Génère un commentaire de revue de PR déterministe et épinglé (sticky) en Markdown ou JSON (`000156`).
+
+```bash
+spechatch ci pr-comment [--base REF] [--lint-tests] [--include-security] [--no-roadmap] [--no-footer] [--markdown] [--json] [--output PATH]
+```
+
+| Argument / Option | Description |
+| :--- | :--- |
+| `--diff`, `--base` `REF` | Référence de base Git pour le diff merge-base (par ex. `origin/main`). |
+| `--lint-tests` | Exécute les contrôles statiques anti-faux-vert des fichiers de test pendant la vérification. |
+| `--include-security` | Inclut la synthèse et les constats de l'audit de sécurité hors ligne. |
+| `--no-roadmap` | Ignore la vérification de dérive de `specs/ROADMAP.md`. |
+| `--no-footer` | Masque le pied de page d'attribution SpecHatch dans la sortie Markdown. |
+| `--markdown` | Émet un commentaire de PR épinglé en GitHub-Flavored Markdown (défaut). |
+| `--json` | Émet un rapport `PRCommentReport` structuré en JSON au lieu du Markdown. |
+| `-o`, `--output` `PATH` | Écrit le commentaire de PR généré dans `PATH` au lieu de stdout. |
 
 ### `spechatch ci summary`
 
@@ -2457,13 +2481,18 @@ spechatch rules <add|catalog|list|remove|sync>
 Active une ou plusieurs règles intégrées dans `spechatch.project.yml`.
 
 ```bash
-spechatch rules add <NAME...> [--sync]
+spechatch rules add <NAME...> [--sync] [--global] [--ide CSV] [--target-dir PATH] [--force] [--dry-run]
 ```
 
 | Argument / Option | Description |
 | :--- | :--- |
 | `NAME` | Nom(s) du ou des skills ou packs de règles à activer. |
 | `--sync` | Génère et synchronise immédiatement les fichiers nouvellement activés. |
+| `--global` | Installe les skills intégrés dans les répertoires globaux utilisateur de vos IDE (sans `spechatch.project.yml` requis). |
+| `--ide` `CSV` | Cibles IDE globales pour `--global` : `auto`, `all`, ou liste séparée par des virgules `antigravity,claude,cursor,codex` (défaut : `auto`). |
+| `--target-dir` `PATH` | Répertoire de destination explicite pour l'installation globale avec `--global`. |
+| `--force` | Écrase les fichiers existants non gérés lors de l'utilisation de `--global`. |
+| `--dry-run` | Prévisualise les installations globales planifiées sans écrire de fichiers. |
 
 ### `spechatch rules catalog`
 
@@ -2877,13 +2906,18 @@ spechatch skills <add|catalog|list|remove|sync>
 Active un ou plusieurs skills intégrés dans `spechatch.project.yml`.
 
 ```bash
-spechatch skills add <NAME...> [--sync]
+spechatch skills add <NAME...> [--sync] [--global] [--ide CSV] [--target-dir PATH] [--force] [--dry-run]
 ```
 
 | Argument / Option | Description |
 | :--- | :--- |
 | `NAME` | Nom(s) du ou des skills ou packs de règles à activer. |
 | `--sync` | Génère et synchronise immédiatement les fichiers nouvellement activés. |
+| `--global` | Installe les skills intégrés dans les répertoires globaux utilisateur de vos IDE (sans `spechatch.project.yml` requis). |
+| `--ide` `CSV` | Cibles IDE globales pour `--global` : `auto`, `all`, ou liste séparée par des virgules `antigravity,claude,cursor,codex` (défaut : `auto`). |
+| `--target-dir` `PATH` | Répertoire de destination explicite pour l'installation globale avec `--global`. |
+| `--force` | Écrase les fichiers existants non gérés lors de l'utilisation de `--global`. |
+| `--dry-run` | Prévisualise les installations globales planifiées sans écrire de fichiers. |
 
 ### `spechatch skills catalog`
 

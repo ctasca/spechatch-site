@@ -43,7 +43,7 @@ describe('000006 — Homepage E-E-A-T Trust Strip, Readability, and AI Citation 
         strip.includes('https://pypi.org/project/spechatch/'),
         `PyPI link missing in trust strip on ${file}`,
       );
-      for (const token of ['Python 3.11+', '9', '30', '19', '11']) {
+      for (const token of ['Python 3.11+', '9', '31', '19', '11']) {
         assert.ok(strip.includes(token), `missing fact "${token}" in trust strip on ${file}`);
       }
     }

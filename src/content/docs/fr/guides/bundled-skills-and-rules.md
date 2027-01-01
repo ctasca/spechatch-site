@@ -1,9 +1,9 @@
 ---
 title: "Guide des Skills et Règles IA intégrés"
-description: "Référence complète des 30 skills IA et 19 rule packs intégrés à SpecHatch : rôle de chacun, installation, synchronisation multi-IDE et usage quotidien."
+description: "Référence complète des 31 skills IA et 19 rule packs intégrés à SpecHatch : rôle de chacun, installation, synchronisation multi-IDE et usage quotidien."
 ---
 
-SpecHatch embarque **30 skills IA** et **19 rule packs** prêts à l'emploi — traduits en **5 langues** (`en-US`, `it-IT`, `es-ES`, `fr-FR`, `de-DE`), 100 % offline-first et synchronisés dans tous vos IDE IA (`antigravity`, `cursor`, `claude`, `codex`, `copilot`, etc.) depuis un seul fichier `spechatch.project.yml`.
+SpecHatch embarque **31 skills IA** et **19 rule packs** prêts à l'emploi — traduits en **5 langues** (`en-US`, `it-IT`, `es-ES`, `fr-FR`, `de-DE`), 100 % offline-first et synchronisés dans tous vos IDE IA (`antigravity`, `cursor`, `claude`, `codex`, `copilot`, etc.) depuis un seul fichier `spechatch.project.yml`.
 
 Plutôt que de copier-coller des modèles de prompts fragiles d'un dépôt à l'autre, vous déclarez les skills et rule packs utilisés par votre équipe et laissez `spechatch agents sync` maintenir tous vos éditeurs alignés.
 
@@ -34,6 +34,9 @@ spechatch rules add conventional-commits tdd-first python-uv
 
 # Retirer un pack dont vous n'avez plus besoin
 spechatch skills remove spechatch-bdd-testing
+
+# Installer un skill globalement dans le répertoire utilisateur de votre IDE (sans spechatch.project.yml)
+spechatch skills add spechatch-setup-wizard --global --ide auto
 ```
 
 Chaque commande `add` / `remove` met à jour `spechatch.project.yml` et synchronise automatiquement les fichiers générés dans vos cibles IDE configurées.
@@ -67,7 +70,7 @@ agents:
 
 ---
 
-## Skills Core (18)
+## Skills Core (19)
 
 Les skills Core pilotent le Spec-Driven Development au quotidien : vérification, mémoire institutionnelle et préparation des livraisons. Invoquez-les via des commandes slash (ex. `/spechatch-checkpoint`, `/spechatch-review`, `/spechatch-pull-request`) ou en demandant directement à votre agent IA.
 
@@ -90,6 +93,7 @@ Les skills Core pilotent le Spec-Driven Development au quotidien : vérification
 | `spechatch-security` | Lance l'audit de sécurité en profondeur, les scans SARIF, l'aperçu sandbox IDE et les contrôles d'hygiène de jetons. | `spechatch security audit/scan`, `sandbox` |
 | `spechatch-triage` | Workflow discipliné bugfix/hotfix : recherche du contexte antérieur, test de régression en échec d'abord, correctif et attribution. | `spechatch new bugfix/hotfix`, `test run` |
 | `spechatch-onboard` | Offre une visite guidée SDD en lecture seule de 5 minutes pour un nouveau membre ou un dépôt brownfield. | `spechatch setup summarize`, `hatch --dry-run` |
+| `spechatch-setup-wizard` | Assistant interactif sans CLI pour dépôts neufs ou brownfield : analyse la stack, génère la constitution, synchronise les skills/règles IDE, amorce des specs/CI optionnels et lance `doctor`. | `spechatch init --scan`, `constitute`, `agents sync`, `doctor` |
 | `spechatch-sync-cursor` | Maintient `.agents/rules/*.md` synchronisé avec les miroirs `.cursor/rules/*.mdc`. | `spechatch rules sync` |
 
 ![Utilisation de /spechatch-ask pour distinguer les Leçons Apprises des Décisions Architecturales](/images/skill-spechatch-ask.webp)

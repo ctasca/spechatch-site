@@ -1,9 +1,9 @@
 ---
 title: "Guía de Skills y Rule Packs incluidos"
-description: "Guía completa de las 30 skills de IA y 19 rule packs incluidos en SpecHatch: qué hace cada uno, cómo instalarlos y sincronizarlos entre IDEs y cómo usarlos."
+description: "Guía completa de las 31 skills de IA y 19 rule packs incluidos en SpecHatch: qué hace cada uno, cómo instalarlos y sincronizarlos entre IDEs y cómo usarlos."
 ---
 
-SpecHatch incluye **30 skills de IA** y **19 rule packs** listos para usar — localizados en **5 idiomas** (`en-US`, `it-IT`, `es-ES`, `fr-FR`, `de-DE`), 100% offline-first y sincronizados en todos tus IDEs de IA (`antigravity`, `cursor`, `claude`, `codex`, `copilot`, etc.) desde `spechatch.project.yml`.
+SpecHatch incluye **31 skills de IA** y **19 rule packs** listos para usar — localizados en **5 idiomas** (`en-US`, `it-IT`, `es-ES`, `fr-FR`, `de-DE`), 100% offline-first y sincronizados en todos tus IDEs de IA (`antigravity`, `cursor`, `claude`, `codex`, `copilot`, etc.) desde `spechatch.project.yml`.
 
 ![Catálogo de skills y rule packs de SpecHatch](/images/agents-catalog.png)
 
@@ -22,11 +22,14 @@ spechatch rules add conventional-commits tdd-first python-uv
 
 # Sincronizar archivos gestionados en todos los IDEs configurados
 spechatch agents sync
+
+# Instalar una skill globalmente en el directorio de usuario del IDE (sin spechatch.project.yml)
+spechatch skills add spechatch-setup-wizard --global --ide auto
 ```
 
 ![Sincronización de skills y reglas en múltiples IDEs de IA](/images/agents-sync-9-ides.png)
 
-## Skills Core (18)
+## Skills Core (19)
 
 - **`spechatch-driven-development`** — Flujo SDD completo (Specify → Clarify → Plan → Tasks → Verify → Sync).
 - **`spechatch-context`** y **`spechatch-checkpoint`** — Orientación de inicio de sesión, salud de MCP/Incubator y verificación de rama Git.
@@ -36,6 +39,7 @@ spechatch agents sync
 - **`spechatch-retro`** — Retrospectivas basadas en evidencia real (`spechatch retro`).
 - **`spechatch-pull-request`** — Títulos y descripciones PR deterministas desde tu plantilla (`spechatch git pr`).
 - **`spechatch-ask`** y **`spechatch-search`** — Consultas verificadas en guías oficiales (`spechatch ask`) y búsqueda BM25 local.
+- **`spechatch-setup-wizard`** — Asistente interactivo sin CLI para repositorios nuevos o brownfield: escanea tu stack, genera la constitución, sincroniza skills/reglas IDE, crea specs iniciales y CI opcionales y ejecuta `doctor`.
 - **`spechatch-link-spec`**, **`spechatch-release`**, **`spechatch-review`**, **`spechatch-security`**, **`spechatch-triage`**, **`spechatch-onboard`**, **`spechatch-sync-cursor`** — Enlaces externos, preparación TDLE, revisión de diffs, auditoría/sandbox, triaje, onboarding y espejo Cursor.
 
 ![Ejemplo de /spechatch-ask diferenciando Lessons Learned y Decisions](/images/skill-spechatch-ask.png)

@@ -1,9 +1,9 @@
 ---
 title: "Bundled AI Skills & Rule Packs Guide"
-description: "Reference for all 30 bundled SpecHatch AI skills and 19 rule packs: what each does, how to install and sync across IDEs, and daily usage."
+description: "Reference for all 31 bundled SpecHatch AI skills and 19 rule packs: what each does, how to install and sync across IDEs, and daily usage."
 ---
 
-SpecHatch ships with **30 bundled AI skills** and **19 bundled rule packs** — all localized across **5 languages** (`en-US`, `it-IT`, `es-ES`, `fr-FR`, `de-DE`), 100% offline-first, and synchronized across your configured AI IDEs (`antigravity`, `cursor`, `claude`, `codex`, `copilot`, and more) from a single `spechatch.project.yml` file.
+SpecHatch ships with **31 bundled AI skills** and **19 bundled rule packs** — all localized across **5 languages** (`en-US`, `it-IT`, `es-ES`, `fr-FR`, `de-DE`), 100% offline-first, and synchronized across your configured AI IDEs (`antigravity`, `cursor`, `claude`, `codex`, `copilot`, and more) from a single `spechatch.project.yml` file.
 
 Instead of copying fragile prompt templates between repositories, you declare which skills and rule packs your team uses and let `spechatch agents sync` keep every IDE aligned.
 
@@ -34,6 +34,9 @@ spechatch rules add conventional-commits tdd-first python-uv
 
 # Remove a pack you no longer need
 spechatch skills remove spechatch-bdd-testing
+
+# Install a skill globally into your user-level IDE directory (no spechatch.project.yml required)
+spechatch skills add spechatch-setup-wizard --global --ide auto
 ```
 
 Every `add` / `remove` updates `spechatch.project.yml` and automatically syncs the generated files into your configured IDE targets.
@@ -67,7 +70,7 @@ agents:
 
 ---
 
-## Core Skills (18)
+## Core Skills (19)
 
 Core skills power day-to-day Spec-Driven Development, verification, institutional memory, and release readiness. Invoke them via slash commands (e.g., `/spechatch-checkpoint`, `/spechatch-review`, `/spechatch-pull-request`) or by asking your AI agent directly.
 
@@ -90,6 +93,7 @@ Core skills power day-to-day Spec-Driven Development, verification, institutiona
 | `spechatch-security` | Runs defense-in-depth security audit, SARIF scans, IDE sandbox preview, and token hygiene checks. | `spechatch security audit/scan`, `sandbox` |
 | `spechatch-triage` | Disciplined bugfix/hotfix workflow: search prior context, failing regression test first, fix, and attribute. | `spechatch new bugfix/hotfix`, `test run` |
 | `spechatch-onboard` | Gives a new teammate or brownfield repo a 5-minute read-only SDD tour. | `spechatch setup summarize`, `hatch --dry-run` |
+| `spechatch-setup-wizard` | Interactive zero-CLI setup wizard for new or brownfield repos: scans stack, generates constitution, syncs IDE skills/rules, optionally hatches starter specs & CI, and runs doctor. | `spechatch init --scan`, `constitute`, `agents sync`, `doctor` |
 | `spechatch-sync-cursor` | Keeps `.agents/rules/*.md` synchronized with `.cursor/rules/*.mdc` mirrors. | `spechatch rules sync` |
 
 ![Using /spechatch-ask to distinguish Lessons Learned from Architectural Decisions](/images/skill-spechatch-ask.png)
