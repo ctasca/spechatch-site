@@ -87,4 +87,19 @@ describe('000005 — GSC Indexing Hygiene, Inbound Related Links, and Italian Pa
       );
     }
   });
+
+  it('public/_redirects and dist/_redirects 301-redirect /sitemap.xml to /sitemap-index.xml', () => {
+    for (const redirectsPath of [
+      path.join(ROOT_DIR, 'public', '_redirects'),
+      path.join(DIST_DIR, '_redirects'),
+    ]) {
+      assert.ok(fs.existsSync(redirectsPath), `missing ${redirectsPath}`);
+      const raw = fs.readFileSync(redirectsPath, 'utf8');
+      assert.match(
+        raw,
+        /^\/sitemap\.xml\s+\/sitemap-index\.xml\s+301\s*$/m,
+        `missing 301 redirect for /sitemap.xml -> /sitemap-index.xml in ${redirectsPath}`,
+      );
+    }
+  });
 });
