@@ -1,9 +1,9 @@
 ---
 title: "Bundled AI Skills & Rule Packs Guide"
-description: "Reference for all 31 bundled SpecHatch AI skills and 19 rule packs: what each does, how to install and sync across IDEs, and daily usage."
+description: "Reference for all 34 bundled SpecHatch AI skills and 20 rule packs: what each does, how to install and sync across IDEs, and daily usage."
 ---
 
-SpecHatch ships with **31 bundled AI skills** and **19 bundled rule packs** — all localized across **5 languages** (`en-US`, `it-IT`, `es-ES`, `fr-FR`, `de-DE`), 100% offline-first, and synchronized across your configured AI IDEs (`antigravity`, `cursor`, `claude`, `codex`, `copilot`, and more) from a single `spechatch.project.yml` file.
+SpecHatch ships with **34 bundled AI skills** and **20 bundled rule packs** — all localized across **5 languages** (`en-US`, `it-IT`, `es-ES`, `fr-FR`, `de-DE`), 100% offline-first, and synchronized across your configured AI IDEs (`antigravity`, `cursor`, `claude`, `codex`, `copilot`, and more) from a single `spechatch.project.yml` file.
 
 Instead of copying fragile prompt templates between repositories, you declare which skills and rule packs your team uses and let `spechatch agents sync` keep every IDE aligned.
 
@@ -70,7 +70,7 @@ agents:
 
 ---
 
-## Core Skills (19)
+## Core Skills (22)
 
 Core skills power day-to-day Spec-Driven Development, verification, institutional memory, and release readiness. Invoke them via slash commands (e.g., `/spechatch-checkpoint`, `/spechatch-review`, `/spechatch-pull-request`) or by asking your AI agent directly.
 
@@ -94,6 +94,9 @@ Core skills power day-to-day Spec-Driven Development, verification, institutiona
 | `spechatch-triage` | Disciplined bugfix/hotfix workflow: search prior context, failing regression test first, fix, and attribute. | `spechatch new bugfix/hotfix`, `test run` |
 | `spechatch-onboard` | Gives a new teammate or brownfield repo a 5-minute read-only SDD tour. | `spechatch setup summarize`, `hatch --dry-run` |
 | `spechatch-setup-wizard` | Interactive zero-CLI setup wizard for new or brownfield repos: scans stack, generates constitution, syncs IDE skills/rules, optionally hatches starter specs & CI, and runs doctor. | `spechatch init --scan`, `constitute`, `agents sync`, `doctor` |
+| `spechatch-workspace` | Zero-CLI workspace & pack manager: edit `spechatch.project.yml`, manage/import/market skills & rules, launch `spechatch board`, install hooks, scaffold `Makefile`/`justfile`, and self-update. | `spechatch config`, `agents`, `board`, `install-hooks` |
+| `spechatch-spec-ops` | Zero-CLI spec maintenance & recovery: promote `BS-*`/`NTH-*` specs, open living revisions, clear `needs_revalidation`, resolve duplicate ID/ROADMAP conflicts, and sync offline `DRAFT-*` specs. | `spechatch promote`, `revise`, `revalidate`, `resolve`, `sync` |
+| `spechatch-incubator-ops` | Opt-in Team Incubator ops: self-host setup, RBAC & admin management, actionable webhooks, and safe masked secret inspection. | `spechatch incubator`, `admin`, `webhook`, `secret list` |
 | `spechatch-sync-cursor` | Keeps `.agents/rules/*.md` synchronized with `.cursor/rules/*.mdc` mirrors. | `spechatch rules sync` |
 
 ![Using /spechatch-ask to distinguish Lessons Learned from Architectural Decisions](/images/skill-spechatch-ask.png)
@@ -123,7 +126,7 @@ Install only the methodology skills that match how your team works (`spechatch s
 
 ---
 
-## Bundled Rule Packs (19)
+## Bundled Rule Packs (20)
 
 Rule packs are persistent, always-on guardrails injected into `.agents/rules/` (and compiled to Cursor, Claude Code, Copilot, Windsurf, etc.).
 
@@ -133,7 +136,7 @@ Rule packs are persistent, always-on guardrails injected into `.agents/rules/` (
 - **`quality-gate`** — Enforce canonical lint, typecheck, and test entrypoints before committing.
 - **`release`** — Synchronize SemVer version bumps across project manifests before release commits.
 
-### Methodology Rule Packs (11)
+### Methodology Rule Packs (12)
 - **`acceptance-criteria`** — Require numbered BDD `GIVEN / WHEN / THEN` `AC-*` checkboxes across specs, epics, bugfixes, and hotfixes.
 - **`conventional-commits`** — Atomic commits formatted with Conventional Commits and explicit breaking-change markers.
 - **`tdd-first`** — Write failing automated tests before production code; never delete or weaken assertions.
@@ -145,6 +148,7 @@ Rule packs are persistent, always-on guardrails injected into `.agents/rules/` (
 - **`design-patterns`** — SOLID principles, composition over inheritance, and pragmatic KISS/YAGNI patterns.
 - **`accessibility`** — WCAG 2.1 AA UI guardrails (semantic HTML, keyboard focus, labels, contrast, valid ARIA).
 - **`domain-driven-design`** — Ubiquitous Language, Bounded Contexts/ACLs, small Aggregates by ID, immutable Value Objects.
+- **`typed-config`** — Centralize runtime env vars in typed settings (no scattered `os.getenv`/`process.env`); keep `.env.example` and config docs in sync.
 
 ### Language & Tooling Rule Packs (4)
 - **`python-uv`** — Modern Python + `uv` discipline (`uv run` / `uv add`, strict typing, `ruff` / `mypy`).

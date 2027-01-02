@@ -2,7 +2,7 @@
 
 > CLI de Desarrollo Guiado por Especificaciones (SDD), Servidor MCP nativo de 11 herramientas y Servidor Incubator multiproyecto para equipos humanos y agentes de IA.
 
-- SpecHatch Version: v0.142.1
+- SpecHatch Version: v0.147.1
 - Índice estructurado de guías (JSON): https://spechatch.dev/es/guides/index.json
 - GitHub Repository: https://github.com/ctasca/spechatch
 - PyPI Package: https://pypi.org/project/spechatch/
@@ -29,7 +29,7 @@
 - [Webhooks y notificaciones](https://spechatch.dev/es/guides/webhooks-and-notifications/): Envía alertas firmadas con HMAC-SHA256 sobre el ciclo de vida, regresiones y versiones a Slack, Discord, Microsoft Teams o endpoints propios.
 - [Referencia de spechatch.project.yml](https://spechatch.dev/es/guides/project-config-reference/): Referencia de spechatch.project.yml: rutas, contadores, runners multilenguaje (Python, JS, React, PHP, Rust), hooks, agentes, comandos y seguridad.
 - [Referencia completa de la CLI](https://spechatch.dev/es/guides/cli-reference/): Referencia completa de cada comando, subcomando, flag, ejemplo, archivo y código de salida de la CLI de spechatch (generada desde spechatch man).
-- [Guía de Skills y Rule Packs incluidos](https://spechatch.dev/es/guides/bundled-skills-and-rules/): Guía completa de las 31 skills de IA y 19 rule packs incluidos en SpecHatch: qué hace cada uno, cómo instalarlos y sincronizarlos entre IDEs y cómo usarlos.
+- [Guía de Skills y Rule Packs incluidos](https://spechatch.dev/es/guides/bundled-skills-and-rules/): Guía completa de las 34 skills de IA y 20 rule packs incluidos en SpecHatch: qué hace cada uno, cómo instalarlos y sincronizarlos entre IDEs y cómo usarlos.
 - [Guía de Retrospectivas y Planning Poker IA](https://spechatch.dev/es/guides/retrospectives-and-planning-poker/): Cierra el ciclo SDD con Planning Poker Fibonacci Humano-IA (spechatch estimate), Live Board y retrospectivas basadas en evidencia (spechatch retro).
 - [Herramientas SDD: Spec Kit, Kiro y OpenSpec](https://spechatch.dev/es/guides/spec-driven-development-tools-compared/): Comparativa entre SpecHatch, GitHub Spec Kit, AWS Kiro y OpenSpec: verificación offline, MCP, atribución de tests, compilador multi-IDE y board.
 

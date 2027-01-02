@@ -538,13 +538,15 @@ spechatch ci init [--provider {github}] [--path PATH] [--branches CSV] [--python
 Genera un commento di review PR deterministico e sticky in Markdown o JSON (`000156`).
 
 ```bash
-spechatch ci pr-comment [--base REF] [--lint-tests] [--include-security] [--no-roadmap] [--no-footer] [--markdown] [--json] [--output PATH]
+spechatch ci pr-comment [--base REF] [--lint-tests] [--coverage] [--allow-orphan] [--include-security] [--no-roadmap] [--no-footer] [--markdown] [--json] [--output PATH]
 ```
 
 | Argomento / Opzione | Descrizione |
 | :--- | :--- |
 | `--diff`, `--base` `REF` | Ref base Git per il diff merge-base (es. `origin/main`). |
 | `--lint-tests` | Esegue i controlli statici anti-fake-green sui file di test durante la verifica. |
+| `--coverage` | Include il rilevamento di copertura dei file sorgente orfani/senza spec nel commento PR (`000159`). |
+| `--allow-orphan` | Sopprime i riscontri `unspecced_code_change` continuando a riportare la copertura delle spec. |
 | `--include-security` | Include il riepilogo e i riscontri dell'audit di sicurezza offline. |
 | `--no-roadmap` | Salta la verifica di deriva di `specs/ROADMAP.md`. |
 | `--no-footer` | Omette il footer di attribuzione SpecHatch nell'output Markdown. |
@@ -3190,7 +3192,7 @@ spechatch understand <spec_id> [--audience {technical|non-technical}] [--format 
 Esegue il gate completo di verifica pre-commit / CI: valida tutte le spec, controlla la deriva di specs/ROADMAP.md (salvo --no-roadmap), esegue facoltativamente i test collegati (--run-linked) e, quando viene passato --staged, rileva la deriva tra spec e implementazione (modifiche al codice in file di proprietà di spec completate senza una revisione della spec).
 
 ```bash
-spechatch verify [--staged] [--diff BASE] [--spec SPEC_ID] [--strict-scope] [--lint-tests] [--run-linked] [--no-roadmap] [--json]
+spechatch verify [--staged] [--diff BASE] [--spec SPEC_ID] [--strict-scope] [--lint-tests] [--coverage] [--allow-orphan] [--run-linked] [--no-roadmap] [--json]
 ```
 
 | Argomento / Opzione | Descrizione |
@@ -3200,6 +3202,8 @@ spechatch verify [--staged] [--diff BASE] [--spec SPEC_ID] [--strict-scope] [--l
 | `--spec` `SPEC_ID` | Valuta il controllo scope-creep rigorosamente rispetto a questo ID spec (es. `000042`). |
 | `--strict-scope` | Eleva i risultati `spec_scope_creep` da warning a errore. |
 | `--lint-tests` | Esegue il linting statico poliglotta anti-fake-green sui test collegati (Python, JS/TS, Go, Rust, PHP). |
+| `--coverage` | Rileva modifiche a file sorgente orfani/senza spec tra i file `--staged` o `--diff` (`000159`). |
+| `--allow-orphan` | Sopprime i riscontri `unspecced_code_change` per PR chore/Dependabot continuando a riportare la copertura. |
 | `--run-linked` | Esegue i comandi di test collegati dichiarati nel frontmatter della spec. |
 | `--no-roadmap` | Salta la verifica di deriva della roadmap. |
 | `--json` | Emette il report di verifica in JSON leggibile da macchina. |

@@ -617,6 +617,24 @@ verify:
   block_stale_done: false  # blocca la transizione a 'done' per specifiche stale fino a `spechatch revalidate` (predefinito: false)
   max_attempts: 5          # tentativi massimi del repair loop limitato prima di verdict='exhausted' (predefinito: 5)
   stall_threshold: 2       # tentativi consecutivi identici prima di verdict='blocked' / needs_human (predefinito: 2)
+  coverage: "off"          # rilevatore copertura codice orfano/senza spec: 'off' (predefinito), 'warn' o 'strict'
+  coverage_ignore:         # glob poliglotti esclusi dai controlli di copertura codice orfano
+    - specs/**
+    - docs/**
+    - "*.md"
+    - uv.lock
+    - package-lock.json
+    - yarn.lock
+    - pnpm-lock.yaml
+    - Cargo.lock
+    - go.sum
+    - composer.lock
+    - .github/**
+    - .agents/**
+    - .cursor/**
+    - .claude/**
+    - .gitignore
+    - LICENSE
 ```
 
 ---

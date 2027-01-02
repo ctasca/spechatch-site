@@ -1,9 +1,9 @@
 ---
 title: "Guida a Skill e Rule Pack integrati"
-description: "Riferimento ai 31 skill AI e 19 rule pack integrati in SpecHatch: ruolo di ciascuno, installazione, sync multi-IDE e uso quotidiano."
+description: "Riferimento ai 34 skill AI e 20 rule pack integrati in SpecHatch: ruolo di ciascuno, installazione, sync multi-IDE e uso quotidiano."
 ---
 
-SpecHatch include **31 skill AI** e **19 rule pack** pronti all'uso — localizzati in **5 lingue** (`en-US`, `it-IT`, `es-ES`, `fr-FR`, `de-DE`), 100% offline-first e sincronizzati su tutti i tuoi IDE AI configurati (`antigravity`, `cursor`, `claude`, `codex`, `copilot` e altri) a partire da un singolo file `spechatch.project.yml`.
+SpecHatch include **34 skill AI** e **20 rule pack** pronti all'uso — localizzati in **5 lingue** (`en-US`, `it-IT`, `es-ES`, `fr-FR`, `de-DE`), 100% offline-first e sincronizzati su tutti i tuoi IDE AI configurati (`antigravity`, `cursor`, `claude`, `codex`, `copilot` e altri) a partire da un singolo file `spechatch.project.yml`.
 
 Invece di copiare template di prompt fragili tra repository diversi, dichiari quali skill e rule pack adotta il tuo team e lasci che `spechatch agents sync` mantenga ogni editor allineato.
 
@@ -70,7 +70,7 @@ agents:
 
 ---
 
-## Skill Core (19)
+## Skill Core (22)
 
 Gli skill Core guidano lo Spec-Driven Development quotidiano: verifica, memoria istituzionale e preparazione dei rilasci. Invocali tramite comandi slash (es. `/spechatch-checkpoint`, `/spechatch-review`, `/spechatch-pull-request`) oppure chiedendo direttamente al tuo agente AI.
 
@@ -94,6 +94,9 @@ Gli skill Core guidano lo Spec-Driven Development quotidiano: verifica, memoria 
 | `spechatch-triage` | Workflow disciplinato bugfix/hotfix: cerca contesto pregresso, scrivi prima un test di regressione in rosso, correggi e attribuisci. | `spechatch new bugfix/hotfix`, `test run` |
 | `spechatch-onboard` | Offre a un nuovo collega o a un repository brownfield un tour SDD in sola lettura di 5 minuti. | `spechatch setup summarize`, `hatch --dry-run` |
 | `spechatch-setup-wizard` | Procedura guidata interattiva zero-CLI per repository nuovi o brownfield: scansiona lo stack, genera la costituzione, sincronizza skill/regole IDE, avvia spec e CI opzionali ed esegue doctor. | `spechatch init --scan`, `constitute`, `agents sync`, `doctor` |
+| `spechatch-workspace` | Gestore workspace e pack zero-CLI: modifica `spechatch.project.yml`, gestisci/importa skill e regole, avvia `spechatch board`, installa hook, genera `Makefile`/`justfile` e aggiorna la CLI. | `spechatch config`, `agents`, `board`, `install-hooks` |
+| `spechatch-spec-ops` | Manutenzione e recupero spec zero-CLI: promuovi `BS-*`/`NTH-*`, apri revisioni living, azzera `needs_revalidation`, risolvi conflitti ID/ROADMAP e sincronizza spec `DRAFT-*` offline. | `spechatch promote`, `revise`, `revalidate`, `resolve`, `sync` |
+| `spechatch-incubator-ops` | Operazioni opt-in Team Incubator: setup self-hosted, RBAC e amministrazione, webhook azionabili e ispezione sicura mascherata dei segreti. | `spechatch incubator`, `admin`, `webhook`, `secret list` |
 | `spechatch-sync-cursor` | Mantiene `.agents/rules/*.md` sincronizzato con i mirror `.cursor/rules/*.mdc`. | `spechatch rules sync` |
 
 ![Uso di /spechatch-ask per distinguere Lezioni Apprese e Decisioni Architetturali](/images/skill-spechatch-ask.webp)
@@ -123,7 +126,7 @@ Installa solo gli skill di metodologia che rispecchiano il modo di lavorare del 
 
 ---
 
-## Rule Pack integrati (19)
+## Rule Pack integrati (20)
 
 I rule pack sono guardrail persistenti iniettati in `.agents/rules/` e compilati verso Cursor, Claude Code, Copilot, Windsurf, Codex e gli altri IDE supportati.
 
@@ -133,7 +136,7 @@ I rule pack sono guardrail persistenti iniettati in `.agents/rules/` e compilati
 - **`quality-gate`** — Impone l'esecuzione dei target canonici di lint, typecheck e test prima di ogni commit.
 - **`release`** — Sincronizza gli incrementi di versione SemVer su tutti i manifesti del progetto prima dei commit di rilascio.
 
-### Rule Pack Metodologia (11)
+### Rule Pack Metodologia (12)
 - **`acceptance-criteria`** — Richiede checkbox BDD `GIVEN / WHEN / THEN` numerati `AC-*` in spec, epic, bugfix e hotfix.
 - **`conventional-commits`** — Commit atomici in formato Conventional Commits con marcatori espliciti per breaking change.
 - **`tdd-first`** — Scrivi prima test automatizzati in rosso rispetto al codice di produzione; mai eliminare o indebolire asserzioni.
@@ -145,6 +148,7 @@ I rule pack sono guardrail persistenti iniettati in `.agents/rules/` e compilati
 - **`design-patterns`** — Principi SOLID, composizione invece di ereditarietà e pragmatismo KISS/YAGNI.
 - **`accessibility`** — Guardrail UI WCAG 2.1 AA (HTML semantico, focus tastiera, etichette, contrasto, ARIA valido).
 - **`domain-driven-design`** — Ubiquitous Language, Bounded Context/ACL, Aggregate piccoli riferiti per ID e Value Object immutabili.
+- **`typed-config`** — Centralizza le variabili d'ambiente in configurazioni tipizzate (niente `os.getenv`/`process.env` sparsi) e mantiene sincronizzati `.env.example` e documentazione.
 
 ### Rule Pack Linguaggi e Tooling (4)
 - **`python-uv`** — Disciplina Python moderno + `uv` (`uv run` / `uv add`, tipizzazione rigorosa, `ruff` / `mypy`).
